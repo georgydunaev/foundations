@@ -69,6 +69,42 @@ from foundations.logic import (
 )
 
 
+class TestAlphaEquivalence(unittest.TestCase):
+    def assert_not_alpha_equivalent(self, left, right):
+        self.assertFalse(are_alpha_equivalent(left, right))
+        self.assertFalse(are_alpha_equivalent(right, left))
+
+    def test_free_names_cannot_collide_with_internal_binder_ids(self):
+        for atom in (Eq, Neq, In, lambda a, b: Pred("P", (a, b))):
+            for binder in (Forall, Exists, AtMostOne, ExistsUnique):
+                with self.subTest(atom=atom, binder=binder):
+                    left = binder("x", atom(Var("x"), Var("renamed_0")))
+                    right = binder("y", atom(Var("y"), Var("y")))
+                    self.assert_not_alpha_equivalent(left, right)
+
+    def test_shadowing_does_not_reuse_an_active_binder_id(self):
+        left = Forall("x", Forall("x", Forall("z", Eq(Var("x"), Var("z")))))
+        right = Forall("a", Forall("b", Forall("c", Eq(Var("c"), Var("c")))))
+        self.assert_not_alpha_equivalent(left, right)
+        self.assertFalse(eval_formula(left, [0, 1], {}))
+        self.assertTrue(eval_formula(right, [0, 1], {}))
+
+    def test_shadowing_renames_the_nearest_binder(self):
+        left = Forall("x", Exists("x", Eq(Var("x"), Var("free"))))
+        right = Forall("a", Exists("b", Eq(Var("b"), Var("free"))))
+        self.assertTrue(are_alpha_equivalent(left, right))
+        self.assertTrue(are_alpha_equivalent(right, left))
+        wrong = Forall("a", Exists("b", Eq(Var("a"), Var("free"))))
+        self.assert_not_alpha_equivalent(left, wrong)
+
+    def test_binder_scope_does_not_leak_into_sibling_formula(self):
+        left = And(Forall("x", Eq(Var("x"), Var("x"))), Eq(Var("x"), Var("z")))
+        right = And(Forall("y", Eq(Var("y"), Var("y"))), Eq(Var("x"), Var("z")))
+        self.assertTrue(are_alpha_equivalent(left, right))
+        wrong = And(right.left, Eq(Var("y"), Var("z")))
+        self.assert_not_alpha_equivalent(left, wrong)
+
+
 class TestUniquenessBinderHygiene(unittest.TestCase):
     """Ticket: obelisk_uniqueness_binder_hygiene.md."""
 
@@ -205,12 +241,12 @@ class TestLogicVerificationStatus(unittest.TestCase):
         self.assertEqual(status, VerificationStatus.STATED_WIP)
         self.assertIn("TpHolds is a formula constructor", msg)
 
-    def test_verified_loeb_theorem_derivation(self):
-        """Acceptance check: checked derivation yields Verified (Kernel)."""
+    def test_loeb_record_structure_only(self):
+        """String-based records cannot establish kernel verification."""
         verified_cert = build_loeb_certificate(valid=True, as_wip_only=False)
         status, msg = verify_proof_certificate(verified_cert)
-        self.assertEqual(status, VerificationStatus.VERIFIED_KERNEL)
-        self.assertIn("verified", msg.lower())
+        self.assertEqual(status, VerificationStatus.CHECKED_STRUCTURE)
+        self.assertIn("not verified", msg.lower())
 
     def test_corrupted_derivation_revokes_verified_status(self):
         """Acceptance check: corrupting a derivation prevents verified status."""
@@ -219,15 +255,36 @@ class TestLogicVerificationStatus(unittest.TestCase):
         self.assertEqual(status, VerificationStatus.UNVERIFIED)
 
     def test_second_incompleteness_derivation(self):
-        """Acceptance check: second incompleteness derivation verified."""
+        """The second-incompleteness sketch passes structural checks only."""
         cert = build_second_incompleteness_certificate(valid=True, as_wip_only=False)
         status, msg = verify_proof_certificate(cert)
-        self.assertEqual(status, VerificationStatus.VERIFIED_KERNEL)
+        self.assertEqual(status, VerificationStatus.CHECKED_STRUCTURE)
 
         # Corrupted target formula
         cert_corrupt = build_second_incompleteness_certificate(valid=False, as_wip_only=False)
         status_c, _ = verify_proof_certificate(cert_corrupt)
         self.assertEqual(status_c, VerificationStatus.UNVERIFIED)
+
+    def test_arbitrary_formula_record_never_earns_kernel_status(self):
+        cert = build_loeb_certificate()
+        cert.target_formula = "False"
+        cert.derivation_steps = [DerivationStep(1, ProofConstructor.PRF_AXIOM, "False")]
+        status, message = verify_proof_certificate(cert)
+        self.assertEqual(status, VerificationStatus.CHECKED_STRUCTURE)
+        self.assertNotEqual(status, VerificationStatus.VERIFIED_KERNEL)
+        self.assertIn("inference rules and formulas were not verified", message)
+
+    def test_duplicate_step_ids_and_missing_hypothesis_metadata(self):
+        cert = build_loeb_certificate()
+        cert.derivation_steps[1].step_id = cert.derivation_steps[0].step_id
+        status, message = verify_proof_certificate(cert)
+        self.assertEqual(status, VerificationStatus.UNVERIFIED)
+        self.assertIn("Duplicate", message)
+        cert = build_loeb_certificate()
+        cert.derivability_conditions = None
+        status, message = verify_proof_certificate(cert)
+        self.assertEqual(status, VerificationStatus.UNVERIFIED)
+        self.assertIn("Missing recorded derivability conditions", message)
 
     def test_derivability_conditions_requirement(self):
         """Acceptance check: D1-D3 and diagonal lemma must hold."""

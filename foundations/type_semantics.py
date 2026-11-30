@@ -7,7 +7,10 @@ Formalizes the active mainline type discipline and class theory concepts:
   - Total evaluation vs guarded evaluation conventions (110_family_evaluation.tex).
 """
 
+from dataclasses import dataclass
 from typing import Any, Callable, Dict, FrozenSet, Iterable, List, Optional, Sequence, Set, Tuple, Union
+
+from ._finite import witnesses_up_to_two
 
 
 class ProperClassError(TypeError):
@@ -175,30 +178,55 @@ def relation_predecessors(
     return [y for (y, x) in relation_pairs if x == element]
 
 
+def _finite_relation_graph(domain: Iterable[Any], relation_pairs: Iterable[Any]):
+    """Materialize a relation on a finite hashable carrier, checking endpoints."""
+    preds: Dict[Any, Set[Any]] = {x: set() for x in domain}
+    successors: Dict[Any, Set[Any]] = {x: set() for x in preds}
+    for pair in relation_pairs:
+        if isinstance(pair, DunaevTaggedPair):
+            y, x = pair.first, pair.second
+        elif isinstance(pair, tuple) and len(pair) == 2:
+            y, x = pair
+        else:
+            raise ValueError("Relation entries must be ordered pairs")
+        if x not in preds or y not in preds:
+            raise ValueError("Relation endpoints must belong to the domain")
+        preds[x].add(y)
+        successors[y].add(x)
+    return preds, successors
+
+
+def _well_founded_order(preds, successors):
+    """Topologically order a finite relation; reject cycles before evaluating it."""
+    remaining = {x: len(ps) for x, ps in preds.items()}
+    ready = [x for x, degree in remaining.items() if degree == 0]
+    order = []
+    while ready:
+        x = ready.pop()
+        order.append(x)
+        for successor in successors[x]:
+            remaining[successor] -= 1
+            if remaining[successor] == 0:
+                ready.append(successor)
+    if len(order) != len(preds):
+        raise ValueError("Relation is not well-founded (cycle detected)")
+    return order
+
+
 def is_well_founded_relation(
     relation_pairs: Sequence[Tuple[Any, Any]],
     domain: Set[Any],
 ) -> bool:
-    """Verifies well-foundedness of relation R on class domain.
+    """Check well-foundedness on a finite carrier by testing for cycles.
 
-    Under Morse-Kelley, a relation R is well-founded on domain A if every
-    non-empty subclass X of A has an R-minimal element:
-    exists m in X such that for all y in X, (y, m) not in R.
-    For finite test models, we verify this over all non-empty subsets.
+    For finite relations this is equivalent to every nonempty subset having a
+    minimal element, without enumerating exponentially many subsets. Invalid
+    relations with endpoints outside the carrier return False.
     """
-    domain_list = list(domain)
-    n = len(domain_list)
-    # Check all non-empty subsets
-    for i in range(1, 1 << n):
-        subset = {domain_list[j] for j in range(n) if (i & (1 << j))}
-        has_minimal = False
-        for m in subset:
-            preds = {y for (y, x) in relation_pairs if x == m and y in subset}
-            if not preds:
-                has_minimal = True
-                break
-        if not has_minimal:
-            return False
+    try:
+        _well_founded_order(*_finite_relation_graph(domain, relation_pairs))
+    except ValueError:
+        return False
     return True
 
 
@@ -207,26 +235,20 @@ def transfinite_recursion_eval(
     relation_pairs: Sequence[Tuple[Any, Any]],
     domain_elements: Sequence[Any],
 ) -> Dict[Any, Any]:
-    """Evaluates transfinite recursion on well-founded class domain.
+    """Evaluate a recursion over a finite well-founded relation.
 
-    Computes F(x) = step_fn(x, F_restr), where F_restr is the restriction
-    of F to the R-predecessors of x.
-    Operates without assuming class-sized sets, applying local predecessor graphs.
+    Each callback sees the values of its direct predecessors through F_restr;
+    queries outside that restriction return None. Input enumeration order need
+    not be topological. Invalid relations are rejected before any callback runs.
+    This finite algorithm does not establish class-sized transfinite recursion.
     """
+    preds, successors = _finite_relation_graph(domain_elements, relation_pairs)
+    order = _well_founded_order(preds, successors)
     results: Dict[Any, Any] = {}
-
-    def get_val(x: Any) -> Any:
-        if x in results:
-            return results[x]
-        preds = relation_predecessors(relation_pairs, x)
-        restr_fn = lambda y: results[y] if y in preds else None
-        val = step_fn(x, restr_fn)
-        results[x] = val
-        return val
-
-    for elem in domain_elements:
-        get_val(elem)
-
+    for elem in order:
+        def restriction(y, allowed=preds[elem]):
+            return results[y] if y in allowed else None
+        results[elem] = step_fn(elem, restriction)
     return results
 
 
@@ -433,15 +455,11 @@ def model_satisfaction(
     elif tag == "exists_unique":
         var = formula[1]
         body = formula[2]
-        witnesses = 0
-        for elem in domain_list:
-            new_assign = dict(assignment)
-            new_assign[var] = elem
-            if model_satisfaction(domain_list, body, new_assign, rel):
-                witnesses += 1
-                if witnesses > 1:
-                    return False
-        return witnesses == 1
+        witnesses = witnesses_up_to_two(
+            lambda elem: model_satisfaction(domain_list, body, {**assignment, var: elem}, rel),
+            domain_list,
+        )
+        return len(witnesses) == 1
     elif tag == "bounded_forall":
         var = formula[1]
         bound = term_val(formula[2])
@@ -640,6 +658,9 @@ class NaturalTransformation:
 
         morphisms contains tuples (obj_a, obj_b, f_mapped_fn, g_mapped_fn).
         """
+        # [WHY] Every square must be checked on the same finite sample, even
+        # when the caller supplies a generator rather than a reusable sequence.
+        domain_samples = tuple(domain_samples)
         for obj_a, obj_b, f_mor, g_mor in morphisms:
             eta_a = self.component(obj_a)
             eta_b = self.component(obj_b)
@@ -674,8 +695,9 @@ def copairing_morphism(
         val = dunaev_snd(x)
         if tag == 0:
             return f(val)
-        else:
+        if tag == 1:
             return g(val)
+        raise ValueError("Coproduct elements must have tag 0 or 1")
     return copair
 
 
@@ -686,6 +708,8 @@ def pullback_class(
     domain_b: Iterable[Any],
 ) -> FrozenSet[DunaevTaggedPair]:
     """Categorical pullback / fiber product A x_C B = {(a, b)_D in A x_D B | f(a) = g(b)}."""
+    # [WHY] The inner domain is traversed for every element of A.
+    domain_b = tuple(domain_b)
     pairs: List[DunaevTaggedPair] = []
     for a in domain_a:
         fa = f(a)
@@ -731,8 +755,9 @@ def pushout_partition(
     for c in domain_c:
         p0 = dunaev_pair(0, f(c))
         p1 = dunaev_pair(1, g(c))
-        if p0 in parent and p1 in parent:
-            union(p0, p1)
+        if p0 not in parent or p1 not in parent:
+            raise ValueError("Pushout maps must land in their declared domains A and B")
+        union(p0, p1)
 
     groups: Dict[DunaevTaggedPair, List[DunaevTaggedPair]] = {}
     for x in coprod:
@@ -764,6 +789,7 @@ def pullback_as_equalizer(
     domain_b: Iterable[Any],
 ) -> FrozenSet[DunaevTaggedPair]:
     """Characterizes pullback A x_C B as equalizer of f circ pi1 and g circ pi2 on A x_D B."""
+    domain_b = tuple(domain_b)
     prod = [dunaev_pair(a, b) for a in domain_a for b in domain_b]
     eq = [p for p in prod if f(dunaev_fst(p)) == g(dunaev_snd(p))]
     return frozenset(eq)
@@ -791,9 +817,14 @@ def is_slice_morphism(
     slice_src: SliceObject,
     slice_tgt: SliceObject,
 ) -> bool:
-    """Checks whether mor : src -> tgt makes triangle commute: tgt.morphism circ mor = src.morphism."""
+    """Check a map into tgt over the same base, including its commuting triangle."""
+    if slice_src.target_name != slice_tgt.target_name:
+        return False
     for x in slice_src.domain:
-        if slice_tgt.morphism(mor(x)) != slice_src.morphism(x):
+        image = mor(x)
+        if image not in slice_tgt.domain:
+            return False
+        if slice_tgt.morphism(image) != slice_src.morphism(x):
             return False
     return True
 
@@ -803,6 +834,8 @@ def slice_product(
     slice_b: SliceObject,
 ) -> SliceObject:
     """Product in slice category C/C is the pullback A x_C B over C."""
+    if slice_a.target_name != slice_b.target_name:
+        raise ValueError("Slice products require objects over the same base")
     pb = pullback_class(slice_a.morphism, slice_b.morphism, slice_a.domain, slice_b.domain)
 
     def struct_mor(pair: DunaevTaggedPair) -> Any:
@@ -909,18 +942,28 @@ def limitation_of_size_cardinal_criterion(
     return is_set == (card != card_univ)
 
 
+@dataclass(frozen=True, init=False)
 class Ordinal:
-    """Transfinite ordinal represented in Cantor Normal Form:
+    """Ordinal below epsilon_0 represented by a finite recursive Cantor normal form:
     alpha = sum_{i=0}^{k-1} omega^{beta_i} * c_i
     where beta_0 > beta_1 > ... > beta_{k-1} are Ordinals, and c_i are positive integers.
+    Zero coefficients are omitted; malformed normal forms are rejected.
     """
+
+    terms: Tuple[Tuple["Ordinal", int], ...]
 
     def __init__(self, terms: Sequence[Tuple["Ordinal", int]] = ()) -> None:
         clean_terms: List[Tuple["Ordinal", int]] = []
         for exp, coeff in terms:
+            if not isinstance(exp, Ordinal) or not isinstance(coeff, int):
+                raise TypeError("CNF terms require an Ordinal exponent and an integer coefficient")
+            if coeff < 0:
+                raise ValueError("CNF coefficients cannot be negative")
             if coeff > 0:
+                if clean_terms and not exp < clean_terms[-1][0]:
+                    raise ValueError("CNF exponents must be strictly decreasing")
                 clean_terms.append((exp, coeff))
-        self.terms: Tuple[Tuple["Ordinal", int], ...] = tuple(clean_terms)
+        object.__setattr__(self, "terms", tuple(clean_terms))
 
     @classmethod
     def zero(cls) -> "Ordinal":
@@ -932,6 +975,8 @@ class Ordinal:
 
     @classmethod
     def from_int(cls, n: int) -> "Ordinal":
+        if not isinstance(n, int):
+            raise TypeError("Finite ordinals require an integer")
         if n < 0:
             raise ValueError("Ordinals cannot be negative")
         if n == 0:
@@ -959,12 +1004,18 @@ class Ordinal:
 
     def __eq__(self, other: object) -> bool:
         if isinstance(other, int):
+            if other < 0:
+                return False
             other = Ordinal.from_int(other)
         if isinstance(other, Ordinal):
             return self.terms == other.terms
         return False
 
     def __hash__(self) -> int:
+        # [WHY] Finite ordinals compare equal to Python integers and therefore
+        # must share their hashes when used as set members or dictionary keys.
+        if self.is_finite():
+            return hash(self.to_int())
         return hash(self.terms)
 
     def __lt__(self, other: Any) -> bool:
@@ -1021,10 +1072,10 @@ class Ordinal:
         if self == Ordinal.one():
             return other
         if other.is_finite():
-            res = Ordinal.zero()
-            for _ in range(other.terms[0][1]):
-                res = res + self
-            return res
+            # Only the leading coefficient changes under right multiplication
+            # by a positive finite ordinal; all lower terms occur once.
+            exp, coeff = self.terms[0]
+            return Ordinal(((exp, coeff * other.terms[0][1]),) + self.terms[1:])
         res_terms: List[Tuple["Ordinal", int]] = []
         alpha_0 = self.terms[0][0]
         for exp, coeff in other.terms:
@@ -1032,11 +1083,22 @@ class Ordinal:
                 res_terms.append((alpha_0 + exp, coeff))
             else:
                 res_part = Ordinal(res_terms)
-                finite_part = Ordinal.zero()
-                for _ in range(coeff):
-                    finite_part = finite_part + self
-                return res_part + finite_part
+                return res_part + self * coeff
         return Ordinal(res_terms)
+
+    def _finite_power(self, n: int) -> "Ordinal":
+        """Exponentiation by squaring in the associative ordinal product."""
+        if self.is_finite():
+            return Ordinal.from_int(self.to_int() ** n)
+        result = Ordinal.one()
+        factor = self
+        while n:
+            if n % 2:
+                result = result * factor
+            n //= 2
+            if n:
+                factor = factor * factor
+        return result
 
     def __pow__(self, other: Any) -> "Ordinal":
         if isinstance(other, int):
@@ -1052,21 +1114,33 @@ class Ordinal:
         if other == Ordinal.one():
             return self
         if other.is_finite():
-            res = Ordinal.one()
-            for _ in range(other.terms[0][1]):
-                res = res * self
-            return res
+            return self._finite_power(other.terms[0][1])
+
+        # [WHY] Write the exponent as lambda + n, with lambda a nonzero limit.
+        # The successor law gives a^(lambda+n) = a^lambda * a^n; discarding n
+        # loses, for example, the coefficient in 2^(omega+1) = omega*2.
+        # Recursion and finite multiplication rules:
+        # https://vadim.sdsu.edu/teaching/601/s08/Handout%2012.pdf
+        limit_terms = other.terms
+        n = 0
+        if limit_terms[-1][0].is_zero():
+            n = limit_terms[-1][1]
+            limit_terms = limit_terms[:-1]
+        limit = Ordinal(limit_terms)
         if self.is_finite():
-            if other == Ordinal.omega():
-                return Ordinal.omega()
-            leading_exp = other.terms[0][0]
-            if leading_exp == Ordinal.one():
-                return Ordinal(((Ordinal.from_int(other.terms[0][1]), 1),))
-            return Ordinal.omega()
-        if self == Ordinal.omega():
-            return Ordinal(((other, 1),))
-        alpha_0 = self.terms[0][0]
-        return Ordinal(((alpha_0 * other, 1),))
+            # For finite a >= 2 and lambda = omega*delta, a^lambda = omega^delta.
+            # Solve 1+eta=gamma for each positive CNF exponent gamma of lambda:
+            # eta=gamma-1 when gamma is finite, and eta=gamma otherwise.
+            quotient = Ordinal(tuple(
+                (Ordinal.from_int(exp.to_int() - 1) if exp.is_finite() else exp, coeff)
+                for exp, coeff in limit_terms
+            ))
+            limit_power = Ordinal(((quotient, 1),))
+        else:
+            # If omega^rho <= a < omega^(rho+1), continuity at a nonzero
+            # limit gives a^lambda = omega^(rho*lambda).
+            limit_power = Ordinal(((self.terms[0][0] * limit, 1),))
+        return limit_power * self._finite_power(n)
 
     def __repr__(self) -> str:
         if self.is_zero():
@@ -1200,41 +1274,42 @@ def grothendieck_universe_satisfies_replacement(
 
 
 def is_regular_cardinal(kappa: Any) -> bool:
-    """Checks whether cardinal kappa is regular: cf(kappa) == kappa."""
-    if isinstance(kappa, int):
-        return kappa in (0, 1, 2)
-    if isinstance(kappa, Ordinal):
-        if kappa == Ordinal.omega():
-            return True
-        if kappa.is_finite():
-            return kappa.terms[0][1] in (0, 1, 2)
-    return getattr(kappa, "is_regular", True)
+    """Evaluate cf(kappa) == kappa for represented cardinals.
 
-
-def is_strong_limit_cardinal(kappa: Any) -> bool:
-    """Checks whether kappa is a strong limit cardinal: for all lambda < kappa, 2^lambda < kappa."""
+    We retain the literal equality convention at 0 and 1. A positive finite
+    successor has cofinality 1; omega is the only infinite cardinal representable
+    by the finite Cantor normal forms in Ordinal. Symbolic objects must supply
+    an explicit flag, which is an assumption rather than a computed proof.
+    """
     if isinstance(kappa, int):
         return kappa in (0, 1)
     if isinstance(kappa, Ordinal):
-        if kappa == Ordinal.omega():
-            return True
-    return getattr(kappa, "is_strong_limit", True)
+        return kappa.is_zero() or kappa == Ordinal.from_int(1) or kappa == Ordinal.omega()
+    return bool(getattr(kappa, "is_regular", False))
+
+
+def is_strong_limit_cardinal(kappa: Any) -> bool:
+    """Evaluate forall lambda < kappa, 2^lambda < kappa on represented cardinals.
+
+    The condition is vacuous at 0 and fails for every positive finite cardinal.
+    Symbolic objects may explicitly declare the property as an assumption.
+    """
+    if isinstance(kappa, int):
+        return kappa == 0
+    if isinstance(kappa, Ordinal):
+        return kappa.is_zero() or kappa == Ordinal.omega()
+    return bool(getattr(kappa, "is_strong_limit", False))
 
 
 def is_strongly_inaccessible_cardinal(kappa: Any) -> bool:
-    """Checks whether kappa is a strongly inaccessible cardinal:
-    kappa is uncountable (kappa > omega), regular, and strong limit.
+    """Read an explicit symbolic inaccessibility assumption.
+
+    Every integer and finite-CNF Ordinal represented here is countable, including
+    omega**omega. None is an uncountable strongly inaccessible cardinal.
     """
-    if isinstance(kappa, int):
+    if isinstance(kappa, (int, Ordinal)):
         return False
-    if isinstance(kappa, Ordinal):
-        if kappa <= Ordinal.omega():
-            return False
-    return getattr(kappa, "is_strongly_inaccessible", False) or (
-        is_regular_cardinal(kappa) and is_strong_limit_cardinal(kappa) and (
-            isinstance(kappa, Ordinal) and kappa > Ordinal.omega()
-        )
-    )
+    return bool(getattr(kappa, "is_strongly_inaccessible", False))
 
 
 def cumulative_hierarchy_stage(alpha: Any) -> FrozenSet[Any]:
@@ -1333,6 +1408,11 @@ def models_zfc_fragment(
     - Powerset: forall x. exists p. forall z. z in p <-> (forall w. w in z -> w in x)
     - Foundation: forall x. (exists z. z in x) -> exists y. (y in x and not exists w. (w in x and w in y))
     """
+    # Every axiom must see the same finite structure, including when the caller
+    # supplies one-shot iterators for its carrier or membership relation.
+    domain = tuple(domain)
+    if relation_pairs is not None:
+        relation_pairs = tuple(relation_pairs)
     results: Dict[str, bool] = {}
 
     phi_ext = (
@@ -1764,38 +1844,18 @@ def mostowski_collapse(
 
     For any well-founded extensional relation E on M:
     pi(x) = { pi(y) | <y, x>_tag in relation_pairs }.
-    Returns a dictionary mapping each x in domain to pi(x).
+    Returns a dictionary mapping each x in the finite domain to pi(x).
+    Rejects malformed edges, endpoints outside the carrier, non-extensional
+    relations and cycles. This finite computation is not a proof of the theorem.
     """
-    dom_list = list(domain)
-    preds: Dict[Any, List[Any]] = {x: [] for x in dom_list}
-    for pair in relation_pairs:
-        if isinstance(pair, DunaevTaggedPair):
-            y = pair.first
-            x = pair.second
-            if x in preds and y in dom_list:
-                preds[x].append(y)
-        elif isinstance(pair, tuple) and len(pair) == 2:
-            y, x = pair
-            if x in preds and y in dom_list:
-                preds[x].append(y)
+    preds, successors = _finite_relation_graph(domain, relation_pairs)
+    predecessor_sets = [frozenset(ps) for ps in preds.values()]
+    if len(set(predecessor_sets)) != len(preds):
+        raise ValueError("Relation is not extensional (equal predecessor sets)")
 
     collapse_map: Dict[Any, Any] = {}
-
-    def get_collapsed(elem: Any, visited: Optional[set] = None) -> Any:
-        if elem in collapse_map:
-            return collapse_map[elem]
-        if visited is None:
-            visited = set()
-        if elem in visited:
-            raise ValueError("Relation is not well-founded (cycle detected)")
-        visited.add(elem)
-        collapsed_children = frozenset(get_collapsed(p, visited.copy()) for p in preds[elem])
-        collapse_map[elem] = collapsed_children
-        return collapsed_children
-
-    for elem in dom_list:
-        get_collapsed(elem)
-
+    for x in _well_founded_order(preds, successors):
+        collapse_map[x] = frozenset(collapse_map[y] for y in preds[x])
     return collapse_map
 
 
@@ -2338,7 +2398,7 @@ class ForcingPoset:
         return len(self.carrier)
 
     def is_stronger_or_equal(self, p: Any, q: Any) -> bool:
-        return self.leq(p, q)
+        return p in self.carrier and q in self.carrier and self.leq(p, q)
 
 
 def mk_poset(
@@ -2352,6 +2412,8 @@ def mk_poset(
 
 def compat(p: Any, q: Any, poset: ForcingPoset) -> bool:
     """Compatibility condition: exists r in P such that r <= p and r <= q."""
+    if p not in poset.carrier or q not in poset.carrier:
+        return False
     for r in poset.carrier:
         if poset.leq(r, p) and poset.leq(r, q):
             return True
@@ -2365,7 +2427,7 @@ def is_compatible(p: Any, q: Any, poset: ForcingPoset) -> bool:
 
 def incompat(p: Any, q: Any, poset: ForcingPoset) -> bool:
     """Incompatibility condition: p perp q iff not compat(p, q)."""
-    return not compat(p, q, poset)
+    return p in poset.carrier and q in poset.carrier and not compat(p, q, poset)
 
 
 def is_incompatible(p: Any, q: Any, poset: ForcingPoset) -> bool:
@@ -2375,7 +2437,7 @@ def is_incompatible(p: Any, q: Any, poset: ForcingPoset) -> bool:
 
 def is_antichain(a_subset: Iterable[Any], poset: ForcingPoset) -> bool:
     """An antichain A subset P is a set of pairwise incompatible elements."""
-    elems = list(a_subset)
+    elems = list(frozenset(a_subset))
     for i, p in enumerate(elems):
         if p not in poset.carrier:
             return False
@@ -2389,6 +2451,8 @@ def is_antichain(a_subset: Iterable[Any], poset: ForcingPoset) -> bool:
 def is_dense(d_subset: Iterable[Any], poset: ForcingPoset) -> bool:
     """D subset P is dense iff for all p in P, exists q in D such that q <= p."""
     d_set = frozenset(d_subset)
+    if not d_set.issubset(poset.carrier):
+        return False
     for p in poset.carrier:
         if not any(poset.leq(q, p) for q in d_set):
             return False
@@ -2398,6 +2462,8 @@ def is_dense(d_subset: Iterable[Any], poset: ForcingPoset) -> bool:
 def is_dense_below(d_subset: Iterable[Any], p: Any, poset: ForcingPoset) -> bool:
     """D is dense below p iff for all q <= p, exists r in D such that r <= q."""
     d_set = frozenset(d_subset)
+    if p not in poset.carrier or not d_set.issubset(poset.carrier):
+        return False
     for q in poset.carrier:
         if poset.leq(q, p):
             if not any(poset.leq(r, q) for r in d_set):
@@ -2437,9 +2503,11 @@ def is_generic(
     dense_family: Iterable[Iterable[Any]],
 ) -> bool:
     """G is D-generic over family dense_family iff G is a filter and G intersects every D in dense_family."""
-    if not is_filter(g_subset, poset):
-        return False
+    # [WHY] is_filter consumes an iterable, so retain the same finite set for
+    # the subsequent intersection checks when the input is a generator.
     g_set = frozenset(g_subset)
+    if not is_filter(g_set, poset):
+        return False
     for d in dense_family:
         d_set = frozenset(d)
         if not (g_set & d_set):
@@ -2465,8 +2533,10 @@ def cohen_poset(domain: Iterable[Any], codomain: Iterable[Any]) -> ForcingPoset:
     """
     from itertools import product as cart_prod
 
-    dom = list(domain)
-    codom = list(codomain)
+    # [WHY] Repeated domain labels must not generate conditions assigning two
+    # different values to the same point: conditions are partial functions.
+    dom = list(dict.fromkeys(domain))
+    codom = list(dict.fromkeys(codomain))
 
     conditions: List[FrozenSet[DunaevTaggedPair]] = [frozenset()]
 

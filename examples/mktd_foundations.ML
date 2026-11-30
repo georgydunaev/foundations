@@ -1,8 +1,12 @@
-(* Executable Standard ML formalization of MKTD Foundations.
+(* Executable Standard ML sketches and finite illustrations of MKTD topics.
  *
- * Implements Morse-Kelley class theory, Dunaev Tagged Ordered Pairs,
- * Kuratowski pair restrictions, predicates-as-types, and evaluation maps.
- * Compatible with both CakeML and Poly/ML.
+ * Includes syntax, assumed principles, Dunaev Tagged Ordered Pairs,
+ * Kuratowski pair restrictions, and finite evaluation examples.
+ * The public Thm constructor assembles statements directly: this module is not
+ * a sealed proof kernel, and prove_* functions need not contain derivations.
+ * Compilation and self-tests do not certify the represented mathematical claims.
+ * For kernel proof status, use set_theory_prover's generated reports.
+ * Uses Standard ML syntax with a Poly/ML entry point.
  * Run with: poly -q --use examples/mktd_foundations.ML
  *)
 

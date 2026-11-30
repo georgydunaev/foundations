@@ -1,14 +1,13 @@
 """Foundations Logic, Binder Hygiene, and Reflection Scope.
 
-This module formalizes:
+This module provides finite examples and metadata illustrations for:
 1. Binder hygiene for the at-most-one uniqueness quantifier (!z:Class. phi(z)),
    guaranteeing fresh distinct variable generation (Y1, Y2), capture avoidance,
    alpha-invariance, and correct evaluation in finite domains (200_uniqueness.tex,
    obelisk_uniqueness_binder_hygiene.md).
-2. Verification provenance tracking for incompleteness theorems (Lob's theorem,
-   Godel's second incompleteness theorem), strictly separating formula constructors
-   (TpHolds) from replayable proof constructors and derivations, and tracking
-   Hilbert-Bernays-Lob derivability conditions (010_logic.tex,
+2. Structural certificate metadata for incompleteness-theorem sketches. Formula
+   strings and rule labels are not replayable proofs; recorded Hilbert-Bernays-Lob
+   hypothesis flags are not checked metatheorems (010_logic.tex,
    obelisk_logic_verification_status.md).
 3. Reflection scope and theory stratification (Tau level 0, Fau level 1, Qau level 2,
    schematic Wau), empty outer-context requirement and inner context Gamma preservation
@@ -21,6 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Callable, Optional, Sequence
+from ._finite import witnesses_up_to_two
 
 
 # ==============================================================================
@@ -417,15 +417,20 @@ def expand_at_most_one(
 
     Where Y1, Y2 are distinct fresh variables for phi and any forbidden set.
     """
-    forbidden_set = set(forbidden or set()) | phi.all_vars() | {bound_var}
-    if introduced_var1 is not None and introduced_var2 is not None:
-        ok, msg = check_uniqueness_hygiene(phi, bound_var, introduced_var1, introduced_var2)
-        if not ok:
-            raise BinderHygieneError(msg)
-        y1, y2 = introduced_var1, introduced_var2
-    else:
-        # Automatically generate distinct fresh variables Y1, Y2
-        y1, y2 = fresh_variable_pair("y1", "y2", forbidden_set)
+    explicit_forbidden = set(forbidden or set())
+    for chosen in (introduced_var1, introduced_var2):
+        if chosen is not None and chosen in explicit_forbidden:
+            raise BinderHygieneError(f"Variable {chosen} is explicitly forbidden")
+    forbidden_set = explicit_forbidden | phi.all_vars() | {bound_var}
+    if introduced_var1 is None:
+        reserved = {introduced_var2} if introduced_var2 is not None else set()
+        introduced_var1 = fresh_variable("y1", forbidden_set | reserved)
+    if introduced_var2 is None:
+        introduced_var2 = fresh_variable("y2", forbidden_set | {introduced_var1})
+    ok, msg = check_uniqueness_hygiene(phi, bound_var, introduced_var1, introduced_var2)
+    if not ok:
+        raise BinderHygieneError(msg)
+    y1, y2 = introduced_var1, introduced_var2
 
     sub1 = substitute_formula(phi, bound_var, Var(y1))
     sub2 = substitute_formula(phi, bound_var, Var(y2))
@@ -454,37 +459,42 @@ def naive_expand_at_most_one(
 
 def are_alpha_equivalent(fm1: Formula, fm2: Formula) -> bool:
     """Check if two formulas are alpha-equivalent (identical up to bound variable renaming)."""
-    def helper(f1: Formula, f2: Formula, env1: dict[str, str], env2: dict[str, str]) -> bool:
+    def variable_key(name: str, env: dict[str, int]) -> tuple[str, int | str]:
+        # [WHY] A free name must never equal an internal binder identifier.
+        return ("bound", env[name]) if name in env else ("free", name)
+
+    def helper(
+        f1: Formula, f2: Formula, env1: dict[str, int], env2: dict[str, int], depth: int
+    ) -> bool:
         if type(f1) is not type(f2):
             return False
         if isinstance(f1, (TrueFm, FalseFm)):
             return True
         if isinstance(f1, (Eq, Neq, In)):
-            def map_v(v: str, env: dict[str, str]) -> str:
-                return env.get(v, v)
             return (
-                map_v(f1.left.name, env1) == map_v(f2.left.name, env2)
-                and map_v(f1.right.name, env1) == map_v(f2.right.name, env2)
+                variable_key(f1.left.name, env1) == variable_key(f2.left.name, env2)
+                and variable_key(f1.right.name, env1) == variable_key(f2.right.name, env2)
             )
         if isinstance(f1, Pred):
             if f1.name != f2.name or len(f1.args) != len(f2.args):
                 return False
             return all(
-                env1.get(a1.name, a1.name) == env2.get(a2.name, a2.name)
+                variable_key(a1.name, env1) == variable_key(a2.name, env2)
                 for a1, a2 in zip(f1.args, f2.args)
             )
         if isinstance(f1, Not):
-            return helper(f1.body, f2.body, env1, env2)
+            return helper(f1.body, f2.body, env1, env2, depth)
         if isinstance(f1, (And, Or, Imp, Iff)):
-            return helper(f1.left, f2.left, env1, env2) and helper(f1.right, f2.right, env1, env2)
+            return helper(f1.left, f2.left, env1, env2, depth) and helper(f1.right, f2.right, env1, env2, depth)
         if isinstance(f1, (Forall, Exists, AtMostOne, ExistsUnique)):
-            new_id = f"renamed_{len(env1)}"
-            new_env1 = {**env1, f1.var: new_id}
-            new_env2 = {**env2, f2.var: new_id}
-            return helper(f1.body, f2.body, new_env1, new_env2)
+            # [WHY] Shadowing replaces a map entry without increasing its size.
+            # Nesting depth still distinguishes every active binding site.
+            new_env1 = {**env1, f1.var: depth}
+            new_env2 = {**env2, f2.var: depth}
+            return helper(f1.body, f2.body, new_env1, new_env2, depth + 1)
         return False
 
-    return helper(fm1, fm2, {}, {})
+    return helper(fm1, fm2, {}, {}, 0)
 
 
 def eval_formula(fm: Formula, domain: Sequence[Any], env: dict[str, Any]) -> bool:
@@ -520,10 +530,14 @@ def eval_formula(fm: Formula, domain: Sequence[Any], env: dict[str, Any]) -> boo
     if isinstance(fm, Exists):
         return any(eval_formula(fm.body, domain, {**env, fm.var: d}) for d in domain)
     if isinstance(fm, AtMostOne):
-        witness_count = sum(1 for d in domain if eval_formula(fm.body, domain, {**env, fm.var: d}))
+        witness_count = len(witnesses_up_to_two(
+            lambda d: eval_formula(fm.body, domain, {**env, fm.var: d}), domain
+        ))
         return witness_count <= 1
     if isinstance(fm, ExistsUnique):
-        witness_count = sum(1 for d in domain if eval_formula(fm.body, domain, {**env, fm.var: d}))
+        witness_count = len(witnesses_up_to_two(
+            lambda d: eval_formula(fm.body, domain, {**env, fm.var: d}), domain
+        ))
         return witness_count == 1
     raise TypeError(f"Cannot evaluate formula type: {type(fm)}")
 
@@ -536,7 +550,7 @@ def eval_at_most_one_predicate(
 
     Returns True iff at most one element satisfies predicate (0 or 1 witness).
     """
-    witness_count = sum(1 for d in domain if predicate(d))
+    witness_count = len(witnesses_up_to_two(predicate, domain))
     return witness_count <= 1
 
 
@@ -548,7 +562,7 @@ def eval_exists_unique_predicate(
 
     Returns True iff exactly one element satisfies predicate (1 witness).
     """
-    witness_count = sum(1 for d in domain if predicate(d))
+    witness_count = len(witnesses_up_to_two(predicate, domain))
     return witness_count == 1
 
 
@@ -558,6 +572,9 @@ def eval_exists_unique_predicate(
 
 class VerificationStatus(str, Enum):
     """Verification classification of an exported theory item."""
+    CHECKED_STRUCTURE = "Checked (Certificate Structure Only)"
+    # Reserved for evidence from an actual proof kernel, never emitted by the
+    # string-based certificate illustration below.
     VERIFIED_KERNEL = "Verified (Kernel)"
     STATED_WIP = "Stated (WIP)"
     CONJECTURED = "Conjectured"
@@ -575,7 +592,7 @@ class FormulaConstructor(str, Enum):
 
 
 class ProofConstructor(str, Enum):
-    """Constructor used to build actual verified derivations / proof terms."""
+    """Rule labels in illustrative derivation records; not kernel constructors."""
     PRF_AXIOM = "PrfAxiom"
     PRF_MODUS_PONENS = "PrfModusPonens"
     PRF_NECESSITATION = "PrfNecessitation"          # D1: T |- phi => T |- Box phi
@@ -612,7 +629,7 @@ class DerivabilityConditions:
 
 @dataclass
 class DerivationStep:
-    """A verified step in a checked derivation."""
+    """A claimed step whose formula and justification are uninterpreted strings."""
     step_id: int
     rule: ProofConstructor
     formula_str: str
@@ -622,7 +639,7 @@ class DerivationStep:
 
 @dataclass
 class ProofCertificate:
-    """Full proof certificate tracking provenance and verification evidence."""
+    """Illustrative certificate metadata, without executable kernel proof terms."""
     item_id: str                      # e.g. "5.01" or "5.02"
     title: str                        # e.g. "Lob's theorem", "Second incompleteness theorem"
     target_formula: str
@@ -637,29 +654,27 @@ class ProofCertificate:
 
 
 def verify_proof_certificate(cert: ProofCertificate) -> tuple[VerificationStatus, str]:
-    """Verify proof evidence for a certificate.
+    """Check certificate structure only (the historical API name is retained).
 
-    Invariants enforced:
-    1. An entry that merely names a formula constructor (such as TpHolds) without
-       exhibiting a checked derivation cannot be classified as Verified (Kernel).
-       It is classified as Stated (WIP).
-    2. Derivation steps must be non-empty and well-formed.
-    3. The conclusion of the final step must match target_formula.
-    4. Required derivability conditions (D1, D2, D3, diagonal lemma) must be verified.
-    5. Corrupted steps immediately revoke verification.
+    Check unique step IDs, earlier-premise references, final-string agreement,
+    and the recorded hypothesis flags. Formulas are not parsed and inference
+    rules are not replayed. Even a successful result is not a proof of the
+    target, and this function never returns VERIFIED_KERNEL.
     """
     if cert.proof_constructor is None or len(cert.derivation_steps) == 0:
         if cert.formula_constructor == FormulaConstructor.TP_HOLDS:
             return (
                 VerificationStatus.STATED_WIP,
-                "TpHolds is a formula constructor, not a proof constructor; missing replayable derivation"
+                "TpHolds is a formula constructor, not a proof constructor; missing derivation record"
             )
         return (
             VerificationStatus.UNVERIFIED,
             "No proof derivation provided"
         )
 
-    # Validate derivability conditions
+    # These are recorded assumptions, not machine-checked metatheorems.
+    if cert.proof_constructor in (ProofConstructor.PRF_LOB_RULE, ProofConstructor.PRF_SECOND_INCOMPLETENESS) and cert.derivability_conditions is None:
+        return VerificationStatus.UNVERIFIED, "Missing recorded derivability conditions"
     if cert.derivability_conditions and not cert.derivability_conditions.satisfies_lob_hypotheses():
         return (
             VerificationStatus.UNVERIFIED,
@@ -669,6 +684,8 @@ def verify_proof_certificate(cert: ProofCertificate) -> tuple[VerificationStatus
     # Validate derivation step dependencies
     step_map: dict[int, DerivationStep] = {}
     for step in cert.derivation_steps:
+        if step.step_id in step_map:
+            return VerificationStatus.UNVERIFIED, f"Duplicate derivation step ID {step.step_id}"
         for p in step.premises:
             if p not in step_map:
                 return (
@@ -685,13 +702,13 @@ def verify_proof_certificate(cert: ProofCertificate) -> tuple[VerificationStatus
         )
 
     return (
-        VerificationStatus.VERIFIED_KERNEL,
-        f"Replayable derivation verified with {len(cert.derivation_steps)} steps under {cert.ambient_metatheory}"
+        VerificationStatus.CHECKED_STRUCTURE,
+        f"Certificate structure checked ({len(cert.derivation_steps)} steps); inference rules and formulas were not verified"
     )
 
 
 def build_loeb_certificate(valid: bool = True, as_wip_only: bool = False) -> ProofCertificate:
-    """Build a certificate for Lob's theorem (Item 5.01)."""
+    """Build an illustrative record for Lob's theorem, not a kernel proof."""
     target = "E |- Box_T(Box_T phi -> phi) -> Box_T phi"
     if as_wip_only:
         return ProofCertificate(
@@ -733,7 +750,7 @@ def build_loeb_certificate(valid: bool = True, as_wip_only: bool = False) -> Pro
 
 
 def build_second_incompleteness_certificate(valid: bool = True, as_wip_only: bool = False) -> ProofCertificate:
-    """Build a certificate for Godel's second incompleteness theorem (Item 5.02)."""
+    """Build an illustrative second-incompleteness record, not a kernel proof."""
     target = "E |- Con(T) -> ~Box_T(Con(T))"
     if as_wip_only:
         return ProofCertificate(
@@ -1404,14 +1421,14 @@ def proves_foundations_logic_and_binder_hygiene() -> dict[str, Any]:
     # --------------------------------------------------------------------------
     # 2. Logic Verification Status Audit
     # --------------------------------------------------------------------------
-    # Acceptance check 1 & 2: TpHolds alone is Stated (WIP), verified needs derivation
+    # A formula alone is Stated (WIP); a populated record gets structural checks only.
     loeb_wip = build_loeb_certificate(as_wip_only=True)
     status_wip, _ = verify_proof_certificate(loeb_wip)
     assert status_wip == VerificationStatus.STATED_WIP, f"Expected Stated (WIP), got {status_wip}"
 
-    loeb_verified = build_loeb_certificate(valid=True, as_wip_only=False)
-    status_verified, _ = verify_proof_certificate(loeb_verified)
-    assert status_verified == VerificationStatus.VERIFIED_KERNEL, f"Expected Verified (Kernel), got {status_verified}"
+    loeb_record = build_loeb_certificate(valid=True, as_wip_only=False)
+    status_structure, _ = verify_proof_certificate(loeb_record)
+    assert status_structure == VerificationStatus.CHECKED_STRUCTURE, f"Expected checked structure, got {status_structure}"
 
     # Acceptance check: Corrupting derivation revokes verified status
     loeb_corrupted = build_loeb_certificate(valid=False, as_wip_only=False)
@@ -1421,14 +1438,14 @@ def proves_foundations_logic_and_binder_hygiene() -> dict[str, Any]:
     # Second incompleteness theorem certificate
     second_incomp = build_second_incompleteness_certificate(valid=True, as_wip_only=False)
     status_second, _ = verify_proof_certificate(second_incomp)
-    assert status_second == VerificationStatus.VERIFIED_KERNEL, f"Expected Verified (Kernel), got {status_second}"
+    assert status_second == VerificationStatus.CHECKED_STRUCTURE, f"Expected checked structure, got {status_second}"
 
     results["ticket_logic_verification_status"] = {
         "status": "RESOLVED",
         "tpholds_alone_status": status_wip.value,
-        "verified_loeb_status": status_verified.value,
+        "loeb_structure_status": status_structure.value,
         "corrupted_loeb_status": status_corrupted.value,
-        "verified_second_incompleteness_status": status_second.value,
+        "second_incompleteness_structure_status": status_second.value,
         "recorded_derivability_conditions": ["D1", "D2", "D3", "DiagonalLemma"],
     }
 

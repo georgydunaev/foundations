@@ -9,6 +9,7 @@ APPROACHES_INVENTORY.md:
 """
 
 from typing import Any, Callable, Optional, Sequence
+from ._finite import witnesses_up_to_two
 
 
 def is_defined(term: Any) -> bool:
@@ -51,7 +52,7 @@ def pfol_iota(
     Satisfies: (iota x. phi(x)) downarrow <-> (exists! x. phi(x)).
     Returns the unique witness if it exists, or None (undefined) otherwise.
     """
-    witnesses = [item for item in candidates if predicate(item)]
+    witnesses = witnesses_up_to_two(predicate, candidates)
     if len(witnesses) == 1:
         return witnesses[0]
     return None
