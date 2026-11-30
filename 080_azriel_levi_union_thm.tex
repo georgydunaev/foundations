@@ -8,9 +8,12 @@ The aim is to derive sethood of unions from other principles, so the union
 axiom must not be used implicitly in the intermediate steps.
 
 \paragraph{Local assumptions and proof status.}
-The argument uses classical logic, limitation of size, ordinal ordering,
-heredity, powerset, pairing of sets, and the principle that the image of a
-set under a class function is a set. Auxiliary graphs in this proof use
+The argument uses classical logic, extensionality, class comprehension,
+existence of a set, limitation of size, heredity, powerset, and pairing
+of sets. Existence and heredity give the empty set. The set-image
+principle is derived from the surjective-image size axiom in
+Theorem \ref{thm:set_image_from_surjective_size}; its proof uses only
+composition of class graphs, comprehension, and set-pair coding. Auxiliary graphs in this proof use
 ordinary Kuratowski pairs of sets, whose formation requires only pairing;
 they do not rely on the recursive pairing construction, whose existence
 proof elsewhere assumes the union axiom. Evaluation of an ordinary function
@@ -21,10 +24,9 @@ $V$-default convention from another section.
 The diagonal step below follows the author's handwritten reconstruction in
 \texttt{azriel\_levy/2.jpg} and \texttt{azriel\_levy/3.jpg}. Its essential
 point is to restrict the diagonal function to the supposed unbounded set
-before giving it an index in the enumeration of all sets. The proof remains
-relative to the stated ordinal and class-size prerequisites; it does not
-claim that those prerequisites have been derived here from a smaller list
-of axioms.
+before giving it an index in the enumeration of all sets. The ordinal prerequisites are justified below using only the elementary
+comparison proofs, not ordinal recursion. This is a paper proof; it is
+not a kernel derivation of \texttt{UnionSetAx}.
 
 \begin{theorem}[The ordinal-enumeration form of the union argument]
 Suppose there is a class surjection $F:\On\to\V$. Assume heredity,
@@ -42,6 +44,41 @@ cannot be used to establish the ordinal prerequisites of this theorem
 without a separate dependency argument. The local theorem remains valid
 with the ordinal facts explicitly supplied, irrespective of how they are
 established in another presentation.
+
+\paragraph{Audit of the ordinal prerequisites.}
+Use the definition of an ordinal class as a transitive class strictly
+well-ordered by membership, and let $\On$ collect its set instances.
+The elementary proofs in the ordinal chapter have the following dependency
+order: Lemmas \myref{lem:ordlem1} and \myref{lem:ordlem2}, then
+\myref{thm:subiffel}; independently, inheritance of a strict well-order
+and transitivity give \myref{thm:tz7.6}. These prove
+\myref{thm:ordon} by comparing the intersection of two ordinal classes
+and finding a minimum of a nonempty subclass inside one chosen ordinal.
+These proofs use comprehension and extensionality with set-pair coding,
+not union, recursion, or global regularity. The characterization
+\myref{thm:dford5} is a consequence, not a premise of that comparison.
+
+For completeness, $\On$ is proper: if it were a set, the proved
+$\Ord(\On)$ would put $\On\in\On$, contrary to irreflexivity on
+$\On$. For any ordinal $\alpha$, the class
+$s=\alpha\cup\{\alpha\}$ is transitive and consists of ordinal sets;
+restriction of the well-order of $\On$ makes it an ordinal class.
+Moreover $s\subseteq\power\alpha$, since every member of $\alpha$
+is a subset of $\alpha$ and $\alpha\subseteq\alpha$. Powerset and
+heredity make $s$ a set. Thus successors need no union-set axiom.
+The infimum of a nonempty subclass of $\On$ is its least member:
+if that member is $m$, comparison gives $m\subseteq q$ for every
+member $q$, while $m$ itself occurs in the intersection. This also
+justifies every use of \myref{thm:infordmin} below.
+
+% ASTRA-CHECK: Kernel transport remains open: the elementary ordinal proofs
+% and Kuratowski graph coding above must be elaborated without UnionSetAx.
+% Importing membership recursion (120, thm:membership_recursion_on_W),
+% the recursive pair construction (070), or the union-evaluation sethood
+% argument (060) would reintroduce union. No such import is made here.
+The ordinal cardinal convention in the next chapter does not replace the
+surjective-image size axiom: assigning $\On$ as a default cardinal to
+proper classes supplies no enumeration of $\V$.
 
 \subsection{Definitions}
 
@@ -151,6 +188,25 @@ For each set $y$, the section $\G$ chooses the least ordinal mapped to $y$ by $\
 \labeltagd{def}{Gsect}
 \]
 \end{definition}
+
+\begin{lemma}[the induced global well-order]
+\label{lem:levy_global_well_order}
+The relation $y\prec z$ defined by $\G(y)\in\G(z)$ is a strict
+well-order of $\V$: every nonempty subclass has a least member.
+\end{lemma}
+\begin{proof}
+The least-fiber definition gives a class function $\G:\V\to\On$
+by comprehension, and $\F(\G(y))=y$ makes it injective. Pulling back
+membership on $\On$ therefore gives a strict linear order. For a
+nonempty class $S$, the class $\G[S]\subseteq\On$ is nonempty, so
+has a least member $\G(s)$ for some $s\in S$. Injectivity makes
+$s$ the unique least member of $S$ in the pulled-back order.
+No sethood of $\G[S]$ is required for this argument. In fact this
+order is set-like: the predecessors of $y$ form a subclass of
+$\F[\G(y)]$, a set by set-image, and hence are a set by heredity.
+Thus the global choice symbol below is obtained from limitation of size
+and the proved ordinal facts, not assumed as an additional choice axiom.
+\end{proof}
 
 \begin{definition}[a global choice functional symbol]
 Here we define a functional symbol $c$ as an alias for some bound term:
@@ -278,7 +334,7 @@ an element strictly above each specified ordinal.
 \labeltagd{lem}{ssOnBdd}
 \]
 \Proof
-Step 1: for an ordinal set $x$, the image $R[x]$ is a set by the
+Step 1: for any set $x$, the represented graph image $R[x]$ is a set by the
 set-image principle. The function $\ev_x:\V\to\V$ then makes
 $Q(x)=\ev_x[R[x]]$ a set. Since $\On$ is proper, it cannot be contained
 in $Q(x)$, by heredity. Therefore $h(x)$ exists as the least omitted
@@ -351,92 +407,40 @@ writing $\G(h)$.
 \end{lemma}
 
 \subsection{Union of a set is a set}
-By the preceding boundedness lemma, for each set $b$ choose an ordinal
-$H(b)$ such that $\G[b]\subseteq H(b)$; the least such bound gives a
-class-function choice. If $a$ is a set, the image principle makes $H[a]$
-a set of ordinals. Choose $\alpha\in\On$ with $H[a]\subseteq\alpha$.
-The next lemma is stated in this context.
+For each set $b$, set-image applied to $\G:\V\to\On$ makes
+$\G[b]$ a set of ordinals. Lemma \myref{lem:ssOnBdd} makes the class
+\[
+B_b=\{e\in\On:\G[b]\subseteq e\}
+\]
+nonempty. Define $H(b)=\inf B_b$, its unique least member. Class
+comprehension with this defining formula forms the graph of a class
+function $H:\V\to\On$. This uses unique least witnesses, not a
+choice of one bound for each $b$. In particular
+\[
+\G[b]\subseteq H(b),\qquad H(b)\in\On.
+\]
+This definition also covers $b=\emptyclass$, whose least bound is zero.
 
 \begin{lemma}[one ordinal image covers the union]
+For a set $a$ and an ordinal $\alpha$ such that $H[a]\subseteq\alpha$,
 \[
-F[\alpha]\supseteq \union a
+\F[\alpha]\supseteq \union a
 \labeltagd{lem}{techlem}
 \]
 \Proof
-Fix $n\in\union a$. To show: $n\in F[\alpha]$.
+If $n\in\union a$, the definition of class union supplies $b\in a$
+with $n\in b$. Both $b$ and $n$ are sets, so $H(b)$ and $\G(n)$
+are defined. By the defining property of $H$ and graph images,
 \[
-\left(n\in\union a\right)
-\IMPLIES
-\exists b\in a,\ n\in b.
+\G(n)\in\G[b]\subseteq H(b),\qquad
+H(b)\in H[a]\subseteq\alpha.
 \]
-By Lemma \myref{lem:ssOnBdd}, $H(b)$ is a strict upper bound of $G[b]$.
-\[
-(b\set)
-\IMPLIES
-(G[b]\in\power(\On))
-\]
-\[
-\IMPLIES
-(G[b]\text{ is bounded})
-\]
-There is a bound; therefore, there is a strict bound.
-\[
-(a\set)
-\LAND
-(H\text{ class--function})
-\implies
-(H[a]\set)
-\]
-\[
-(H[a]\set)
-\LAND
-(H[a]\subclass\On)
-\IMPLIES
-(\exists \alpha\in\On:H[a]\subclass\alpha)
-\]
-\[
-(b\in a)
-\IMPLIES
-(H(b)\in H[a])
-\]
-\[
-H[a]\subclass\alpha
-\IMPLIES
-H(b)\in\alpha
-\]
-\[
-H(b)\in\alpha
-\IMPLIES
-H(b)\subsetneq\alpha
-\]
-\[
-G[b]\subclass H(b)
-\LAND
-H(b)\subsetneq\alpha
-\IMPLIES
-G[b]\subclass\alpha
-\]
-\[
-\IMPLIES
-(F[G[b]]\subclass F[\alpha])
-\]
-\[
-F[G[b]]=b
-\]
-\[
-b\subclass F[G[b]]
-\LAND
-(F[G[b]]\subclass F[\alpha])
-\IMPLIES
-(b\subclass F[\alpha])
-\]
-\[
-(n\in b)
-\LAND
-(b\subclass F[\alpha])
-\IMPLIES
-(n\in F[\alpha])
-\]
+Transitivity of $\alpha$ gives $\G(n)\in\alpha$. Since
+$\F(\G(n))=n$, the definition of image gives $n\in\F[\alpha]$.
+This proves the inclusion without asserting that $\union a$ is a set.
+Equivalently, $\F[\G[b]]=b$ follows pointwise from
+$\F\circ\G=\operatorname{id}_{\V}$, and image monotonicity gives
+$b\subseteq\F[\alpha]$.
 \Done
 \end{lemma}
 
@@ -449,43 +453,22 @@ b\subclass F[G[b]]
 \]
 \Proof
 Let $a$ be an arbitrary set (the argument denoted by $A$ in the statement).
+The class function $H:\V\to\On$ defined above has set image $H[a]$
+by Theorem \ref{thm:set_image_from_surjective_size}. Every member of
+that image is $H(b)$ for a set $b\in a$, hence is an ordinal. Thus
 \[
-H(b)\eqdef\inf\cc{e}{e\text{ strict upper bound of }G[b]}
+H[a]\text{ is a set},\qquad H[a]\subseteq\On.
 \]
+Lemma \myref{lem:ssOnBdd} supplies $\alpha\in\On$ with
+$H[a]\subseteq\alpha$. As an ordinal number, $\alpha$ is a set;
+set-image applied to $\F$ therefore makes $\F[\alpha]$ a set.
+Lemma \myref{lem:techlem} gives
 \[
-(a\set)
-\LAND
-(H\text{ class--function})
-\implies
-(H[a]\set)
+\union a\subseteq\F[\alpha].
 \]
-\[
-(H[a]\set)
-\LAND
-(H[a]\subclass\On)
-\IMPLIES
-(H[a]\in\power(\On))
-\]
-\[
-(H[a]\in\power(\On))
-\IMPLIES
-(\exists\alpha\in\On:H[a]\subclass\alpha)
-\]
-\[
-(\alpha\set)
-\LAND
-(F\text{ class--function})
-\IMPLIES
-(F[\alpha]\set)
-\]
-By Lemma \myref{lem:techlem}, $F[\alpha]\supseteq \union a$.
-\[
-(F[\alpha]\set)
-\LAND
-\left(\left(\union a\right)\subclass \left(F[\alpha]\right)\right)
-\IMPLIES
-\left(\left(\union a\right)\set\right)
-\]
+Finally heredity makes this subclass of the set $\F[\alpha]$ a set.
+All unions used before this last conclusion denote classes formed by
+comprehension; none was assumed to be a set by a union axiom.
 \Done
 \end{theorem}
 \iffalse
