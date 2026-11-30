@@ -10,6 +10,8 @@ Formalizes the active mainline type discipline and class theory concepts:
 from dataclasses import dataclass
 from typing import Any, Callable, Dict, FrozenSet, Iterable, List, Optional, Sequence, Set, Tuple, Union
 
+from ._finite import witnesses_up_to_two
+
 
 class ProperClassError(TypeError):
     """Raised when an operation requiring sets is applied to a proper class."""
@@ -176,30 +178,55 @@ def relation_predecessors(
     return [y for (y, x) in relation_pairs if x == element]
 
 
+def _finite_relation_graph(domain: Iterable[Any], relation_pairs: Iterable[Any]):
+    """Materialize a relation on a finite hashable carrier, checking endpoints."""
+    preds: Dict[Any, Set[Any]] = {x: set() for x in domain}
+    successors: Dict[Any, Set[Any]] = {x: set() for x in preds}
+    for pair in relation_pairs:
+        if isinstance(pair, DunaevTaggedPair):
+            y, x = pair.first, pair.second
+        elif isinstance(pair, tuple) and len(pair) == 2:
+            y, x = pair
+        else:
+            raise ValueError("Relation entries must be ordered pairs")
+        if x not in preds or y not in preds:
+            raise ValueError("Relation endpoints must belong to the domain")
+        preds[x].add(y)
+        successors[y].add(x)
+    return preds, successors
+
+
+def _well_founded_order(preds, successors):
+    """Topologically order a finite relation; reject cycles before evaluating it."""
+    remaining = {x: len(ps) for x, ps in preds.items()}
+    ready = [x for x, degree in remaining.items() if degree == 0]
+    order = []
+    while ready:
+        x = ready.pop()
+        order.append(x)
+        for successor in successors[x]:
+            remaining[successor] -= 1
+            if remaining[successor] == 0:
+                ready.append(successor)
+    if len(order) != len(preds):
+        raise ValueError("Relation is not well-founded (cycle detected)")
+    return order
+
+
 def is_well_founded_relation(
     relation_pairs: Sequence[Tuple[Any, Any]],
     domain: Set[Any],
 ) -> bool:
-    """Verifies well-foundedness of relation R on class domain.
+    """Check well-foundedness on a finite carrier by testing for cycles.
 
-    Under Morse-Kelley, a relation R is well-founded on domain A if every
-    non-empty subclass X of A has an R-minimal element:
-    exists m in X such that for all y in X, (y, m) not in R.
-    For finite test models, we verify this over all non-empty subsets.
+    For finite relations this is equivalent to every nonempty subset having a
+    minimal element, without enumerating exponentially many subsets. Invalid
+    relations with endpoints outside the carrier return False.
     """
-    domain_list = list(domain)
-    n = len(domain_list)
-    # Check all non-empty subsets
-    for i in range(1, 1 << n):
-        subset = {domain_list[j] for j in range(n) if (i & (1 << j))}
-        has_minimal = False
-        for m in subset:
-            preds = {y for (y, x) in relation_pairs if x == m and y in subset}
-            if not preds:
-                has_minimal = True
-                break
-        if not has_minimal:
-            return False
+    try:
+        _well_founded_order(*_finite_relation_graph(domain, relation_pairs))
+    except ValueError:
+        return False
     return True
 
 
@@ -208,26 +235,20 @@ def transfinite_recursion_eval(
     relation_pairs: Sequence[Tuple[Any, Any]],
     domain_elements: Sequence[Any],
 ) -> Dict[Any, Any]:
-    """Evaluates transfinite recursion on well-founded class domain.
+    """Evaluate a recursion over a finite well-founded relation.
 
-    Computes F(x) = step_fn(x, F_restr), where F_restr is the restriction
-    of F to the R-predecessors of x.
-    Operates without assuming class-sized sets, applying local predecessor graphs.
+    Each callback sees the values of its direct predecessors through F_restr;
+    queries outside that restriction return None. Input enumeration order need
+    not be topological. Invalid relations are rejected before any callback runs.
+    This finite algorithm does not establish class-sized transfinite recursion.
     """
+    preds, successors = _finite_relation_graph(domain_elements, relation_pairs)
+    order = _well_founded_order(preds, successors)
     results: Dict[Any, Any] = {}
-
-    def get_val(x: Any) -> Any:
-        if x in results:
-            return results[x]
-        preds = relation_predecessors(relation_pairs, x)
-        restr_fn = lambda y: results[y] if y in preds else None
-        val = step_fn(x, restr_fn)
-        results[x] = val
-        return val
-
-    for elem in domain_elements:
-        get_val(elem)
-
+    for elem in order:
+        def restriction(y, allowed=preds[elem]):
+            return results[y] if y in allowed else None
+        results[elem] = step_fn(elem, restriction)
     return results
 
 
@@ -434,15 +455,11 @@ def model_satisfaction(
     elif tag == "exists_unique":
         var = formula[1]
         body = formula[2]
-        witnesses = 0
-        for elem in domain_list:
-            new_assign = dict(assignment)
-            new_assign[var] = elem
-            if model_satisfaction(domain_list, body, new_assign, rel):
-                witnesses += 1
-                if witnesses > 1:
-                    return False
-        return witnesses == 1
+        witnesses = witnesses_up_to_two(
+            lambda elem: model_satisfaction(domain_list, body, {**assignment, var: elem}, rel),
+            domain_list,
+        )
+        return len(witnesses) == 1
     elif tag == "bounded_forall":
         var = formula[1]
         bound = term_val(formula[2])
@@ -1257,41 +1274,42 @@ def grothendieck_universe_satisfies_replacement(
 
 
 def is_regular_cardinal(kappa: Any) -> bool:
-    """Checks whether cardinal kappa is regular: cf(kappa) == kappa."""
-    if isinstance(kappa, int):
-        return kappa in (0, 1, 2)
-    if isinstance(kappa, Ordinal):
-        if kappa == Ordinal.omega():
-            return True
-        if kappa.is_finite():
-            return kappa.terms[0][1] in (0, 1, 2)
-    return getattr(kappa, "is_regular", True)
+    """Evaluate cf(kappa) == kappa for represented cardinals.
 
-
-def is_strong_limit_cardinal(kappa: Any) -> bool:
-    """Checks whether kappa is a strong limit cardinal: for all lambda < kappa, 2^lambda < kappa."""
+    We retain the literal equality convention at 0 and 1. A positive finite
+    successor has cofinality 1; omega is the only infinite cardinal representable
+    by the finite Cantor normal forms in Ordinal. Symbolic objects must supply
+    an explicit flag, which is an assumption rather than a computed proof.
+    """
     if isinstance(kappa, int):
         return kappa in (0, 1)
     if isinstance(kappa, Ordinal):
-        if kappa == Ordinal.omega():
-            return True
-    return getattr(kappa, "is_strong_limit", True)
+        return kappa.is_zero() or kappa == Ordinal.from_int(1) or kappa == Ordinal.omega()
+    return bool(getattr(kappa, "is_regular", False))
+
+
+def is_strong_limit_cardinal(kappa: Any) -> bool:
+    """Evaluate forall lambda < kappa, 2^lambda < kappa on represented cardinals.
+
+    The condition is vacuous at 0 and fails for every positive finite cardinal.
+    Symbolic objects may explicitly declare the property as an assumption.
+    """
+    if isinstance(kappa, int):
+        return kappa == 0
+    if isinstance(kappa, Ordinal):
+        return kappa.is_zero() or kappa == Ordinal.omega()
+    return bool(getattr(kappa, "is_strong_limit", False))
 
 
 def is_strongly_inaccessible_cardinal(kappa: Any) -> bool:
-    """Checks whether kappa is a strongly inaccessible cardinal:
-    kappa is uncountable (kappa > omega), regular, and strong limit.
+    """Read an explicit symbolic inaccessibility assumption.
+
+    Every integer and finite-CNF Ordinal represented here is countable, including
+    omega**omega. None is an uncountable strongly inaccessible cardinal.
     """
-    if isinstance(kappa, int):
+    if isinstance(kappa, (int, Ordinal)):
         return False
-    if isinstance(kappa, Ordinal):
-        if kappa <= Ordinal.omega():
-            return False
-    return getattr(kappa, "is_strongly_inaccessible", False) or (
-        is_regular_cardinal(kappa) and is_strong_limit_cardinal(kappa) and (
-            isinstance(kappa, Ordinal) and kappa > Ordinal.omega()
-        )
-    )
+    return bool(getattr(kappa, "is_strongly_inaccessible", False))
 
 
 def cumulative_hierarchy_stage(alpha: Any) -> FrozenSet[Any]:
@@ -1390,6 +1408,11 @@ def models_zfc_fragment(
     - Powerset: forall x. exists p. forall z. z in p <-> (forall w. w in z -> w in x)
     - Foundation: forall x. (exists z. z in x) -> exists y. (y in x and not exists w. (w in x and w in y))
     """
+    # Every axiom must see the same finite structure, including when the caller
+    # supplies one-shot iterators for its carrier or membership relation.
+    domain = tuple(domain)
+    if relation_pairs is not None:
+        relation_pairs = tuple(relation_pairs)
     results: Dict[str, bool] = {}
 
     phi_ext = (
@@ -1825,41 +1848,14 @@ def mostowski_collapse(
     Rejects malformed edges, endpoints outside the carrier, non-extensional
     relations and cycles. This finite computation is not a proof of the theorem.
     """
-    # Finite carriers must be hashable, just like the returned dictionary keys.
-    # Duplicate enumerations denote the same element; repeated edges likewise
-    # do not change the relation.
-    preds: Dict[Any, Set[Any]] = {x: set() for x in domain}
-    successors: Dict[Any, Set[Any]] = {x: set() for x in preds}
-    for pair in relation_pairs:
-        if isinstance(pair, DunaevTaggedPair):
-            y, x = pair.first, pair.second
-        elif isinstance(pair, tuple) and len(pair) == 2:
-            y, x = pair
-        else:
-            raise ValueError("Relation entries must be ordered pairs")
-        if x not in preds or y not in preds:
-            raise ValueError("Relation endpoints must belong to the domain")
-        preds[x].add(y)
-        successors[y].add(x)
-
+    preds, successors = _finite_relation_graph(domain, relation_pairs)
     predecessor_sets = [frozenset(ps) for ps in preds.values()]
     if len(set(predecessor_sets)) != len(preds):
         raise ValueError("Relation is not extensional (equal predecessor sets)")
 
-    # Evaluate in topological order instead of recursing through the Python
-    # call stack. For a finite carrier, an unprocessed node means a cycle.
-    remaining = {x: len(ps) for x, ps in preds.items()}
-    ready = [x for x, degree in remaining.items() if degree == 0]
     collapse_map: Dict[Any, Any] = {}
-    while ready:
-        x = ready.pop()
+    for x in _well_founded_order(preds, successors):
         collapse_map[x] = frozenset(collapse_map[y] for y in preds[x])
-        for successor in successors[x]:
-            remaining[successor] -= 1
-            if remaining[successor] == 0:
-                ready.append(successor)
-    if len(collapse_map) != len(preds):
-        raise ValueError("Relation is not well-founded (cycle detected)")
     return collapse_map
 
 
