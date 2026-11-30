@@ -1,6 +1,9 @@
 <!-- Documentation update: opencode-go/kimi-k3.1-pro (Capability Tier 2). -->
 # Foundations of Mathematics
 
+Goals of the book, and how to tell whether each is reached: `GOALS.txt`, `GOALS_DETAILED.txt`.
+This README is outdated in places (GitLab #8121); `PROJECT.dev.md` is current.
+
 ## Reading the Book
 
 Read each section in its own stated mathematical context. The manuscript

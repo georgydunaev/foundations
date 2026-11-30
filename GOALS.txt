@@ -1,0 +1,73 @@
+GOALS OF foundations (THE BOOK), IN GENERAL
+
+What this repository is for and what matters most, in plain words. Details, the present state
+and tickets for every goal are in GOALS_DETAILED.txt. The aim shared by the three Obelisk
+repositories is stated in /botworkspace/set_theory_prover/GOALS.txt. Written 2026-11-30.
+
+
+WHAT THE REPOSITORY IS FOR
+
+The book "Class-Theoretic Foundations of Mathematics & Applications" (001_foundations.tex,
+published as foundations.pdf on the Obelisk website) is the human-readable side of Obelisk. It
+explains MKTD, the class theory that the proof assistant checks, and shows how ordinary
+mathematics is built on it. The prover checks; the book explains.
+
+The repository also holds a separate manuscript on Schrödinger kernels (thesis_schrodinger.tex,
+with its own plan in THESIS_RESEARCH_PLAN.md), and three separate draft books written by an
+automated assistant (category_theory_topics/, set_theory_topics/,
+schrodinger_kernel_estimates/). Their goals are not set here, except that they build on their
+own and stay out of the main book until they are reviewed.
+
+
+THE GOALS, MOST IMPORTANT FIRST
+
+1. The book never contradicts the prover.
+   How to tell: tools/check_references.py in set_theory_prover reports 0 issues for the book;
+   every statement that Obelisk checks appears in the book through the generated \kernelstmt
+   files, not retyped; the words "formalised" or "verified in Obelisk" appear only next to an
+   entry whose generated status is "Verified".
+
+2. Correct mathematics.
+   Every result is a theorem with a proof, a cited result, a sketch, or an open question, and is
+   labelled as such.
+   How to tell: every proof of the main line has been checked by a second reader (a person, or a
+   separate review such as the AstraTasks), the doubtful steps they found are fixed or labelled,
+   and no unresolved review marker is left in the main line.
+
+3. One coherent book on the foundations.
+   Logic, classes and sets, pairs, functions, ordinals and cardinals, recursion, universes, and
+   the paradoxes and how MKTD avoids them, readable from start to finish.
+   How to tell: the notation follows set_theory_prover/NOTATION.txt and the words follow the
+   glossary; a reader outside the project reads the foundations part in order and finds no
+   undefined term and no reference to missing material.
+
+4. Applications that show ordinary mathematics inside MKTD.
+   How to tell: each application chapter says at its start which notions of MKTD it uses and
+   what it demonstrates (for example, universes as the home of large categories), and no
+   application chapter claims to be formalised.
+
+5. Alternative approaches kept, but clearly separated.
+   Descriptors, partial functions (PFOL) and conglomerate-valued semantics are preserved ideas,
+   not the system Obelisk implements.
+   How to tell: each alternative chapter is in the alternatives part of the book, begins with
+   its own assumptions, and is listed in summary_of_approaches.tex; no main-line chapter
+   depends on one.
+
+6. A clean repository that builds.
+   How to tell: the book builds with 0 errors and 0 undefined references using only files in
+   this repository; README.md agrees with PROJECT.dev.md; the published foundations.pdf is
+   built from the current source; Python code is called an illustration, never a proof.
+
+
+WHAT IS NOT A GOAL
+
+- Page count, or new topics before the foundations part reads as one text.
+- Python "formalisations", or Coq and Isabelle side files. Machine-checked proofs are made in
+  set_theory_prover.
+- Unreviewed text written by an automated assistant in the main book.
+
+
+ORDER OF WORK NOW
+
+Goal 1 is kept true after every change to the book or to the prover. Then goal 2 for the
+foundations part, goal 6 (small and mechanical), goal 3, and goals 4 and 5.

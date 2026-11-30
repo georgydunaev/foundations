@@ -1,0 +1,172 @@
+GOALS OF foundations (THE BOOK), IN DETAIL
+
+The short version is GOALS.txt; the numbering is the same. For each goal this file says what it
+means, where the book stands, what comes next, how to tell that the goal is achieved, and which
+tickets carry the work. Definitions of MKTD and its notions: set_theory_prover/FACTBOOK.md.
+Written 2026-11-30; update it when a goal is reached or changed.
+
+A goal counts as achieved only when its checks have been run and the result is recorded in a
+commit message or a ticket. A check is a command that passes or fails, a generated report, or a
+review by a named reader who did not write the text.
+
+
+THE PARTS OF THE BOOK
+
+The book has three parts, and each goal below refers to them.
+  - Foundations (main line): the chapters "Logical framework" and "Classes" of
+    001_foundations.tex (files 010 to 190 that it includes). This is MKTD as Obelisk implements
+    it.
+  - Applications: the chapter "Analysis and categorical applications" (files 230 to 310).
+  - Alternatives and other ideas: the chapter "Various logic-related ideas" (descriptors, PFOL,
+    conglomerate-valued semantics, de Bruijn substitution, older variants).
+
+
+1. THE BOOK NEVER CONTRADICTS THE PROVER
+
+Meaning. When the book and Obelisk speak about the same definition or theorem, they say the same
+thing, and the book's statement is the generated kernel statement. The book states clearly what
+is checked by a kernel, and claims nothing more.
+
+Where we are. The kernel statements are generated as LaTeX (generated/latex/, macro
+\kernelstmt, from #8088), but the main line uses them only in a few places. The bot-written
+chapters were moved into separate draft books on 2026-11-28, and the unfounded "formalised in
+MKTD" wording was removed. tools/check_references.py reported 0 issues for the book on
+2026-11-28.
+
+Next steps. Match each theorem of the main line with its catalogue entry and show the kernel
+statement next to it (#8123). Refresh generated/latex after every site export.
+
+How to tell it is achieved.
+  - python3 tools/check_references.py (in set_theory_prover) reports 0 issues for the book after
+    the latest export.
+  - Every main-line result that has a catalogue entry shows its \kernelstmt, with one sentence
+    on how the book's wording relates to it.
+  - A grep of the book for "formalised", "formalized", "verified", "machine-checked" and
+    "certified" finds each occurrence next to an entry whose generated status is "Verified", or
+    in a sentence that says the result is not checked.
+
+Tickets: #8123.
+
+
+2. CORRECT MATHEMATICS
+
+Meaning. Every result is one of: a theorem with a complete proof, a cited result (with a precise
+reference in references.bib), a sketch, or an open question, and the text says which. Long
+proofs have been read by someone other than their author.
+
+Where we are. Many sections contain detailed proofs; others are proposals or sketches.
+010_logic.tex still contains notes such as "DOUBLE CHECK HERE". Review tasks for Levy's union
+argument, the encode/decode round trip, limitation of size, de Bruijn substitution and the
+Schrödinger chapters are prepared (AstraTasks/ASTRA-F01 to F05). The introduction poses a
+motivating question (if ZFC is inconsistent, then a certain minimal class theory is
+inconsistent) and says that it is not yet a precise statement.
+
+Next steps. ASTRA-F01 first (it also feeds the derivation of the union axiom in the prover),
+then F02, F04, F03, F05. Make the motivating question precise, or label it "open" with the
+exact systems named.
+
+How to tell it is achieved.
+  - Every main-line proof has a recorded review (who, when, which commit), for example a closed
+    AstraTasks file with "Status: done".
+  - The main line contains no "% ASTRA-CHECK" marker, no "DOUBLE CHECK" note and no "TODO" that
+    is not inside a block labelled as a sketch or an open question.
+  - Every \cite resolves to an entry of references.bib (biber reports no missing entry).
+  - The motivating question in the introduction names both systems exactly and is either proved,
+    cited, or labelled "open".
+
+Tickets: foundations/AstraTasks (ASTRA-F01 to F05).
+
+
+3. ONE COHERENT BOOK ON THE FOUNDATIONS
+
+Meaning. The foundations part reads as one text: each chapter builds on the earlier ones, uses
+one notation and one vocabulary, and says what it assumes. Its content is the classical core:
+logic, classes and sets, pairs, relations and functions, ordinals and cardinals, induction and
+recursion, universes, and the paradoxes with the way MKTD avoids them.
+
+Where we are. The chapters were written at different times and contain different conventions
+(for example two default values for total evaluation: the empty class in the older prototype
+and V in the class-axiom section and the Obelisk export). 180_many-valued.tex, an alternative
+approach, sits inside the chapter "Classes".
+
+How to tell it is achieved.
+  - The notation of the main line agrees with set_theory_prover/NOTATION.txt and its words with
+    set_theory_prover/docs/glossary.txt (spot checks recorded; a list of the book's macros in
+    MACROS_INDEX.md that differ from NOTATION.txt is empty).
+  - Each main-line chapter starts with one paragraph that says what it uses from earlier
+    chapters and what it provides.
+  - Where two conventions exist (for example the default value of evaluation), the book chooses
+    one for the main line and says where the other is used.
+  - A reader outside the project reads the foundations part in order and reports no undefined
+    term and no reference to material that is not there; the report is recorded.
+
+
+4. APPLICATIONS THAT SHOW ORDINARY MATHEMATICS INSIDE MKTD
+
+Meaning. The title promises applications. Their purpose is to show that ordinary mathematics
+(analysis, topology, measure theory, category theory) can be written with classes and
+universes as MKTD provides them, without leaving the theory.
+
+Where we are. Chapters 230 to 310 exist. Chapters 293 to 296 are also the chapters of the
+Schrödinger manuscript; whether they stay in the main book is an open decision (#8089).
+
+How to tell it is achieved.
+  - Each application chapter starts by saying which MKTD notions it uses and what it
+    demonstrates about them (for example: large categories live in a universe; real numbers are
+    a set).
+  - No application chapter claims to be formalised; where an argument relies on choice or on
+    universes, the text says so.
+  - The operator's decision on chapters 293 to 296 is carried out, so the same chapter is not
+    maintained as two different texts.
+
+Tickets: #8089.
+
+
+5. ALTERNATIVE APPROACHES KEPT, BUT CLEARLY SEPARATED
+
+Meaning. Descriptors with uncertain values, partial functions (PFOL), conglomerate-valued
+semantics and the older iota variants are ideas of their own. They are kept, but they are not
+the system that Obelisk implements, and a reader must never confuse the two.
+
+How to tell it is achieved.
+  - Every alternative chapter is in the part "Alternatives and other ideas" (180_many-valued.tex
+    moves there), starts with its own assumptions, and says in its first sentence that it is not
+    the system implemented by Obelisk.
+  - summary_of_approaches.tex lists exactly these chapters, and APPROACHES_INVENTORY.md agrees
+    with it (tests/test_approach_organization.py passes).
+  - No main-line chapter refers to a definition from an alternative chapter (grep of \ref
+    targets).
+
+
+6. A CLEAN REPOSITORY THAT BUILDS
+
+Meaning. Anyone can build the book from this repository alone. The documents describe the
+repository as it is. Nothing claims more than it is.
+
+Where we are. The book builds without errors. 001_foundations.tex optionally includes a file
+from ../THESIS, a frozen project outside this repository (#8089). README.md is outdated and
+calls examples/mktd_foundations.ML "verified" for topics no kernel checks (#8121).
+
+How to tell it is achieved.
+  - The build commands of PROJECT.dev.md produce the PDF with 0 errors and 0 undefined
+    references, in a scratch directory, with no file outside this repository.
+  - README.md agrees with PROJECT.dev.md and with this file; every file it names exists.
+  - The published obeliskproofassistant.github.io/foundations.pdf is not older than the last
+    commit that changed a .tex file of the book (compare the dates in git log of both
+    repositories).
+  - python3 run_tests.py and bash tests/check_preamble.sh pass, and the Python package describes
+    itself as illustrations, not proofs.
+  - The thesis and the three separate draft books each build on their own, and each draft book
+    says on its first page that it is an unreviewed draft, not formalised in Obelisk.
+
+Tickets: #8089, #8121.
+
+
+WHAT IS NOT A GOAL, AND WHY
+
+  - Page count, or new topics before the foundations part reads as one text: breadth makes the
+    review of goal 2 longer, not the book better.
+  - Python "formalisations", Coq or Isabelle side files: machine-checked proofs belong to
+    set_theory_prover; elsewhere they only create a second, unchecked source.
+  - Unreviewed text from automated assistants in the main book: it goes into a separate draft
+    book until a review under goal 2 has been done.
