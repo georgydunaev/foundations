@@ -12,9 +12,10 @@ needs work on git remotes, credentials, containers or scanning tools.
 3. Read first: `PROJECT.dev.md` (build commands) and
    `/botworkspace/set_theory_prover/FACTBOOK.md` (definitions used by the Obelisk chapters).
 4. When the task is done, set its `Status:` line to `done (<date>, <commit>)` and commit.
-5. Push only to the remote `gitlab` (`git push gitlab HEAD:main`), never to `github`. A host
-   script mirrors gitlab to github; a direct GitHub push makes the two diverge and forces an
-   automatic merge (this happened on 2026-11-30).
+5. Push to GitHub (Astra's host cannot reach the local GitLab). Pull from GitHub right before
+   starting and again before pushing, keep commits small, and do not commit regenerated files
+   that you did not need to change. A host script (`scripts/pushingwatchdog.sh`) merges GitHub
+   commits into the workspace; a real conflict is not merged but reported to the operator.
 
 ## Common rules for every task
 
