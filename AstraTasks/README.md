@@ -12,6 +12,9 @@ needs work on git remotes, credentials, containers or scanning tools.
 3. Read first: `PROJECT.dev.md` (build commands) and
    `/botworkspace/set_theory_prover/FACTBOOK.md` (definitions used by the Obelisk chapters).
 4. When the task is done, set its `Status:` line to `done (<date>, <commit>)` and commit.
+5. Push only to the remote `gitlab` (`git push gitlab HEAD:main`), never to `github`. A host
+   script mirrors gitlab to github; a direct GitHub push makes the two diverge and forces an
+   automatic merge (this happened on 2026-11-30).
 
 ## Common rules for every task
 
