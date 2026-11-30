@@ -9,8 +9,10 @@ WHAT THE REPOSITORY IS FOR
 
 The book "Class-Theoretic Foundations of Mathematics & Applications" (001_foundations.tex,
 published as foundations.pdf on the Obelisk website) is the human-readable side of Obelisk. It
-explains MKTD, the class theory that the proof assistant checks, and shows how ordinary
-mathematics is built on it. The prover checks; the book explains.
+explains the class theory that the proof assistant checks: Morse-Kelley class theory with
+Tarski's axiom of universes (the core), and the project's extensions of it (listed in
+set_theory_prover/docs/extensions.txt). It also shows how ordinary mathematics is built on the
+core. The prover checks; the book explains.
 
 The repository also holds a separate manuscript on Schrödinger kernels (thesis_schrodinger.tex,
 with its own plan in THESIS_RESEARCH_PLAN.md), and three separate draft books written by an
@@ -27,24 +29,29 @@ THE GOALS, MOST IMPORTANT FIRST
    files, not retyped; the words "formalised" or "verified in Obelisk" appear only next to an
    entry whose generated status is "Verified".
 
-2. Correct mathematics.
+2. Correct and honestly stated mathematics.
    Every result is a theorem with a proof, a cited result, a sketch, or an open question, and is
-   labelled as such.
+   labelled as such. Statements about consistency are relative ("if this theory is consistent,
+   then so is that one") and come with a proof or a citation.
    How to tell: every proof of the main line has been checked by a second reader (a person, or a
    separate review such as the AstraTasks), the doubtful steps they found are fixed or labelled,
-   and no unresolved review marker is left in the main line.
+   no unresolved review marker is left in the main line, and no sentence calls a theory
+   consistent or a result verified without saying relative to what.
 
 3. One coherent book on the foundations.
    Logic, classes and sets, pairs, functions, ordinals and cardinals, recursion, universes, and
-   the paradoxes and how MKTD avoids them, readable from start to finish.
+   the paradoxes and how they are avoided, readable from start to finish. The core and the
+   extensions are kept apart: a reader always knows whether a section is about the core or about
+   an extension, and whether that extension is still experimental.
    How to tell: the notation follows set_theory_prover/NOTATION.txt and the words follow the
-   glossary; a reader outside the project reads the foundations part in order and finds no
+   glossary; every section on an extension says so at its start and names its status in
+   extensions.txt; a reader outside the project reads the foundations part in order and finds no
    undefined term and no reference to missing material.
 
-4. Applications that show ordinary mathematics inside MKTD.
-   How to tell: each application chapter says at its start which notions of MKTD it uses and
-   what it demonstrates (for example, universes as the home of large categories), and no
-   application chapter claims to be formalised.
+4. Applications that show ordinary mathematics built on the core.
+   How to tell: each application chapter says at its start which notions it uses (from the core,
+   or from a named extension) and what it demonstrates (for example, universes as the home of
+   large categories), and no application chapter claims to be formalised.
 
 5. Alternative approaches kept, but clearly separated.
    Descriptors, partial functions (PFOL) and conglomerate-valued semantics are preserved ideas,

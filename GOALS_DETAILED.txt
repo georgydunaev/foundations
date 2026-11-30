@@ -14,8 +14,9 @@ THE PARTS OF THE BOOK
 
 The book has three parts, and each goal below refers to them.
   - Foundations (main line): the chapters "Logical framework" and "Classes" of
-    001_foundations.tex (files 010 to 190 that it includes). This is MKTD as Obelisk implements
-    it.
+    001_foundations.tex (files 010 to 190 that it includes): the core (Morse-Kelley class theory
+    with Tarski's axiom) and the extensions that Obelisk implements
+    (set_theory_prover/docs/extensions.txt).
   - Applications: the chapter "Analysis and categorical applications" (files 230 to 310).
   - Alternatives and other ideas: the chapter "Various logic-related ideas" (descriptors, PFOL,
     conglomerate-valued semantics, de Bruijn substitution, older variants).
@@ -48,11 +49,14 @@ How to tell it is achieved.
 Tickets: #8123.
 
 
-2. CORRECT MATHEMATICS
+2. CORRECT AND HONESTLY STATED MATHEMATICS
 
 Meaning. Every result is one of: a theorem with a complete proof, a cited result (with a precise
 reference in references.bib), a sketch, or an open question, and the text says which. Long
-proofs have been read by someone other than their author.
+proofs have been read by someone other than their author. Consistency can only be stated
+relatively: "if theory A is consistent, then so is theory B", with a proof or a citation. The
+book does not say or suggest that the foundations are consistent in an absolute sense, or that
+Obelisk guarantees the truth of what it checks.
 
 Where we are. Many sections contain detailed proofs; others are proposals or sketches.
 010_logic.tex still contains notes such as "DOUBLE CHECK HERE". Review tasks for Levy's union
@@ -73,6 +77,9 @@ How to tell it is achieved.
   - Every \cite resolves to an entry of references.bib (biber reports no missing entry).
   - The motivating question in the introduction names both systems exactly and is either proved,
     cited, or labelled "open".
+  - A grep of the book for "consistent", "consistency", "sound" and "guarantee" finds each
+    occurrence in a relative statement with its proof or citation, or in a sentence that says
+    what is assumed.
 
 Tickets: foundations/AstraTasks (ASTRA-F01 to F05).
 
@@ -82,7 +89,9 @@ Tickets: foundations/AstraTasks (ASTRA-F01 to F05).
 Meaning. The foundations part reads as one text: each chapter builds on the earlier ones, uses
 one notation and one vocabulary, and says what it assumes. Its content is the classical core:
 logic, classes and sets, pairs, relations and functions, ordinals and cardinals, induction and
-recursion, universes, and the paradoxes with the way MKTD avoids them.
+recursion, universes, and the paradoxes with the way they are avoided. The extensions (for
+example reflection on formulas, class-functions and families, the Dunaev pair) are presented as
+extensions: what they add, why, and how far they are justified.
 
 Where we are. The chapters were written at different times and contain different conventions
 (for example two default values for total evaluation: the empty class in the older prototype
@@ -95,25 +104,28 @@ How to tell it is achieved.
     MACROS_INDEX.md that differ from NOTATION.txt is empty).
   - Each main-line chapter starts with one paragraph that says what it uses from earlier
     chapters and what it provides.
+  - Every section about an extension says at its start that it is an extension and gives its
+    status from set_theory_prover/docs/extensions.txt (experimental or justified); a theorem
+    that holds in the core is not proved with an extension when a core proof is available.
   - Where two conventions exist (for example the default value of evaluation), the book chooses
     one for the main line and says where the other is used.
   - A reader outside the project reads the foundations part in order and reports no undefined
     term and no reference to material that is not there; the report is recorded.
 
 
-4. APPLICATIONS THAT SHOW ORDINARY MATHEMATICS INSIDE MKTD
+4. APPLICATIONS THAT SHOW ORDINARY MATHEMATICS BUILT ON THE CORE
 
 Meaning. The title promises applications. Their purpose is to show that ordinary mathematics
 (analysis, topology, measure theory, category theory) can be written with classes and
-universes as MKTD provides them, without leaving the theory.
+universes as the core provides them, without leaving the theory.
 
 Where we are. Chapters 230 to 310 exist. Chapters 293 to 296 are also the chapters of the
 Schrödinger manuscript; whether they stay in the main book is an open decision (#8089).
 
 How to tell it is achieved.
-  - Each application chapter starts by saying which MKTD notions it uses and what it
-    demonstrates about them (for example: large categories live in a universe; real numbers are
-    a set).
+  - Each application chapter starts by saying which notions it uses (from the core, or from a
+    named extension) and what it demonstrates about them (for example: large categories live in
+    a universe; real numbers are a set).
   - No application chapter claims to be formalised; where an argument relies on choice or on
     universes, the text says so.
   - The operator's decision on chapters 293 to 296 is carried out, so the same chapter is not
