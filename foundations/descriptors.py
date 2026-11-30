@@ -9,6 +9,7 @@ description as documented in 020_descriptors.tex and APPROACHES_INVENTORY.md:
 """
 
 from typing import Any, Callable, Generic, Optional, Sequence, TypeVar
+from ._finite import witnesses_up_to_two
 
 T = TypeVar("T")
 
@@ -106,13 +107,13 @@ def iota_descriptor(
     Raises NonUniqueWitnessError if multiple witnesses exist.
     Raises DescriptorUndefined if no witness exists.
     """
-    witnesses = [item for item in candidates if predicate(item)]
+    witnesses = witnesses_up_to_two(predicate, candidates)
     if len(witnesses) == 1:
         return witnesses[0]
     if len(witnesses) == 0:
         raise DescriptorUndefined("No witness exists for definite description iota")
     raise NonUniqueWitnessError(
-        f"Multiple witnesses ({len(witnesses)}) exist for definite description iota"
+        "Multiple distinct witnesses exist for definite description iota"
     )
 
 
@@ -127,7 +128,7 @@ def unique_choice_descriptor(
     If no witness or multiple witnesses exist, falls back to empty_default.
     This guarantees totality while preserving definite uniqueness semantics.
     """
-    witnesses = [item for item in candidates if predicate(item)]
+    witnesses = witnesses_up_to_two(predicate, candidates)
     if len(witnesses) == 1:
         return witnesses[0]
     return empty_default

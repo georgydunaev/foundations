@@ -20,6 +20,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Callable, Optional, Sequence
+from ._finite import witnesses_up_to_two
 
 
 # ==============================================================================
@@ -416,15 +417,20 @@ def expand_at_most_one(
 
     Where Y1, Y2 are distinct fresh variables for phi and any forbidden set.
     """
-    forbidden_set = set(forbidden or set()) | phi.all_vars() | {bound_var}
-    if introduced_var1 is not None and introduced_var2 is not None:
-        ok, msg = check_uniqueness_hygiene(phi, bound_var, introduced_var1, introduced_var2)
-        if not ok:
-            raise BinderHygieneError(msg)
-        y1, y2 = introduced_var1, introduced_var2
-    else:
-        # Automatically generate distinct fresh variables Y1, Y2
-        y1, y2 = fresh_variable_pair("y1", "y2", forbidden_set)
+    explicit_forbidden = set(forbidden or set())
+    for chosen in (introduced_var1, introduced_var2):
+        if chosen is not None and chosen in explicit_forbidden:
+            raise BinderHygieneError(f"Variable {chosen} is explicitly forbidden")
+    forbidden_set = explicit_forbidden | phi.all_vars() | {bound_var}
+    if introduced_var1 is None:
+        reserved = {introduced_var2} if introduced_var2 is not None else set()
+        introduced_var1 = fresh_variable("y1", forbidden_set | reserved)
+    if introduced_var2 is None:
+        introduced_var2 = fresh_variable("y2", forbidden_set | {introduced_var1})
+    ok, msg = check_uniqueness_hygiene(phi, bound_var, introduced_var1, introduced_var2)
+    if not ok:
+        raise BinderHygieneError(msg)
+    y1, y2 = introduced_var1, introduced_var2
 
     sub1 = substitute_formula(phi, bound_var, Var(y1))
     sub2 = substitute_formula(phi, bound_var, Var(y2))
@@ -524,10 +530,14 @@ def eval_formula(fm: Formula, domain: Sequence[Any], env: dict[str, Any]) -> boo
     if isinstance(fm, Exists):
         return any(eval_formula(fm.body, domain, {**env, fm.var: d}) for d in domain)
     if isinstance(fm, AtMostOne):
-        witness_count = sum(1 for d in domain if eval_formula(fm.body, domain, {**env, fm.var: d}))
+        witness_count = len(witnesses_up_to_two(
+            lambda d: eval_formula(fm.body, domain, {**env, fm.var: d}), domain
+        ))
         return witness_count <= 1
     if isinstance(fm, ExistsUnique):
-        witness_count = sum(1 for d in domain if eval_formula(fm.body, domain, {**env, fm.var: d}))
+        witness_count = len(witnesses_up_to_two(
+            lambda d: eval_formula(fm.body, domain, {**env, fm.var: d}), domain
+        ))
         return witness_count == 1
     raise TypeError(f"Cannot evaluate formula type: {type(fm)}")
 
@@ -540,7 +550,7 @@ def eval_at_most_one_predicate(
 
     Returns True iff at most one element satisfies predicate (0 or 1 witness).
     """
-    witness_count = sum(1 for d in domain if predicate(d))
+    witness_count = len(witnesses_up_to_two(predicate, domain))
     return witness_count <= 1
 
 
@@ -552,7 +562,7 @@ def eval_exists_unique_predicate(
 
     Returns True iff exactly one element satisfies predicate (1 witness).
     """
-    witness_count = sum(1 for d in domain if predicate(d))
+    witness_count = len(witnesses_up_to_two(predicate, domain))
     return witness_count == 1
 
 
