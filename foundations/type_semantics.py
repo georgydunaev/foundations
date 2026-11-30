@@ -640,6 +640,9 @@ class NaturalTransformation:
 
         morphisms contains tuples (obj_a, obj_b, f_mapped_fn, g_mapped_fn).
         """
+        # [WHY] Every square must be checked on the same finite sample, even
+        # when the caller supplies a generator rather than a reusable sequence.
+        domain_samples = tuple(domain_samples)
         for obj_a, obj_b, f_mor, g_mor in morphisms:
             eta_a = self.component(obj_a)
             eta_b = self.component(obj_b)
@@ -674,8 +677,9 @@ def copairing_morphism(
         val = dunaev_snd(x)
         if tag == 0:
             return f(val)
-        else:
+        if tag == 1:
             return g(val)
+        raise ValueError("Coproduct elements must have tag 0 or 1")
     return copair
 
 
@@ -686,6 +690,8 @@ def pullback_class(
     domain_b: Iterable[Any],
 ) -> FrozenSet[DunaevTaggedPair]:
     """Categorical pullback / fiber product A x_C B = {(a, b)_D in A x_D B | f(a) = g(b)}."""
+    # [WHY] The inner domain is traversed for every element of A.
+    domain_b = tuple(domain_b)
     pairs: List[DunaevTaggedPair] = []
     for a in domain_a:
         fa = f(a)
@@ -731,8 +737,9 @@ def pushout_partition(
     for c in domain_c:
         p0 = dunaev_pair(0, f(c))
         p1 = dunaev_pair(1, g(c))
-        if p0 in parent and p1 in parent:
-            union(p0, p1)
+        if p0 not in parent or p1 not in parent:
+            raise ValueError("Pushout maps must land in their declared domains A and B")
+        union(p0, p1)
 
     groups: Dict[DunaevTaggedPair, List[DunaevTaggedPair]] = {}
     for x in coprod:
@@ -764,6 +771,7 @@ def pullback_as_equalizer(
     domain_b: Iterable[Any],
 ) -> FrozenSet[DunaevTaggedPair]:
     """Characterizes pullback A x_C B as equalizer of f circ pi1 and g circ pi2 on A x_D B."""
+    domain_b = tuple(domain_b)
     prod = [dunaev_pair(a, b) for a in domain_a for b in domain_b]
     eq = [p for p in prod if f(dunaev_fst(p)) == g(dunaev_snd(p))]
     return frozenset(eq)
@@ -791,9 +799,14 @@ def is_slice_morphism(
     slice_src: SliceObject,
     slice_tgt: SliceObject,
 ) -> bool:
-    """Checks whether mor : src -> tgt makes triangle commute: tgt.morphism circ mor = src.morphism."""
+    """Check a map into tgt over the same base, including its commuting triangle."""
+    if slice_src.target_name != slice_tgt.target_name:
+        return False
     for x in slice_src.domain:
-        if slice_tgt.morphism(mor(x)) != slice_src.morphism(x):
+        image = mor(x)
+        if image not in slice_tgt.domain:
+            return False
+        if slice_tgt.morphism(image) != slice_src.morphism(x):
             return False
     return True
 
@@ -803,6 +816,8 @@ def slice_product(
     slice_b: SliceObject,
 ) -> SliceObject:
     """Product in slice category C/C is the pullback A x_C B over C."""
+    if slice_a.target_name != slice_b.target_name:
+        raise ValueError("Slice products require objects over the same base")
     pb = pullback_class(slice_a.morphism, slice_b.morphism, slice_a.domain, slice_b.domain)
 
     def struct_mor(pair: DunaevTaggedPair) -> Any:

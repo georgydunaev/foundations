@@ -412,6 +412,42 @@ class TestTypeSemantics(unittest.TestCase):
             b = dunaev_snd(pair)
             self.assertEqual(a % 2, b % 2)
 
+    def test_categorical_constructions_accept_finite_iterators(self):
+        for constructor in (pullback_class, pullback_as_equalizer):
+            with self.subTest(constructor=constructor):
+                result = constructor(lambda x: 0, lambda x: 0, iter([1, 2]), iter([3, 4]))
+                expected = {dunaev_pair(a, b) for a in [1, 2] for b in [3, 4]}
+                self.assertEqual(result, expected)
+        self.assertEqual(equalizer_as_pullback(lambda x: x, lambda x: x,
+                                              iter([1, 2]), iter([1, 2])), {1, 2})
+
+    def test_naturality_checks_every_square_with_iterator_samples(self):
+        functor = ClassFunctor(lambda x: x, lambda f: f)
+        eta = NaturalTransformation(functor, functor, lambda obj: lambda x: x)
+        squares = [("A", "B", lambda x: x, lambda x: x),
+                   ("B", "C", lambda x: x, lambda x: x + 1)]
+        self.assertFalse(eta.check_naturality(iter(squares), iter([0, 1])))
+
+    def test_slice_morphisms_check_codomain_and_base(self):
+        source = SliceObject([1], lambda x: 0, "C")
+        target = SliceObject([2], lambda x: 0, "C")
+        self.assertTrue(is_slice_morphism(lambda x: 2, source, target))
+        self.assertFalse(is_slice_morphism(lambda x: 999, source, target))
+        other_base = SliceObject([2], lambda x: 0, "D")
+        self.assertFalse(is_slice_morphism(lambda x: 2, source, other_base))
+        with self.assertRaisesRegex(ValueError, "same base"):
+            slice_product(source, other_base)
+
+    def test_coproduct_and_pushout_reject_invalid_maps_and_tags(self):
+        copair = copairing_morphism(lambda x: x, lambda x: x)
+        with self.assertRaisesRegex(ValueError, "tag 0 or 1"):
+            copair(dunaev_pair(2, "outside"))
+        for f, g in ((lambda c: "outside", lambda c: "b"),
+                     (lambda c: "a", lambda c: "outside")):
+            with self.subTest(f=f, g=g):
+                with self.assertRaisesRegex(ValueError, "declared domains"):
+                    pushout_partition(f, g, ["c"], ["a"], ["b"])
+
     def test_hartogs_number_construction_and_injectivity(self):
         """Hartogs number h(X) is least ordinal not injecting into X."""
         empty_set = set()
