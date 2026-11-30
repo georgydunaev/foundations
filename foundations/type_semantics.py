@@ -1821,38 +1821,45 @@ def mostowski_collapse(
 
     For any well-founded extensional relation E on M:
     pi(x) = { pi(y) | <y, x>_tag in relation_pairs }.
-    Returns a dictionary mapping each x in domain to pi(x).
+    Returns a dictionary mapping each x in the finite domain to pi(x).
+    Rejects malformed edges, endpoints outside the carrier, non-extensional
+    relations and cycles. This finite computation is not a proof of the theorem.
     """
-    dom_list = list(domain)
-    preds: Dict[Any, List[Any]] = {x: [] for x in dom_list}
+    # Finite carriers must be hashable, just like the returned dictionary keys.
+    # Duplicate enumerations denote the same element; repeated edges likewise
+    # do not change the relation.
+    preds: Dict[Any, Set[Any]] = {x: set() for x in domain}
+    successors: Dict[Any, Set[Any]] = {x: set() for x in preds}
     for pair in relation_pairs:
         if isinstance(pair, DunaevTaggedPair):
-            y = pair.first
-            x = pair.second
-            if x in preds and y in dom_list:
-                preds[x].append(y)
+            y, x = pair.first, pair.second
         elif isinstance(pair, tuple) and len(pair) == 2:
             y, x = pair
-            if x in preds and y in dom_list:
-                preds[x].append(y)
+        else:
+            raise ValueError("Relation entries must be ordered pairs")
+        if x not in preds or y not in preds:
+            raise ValueError("Relation endpoints must belong to the domain")
+        preds[x].add(y)
+        successors[y].add(x)
 
+    predecessor_sets = [frozenset(ps) for ps in preds.values()]
+    if len(set(predecessor_sets)) != len(preds):
+        raise ValueError("Relation is not extensional (equal predecessor sets)")
+
+    # Evaluate in topological order instead of recursing through the Python
+    # call stack. For a finite carrier, an unprocessed node means a cycle.
+    remaining = {x: len(ps) for x, ps in preds.items()}
+    ready = [x for x, degree in remaining.items() if degree == 0]
     collapse_map: Dict[Any, Any] = {}
-
-    def get_collapsed(elem: Any, visited: Optional[set] = None) -> Any:
-        if elem in collapse_map:
-            return collapse_map[elem]
-        if visited is None:
-            visited = set()
-        if elem in visited:
-            raise ValueError("Relation is not well-founded (cycle detected)")
-        visited.add(elem)
-        collapsed_children = frozenset(get_collapsed(p, visited.copy()) for p in preds[elem])
-        collapse_map[elem] = collapsed_children
-        return collapsed_children
-
-    for elem in dom_list:
-        get_collapsed(elem)
-
+    while ready:
+        x = ready.pop()
+        collapse_map[x] = frozenset(collapse_map[y] for y in preds[x])
+        for successor in successors[x]:
+            remaining[successor] -= 1
+            if remaining[successor] == 0:
+                ready.append(successor)
+    if len(collapse_map) != len(preds):
+        raise ValueError("Relation is not well-founded (cycle detected)")
     return collapse_map
 
 
