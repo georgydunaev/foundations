@@ -7,6 +7,7 @@ Formalizes the active mainline type discipline and class theory concepts:
   - Total evaluation vs guarded evaluation conventions (110_family_evaluation.tex).
 """
 
+from dataclasses import dataclass
 from typing import Any, Callable, Dict, FrozenSet, Iterable, List, Optional, Sequence, Set, Tuple, Union
 
 
@@ -924,18 +925,28 @@ def limitation_of_size_cardinal_criterion(
     return is_set == (card != card_univ)
 
 
+@dataclass(frozen=True, init=False)
 class Ordinal:
-    """Transfinite ordinal represented in Cantor Normal Form:
+    """Ordinal below epsilon_0 represented by a finite recursive Cantor normal form:
     alpha = sum_{i=0}^{k-1} omega^{beta_i} * c_i
     where beta_0 > beta_1 > ... > beta_{k-1} are Ordinals, and c_i are positive integers.
+    Zero coefficients are omitted; malformed normal forms are rejected.
     """
+
+    terms: Tuple[Tuple["Ordinal", int], ...]
 
     def __init__(self, terms: Sequence[Tuple["Ordinal", int]] = ()) -> None:
         clean_terms: List[Tuple["Ordinal", int]] = []
         for exp, coeff in terms:
+            if not isinstance(exp, Ordinal) or not isinstance(coeff, int):
+                raise TypeError("CNF terms require an Ordinal exponent and an integer coefficient")
+            if coeff < 0:
+                raise ValueError("CNF coefficients cannot be negative")
             if coeff > 0:
+                if clean_terms and not exp < clean_terms[-1][0]:
+                    raise ValueError("CNF exponents must be strictly decreasing")
                 clean_terms.append((exp, coeff))
-        self.terms: Tuple[Tuple["Ordinal", int], ...] = tuple(clean_terms)
+        object.__setattr__(self, "terms", tuple(clean_terms))
 
     @classmethod
     def zero(cls) -> "Ordinal":
@@ -947,6 +958,8 @@ class Ordinal:
 
     @classmethod
     def from_int(cls, n: int) -> "Ordinal":
+        if not isinstance(n, int):
+            raise TypeError("Finite ordinals require an integer")
         if n < 0:
             raise ValueError("Ordinals cannot be negative")
         if n == 0:
@@ -974,12 +987,18 @@ class Ordinal:
 
     def __eq__(self, other: object) -> bool:
         if isinstance(other, int):
+            if other < 0:
+                return False
             other = Ordinal.from_int(other)
         if isinstance(other, Ordinal):
             return self.terms == other.terms
         return False
 
     def __hash__(self) -> int:
+        # [WHY] Finite ordinals compare equal to Python integers and therefore
+        # must share their hashes when used as set members or dictionary keys.
+        if self.is_finite():
+            return hash(self.to_int())
         return hash(self.terms)
 
     def __lt__(self, other: Any) -> bool:
@@ -1036,10 +1055,10 @@ class Ordinal:
         if self == Ordinal.one():
             return other
         if other.is_finite():
-            res = Ordinal.zero()
-            for _ in range(other.terms[0][1]):
-                res = res + self
-            return res
+            # Only the leading coefficient changes under right multiplication
+            # by a positive finite ordinal; all lower terms occur once.
+            exp, coeff = self.terms[0]
+            return Ordinal(((exp, coeff * other.terms[0][1]),) + self.terms[1:])
         res_terms: List[Tuple["Ordinal", int]] = []
         alpha_0 = self.terms[0][0]
         for exp, coeff in other.terms:
@@ -1047,11 +1066,22 @@ class Ordinal:
                 res_terms.append((alpha_0 + exp, coeff))
             else:
                 res_part = Ordinal(res_terms)
-                finite_part = Ordinal.zero()
-                for _ in range(coeff):
-                    finite_part = finite_part + self
-                return res_part + finite_part
+                return res_part + self * coeff
         return Ordinal(res_terms)
+
+    def _finite_power(self, n: int) -> "Ordinal":
+        """Exponentiation by squaring in the associative ordinal product."""
+        if self.is_finite():
+            return Ordinal.from_int(self.to_int() ** n)
+        result = Ordinal.one()
+        factor = self
+        while n:
+            if n % 2:
+                result = result * factor
+            n //= 2
+            if n:
+                factor = factor * factor
+        return result
 
     def __pow__(self, other: Any) -> "Ordinal":
         if isinstance(other, int):
@@ -1067,21 +1097,33 @@ class Ordinal:
         if other == Ordinal.one():
             return self
         if other.is_finite():
-            res = Ordinal.one()
-            for _ in range(other.terms[0][1]):
-                res = res * self
-            return res
+            return self._finite_power(other.terms[0][1])
+
+        # [WHY] Write the exponent as lambda + n, with lambda a nonzero limit.
+        # The successor law gives a^(lambda+n) = a^lambda * a^n; discarding n
+        # loses, for example, the coefficient in 2^(omega+1) = omega*2.
+        # Recursion and finite multiplication rules:
+        # https://vadim.sdsu.edu/teaching/601/s08/Handout%2012.pdf
+        limit_terms = other.terms
+        n = 0
+        if limit_terms[-1][0].is_zero():
+            n = limit_terms[-1][1]
+            limit_terms = limit_terms[:-1]
+        limit = Ordinal(limit_terms)
         if self.is_finite():
-            if other == Ordinal.omega():
-                return Ordinal.omega()
-            leading_exp = other.terms[0][0]
-            if leading_exp == Ordinal.one():
-                return Ordinal(((Ordinal.from_int(other.terms[0][1]), 1),))
-            return Ordinal.omega()
-        if self == Ordinal.omega():
-            return Ordinal(((other, 1),))
-        alpha_0 = self.terms[0][0]
-        return Ordinal(((alpha_0 * other, 1),))
+            # For finite a >= 2 and lambda = omega*delta, a^lambda = omega^delta.
+            # Solve 1+eta=gamma for each positive CNF exponent gamma of lambda:
+            # eta=gamma-1 when gamma is finite, and eta=gamma otherwise.
+            quotient = Ordinal(tuple(
+                (Ordinal.from_int(exp.to_int() - 1) if exp.is_finite() else exp, coeff)
+                for exp, coeff in limit_terms
+            ))
+            limit_power = Ordinal(((quotient, 1),))
+        else:
+            # If omega^rho <= a < omega^(rho+1), continuity at a nonzero
+            # limit gives a^lambda = omega^(rho*lambda).
+            limit_power = Ordinal(((self.terms[0][0] * limit, 1),))
+        return limit_power * self._finite_power(n)
 
     def __repr__(self) -> str:
         if self.is_zero():
