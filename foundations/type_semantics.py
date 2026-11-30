@@ -2395,7 +2395,7 @@ class ForcingPoset:
         return len(self.carrier)
 
     def is_stronger_or_equal(self, p: Any, q: Any) -> bool:
-        return self.leq(p, q)
+        return p in self.carrier and q in self.carrier and self.leq(p, q)
 
 
 def mk_poset(
@@ -2409,6 +2409,8 @@ def mk_poset(
 
 def compat(p: Any, q: Any, poset: ForcingPoset) -> bool:
     """Compatibility condition: exists r in P such that r <= p and r <= q."""
+    if p not in poset.carrier or q not in poset.carrier:
+        return False
     for r in poset.carrier:
         if poset.leq(r, p) and poset.leq(r, q):
             return True
@@ -2422,7 +2424,7 @@ def is_compatible(p: Any, q: Any, poset: ForcingPoset) -> bool:
 
 def incompat(p: Any, q: Any, poset: ForcingPoset) -> bool:
     """Incompatibility condition: p perp q iff not compat(p, q)."""
-    return not compat(p, q, poset)
+    return p in poset.carrier and q in poset.carrier and not compat(p, q, poset)
 
 
 def is_incompatible(p: Any, q: Any, poset: ForcingPoset) -> bool:
@@ -2432,7 +2434,7 @@ def is_incompatible(p: Any, q: Any, poset: ForcingPoset) -> bool:
 
 def is_antichain(a_subset: Iterable[Any], poset: ForcingPoset) -> bool:
     """An antichain A subset P is a set of pairwise incompatible elements."""
-    elems = list(a_subset)
+    elems = list(frozenset(a_subset))
     for i, p in enumerate(elems):
         if p not in poset.carrier:
             return False
@@ -2446,6 +2448,8 @@ def is_antichain(a_subset: Iterable[Any], poset: ForcingPoset) -> bool:
 def is_dense(d_subset: Iterable[Any], poset: ForcingPoset) -> bool:
     """D subset P is dense iff for all p in P, exists q in D such that q <= p."""
     d_set = frozenset(d_subset)
+    if not d_set.issubset(poset.carrier):
+        return False
     for p in poset.carrier:
         if not any(poset.leq(q, p) for q in d_set):
             return False
@@ -2455,6 +2459,8 @@ def is_dense(d_subset: Iterable[Any], poset: ForcingPoset) -> bool:
 def is_dense_below(d_subset: Iterable[Any], p: Any, poset: ForcingPoset) -> bool:
     """D is dense below p iff for all q <= p, exists r in D such that r <= q."""
     d_set = frozenset(d_subset)
+    if p not in poset.carrier or not d_set.issubset(poset.carrier):
+        return False
     for q in poset.carrier:
         if poset.leq(q, p):
             if not any(poset.leq(r, q) for r in d_set):
@@ -2494,9 +2500,11 @@ def is_generic(
     dense_family: Iterable[Iterable[Any]],
 ) -> bool:
     """G is D-generic over family dense_family iff G is a filter and G intersects every D in dense_family."""
-    if not is_filter(g_subset, poset):
-        return False
+    # [WHY] is_filter consumes an iterable, so retain the same finite set for
+    # the subsequent intersection checks when the input is a generator.
     g_set = frozenset(g_subset)
+    if not is_filter(g_set, poset):
+        return False
     for d in dense_family:
         d_set = frozenset(d)
         if not (g_set & d_set):
@@ -2522,8 +2530,10 @@ def cohen_poset(domain: Iterable[Any], codomain: Iterable[Any]) -> ForcingPoset:
     """
     from itertools import product as cart_prod
 
-    dom = list(domain)
-    codom = list(codomain)
+    # [WHY] Repeated domain labels must not generate conditions assigning two
+    # different values to the same point: conditions are partial functions.
+    dom = list(dict.fromkeys(domain))
+    codom = list(dict.fromkeys(codomain))
 
     conditions: List[FrozenSet[DunaevTaggedPair]] = [frozenset()]
 
