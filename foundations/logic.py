@@ -1,14 +1,13 @@
 """Foundations Logic, Binder Hygiene, and Reflection Scope.
 
-This module formalizes:
+This module provides finite examples and metadata illustrations for:
 1. Binder hygiene for the at-most-one uniqueness quantifier (!z:Class. phi(z)),
    guaranteeing fresh distinct variable generation (Y1, Y2), capture avoidance,
    alpha-invariance, and correct evaluation in finite domains (200_uniqueness.tex,
    obelisk_uniqueness_binder_hygiene.md).
-2. Verification provenance tracking for incompleteness theorems (Lob's theorem,
-   Godel's second incompleteness theorem), strictly separating formula constructors
-   (TpHolds) from replayable proof constructors and derivations, and tracking
-   Hilbert-Bernays-Lob derivability conditions (010_logic.tex,
+2. Structural certificate metadata for incompleteness-theorem sketches. Formula
+   strings and rule labels are not replayable proofs; recorded Hilbert-Bernays-Lob
+   hypothesis flags are not checked metatheorems (010_logic.tex,
    obelisk_logic_verification_status.md).
 3. Reflection scope and theory stratification (Tau level 0, Fau level 1, Qau level 2,
    schematic Wau), empty outer-context requirement and inner context Gamma preservation
@@ -563,6 +562,9 @@ def eval_exists_unique_predicate(
 
 class VerificationStatus(str, Enum):
     """Verification classification of an exported theory item."""
+    CHECKED_STRUCTURE = "Checked (Certificate Structure Only)"
+    # Reserved for evidence from an actual proof kernel, never emitted by the
+    # string-based certificate illustration below.
     VERIFIED_KERNEL = "Verified (Kernel)"
     STATED_WIP = "Stated (WIP)"
     CONJECTURED = "Conjectured"
@@ -580,7 +582,7 @@ class FormulaConstructor(str, Enum):
 
 
 class ProofConstructor(str, Enum):
-    """Constructor used to build actual verified derivations / proof terms."""
+    """Rule labels in illustrative derivation records; not kernel constructors."""
     PRF_AXIOM = "PrfAxiom"
     PRF_MODUS_PONENS = "PrfModusPonens"
     PRF_NECESSITATION = "PrfNecessitation"          # D1: T |- phi => T |- Box phi
@@ -617,7 +619,7 @@ class DerivabilityConditions:
 
 @dataclass
 class DerivationStep:
-    """A verified step in a checked derivation."""
+    """A claimed step whose formula and justification are uninterpreted strings."""
     step_id: int
     rule: ProofConstructor
     formula_str: str
@@ -627,7 +629,7 @@ class DerivationStep:
 
 @dataclass
 class ProofCertificate:
-    """Full proof certificate tracking provenance and verification evidence."""
+    """Illustrative certificate metadata, without executable kernel proof terms."""
     item_id: str                      # e.g. "5.01" or "5.02"
     title: str                        # e.g. "Lob's theorem", "Second incompleteness theorem"
     target_formula: str
@@ -642,29 +644,27 @@ class ProofCertificate:
 
 
 def verify_proof_certificate(cert: ProofCertificate) -> tuple[VerificationStatus, str]:
-    """Verify proof evidence for a certificate.
+    """Check certificate structure only (the historical API name is retained).
 
-    Invariants enforced:
-    1. An entry that merely names a formula constructor (such as TpHolds) without
-       exhibiting a checked derivation cannot be classified as Verified (Kernel).
-       It is classified as Stated (WIP).
-    2. Derivation steps must be non-empty and well-formed.
-    3. The conclusion of the final step must match target_formula.
-    4. Required derivability conditions (D1, D2, D3, diagonal lemma) must be verified.
-    5. Corrupted steps immediately revoke verification.
+    Check unique step IDs, earlier-premise references, final-string agreement,
+    and the recorded hypothesis flags. Formulas are not parsed and inference
+    rules are not replayed. Even a successful result is not a proof of the
+    target, and this function never returns VERIFIED_KERNEL.
     """
     if cert.proof_constructor is None or len(cert.derivation_steps) == 0:
         if cert.formula_constructor == FormulaConstructor.TP_HOLDS:
             return (
                 VerificationStatus.STATED_WIP,
-                "TpHolds is a formula constructor, not a proof constructor; missing replayable derivation"
+                "TpHolds is a formula constructor, not a proof constructor; missing derivation record"
             )
         return (
             VerificationStatus.UNVERIFIED,
             "No proof derivation provided"
         )
 
-    # Validate derivability conditions
+    # These are recorded assumptions, not machine-checked metatheorems.
+    if cert.proof_constructor in (ProofConstructor.PRF_LOB_RULE, ProofConstructor.PRF_SECOND_INCOMPLETENESS) and cert.derivability_conditions is None:
+        return VerificationStatus.UNVERIFIED, "Missing recorded derivability conditions"
     if cert.derivability_conditions and not cert.derivability_conditions.satisfies_lob_hypotheses():
         return (
             VerificationStatus.UNVERIFIED,
@@ -674,6 +674,8 @@ def verify_proof_certificate(cert: ProofCertificate) -> tuple[VerificationStatus
     # Validate derivation step dependencies
     step_map: dict[int, DerivationStep] = {}
     for step in cert.derivation_steps:
+        if step.step_id in step_map:
+            return VerificationStatus.UNVERIFIED, f"Duplicate derivation step ID {step.step_id}"
         for p in step.premises:
             if p not in step_map:
                 return (
@@ -690,13 +692,13 @@ def verify_proof_certificate(cert: ProofCertificate) -> tuple[VerificationStatus
         )
 
     return (
-        VerificationStatus.VERIFIED_KERNEL,
-        f"Replayable derivation verified with {len(cert.derivation_steps)} steps under {cert.ambient_metatheory}"
+        VerificationStatus.CHECKED_STRUCTURE,
+        f"Certificate structure checked ({len(cert.derivation_steps)} steps); inference rules and formulas were not verified"
     )
 
 
 def build_loeb_certificate(valid: bool = True, as_wip_only: bool = False) -> ProofCertificate:
-    """Build a certificate for Lob's theorem (Item 5.01)."""
+    """Build an illustrative record for Lob's theorem, not a kernel proof."""
     target = "E |- Box_T(Box_T phi -> phi) -> Box_T phi"
     if as_wip_only:
         return ProofCertificate(
@@ -738,7 +740,7 @@ def build_loeb_certificate(valid: bool = True, as_wip_only: bool = False) -> Pro
 
 
 def build_second_incompleteness_certificate(valid: bool = True, as_wip_only: bool = False) -> ProofCertificate:
-    """Build a certificate for Godel's second incompleteness theorem (Item 5.02)."""
+    """Build an illustrative second-incompleteness record, not a kernel proof."""
     target = "E |- Con(T) -> ~Box_T(Con(T))"
     if as_wip_only:
         return ProofCertificate(
@@ -1409,14 +1411,14 @@ def proves_foundations_logic_and_binder_hygiene() -> dict[str, Any]:
     # --------------------------------------------------------------------------
     # 2. Logic Verification Status Audit
     # --------------------------------------------------------------------------
-    # Acceptance check 1 & 2: TpHolds alone is Stated (WIP), verified needs derivation
+    # A formula alone is Stated (WIP); a populated record gets structural checks only.
     loeb_wip = build_loeb_certificate(as_wip_only=True)
     status_wip, _ = verify_proof_certificate(loeb_wip)
     assert status_wip == VerificationStatus.STATED_WIP, f"Expected Stated (WIP), got {status_wip}"
 
-    loeb_verified = build_loeb_certificate(valid=True, as_wip_only=False)
-    status_verified, _ = verify_proof_certificate(loeb_verified)
-    assert status_verified == VerificationStatus.VERIFIED_KERNEL, f"Expected Verified (Kernel), got {status_verified}"
+    loeb_record = build_loeb_certificate(valid=True, as_wip_only=False)
+    status_structure, _ = verify_proof_certificate(loeb_record)
+    assert status_structure == VerificationStatus.CHECKED_STRUCTURE, f"Expected checked structure, got {status_structure}"
 
     # Acceptance check: Corrupting derivation revokes verified status
     loeb_corrupted = build_loeb_certificate(valid=False, as_wip_only=False)
@@ -1426,14 +1428,14 @@ def proves_foundations_logic_and_binder_hygiene() -> dict[str, Any]:
     # Second incompleteness theorem certificate
     second_incomp = build_second_incompleteness_certificate(valid=True, as_wip_only=False)
     status_second, _ = verify_proof_certificate(second_incomp)
-    assert status_second == VerificationStatus.VERIFIED_KERNEL, f"Expected Verified (Kernel), got {status_second}"
+    assert status_second == VerificationStatus.CHECKED_STRUCTURE, f"Expected checked structure, got {status_second}"
 
     results["ticket_logic_verification_status"] = {
         "status": "RESOLVED",
         "tpholds_alone_status": status_wip.value,
-        "verified_loeb_status": status_verified.value,
+        "loeb_structure_status": status_structure.value,
         "corrupted_loeb_status": status_corrupted.value,
-        "verified_second_incompleteness_status": status_second.value,
+        "second_incompleteness_structure_status": status_second.value,
         "recorded_derivability_conditions": ["D1", "D2", "D3", "DiagonalLemma"],
     }
 

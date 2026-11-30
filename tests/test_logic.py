@@ -241,12 +241,12 @@ class TestLogicVerificationStatus(unittest.TestCase):
         self.assertEqual(status, VerificationStatus.STATED_WIP)
         self.assertIn("TpHolds is a formula constructor", msg)
 
-    def test_verified_loeb_theorem_derivation(self):
-        """Acceptance check: checked derivation yields Verified (Kernel)."""
+    def test_loeb_record_structure_only(self):
+        """String-based records cannot establish kernel verification."""
         verified_cert = build_loeb_certificate(valid=True, as_wip_only=False)
         status, msg = verify_proof_certificate(verified_cert)
-        self.assertEqual(status, VerificationStatus.VERIFIED_KERNEL)
-        self.assertIn("verified", msg.lower())
+        self.assertEqual(status, VerificationStatus.CHECKED_STRUCTURE)
+        self.assertIn("not verified", msg.lower())
 
     def test_corrupted_derivation_revokes_verified_status(self):
         """Acceptance check: corrupting a derivation prevents verified status."""
@@ -255,15 +255,36 @@ class TestLogicVerificationStatus(unittest.TestCase):
         self.assertEqual(status, VerificationStatus.UNVERIFIED)
 
     def test_second_incompleteness_derivation(self):
-        """Acceptance check: second incompleteness derivation verified."""
+        """The second-incompleteness sketch passes structural checks only."""
         cert = build_second_incompleteness_certificate(valid=True, as_wip_only=False)
         status, msg = verify_proof_certificate(cert)
-        self.assertEqual(status, VerificationStatus.VERIFIED_KERNEL)
+        self.assertEqual(status, VerificationStatus.CHECKED_STRUCTURE)
 
         # Corrupted target formula
         cert_corrupt = build_second_incompleteness_certificate(valid=False, as_wip_only=False)
         status_c, _ = verify_proof_certificate(cert_corrupt)
         self.assertEqual(status_c, VerificationStatus.UNVERIFIED)
+
+    def test_arbitrary_formula_record_never_earns_kernel_status(self):
+        cert = build_loeb_certificate()
+        cert.target_formula = "False"
+        cert.derivation_steps = [DerivationStep(1, ProofConstructor.PRF_AXIOM, "False")]
+        status, message = verify_proof_certificate(cert)
+        self.assertEqual(status, VerificationStatus.CHECKED_STRUCTURE)
+        self.assertNotEqual(status, VerificationStatus.VERIFIED_KERNEL)
+        self.assertIn("inference rules and formulas were not verified", message)
+
+    def test_duplicate_step_ids_and_missing_hypothesis_metadata(self):
+        cert = build_loeb_certificate()
+        cert.derivation_steps[1].step_id = cert.derivation_steps[0].step_id
+        status, message = verify_proof_certificate(cert)
+        self.assertEqual(status, VerificationStatus.UNVERIFIED)
+        self.assertIn("Duplicate", message)
+        cert = build_loeb_certificate()
+        cert.derivability_conditions = None
+        status, message = verify_proof_certificate(cert)
+        self.assertEqual(status, VerificationStatus.UNVERIFIED)
+        self.assertIn("Missing recorded derivability conditions", message)
 
     def test_derivability_conditions_requirement(self):
         """Acceptance check: D1-D3 and diagonal lemma must hold."""
