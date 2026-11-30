@@ -69,6 +69,42 @@ from foundations.logic import (
 )
 
 
+class TestAlphaEquivalence(unittest.TestCase):
+    def assert_not_alpha_equivalent(self, left, right):
+        self.assertFalse(are_alpha_equivalent(left, right))
+        self.assertFalse(are_alpha_equivalent(right, left))
+
+    def test_free_names_cannot_collide_with_internal_binder_ids(self):
+        for atom in (Eq, Neq, In, lambda a, b: Pred("P", (a, b))):
+            for binder in (Forall, Exists, AtMostOne, ExistsUnique):
+                with self.subTest(atom=atom, binder=binder):
+                    left = binder("x", atom(Var("x"), Var("renamed_0")))
+                    right = binder("y", atom(Var("y"), Var("y")))
+                    self.assert_not_alpha_equivalent(left, right)
+
+    def test_shadowing_does_not_reuse_an_active_binder_id(self):
+        left = Forall("x", Forall("x", Forall("z", Eq(Var("x"), Var("z")))))
+        right = Forall("a", Forall("b", Forall("c", Eq(Var("c"), Var("c")))))
+        self.assert_not_alpha_equivalent(left, right)
+        self.assertFalse(eval_formula(left, [0, 1], {}))
+        self.assertTrue(eval_formula(right, [0, 1], {}))
+
+    def test_shadowing_renames_the_nearest_binder(self):
+        left = Forall("x", Exists("x", Eq(Var("x"), Var("free"))))
+        right = Forall("a", Exists("b", Eq(Var("b"), Var("free"))))
+        self.assertTrue(are_alpha_equivalent(left, right))
+        self.assertTrue(are_alpha_equivalent(right, left))
+        wrong = Forall("a", Exists("b", Eq(Var("a"), Var("free"))))
+        self.assert_not_alpha_equivalent(left, wrong)
+
+    def test_binder_scope_does_not_leak_into_sibling_formula(self):
+        left = And(Forall("x", Eq(Var("x"), Var("x"))), Eq(Var("x"), Var("z")))
+        right = And(Forall("y", Eq(Var("y"), Var("y"))), Eq(Var("x"), Var("z")))
+        self.assertTrue(are_alpha_equivalent(left, right))
+        wrong = And(right.left, Eq(Var("y"), Var("z")))
+        self.assert_not_alpha_equivalent(left, wrong)
+
+
 class TestUniquenessBinderHygiene(unittest.TestCase):
     """Ticket: obelisk_uniqueness_binder_hygiene.md."""
 

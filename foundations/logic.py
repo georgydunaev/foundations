@@ -454,37 +454,42 @@ def naive_expand_at_most_one(
 
 def are_alpha_equivalent(fm1: Formula, fm2: Formula) -> bool:
     """Check if two formulas are alpha-equivalent (identical up to bound variable renaming)."""
-    def helper(f1: Formula, f2: Formula, env1: dict[str, str], env2: dict[str, str]) -> bool:
+    def variable_key(name: str, env: dict[str, int]) -> tuple[str, int | str]:
+        # [WHY] A free name must never equal an internal binder identifier.
+        return ("bound", env[name]) if name in env else ("free", name)
+
+    def helper(
+        f1: Formula, f2: Formula, env1: dict[str, int], env2: dict[str, int], depth: int
+    ) -> bool:
         if type(f1) is not type(f2):
             return False
         if isinstance(f1, (TrueFm, FalseFm)):
             return True
         if isinstance(f1, (Eq, Neq, In)):
-            def map_v(v: str, env: dict[str, str]) -> str:
-                return env.get(v, v)
             return (
-                map_v(f1.left.name, env1) == map_v(f2.left.name, env2)
-                and map_v(f1.right.name, env1) == map_v(f2.right.name, env2)
+                variable_key(f1.left.name, env1) == variable_key(f2.left.name, env2)
+                and variable_key(f1.right.name, env1) == variable_key(f2.right.name, env2)
             )
         if isinstance(f1, Pred):
             if f1.name != f2.name or len(f1.args) != len(f2.args):
                 return False
             return all(
-                env1.get(a1.name, a1.name) == env2.get(a2.name, a2.name)
+                variable_key(a1.name, env1) == variable_key(a2.name, env2)
                 for a1, a2 in zip(f1.args, f2.args)
             )
         if isinstance(f1, Not):
-            return helper(f1.body, f2.body, env1, env2)
+            return helper(f1.body, f2.body, env1, env2, depth)
         if isinstance(f1, (And, Or, Imp, Iff)):
-            return helper(f1.left, f2.left, env1, env2) and helper(f1.right, f2.right, env1, env2)
+            return helper(f1.left, f2.left, env1, env2, depth) and helper(f1.right, f2.right, env1, env2, depth)
         if isinstance(f1, (Forall, Exists, AtMostOne, ExistsUnique)):
-            new_id = f"renamed_{len(env1)}"
-            new_env1 = {**env1, f1.var: new_id}
-            new_env2 = {**env2, f2.var: new_id}
-            return helper(f1.body, f2.body, new_env1, new_env2)
+            # [WHY] Shadowing replaces a map entry without increasing its size.
+            # Nesting depth still distinguishes every active binding site.
+            new_env1 = {**env1, f1.var: depth}
+            new_env2 = {**env2, f2.var: depth}
+            return helper(f1.body, f2.body, new_env1, new_env2, depth + 1)
         return False
 
-    return helper(fm1, fm2, {}, {})
+    return helper(fm1, fm2, {}, {}, 0)
 
 
 def eval_formula(fm: Formula, domain: Sequence[Any], env: dict[str, Any]) -> bool:
