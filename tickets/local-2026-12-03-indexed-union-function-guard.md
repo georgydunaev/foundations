@@ -1,6 +1,6 @@
 # Restore the function and domain guards in indexed-union closure
 
-**State:** resolved locally; not submitted to GitLab
+**State:** resolved locally; GitLab #8175 (closed)
 **Date:** 2026-12-03
 
 The displayed definition in 150_ordinals.tex quantified over arbitrary relations.

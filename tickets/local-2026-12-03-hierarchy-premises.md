@@ -1,6 +1,6 @@
 # Discharge the hierarchy characterization premises
 
-**State:** mathematical proof complete; kernel premise discharge open; not submitted to GitLab
+**State:** mathematical proof complete; kernel premise discharge open; GitLab #8173 (open)
 **Date:** 2026-12-03
 
 The corrected 3.90 statement has VStageLaws(S), SetRankLaws(T,S), Universe(U),

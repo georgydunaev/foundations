@@ -1,6 +1,6 @@
 # Reconcile recursion prose with conditional exports 3.95–3.98
 
-**State:** prose/export audit complete; kernel existence formalization open; not submitted to GitLab
+**State:** prose/export audit complete; kernel existence formalization open; GitLab #8178 (open)
 **Date:** 2026-12-03
 
 The local generated report confirms extra hypotheses beyond the broad old

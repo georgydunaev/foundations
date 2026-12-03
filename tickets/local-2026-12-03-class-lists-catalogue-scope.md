@@ -1,6 +1,6 @@
 # Correct the 3.51 finite-list attribution
 
-**State:** resolved locally; not submitted to GitLab
+**State:** resolved locally; GitLab #8171 (closed)
 **Date:** 2026-12-03
 
 Follow-up inspection confirmed that def_class_lists_cert in

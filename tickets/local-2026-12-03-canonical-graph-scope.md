@@ -1,6 +1,6 @@
 # Audit the size scope of canonical graph intersections
 
-**State:** resolved locally (definition, scope proof and checked bridges); not submitted to GitLab
+**State:** resolved locally (definition, scope proof and checked bridges); GitLab #8170 (closed)
 **Date:** 2026-12-03
 
 Confirmed source issue: def_v_stage_graph_cert and def_rank_graph_cert use

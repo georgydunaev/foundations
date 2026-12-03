@@ -1,6 +1,6 @@
 # Align late evaluation and framework summaries with the active kernels
 
-**State:** implemented; local, not synchronized remotely
+**State:** implemented; GitLab #8172 (closed)
 **Date:** 2026-12-03
 
 The appended summary of entries 3.25–3.31 in 110_family_evaluation.tex contradicted

@@ -1,6 +1,6 @@
 # Reconcile the hierarchy subsection with the actual conditional kernel theorems
 
-**State:** resolved locally (bounded manuscript/validation repair); not submitted to GitLab
+**State:** resolved locally (bounded manuscript/validation repair); GitLab #8174 (closed)
 **Date:** 2026-12-03
 **Priority:** high
 

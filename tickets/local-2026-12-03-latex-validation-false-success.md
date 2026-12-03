@@ -1,6 +1,6 @@
 # Make the LaTeX validation script report compilation failures
 
-**State:** resolved locally (bounded manuscript/validation repair); not submitted to GitLab
+**State:** resolved locally (bounded manuscript/validation repair); GitLab #8176 (closed)
 **Date:** 2026-12-03
 **Priority:** medium
 

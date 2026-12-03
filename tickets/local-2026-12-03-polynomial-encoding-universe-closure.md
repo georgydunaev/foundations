@@ -1,6 +1,6 @@
 # Prove universe membership survives tagged tree encoding
 
-**State:** resolved locally by mathematical proof; not submitted to GitLab
+**State:** resolved locally by mathematical proof; GitLab #8177 (closed)
 **Date:** 2026-12-03
 
 The former 131_class_polynomial_trees.tex passage included bounded universe
