@@ -81,9 +81,10 @@ snapshot over an unqualified item number.
 Previous versions of this document reported “105 exported entries”,
 “100/100 verified higher-order records”, and “35/35 compiled `.nbg`
 theorems”. Those are historical reports, not checks performed in this
-workspace. The producing ML source and a runnable proof checker are not
-present here; these counts must not be presented as certification of the
-edited chapters or of the current generated statements.
+workspace. That inspection used only the site snapshot. The current workspace also
+contains `../set_theory_prover` and Poly/ML; fresh runs of its full kernel gate
+are recorded in the local implementation tickets. Historical counts still
+must not be presented as certification of current statements.
 
 | Book discussion | Generated semantic ID / item | Separate catalog mapping | Reading decision |
 | :--- | :--- | :--- | :--- |
@@ -95,8 +96,9 @@ edited chapters or of the current generated statements.
 | Dependent products | `ThmPiPredicateModel`, 3.39 | 3.71 | Matching domains alone do not imply membership in the dependent product; pointwise membership is an additional condition. |
 | Metatheoretic principles | Use semantic IDs and hypotheses | 3.72–3.74 have changed meanings across catalogs | Do not carry over the old table's subclass/sethood descriptions solely by number. |
 
-The family-evaluation discrepancy has a concrete empty-family counterexample;
-see [the upstream ticket](tickets/obelisk_family_evaluation_domain.md).
+The historical family-evaluation discrepancy had an empty-family
+counterexample. The current source and generated theorem include the domain
+guard; see [the resolved local ticket](tickets/obelisk_family_evaluation_domain.md).
 Other comparison tickets in `tickets/obelisk_*.md` distinguish actual
 same-setting conflicts from differences of notation, representation, or
 background assumptions. Corrections belong in the upstream ML definitions,

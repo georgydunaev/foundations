@@ -77,11 +77,10 @@ V,&\text{otherwise}.
 The subscript here distinguishes conventions for the reader. Unconditional
 union evaluation returns $\emptyclass$ on an absent fibre; guarded evaluation
 returns $V$. Both are total and agree when a fibre is represented. Neither
-is the partial description used in PFOL. The newer export also displays an
-unguarded family-evaluation theorem that conflicts with its guarded
-definition on the empty family. Until the source is reconciled, that theorem
-must be read with an explicit domain hypothesis, not as evidence that the
-two defaults coincide.
+is the partial description used in PFOL. The newer export also displays a
+family-evaluation theorem with the required domain premise. The former
+unguarded statement is corrected in the source and current generated report;
+this repair does not identify the two off-domain conventions.
 
 The principal sources are
 \texttt{presentation.ML}, \texttt{060\_\allowbreak axioms.tex}, and
@@ -90,7 +89,12 @@ The principal sources are
 The accompanying type discipline is
 \emph{predicates/formulas-as-types, classes-as-expressions}. Class expressions
 are syntactic objects; their representations in SML are not object-theoretic
-classes. The chapter
+classes. In MKTD1 a proof is a sequent derivation; interpreting types
+as predicates does not turn its judgement into dependent typing. MKTD2
+has a separate proposition-as-type proof judgement and separate universe
+sorts. Its type $\mathsf{Class}$ is not the MKTD1 predicate-type constructor.
+The two systems share set-theoretic subjects without sharing a checker
+or a proved translation of proofs. The chapter
 \texttt{130\_\allowbreak classes\_\allowbreak as\_\allowbreak types.tex}
 preserves older proposals under local \texttt{[OUTDATED]} labels alongside
 its explicit set models. Its scoped predicate/type interface treats

@@ -53,7 +53,7 @@ parameters.
 Total evaluation itself has two local defaults: the older prototype uses
 the empty class, while the class-axiom section and newer Obelisk export use
 `V` outside the represented domain. The guide preserves both settings; the
-exported unguarded family theorem needs reconciliation with the latter.
+current exported family theorem includes the domain guard required by the latter.
 See [APPROACHES_INVENTORY.md](APPROACHES_INVENTORY.md) and the reader-facing
 [summary_of_approaches.tex](summary_of_approaches.tex).
 

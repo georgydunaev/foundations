@@ -37,8 +37,8 @@ translation between their semantics is claimed.
   `presentation.ML` uses `F(x) := union {s | (x,s) in F}`, with empty default.
   `060_axioms.tex` and the newer Obelisk export `DefValueAtArg` use that
   union only on a represented fibre and use `V` otherwise. Preserve this
-  difference explicitly; the generated `ThmFamilyEvaluation` needs a
-  domain hypothesis under the guarded convention. See
+  difference explicitly. The current source and generated `ThmFamilyEvaluation`
+  include the required domain hypothesis; the former mismatch is resolved. See
   `tickets/obelisk_family_evaluation_domain.md`.
 - The book explores the recursive Dunaev pair
   `(a,b) = ({0} × a) ∪ ({1} × b)`, not a Kuratowski pair of proper classes.
@@ -58,7 +58,10 @@ translation between their semantics is claimed.
   **conglomerates (= predicates on the conglomerate of all classes, `Class -> Bool`)
   are interpreted as types**. In particular, the default type `Class` is the
   constant-true predicate on classes `\lambda(C:Class). \top`.
-- Formulas and predicates play the role of types; proofs are terms.
+- In MKTD1, type expressions have a predicate interpretation and proofs are
+  sequent-derivation objects checked by the kernel. In MKTD2, propositions are
+  types and proofs are terms checked by the separate dependent type checker.
+  These are distinct proof judgements, not interchangeable interpretations.
 - Class expressions are syntax. An SML value representing a class expression
   is not itself a class in the object theory.
 - The earlier classes-as-types/sets-as-expressions attempt remains marked

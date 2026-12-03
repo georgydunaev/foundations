@@ -1799,10 +1799,12 @@ V(\emptyset)&=\emptyset,\\
 \end{align*}
 The last clause distinguishes zero, successors and nonzero limits;
 it does not assert continuity at successors.
-The actual intersection expression for the named graph is
+The corrected membership expression for the named graph is
 \[
 \operatorname{VStageGraph}\eqdef
-\bigcap\{V\mid\operatorname{ClassFunc}(V)\land\operatorname{VStageLaws}(V)\}.
+\{z\mid\forall V,\quad
+(\operatorname{ClassFunc}(V)\land\operatorname{VStageLaws}(V))
+\implies z\in V\}.
 \]
 The predicate $\operatorname{SetRankLaws}(R,V)$ has \emph{two} parameters.
 For every set $x$ it requires all three conditions
@@ -1813,14 +1815,20 @@ For every set $x$ it requires all three conditions
 \end{align*}
 Finally the defining expression is
 \[
-\operatorname{SetRankGraph}\eqdef
-\bigcap\{R\mid\operatorname{ClassFunc}(R)\land
-\operatorname{SetRankLaws}(R,\operatorname{VStageGraph})\}.
+\begin{split}
+\operatorname{SetRankGraph}\eqdef\{z\mid\forall R,\quad
+ &(\operatorname{ClassFunc}(R)\land
+\operatorname{SetRankLaws}(R,\operatorname{VStageGraph}))\\
+ &\implies z\in R\}.
+\end{split}
 \]
-These are the literal class-comprehension/intersection expressions;
-they do not by themselves prove existence or the laws for the named graphs.
-In particular, members of the displayed comprehensions must be sets:
-they cannot silently be read as conglomerates of all proper-class functions.
+The quantified graph variables range over classes, including proper
+classes; only the outer member $z$ is implicitly restricted to sets.
+These are MK impredicative comprehensions. Their definition certificates
+do not by themselves prove existence or the laws for the named graphs.
+The former expressions $\bigcap\{V\mid\cdots\}$ and
+$\bigcap\{R\mid\cdots\}$ instead collected only set graphs and have
+been corrected in the library source.
 \end{definition}
 
 \begin{theorem}[Conditional kernel-checked characterization (\texttt{3.90})]
@@ -1881,18 +1889,91 @@ Neither successor is a continuity stage.
 
 \paragraph{Open obligations and proper-class scope.}
 The mathematical proof uses the ordinary hierarchy and rank; identifying
-them with the two intersection constants requires a separate proof.
+them with the two membership-comprehension constants requires a separate proof.
 One must establish their laws, domain and functionality properties,
 and then discharge the stage-membership and rank-membership premises
-for the intended universes. The class-comprehension size issue above
-must be resolved before claiming that identification.
+for the intended universes. The size issue in the defining expressions
+is now repaired. The following mathematical identification still needs
+a kernel derivation.
 For a proper-class $U$, the conditional kernel statement still uses
 ordinal classes and total values such as $S(\On)$. It does not by itself
 identify that value with an ordinary set-indexed stage.
 The familiar notation $V_{\On}=\bigcup_{\alpha\in\On}V_\alpha=\V$
-is a separate class-union convention. No equality with the kernel value
-is claimed here. These obligations are recorded in the local hierarchy
-premise and canonical-graph scope tickets.
+is a separate class-union convention. The proposition below identifies
+it with the total value in the ordinary interpretation; an unconditional
+exported kernel identity is still an obligation in the local hierarchy
+premise ticket.
+
+\begin{proposition}[Mathematical identification of the corrected graphs]
+\label{prop:canonical_hierarchy_graph_scope}
+In MK with the ordinary set axioms, Foundation and Replacement, let
+$H=\{(\alpha,V_\alpha)_D:\alpha\in\On\}$ be the ordinary hierarchy
+graph on set ordinals, and let
+$Q=\{(x,\operatorname{rank}(x))_D:x\in\V\}$.
+The corrected membership comprehensions above denote $H$ and $Q$.
+Consequently, for a wellorderable set universe of \texttt{3.68}, all
+premises of the ordinary interpretation of \texttt{3.90} hold.
+This proposition is a mathematical proof, not an exported kernel proof.
+\end{proposition}
+\begin{proof}
+The ordinary transfinite recursion construction below supplies each
+set stage and its class graph $H$. Every set belongs to some stage:
+by membership induction, suppose this holds for every $y\in x$.
+Choose for each $y$ the least stage containing it. These ordinals are
+uniquely specified, so Replacement bounds them by a set ordinal $\beta$.
+Then $x\subseteq V_\beta$, hence $x\in V_{\beta+1}$.
+The least $\rho$ such that $x\subseteq V_\rho$ is its rank; stage
+monotonicity and continuity prove
+$\rho=\bigcup_{y\in x}(\operatorname{rank}(y)+1)$ and
+$x\in V_{\rho+1}$. These facts give the class graph $Q$ and its laws.
+
+Every ordinal class is either a set ordinal or $\On$. Indeed, if an
+ordinal class omits a set ordinal $\alpha$, ordinal comparability and
+transitivity place all its members below $\alpha$; it is a subset of
+that set and therefore a set. Thus the only additional stage-law
+instance to check for $H$ is $\On$. Its total value is $\V$, since
+its graph has no pair with proper-class first component. Also
+$\operatorname{Succ}(\On)=\On$, $\power(\V)=\V$, and
+$\bigcup_{\alpha\in\On}V_\alpha=\V$ by the preceding rank argument.
+These facts verify the successor and limit laws at $\On$;
+the ordinal case distinction is the usual one, with $\On$ a nonzero
+limit ordinal class. Hence $H$ is a class function satisfying all of
+$\operatorname{VStageLaws}$, not merely its set-indexed instances.
+
+Let $F$ be any class function satisfying these laws. Transfinite
+induction on set ordinals gives $F(\alpha)=V_\alpha$. Each value is
+a set, so the default value $\V$ cannot occur: $\alpha$ belongs to
+$\operatorname{Dom}(F)$. Concentration of set values and the value
+definition then give $(\alpha,V_\alpha)_D\in F$.
+Thus $H\subseteq F$ for every witness $F$, while $H$ itself is a witness.
+The membership comprehension is therefore exactly $H$. This argument
+also removes arbitrary non-pair elements or irrelevant domain entries
+that other witnesses might contain.
+
+Relative to $H$, let $R$ be any class function satisfying the rank laws.
+For each set $x$, $\Ord(R(x))$ excludes the default $\V$:
+$\V$ is not an ordinal class, since it has nontransitive set members.
+Consequently $x\in\operatorname{Dom}(R)$ and $R(x)$ is a set ordinal.
+Membership induction and the rank recursion give
+$R(x)=\operatorname{rank}(x)$. Concentration gives $Q\subseteq R$.
+Since $Q$ itself satisfies the laws, the second comprehension is exactly
+$Q$. The ordinary universe proof above now supplies unary-union closure,
+$H(B)\in U$ for $B\in U\cap\On$, and $Q(x)\in U$ for $x\in U$.
+Together with the two laws and the six universe conditions these are
+precisely the hypotheses of \texttt{3.90}.
+\end{proof}
+
+\paragraph{Why the previous set-graph intersections failed.}
+Any class function satisfying the stage laws has all set ordinals in
+its domain, by the induction just used. Its graph cannot be a set,
+because Replacement on a set graph makes its domain a set.
+Likewise a rank-law function has all sets in its domain and cannot be
+a set. Both former classes of witnesses were therefore empty in the
+ordinary interpretation. Unary intersection of the empty class is
+$\V$, not the intended graph. In particular its value at $0$ is $\V$
+(all set second components occur), violating the stage base law.
+The repair changes the quantifier placement, not the conditional
+statement of \texttt{3.90} or any kernel inference rule.
 
 \subsection{NBG Transfinite Recursion on $\On$ and Construction of the Von Neumann Hierarchy $V_\alpha$}
 
@@ -1905,8 +1986,9 @@ In particular \texttt{3.96} assumes coherent approximations at every ordinal,
 \texttt{3.98} gives a conditional step equation. The proof below describes
 the mathematical construction; its references to those helpers do not
 claim that their hypotheses have been discharged in the kernel.
-The remaining export audit is recorded in the local recursion ticket.
-This construction also does not identify its graph with the intersection
+The exact export audit is displayed below; the remaining kernel
+formalization is recorded in the local recursion ticket.
+This construction also does not identify its graph with the membership-comprehension
 constant \texttt{VStageGraph} of \texttt{3.82}.
 
 \begin{definition}[Domain restriction, transfinite approximations, and the recursion graph]
@@ -1932,44 +2014,156 @@ Because $\operatorname{function}(g) \implies (g\ \set)$ by \texttt{DefSetFunctio
 \end{enumerate}
 \end{definition}
 
-\begin{theorem}[Transfinite Recursion on $\On$ in NBG and Application to $V_\alpha$]
-Let $G : \V \to \V$ be a total class-function on sets. Then $F = \operatorname{TransfiniteRec}(G) : \On \to \V$ is the unique class-function on $\On$ satisfying
+\paragraph{Exact scope of the kernel-checked entries \texttt{3.95}--\texttt{3.98}.}
+Use the following abbreviations solely to display their exported premises:
+\begin{align*}
+\mathsf{A}(G,g)&\iffdef\operatorname{TransfiniteApprox}(G,g),\\
+\mathsf{Agr}(g,h)&\iffdef\forall z,\quad
+ g(\operatorname{pr}_1(z))=h(\operatorname{pr}_1(z))
+ \implies(z\in g\iff z\in h),\\
+\mathsf{Eqn}(G,F)&\iffdef\forall B\,\forall X,\quad
+ (B\in\On\land X=\operatorname{Restrict}(F,B))\implies F(B)=G(X),\\
+\mathsf{Cover}(G,F)&\iffdef\forall B\in\On,\ \exists h,\quad
+ \mathsf{A}(G,h)\land B\in\operatorname{Dom}(h)\\
+ &\hspace{35mm}\land F(B)=h(B)\land
+ \operatorname{Restrict}(F,B)=\operatorname{Restrict}(h,B).
+\end{align*}
+All variables in the next four statements range over classes; all free
+variables displayed are universally quantified. The local generated
+report gives these conditional statements as \texttt{Verified}.
+\begin{enumerate}
+\item \texttt{3.95}, \texttt{ThmTransfiniteApproxCoherence}:
 \[
-\forall \alpha \in \On,\quad F(\alpha) = G(F \upharpoonright \alpha).
+\begin{split}
+&\mathsf{A}(G,g)\land\mathsf{A}(G,h)\land\mathsf{Agr}(g,h)
+ \land A\in\operatorname{Dom}(g)\cap\operatorname{Dom}(h)\\
+&\quad\implies
+ \operatorname{Restrict}(g,A)=\operatorname{Restrict}(h,A)\land
+ g(A)=G(\operatorname{Restrict}(g,A))\land g(A)=h(A).
+\end{split}
+\]
+\item \texttt{3.96}, \texttt{ThmTransfiniteRecursionEquation}, is the
+conjunction of these two implications (quantified over $G,g,F,A$):
+\[
+\begin{split}
+\mathsf{A}(G,g)&\implies
+ (g\ \set)\land g\subseteq\operatorname{TransfiniteRec}(G),\\
+\mathsf{Cover}(G,F)\land A\in\On&\implies
+ F(A)=G(\operatorname{Restrict}(F,A)).
+\end{split}
+\]
+It assumes coverage; it does not conclude it or identify $F$ with the
+union graph.
+\item \texttt{3.97}, \texttt{ThmTransfiniteRecursionUniqueness}:
+\[
+\begin{split}
+&\mathsf{Eqn}(G,F)\land\mathsf{Eqn}(G,H)\land\mathsf{Agr}(F,H)
+ \land A\in\On\\
+&\quad\implies
+ \operatorname{Restrict}(F,A)=\operatorname{Restrict}(H,A)\land F(A)=H(A).
+\end{split}
+\]
+This is pointwise equality on $\On$, not an unguarded equality of arbitrary
+graphs that might contain irrelevant elements.
+\item \texttt{3.98}, \texttt{ThmVonNeumannHierarchyByTransfiniteRecursion}:
+put $P(V,A)=\bigcup\{Y\mid\exists B\in A,\ Y=\power(V(B))\}$ and
+$\mathsf{Step}=\operatorname{VonNeumannStepG}$. The statement is the
+conjunction (quantified over $f,V,A$)
+\[
+\begin{split}
+(\forall B,\ B\notin\operatorname{Dom}(f))&\implies\mathsf{Step}(f)=\emptyset,\\
+\bigl(V(A)=\mathsf{Step}(f)\land\operatorname{Dom}(f)=A
+ &\land\forall B\in A,\ f(B)=V(B)\bigr)\\
+&\implies
+ \mathsf{Step}(f)=P(V,A)\land V(A)=P(V,A).
+\end{split}
+\]
+This is a step identity, with no global existence conclusion.
+\end{enumerate}
+
+\begin{theorem}[Ordinary transfinite recursion on $\On$]
+Let $G:\V\to\V$ be a specified total class function on sets, in ordinary
+NBG with Replacement and Foundation. There is a unique function graph
+$F$ with domain exactly $\On$, containing only ordered pairs, such that
+\[
+\forall\alpha\in\On,\qquad
+F(\alpha)=G(F\upharpoonright\alpha).
 \labeltagd{thm}{nbgTransfiniteRecursionOn}
 \]
-In particular, taking $G = \operatorname{VonNeumannStepG}$ yields the von Neumann cumulative hierarchy $V : \On \to \V$ satisfying
-\[
-V_\alpha = \bigcup_{\beta \in \alpha} \power(V_\beta),\qquad
-V_0 = \emptyset,\qquad
-V_{\alpha+1} = \power(V_\alpha),\qquad
-V_\lambda = \bigcup_{\beta \in \lambda} V_\beta\quad (\lambda \text{ limit}).
-\]
+It is the union of the set-sized approximation graphs. This is a
+mathematical theorem; the conditional exports above do not constitute
+a kernel derivation of its existence claim.
 \end{theorem}
 \begin{proof}
-The proof proceeds in four steps (Entries \texttt{3.95}--\texttt{3.98}):
+\emph{Coherence.} For two approximation graphs $g,h$, their ordinal
+domains are comparable. If they disagree on the common domain, take the
+least disagreement $\beta$. Their restrictions to $\beta$ are equal as
+graphs, so both values at $\beta$ equal $G(g\upharpoonright\beta)$,
+a contradiction. In particular any two approximations with the same
+domain are equal, and one with a smaller domain is a restriction of the
+other. This argument uses ordinary function graphs, which have no
+extraneous non-pair elements.
 
-\paragraph{Step 1: Coherence of approximations (\texttt{ThmTransfiniteApproxCoherence}, Entry \texttt{3.95}).}
-Let $g, h \in \mathcal{A}(G)$. We show that $g$ and $h$ agree on $\operatorname{Dom}(g) \cap \operatorname{Dom}(h)$. If not, the difference set $D = \{\beta \in \operatorname{Dom}(g) \cap \operatorname{Dom}(h) \mid g(\beta) \neq h(\beta)\}$ is a nonempty subset of an ordinal and therefore has a $\in$-least element $\beta_0$. By minimality of $\beta_0$, $\operatorname{Restrict}(g, \beta_0) = \operatorname{Restrict}(h, \beta_0)$. Applying \texttt{thm\_transfinite\_approx\_coherence} at $B = \beta_0$ gives
-\[
-g(\beta_0) = G(\operatorname{Restrict}(g, \beta_0)) = G(\operatorname{Restrict}(h, \beta_0)) = h(\beta_0),
-\]
-contradicting $\beta_0 \in D$. In particular, for each $\alpha \in \On$ there is at most one approximation $g_\alpha \in \mathcal{A}(G)$ with domain $\alpha + 1$.
+\emph{Existence on each set ordinal.} Suppose there is a least set
+ordinal $\alpha$ with no approximation on $\alpha+1$. A nonempty class
+of counterexamples has a least element: choose one counterexample and
+minimize in its set of predecessors together with itself.
+For each $\beta<\alpha$ there is exactly one approximation $g_\beta$
+on $\beta+1$ by minimality and coherence. Replacement collects this
+family as a set; its union $g'$ is a function on $\alpha$. Coherence
+shows $g'\upharpoonright\beta=g_\beta\upharpoonright\beta$, so $g'$
+satisfies the recursion throughout its domain. The value $G(g')$ is a
+set by totality of $G$. Appending $(\alpha,G(g'))_D$ produces the
+missing approximation on $\alpha+1$, a contradiction. When $\alpha=0$,
+the empty union gives the empty function and the same extension works.
 
-\paragraph{Step 2: Existence of approximations on every ordinal.}
-Suppose the class of ordinals $\alpha \in \On$ lacking an approximation $g_\alpha$ on $\alpha + 1$ were nonempty, and let $\alpha$ be its $\in$-minimal element. Then for every $\beta \in \alpha$, a unique approximation $g_\beta \in \mathcal{A}(G)$ on $\beta + 1$ exists. By Replacement and Union on the set $\{g_\beta \mid \beta \in \alpha\}$, the union $g' = \bigcup_{\beta \in \alpha} g_\beta$ is a set-sized function with domain $\alpha$ satisfying $g'(\beta) = G(g' \upharpoonright \beta)$ for all $\beta \in \alpha$. Since $G$ is total on $\V$, $G(g')$ is a set, and $g_\alpha = g' \cup \{(\alpha, G(g'))_D\}$ is an approximation in $\mathcal{A}(G)$ with domain $\alpha + 1$, contradicting the choice of $\alpha$.
+\emph{Global graph.} Elementary class comprehension forms the class
+of all these set approximation graphs, and its union is a pure function
+graph $F$ by coherence. Existence above makes its domain $\On$.
+For any $\alpha$, an approximation $g_\alpha$ on $\alpha+1$ has
+$F(\alpha)=g_\alpha(\alpha)$ and
+$F\upharpoonright\alpha=g_\alpha\upharpoonright\alpha$.
+The latter restriction is a set. Hence the recursion equation follows.
+This proves the ordinary interpretation of $\mathsf{Cover}(G,F)$;
+it is a separate mathematical argument, not a consequence of \texttt{3.96}.
 
-\paragraph{Step 3: Construction of $F = \operatorname{TransfiniteRec}(G) = \bigcup \mathcal{A}(G)$ (\texttt{ThmTransfiniteRecursionEquation}, Entry \texttt{3.96}).}
-By \texttt{thm\_approx\_is\_set} and \texttt{thm\_approx\_sub\_transfinite\_rec}, every approximation $g$ satisfies $(g\ \set) \land (g \subseteq \operatorname{TransfiniteRec}(G))$. By Step~1 coherence and \texttt{thm\_restrict\_agree\_from\_sub}, $F = \bigcup \mathcal{A}(G)$ is a class-function with domain $\On$, and for every $\alpha \in \On$, $F(\alpha) = g_\alpha(\alpha)$ and $\operatorname{Restrict}(F, \alpha) = \operatorname{Restrict}(g_\alpha, \alpha)$ (which is a set). Therefore \texttt{thm\_transfinite\_recursion\_equation} yields
-\[
-F(\alpha) = g_\alpha(\alpha) = G(\operatorname{Restrict}(g_\alpha, \alpha)) = G(\operatorname{Restrict}(F, \alpha)).
-\]
-
-\paragraph{Step 4: Uniqueness (\texttt{ThmTransfiniteRecursionUniqueness}, Entry \texttt{3.97}).}
-If $F$ and $H$ both satisfy the recursion equation on $\On$ and disagree at some ordinal, let $\alpha \in \On$ be the least ordinal where $F(\alpha) \neq H(\alpha)$. Then $\operatorname{Restrict}(F, \alpha) = \operatorname{Restrict}(H, \alpha)$, and \texttt{thm\_transfinite\_recursion\_uniqueness} yields $F(\alpha) = G(\operatorname{Restrict}(F, \alpha)) = H(\alpha)$, a contradiction.
-
-\paragraph{Application to $V_\alpha$ (\texttt{ThmVonNeumannHierarchyByTransfiniteRecursion}, Entry \texttt{3.98}).}
-For any set $f$, $\operatorname{VonNeumannStepG}(f) = \bigcup \{\power(f(\beta)) \mid \beta \in \operatorname{Dom}(f)\}$ is a set by Separation, Power Set, Replacement, and Union. Applying the transfinite recursion theorem to $G = \operatorname{VonNeumannStepG}$ produces $V : \On \to \V$ with $V_\alpha = \operatorname{VonNeumannStepG}(V \upharpoonright \alpha) = \bigcup_{\beta \in \alpha} \power(V_\beta)$. When $\alpha = 0$, $\operatorname{Dom}(V \upharpoonright 0) = \emptyset$, so \texttt{thm\_von\_neumann\_step\_g\_empty} gives $V_0 = \emptyset$. For $\alpha + 1 = \alpha \cup \{\alpha\}$, monotonicity $V_\beta \subseteq \power(V_\alpha)$ for $\beta \in \alpha$ gives $V_{\alpha+1} = \power(V_\alpha)$; for a nonzero limit ordinal $\lambda$, $\beta \in \lambda \implies \beta + 1 \in \lambda$ gives $V_\lambda = \bigcup_{\beta \in \lambda} \power(V_\beta) = \bigcup_{\beta \in \lambda} V_{\beta+1} = \bigcup_{\beta \in \lambda} V_\beta$.
+\emph{Uniqueness.} For two pure graphs with domain $\On$, a least
+ordinal of disagreement would again have equal earlier restrictions,
+forcing equal current values. They agree pointwise, and pure-graph
+extensionality makes the graphs equal. The graph and domain conditions
+matter: equality on $\On$ alone does not identify arbitrary classes.
+For such pure set-valued graphs, $\mathsf{Agr}$ also follows: at a common
+defined argument equality of values determines pair membership; if
+exactly one graph is defined its set value differs from the other's
+default $\V$; if neither is defined neither contains a pair there.
+Non-pair objects belong to neither graph. This explains the extra
+premises in \texttt{3.95} and \texttt{3.97}; their derivations in the
+kernel remain separate obligations.
 \end{proof}
+
+\paragraph{Mathematical application to the hierarchy.}
+For a set $f$, the domain of $f$ and its represented second components
+are sets (Replacement using the tagged projections). At a domain
+argument, the value is a union of a set of these components, hence a
+set. Replacement, powersets and Union therefore make
+\[
+\mathsf{Step}(f)=\bigcup\{\power(f(\beta)):\beta\in\operatorname{Dom}(f)\}
+\]
+a set. The pure graph of this operation on sets is a total class
+function, so the ordinary theorem constructs $V$ satisfying
+$V_\alpha=\bigcup_{\beta<\alpha}\power(V_\beta)$.
+Transfinite induction proves transitivity of every stage and
+$V_\beta\subseteq V_\alpha$ for $\beta<\alpha$:
+the empty stage is transitive, powersets of transitive sets are
+transitive, and unions of increasing transitive sets are transitive.
+At a successor, all earlier powersets lie in the final powerset in the
+union, giving $V_{\alpha+1}=\power(V_\alpha)$.
+At a nonzero limit, the indices $\beta+1$ are cofinal, giving
+$V_\lambda=\bigcup_{\beta<\lambda}V_\beta$. In particular
+$V_0=\emptyset$, $V_1=\{\emptyset\}$ and
+$V_2=\{\emptyset,\{\emptyset\}\}$.
+The library still needs kernel derivations of approximation existence,
+coverage, and the graph properties before these ordinary arguments
+can be reported as unconditional kernel theorems.
 
 \input{END.tex}
