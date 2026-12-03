@@ -81,6 +81,15 @@ numeric mode when using another version.
 
 ## Verification
 
+Current follow-up (2026-12-03): TeX Live 2024 also builds the current book
+with PdfLaTeX, Biber and two further PdfLaTeX passes in a scratch directory.
+That build has 420 pages and no undefined references or citations, but still
+reports overfull boxes, a missing bold `stmry` font shape and mathematical
+tokens in PDF bookmarks. These need a separate layout pass before replacing
+the published PDF. The clean-layout results below describe the earlier source
+snapshot, not a guarantee about the current manuscript. No tracked PDF was
+overwritten by this follow-up.
+
 The compiler sequences were tested with archived TeX Live 2024, using
 pdfTeX 1.40.26 and its matching Biber 2.20. Both PdfLaTeX/Biber/PdfLaTeX
 twice and LaTeX/Biber/LaTeX twice compiled both the 52-page standalone
