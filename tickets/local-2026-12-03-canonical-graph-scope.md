@@ -46,3 +46,5 @@ not a claim that the separate hierarchy-law existence obligations are proved.
 The foundations suite ran 313 tests successfully (one skipped). Environment
 nesting and referenced labels in all changed book sections were checked.
 Real PDF compilation remains unavailable because pdflatex is absent.
+
+**Done when:** The manuscript and checked definitions quantify over class witnesses and distinguish graph existence from conditional scope lemmas.

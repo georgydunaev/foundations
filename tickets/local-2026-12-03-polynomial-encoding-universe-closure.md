@@ -37,3 +37,5 @@ Validation: 313 foundations tests passed (one skipped), cross-references and
 TeX environment nesting checked. Sixteen finite marker examples confirm the
 four-union bound and nonempty injective coding as a spot check, not as evidence
 for the general mathematical proof. No TeX compiler is installed.
+
+**Done when:** The manuscript proves closure for the actual tagged encoding under its stated universe assumptions and identifies any remaining kernel formalization separately.

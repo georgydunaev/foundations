@@ -25,3 +25,5 @@ kernel statements for entries 3.25, 3.26 and 3.29–3.31, and added a concrete
 two-value fibre counterexample distinguishing union evaluation and raw image.
 Organization and LaTeX validation unit suites pass (20 tests). Full document
 compilation remains unavailable without pdflatex; no PDF was published.
+
+**Done when:** The active evaluation/framework summaries match generated statements and organization/reference checks pass.

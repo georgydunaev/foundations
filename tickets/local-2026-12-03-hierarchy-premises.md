@@ -47,3 +47,5 @@ Replacement by name would not be a checked proof.
 - [canonical-graph-realization](../../set_theory_prover/tickets/local-2026-12-03-canonical-graph-realization.md)
 - [tight-indexed-unions](../../set_theory_prover/tickets/local-2026-12-03-tight-indexed-unions.md)
 - [universe-premise-discharge](../../set_theory_prover/tickets/local-2026-12-03-universe-premise-discharge.md)
+
+**Done when:** Kernel proofs discharge every explicitly listed stage/rank/universe premise using only the stated hypotheses, with a matching generated formula.

@@ -40,3 +40,5 @@ hypotheses. Formal closure and encoding obligations have separate local tickets.
 
 No generated files or PDFs were changed. Real TeX validation is unavailable
 because pdflatex is not on PATH. No remote synchronization was attempted.
+
+**Done when:** The manuscript states the exact Tight equivalence and cites the full diagonal indexed-union argument without a circular encoding-closure premise.

@@ -21,3 +21,5 @@ change is required. PDF validation is pending because no TeX compiler is on PATH
 Follow-up validation (2026-12-03): the existing four-conjunct fix was preserved
 during the hierarchy rewrite. The repaired validator explicitly reports the
 missing pdflatex executable (exit 127); no PDF was regenerated.
+
+**Done when:** Indexed-union statements carry the required function/domain guards and the arbitrary-relation counterexample is excluded.

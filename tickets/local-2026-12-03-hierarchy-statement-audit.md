@@ -64,3 +64,5 @@ canonical-graph-scope, and recursion-export-scope tickets.
 
 No generated files or PDFs were changed. Real TeX validation is unavailable
 because pdflatex is not on PATH. No remote synchronization was attempted.
+
+**Done when:** The hierarchy prose reproduces the actual conditional hypotheses and labels stronger unproved conclusions explicitly.

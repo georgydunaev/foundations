@@ -45,3 +45,5 @@ Replacement by name would not be a checked proof.
 - [pure-function-graphs](../../set_theory_prover/tickets/local-2026-12-03-pure-function-graphs.md)
 - [set-image-replacement](../../set_theory_prover/tickets/local-2026-12-03-set-image-replacement.md)
 - [recursion-existence](../../set_theory_prover/tickets/local-2026-12-03-recursion-existence.md)
+
+**Done when:** The book explains the conditional exports and the separately tracked global existence theorem is supplied by a kernel derivation before the whole ticket closes.

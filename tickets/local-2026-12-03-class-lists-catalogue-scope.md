@@ -16,3 +16,5 @@ induction by word length, and gives a correctly scoped MK membership
 comprehension as an equivalent characterization. The downstream polynomial
 tree passage uses that mathematical construction and references the new
 encoding closure proof. Existing labels and catalogue identifiers are retained.
+
+**Done when:** The book distinguishes the marker definition from finite-word classes and no longer attributes the latter to catalogue entry 3.51.
