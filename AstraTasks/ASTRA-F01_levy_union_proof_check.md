@@ -1,6 +1,6 @@
 # ASTRA-F01: check and complete Levy's "union of a set is a set" argument
 
-Status: incomplete (2026-11-29; paper proof expanded, build unavailable)
+Status: partial (2026-12-03; paper review and full book build complete; independent review of remaining mathematical qualifications outstanding)
 
 ## Background
 
@@ -133,3 +133,13 @@ is obtained from that alias. The auxiliary definitions tilde, evaluation,
 R, Q, h, and beta use comprehension and unique graph values; Q's sethood
 uses I, h's existence uses O and heredity, and beta is defined only for
 set functions. H uses the same least-member mechanism as G.
+
+## Build follow-up (2026-12-03)
+
+The existing TeX Live 2024 installation under `/tmp/foundations-texlive/2024`
+built the current main book with PdfLaTeX, Biber and two further PdfLaTeX
+passes in a temporary output directory. The final log has no undefined
+references or citations; it still has layout/font/bookmark warnings, so this
+is a successful compilation, not a clean typography audit. The 313 Python
+tests passed (one skipped). No tracked PDF was overwritten. Kernel graph
+transport and axiom retirement remain outside this paper review's completion.

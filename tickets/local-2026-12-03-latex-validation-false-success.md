@@ -33,3 +33,5 @@ Final validation: `PYTHONDONTWRITEBYTECODE=1 python3 run_tests.py` ran 313
 tests successfully (one skipped), including the five validator fixtures.
 `bash -n tests/test_latex_syntax.sh` and `git diff --check` passed.
 Edited-section environment nesting and cross-reference targets were checked.
+
+**Done when:** Validation propagates compiler failures, checks masters in scratch directories, and all validator fixture tests pass.

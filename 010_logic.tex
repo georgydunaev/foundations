@@ -3050,7 +3050,7 @@ with the given derivation of $a=b$ yields the required implication.
 This subsections is devoted to construction of a simple mathematical model of a logical notions. Under construction. It follows standard definitions and the code of \textit{checker.ml}.\\
 
 In this section we deal with strings of letters.
-NOTE: The definitions in this section are simultaneous: some earlier definitions depend on later. It is possible to rewrite equivalently the definitions via natural number parametrised of "stages" of definitions, and then take the unions of stages to obtain the final definitions. But it is too detailed. These definitions were implemented, so they are checked for soundness by the PolyML compiler, so there is no need in such messy unwinding of the definitions.
+NOTE: The definitions in this section are simultaneous: some earlier definitions depend on later. It is possible to rewrite equivalently the definitions via natural number parametrised of "stages" of definitions, and then take the unions of stages to obtain the final definitions. But it is too detailed. Compilation of an implementation checks Standard ML typing and syntax; it does not prove that these simultaneous mathematical definitions are well founded or sound. A stage construction or another well-foundedness argument is still required.
 
 %Coding function
 %\[\]
