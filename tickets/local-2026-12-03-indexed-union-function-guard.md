@@ -17,3 +17,7 @@ Image(F,I) subset U. The chapter now explains why functionality is essential.
 Validation: compared the four conjuncts against the defining SML expression;
 reviewed the counterexample using singleton closure and Foundation. No kernel
 change is required. PDF validation is pending because no TeX compiler is on PATH.
+
+Follow-up validation (2026-12-03): the existing four-conjunct fix was preserved
+during the hierarchy rewrite. The repaired validator explicitly reports the
+missing pdflatex executable (exit 127); no PDF was regenerated.

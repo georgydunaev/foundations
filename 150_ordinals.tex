@@ -1896,7 +1896,18 @@ premise and canonical-graph scope tickets.
 
 \subsection{NBG Transfinite Recursion on $\On$ and Construction of the Von Neumann Hierarchy $V_\alpha$}
 
-We now record the direct NBG / \texttt{MKTD1-system} formalization and mechanical verification (\texttt{program/types/universe\_definitions.ML}, Section~12, catalog entries \texttt{3.91}--\texttt{3.98}; the verification status of each is generated in \texttt{generated/theory\_db.json}) of the global transfinite recursion theorem on $\On$ and its application to constructing the von Neumann cumulative hierarchy $V : \On \to \V$.
+The following is an ordinary NBG mathematical construction of the
+hierarchy on set ordinals. The related kernel entries \texttt{3.91}--\texttt{3.98}
+in \texttt{program/types/universe\_definitions.ML} provide definitions and
+conditional lemmas, not an exported unconditional existence theorem.
+In particular \texttt{3.96} assumes coherent approximations at every ordinal,
+\texttt{3.95} and \texttt{3.97} retain graph-agreement premises, and
+\texttt{3.98} gives a conditional step equation. The proof below describes
+the mathematical construction; its references to those helpers do not
+claim that their hypotheses have been discharged in the kernel.
+The remaining export audit is recorded in the local recursion ticket.
+This construction also does not identify its graph with the intersection
+constant \texttt{VStageGraph} of \texttt{3.82}.
 
 \begin{definition}[Domain restriction, transfinite approximations, and the recursion graph]
 Let $F, G, A, g$ be classes. In \texttt{MKTD1-system} (Entries \texttt{3.91}--\texttt{3.94}):

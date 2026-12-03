@@ -222,6 +222,31 @@ states its local setting rather than importing every assumption used elsewhere.
 
 ## Building a Reading Copy
 
+For a one-pass syntax check, run `bash tests/test_latex_syntax.sh`. It defaults
+to `001_foundations.tex` regardless of the current directory. Explicit master
+paths are resolved from the caller's directory; for example:
+
+```sh
+bash tests/test_latex_syntax.sh 001_foundations.tex thesis_schrodinger.tex
+bash tests/test_latex_syntax.sh "path with spaces/master.tex"
+```
+
+Each master is compiled from its own directory with `pdflatex -halt-on-error`
+and a separate temporary output directory, removed after the check. Missing
+`pdflatex`, missing masters, and compilation failures produce nonzero exits.
+The script does not discover chapter fragments or invoke another compiler.
+This is a syntax check, not a bibliography or cross-reference completion build.
+Test the validator without TeX with
+`python3 -m unittest discover -s tests -p test_latex_validation.py`.
+
+Model PDFs belong to the separate `set_theory_prover` build:
+run `bash tools/build_models.sh` from that repository. Theorem pages are
+produced by its SML exporter, `program/export_theory_db.ML` (see that
+repository's `PROJECT.dev.md` for the export command). Correct producing
+sources and regenerate; do not hand-edit generated reports or pages.
+A syntax check does not refresh reading copies: do not publish stale PDFs.
+
+
 For Texmaker with TeX Live 2024, open `001_foundations.tex` as the master
 document and use **PdfLaTeX + Bib(la)tex + PdfLaTeX (x2) + View Pdf**.
 The Bib(la)tex command must be **Biber**. With the matching TeX Live

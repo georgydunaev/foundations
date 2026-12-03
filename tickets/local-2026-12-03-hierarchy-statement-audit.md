@@ -1,6 +1,6 @@
 # Reconcile the hierarchy subsection with the actual conditional kernel theorems
 
-**State:** open local draft; not submitted to GitLab
+**State:** resolved locally (bounded manuscript/validation repair); not submitted to GitLab
 **Date:** 2026-12-03
 **Priority:** high
 
@@ -47,3 +47,20 @@ https://www.numdam.org/article/CM_1969__21_1_1_0.pdf
 
 The missing function/domain guards in IndexedUnionClosed were fixed separately
 in local-2026-12-03-indexed-union-function-guard.md.
+
+## Completion evidence (2026-12-03)
+
+The manuscript repair is complete. Definitions were compared directly with
+`def_v_stage_laws_cert`, `def_v_stage_graph_cert`, `def_rank_laws_cert`, and
+`def_rank_graph_cert`. The six premises and both conclusions of 3.90 match
+`fm_concl_hyp` and the local generated report's `formula_unicode` (Verified).
+The original ordinal concern (item 4) is resolved: DefOrdinalClass (3.16) is
+transitivity plus transitivity of members, without sethood. Thus Ord(On) is
+not a contradiction. Ordinary set-indexed stages and kernel values at ordinal
+classes are now distinguished. V0, V1 and V2 were checked explicitly; the
+false successor-continuity clause is removed. The existing function/domain
+fix is preserved. Further work is tracked separately in the hierarchy-premises,
+canonical-graph-scope, and recursion-export-scope tickets.
+
+No generated files or PDFs were changed. Real TeX validation is unavailable
+because pdflatex is not on PATH. No remote synchronization was attempted.

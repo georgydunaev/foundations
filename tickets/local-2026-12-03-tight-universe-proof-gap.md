@@ -1,6 +1,6 @@
 # Replace the abbreviated indexed-union argument with the proved tightness lemma
 
-**State:** open local draft; not submitted to GitLab
+**State:** resolved locally (bounded manuscript/validation repair); not submitted to GitLab
 **Date:** 2026-12-03
 **Priority:** medium
 
@@ -25,3 +25,18 @@ that it proves the missing cardinal bound or the desired membership.
 Acceptance: state all hypotheses, reference the existing proved lemma, and
 separate the prose proof from the exact kernel-backed claim. Audit downstream
 uses in 131_class_polynomial_trees.tex after correcting this subsection.
+
+## Completion evidence (2026-12-03)
+
+The manuscript repair is complete. All six clauses were compared with
+DefGrothendieckUniverse in program/newchecker/06_definitions.ML, and Tight
+with DefTightClass. The proposition now requires a wellorderable set universe
+and cites the existing diagonal proof, including the empty-family case.
+The universal-class case is separate and does not identify Replacement with
+Limitation of Size. The exact limited role of the SML helper remains explicit.
+The polynomial-tree passage now separates transport from universe membership;
+its ordinary carriers use prop:WM_universe_closure under set-label and set-arity
+hypotheses. Formal closure and encoding obligations have separate local tickets.
+
+No generated files or PDFs were changed. Real TeX validation is unavailable
+because pdflatex is not on PATH. No remote synchronization was attempted.
