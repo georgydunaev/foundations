@@ -1615,6 +1615,21 @@ in a class implies sethood. A predicate model allowing proper-class
 coordinates needs its own pairing interpretation; it is not obtained
 by treating those coordinates as members of this carrier.
 
+\paragraph{Formal counterpart in MKTD1.}
+The class $\Sigma B$ is the catalogue definition \texttt{DefDependentSum},
+\kernelstmt{DefDependentSum}
+for an arbitrary class $B$ (no family hypothesis). Pairing is
+\texttt{ThmDependentSumPairs}: \kernelstmt{ThmDependentSumPairs}
+projections and $\eta$ are \texttt{ThmDependentSumProjections}:
+\kernelstmt{ThmDependentSumProjections}
+and $\beta$ is \texttt{ThmProjectionsOfPair}, with $\pr_1,\pr_2$ defined by
+\texttt{DefFirstProjection} and \texttt{DefSecondProjection}. These are theorems of
+MKTD1 (core: MK and Tarski's axiom; no added axiom). Their proof terms are in
+\texttt{set\_theory\_prover/program/types/type\_former\_models.ML} and are checked by
+the MKTD1 kernel (\texttt{DefGen.verify}) during the full kernel load. The sethood
+assertion of Theorem~\ref{thm:sigma_carrier_model} uses Replacement, which is not yet a
+catalogue theorem, so it is not part of this formal counterpart.
+
 \begin{theorem}[Dependent elimination for the set sum]
 \label{thm:sigma_dependent_elimination}
 Let $A$ and every $B(a)$ be sets, put $S=\Sigma B$, and let
@@ -2133,6 +2148,22 @@ $\Un$; interpreting the small formation rule requires that universe
 to be closed under these dependent products. For a proper-class
 domain the predicate model remains available, but its proper-class
 function graphs cannot be members of this class of set graphs.
+
+\paragraph{Formal counterpart in MKTD1.}
+The catalogue states the product of Theorem~\ref{thm:pi_carrier_model} in an equivalent
+form, \texttt{DefDependentProduct}: \kernelstmt{DefDependentProduct}
+that is, sets $f\subseteq\Sigma B$ that give every $x\in\Dom(B)$ exactly one value.
+The rules are theorems of MKTD1:
+application \texttt{ThmDependentProductApplication} \kernelstmt{ThmDependentProductApplication},
+abstraction with $\beta$ \texttt{ThmDependentProductLambda}
+\kernelstmt{ThmDependentProductLambda}
+and extensionality ($\eta$) \texttt{ThmDependentProductExtensionality}
+\kernelstmt{ThmDependentProductExtensionality}
+In the formal abstraction rule the graph $t$ is given as a set, and the abstraction is
+$t\cap\Sigma B$; forming the graph $\{(x,t(x)):x\in A\}$ of an operation $t$ needs
+Replacement, which is not yet a catalogue theorem. Proof terms:
+\texttt{set\_theory\_prover/program/types/type\_former\_models.ML}, checked by the MKTD1
+kernel (\texttt{DefGen.verify}) during the full kernel load.
 \pagebreak
 \subsection{Implementing W--types}
 A W-type describes well-founded trees: a label $a$ determines the type
@@ -2172,6 +2203,27 @@ Then $\W B$ is also a type.\\
 \pagebreak
 \subsubsection{Model of $\text{W}$--types}
 % https://tex.stackexchange.com/questions/151549/mathscr-latex-or-xelatex
+\paragraph{Formal counterpart in MKTD1.}
+The catalogue model is not the finite-stage construction below but the least class closed
+under forming trees, defined like $\omega$ in \texttt{DefOmega} with a quantifier over
+classes (Morse--Kelley comprehension). The subtrees of a node form a set function in
+\texttt{DefFunctionSpace}: \kernelstmt{DefFunctionSpace}
+closure is \texttt{DefWClosed}: \kernelstmt{DefWClosed}
+and the W-type is \texttt{DefWType}: \kernelstmt{DefWType}
+It has no finite-branching restriction; branch classes $B(a)$ that are proper contribute
+no trees, because a subtree function must be a set. Introduction
+(\texttt{ThmWTypeIntroduction}), induction (\texttt{ThmWTypeInduction}) and inversion
+(\texttt{ThmWTypeInversion}) are theorems of MKTD1:
+\kernelstmt{ThmWTypeIntroduction}
+\kernelstmt{ThmWTypeInduction}
+\kernelstmt{ThmWTypeInversion}
+Proof terms: \texttt{set\_theory\_prover/program/types/type\_former\_models.ML}, checked by
+the MKTD1 kernel (\texttt{DefGen.verify}) during the full kernel load. Not formalised: the
+recursion rule $\mathrm{W}_{\mathrm{rect}}$ with its computation equation (it needs founded
+class recursion on the immediate-subtree relation, as in
+Theorem~\ref{thm:class_W_initial}), and the agreement of $\mathrm{WType}(B)$ with the
+finite-stage union below for finitely branching $B$.
+
 \underline{Formation of W--type:}
 
 Assume $B$ is a family of classes with domain $A$.
