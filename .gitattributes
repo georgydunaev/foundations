@@ -1,0 +1,5 @@
+# generated/ is written only by set_theory_prover/tools/regen_site_detached.sh.
+# "merge=generated" makes a merge or rebase keep one side instead of conflicting; the
+# next regeneration rewrites these files anyway. The driver lives in each clone's config
+# (set_theory_prover/PROJECT.dev.md, "Two remotes").
+generated/** merge=generated
