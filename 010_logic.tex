@@ -5970,7 +5970,13 @@ gives completeness.
 \subsection{Explicit Context-Freshness Side Condition $\mathrm{Ctx.IFV}(x,\Gamma)$ on Quantifier Rules}
 \label{subsec:ctx_ifv_quantifier_hygiene}
 
-In the internalized sequent and Hilbert-style proof calculi of \textsf{MKTD1-system} and \textsf{MKTD2-system} (Catalog Items \texttt{2.04}, \texttt{2.05}, \texttt{2.06}, and \texttt{4.02}), derivations are parameterized by an explicit finite hypothesis context $\Gamma$. When a quantifier rule generalizes an eigen-variable on the right or eliminates an existential witness on the left, the variable $x$ must be fresh with respect to all active assumptions in $\Gamma$. We define the formula and context free-variable predicates:
+In the internalized sequent and Hilbert-style calculus of \textsf{MKTD1-system}
+(Catalog Items \texttt{2.04}, \texttt{2.05}, \texttt{2.06}, and \texttt{4.02}),
+derivations are parameterized by a finite hypothesis context $\Gamma$.
+The kernel compares these contexts as sets; list notation below is a
+presentation of those assumptions. MKTD2 instead checks terms in typed
+variable/signature telescopes. Its binder hygiene serves a related purpose,
+but the sequent rules displayed here are not its primitive typing rules. When a quantifier rule generalizes an eigen-variable on the right or eliminates an existential witness on the left, the variable $x$ must be fresh with respect to all active assumptions in $\Gamma$. We define the formula and context free-variable predicates:
 \[
 \mathrm{Fm.IFV}(x, \phi) \iff x \in \mathrm{FV}(\phi),
 \qquad
@@ -6017,7 +6023,11 @@ To avoid conflating distinct notions of completeness across the theory hierarchy
 
 \begin{proposition}[Stratification of Completeness between $\Tau$ and $\Fau$]
 \label{prop:tau_vs_fau_completeness}
-In the \textsf{MKTD1-theory} and \textsf{MKTD2-theory} reflection hierarchy:
+For the MKTD1 reflective theory objects, assume an admissible intended
+structure $M$ and an effectively axiomatized arithmetic base $\Tau$ sound in
+$M$. The existence/admissibility assumption is an open model obligation;
+MKTD2's dependent typing judgement is not identified with this hierarchy.
+Under these assumptions:
 \begin{enumerate}
   \item The base theory $\Tau$ is recursively enumerable and consistent; by G\"odel's first incompleteness theorem, $\Tau$ is not syntactically negation-complete ($\neg \mathrm{NegComplete}(\Tau)$), and cannot satisfy unrestricted truth-to-provability with respect to the standard truth predicate $\mathrm{eval}$.
   \item The full foundational theory $\Fau$ is the theory of the intended model $M$: the set of all sentences true in $M$. It is a non-recursively-enumerable complete extension of $\Tau$, and both $\mathrm{NegComplete}(\Fau)$ and $\mathrm{eval}_{M}(\phi) \iff (\Fau, [] \vdash \phi)$ hold by this definition. Here $M$ is one admissible structure in the sense of the Obelisk model article \texttt{mktd1\_model.tex}, fixed but arbitrary: the axioms about classes are true in $M$, and $\mathrm{Holds}$, quotation and evaluation have their literal meaning. That such a structure exists is assumed, not proved; it is expected to follow from the consistency of ZFC with an inaccessible cardinal that is a limit of inaccessible cardinals, so any consistency obtained this way is relative to that theory. An arbitrary Lindenbaum--Henkin completion of $\Tau$ would not do: by G\"odel's second theorem some consistent completion contains the sentence $\mathrm{Holds}(\Tau,[\,]\vdash\bot)$, and the rule Credo would then derive $(\Tau,[\,]\vdash\bot)$.

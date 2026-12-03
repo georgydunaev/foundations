@@ -420,23 +420,65 @@ condition on $t$ likewise excludes records for proper-class values.
 \subsection{Guarded Argument Evaluation $F(a)$ vs.\ Relational Image $F[A]$ and Canonical Family Records (\texttt{3.25}--\texttt{3.31})}
 \label{subsec:family_records_and_image_conventions}
 
-In \textsf{MKTD1-theory} and \textsf{MKTD2-theory}, class relations and families are encoded using Dunaev Tagged Ordered Pairs $\pair{x}{y}$ so that projections remain injective without Kuratowski collapse. Catalog Items \texttt{3.25}--\texttt{3.31} distinguish three layers of evaluation and structural hygiene:
+The following paragraphs describe the active MKTD1 catalogue definitions,
+not the partial or unguarded-union conventions earlier in this chapter.
+The MKTD2 library's guarded value operator follows the same union convention;
+this agreement does not identify the two proof judgements or prove a general
+bridge between their carriers.
 \begin{enumerate}
-  \item \textbf{Guarded Single-Argument Evaluation (\texttt{3.25 DefValueAtArg})}:
-  For a class $F$ and an argument $a$, single-argument evaluation uses the definite description binder with universal-class fallback:
+  \item \textbf{Guarded union evaluation (\texttt{3.25 DefValueAtArg}).}
+  The exact exported statement is
   \[
-  F(a) \eqdef \iota y,\ \pair{a}{y} \in F,
+  \kernelstmt{DefValueAtArg}
   \]
-  which returns the unique set $y \in \V$ satisfying $\pair{a}{y} \in F$ when $\exists! y,\ \pair{a}{y} \in F$ holds, and evaluates to the default proper class $\V$ whenever the fiber at $a$ is empty or contains two or more distinct witnesses.
-  \item \textbf{Relational Image vs.\ Evaluated Image (\texttt{3.26 DefRelationalImage})}:
-  For a subclass $A \subseteq \V$, the relational image collects all set witnesses paired with elements of $A$:
+  A represented fibre triggers union of its set members; an absent fibre
+  returns $\V$. There is no uniqueness test in this definition. For example,
+  if the fibre consists of $\emptyclass$ and $\{\emptyclass\}$, its value is
+  $\{\emptyclass\}$, not the default $\V$. A singleton set fibre $\{y\}$
+  evaluates to $y$. Class comprehension still ranges over sets, so a
+  proper-class witness is not automatically a member of the fibre class.
+
+  \item \textbf{Evaluated image (\texttt{3.26 DefRelationalImage}).}
+  Despite the historical catalogue name, the exact definition collects
+  evaluated values:
   \[
-  F[A] \eqdef \cc{y}{\exists x,\ (x \in A \land \pair{x}{y} \in F)}.
+  \kernelstmt{DefRelationalImage}
   \]
-  By contrast, the evaluated image $\cc{y}{\exists x,\ (x \in A \land y = F(x))}$ collects only those values $F(x) \in \V$ where the fiber over $x$ is a singleton. When $F$ is multi-valued at $x_0 \in A$ (with $\pair{x_0}{y_1}, \pair{x_0}{y_2} \in F$ for $y_1 \neq y_2$), both $y_1$ and $y_2$ belong to $F[A]$, whereas $F(x_0) = \V \notin \V$ contributes nothing to the evaluated image. When $F$ has concentrated set values on $A$, the two images coincide: $F[A] = \cc{y}{\exists x,\ (x \in A \land y = F(x))}$.
-  \item \textbf{Canonical Pair-Record Families (\texttt{3.29 DefHasConcentratedValues}, \texttt{3.30 DefFlatValues}, \texttt{3.31 DefFamily})}:
-  A class $F$ is a \emph{canonical family} from domain $A$ to codomain $B$ if and only if: (i) every element $z \in F$ is a Dunaev Tagged Ordered Pair $z = \pair{x}{y}$ with $x \in A$ and $y \in B$ (excluding non-pair junk atoms), (ii) $F$ has concentrated values on $A$ ($\forall x \in A,\ \exists! y,\ \pair{x}{y} \in F$), and (iii) $F$ has flat set values ($y \in \V$). Under this pair-record discipline, two canonical families with the same domain $A$ and pointwise values $F(x) = G(x)$ for all $x \in A$ are extensionally equal ($F = G$).
+  A different operation, the raw relational image, would be
+  $\operatorname{Rel}_F[A]=\cc{y}{\exists x\,(x\in A\land\pair{x}{y}\in F)}$.
+  These operations need not agree. For $A=\{a\}$ and the two-element fibre
+  above, the raw image contains both $\emptyclass$ and $\{\emptyclass\}$,
+  whereas the evaluated image is $\{\{\emptyclass\}\}$.
+  They agree on an explicitly single-valued graph with set-valued fibres;
+  absent fibres contribute no evaluated member because $\V\notin\V$.
+
+  \item \textbf{Concentrated set values and flat proper values
+  (\texttt{3.29 DefHasConcentratedValues}, \texttt{3.30 DefFlatValues},
+  \texttt{3.31 DefFamily}).}
+  The catalogue statements are
+  \[
+  \kernelstmt{DefHasConcentratedValues}
+  \]
+  \[
+  \kernelstmt{DefFlatValues}
+  \]
+  \[
+  \kernelstmt{DefFamily}
+  \]
+  Concentration requires a unique represented value when the evaluated value
+  is a set. Flatness requires singleton records when the evaluated value is
+  proper. Neither condition says that every member of $F$ is a pair record,
+  and \texttt{DefFamily} does not add that graph-purity condition or a prescribed
+  domain/codomain. In particular, ``flat proper values'' does not mean that
+  all values are sets.
 \end{enumerate}
+
+A stronger, separately specified canonical graph convention may require every
+member of $F$ to be a pair $\pair{x}{y}$ with $x\in A$, $y\in B$, and exactly
+one set value $y$ for each $x\in A$. Under those additional assumptions, equal
+pointwise values determine equal graphs by extensionality. This is a statement
+about that restricted graph convention, not a restatement of
+\texttt{DefFamily} or a new kernel-checked theorem.
 
 \subsection{Explicit Predicate-Head Biconditionals for Semi-Singletons (\texttt{3.35}, \texttt{3.36})}
 \label{subsec:semisingleton_export_heads}
