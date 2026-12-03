@@ -258,14 +258,59 @@ Because $\pair{h}{t}$ is a set whenever $h, t \in \V$ and projections $\Fst(\pai
 \subsection{Indexed-Union Closure of Tight Grothendieck Universes (\texttt{3.68}, \texttt{3.69})}
 \label{subsec:tight_universe_indexed_union}
 
-In Catalog Item \texttt{3.68} (\texttt{DefGrothendieckUniverse}), a class $\mathcal{U}$ is defined as a \emph{tight Grothendieck universe} when it is transitive ($\forall x \in \mathcal{U},\ x \subseteq \mathcal{U}$), closed under powersets ($\forall x \in \mathcal{U},\ \mathcal{P}(x) \in \mathcal{U}$), and subset-tight ($\forall x \in \mathcal{U}\,\forall y \subseteq \mathcal{U},\ |y| \le |x| \implies y \in \mathcal{U}$).
+\begin{definition}[Tight Grothendieck universe (\texttt{3.68})]
+The predicate \texttt{DefGrothendieckUniverse} has six conditions on a
+class $U$:
+\begin{enumerate}
+\item $\omega\in U$;
+\item $\Tr(U)$: $x\in U\implies x\subseteq U$;
+\item $\operatorname{Hereditary}(U)$: $B\in U$ and $X\subseteq B$
+      imply $X\in U$;
+\item $\operatorname{Powerful}(U)$: $B\in U\implies\power(B)\in U$;
+\item $\operatorname{Tight}(U)$: for every class $B\subseteq U$,
+      $B\prec U\iff B\in U$;
+\item $\operatorname{Pairful}(U)$: $A,B\in U\implies\{A,B\}\in U$.
+\end{enumerate}
+Here $\prec$ is the kernel's strict injection comparison
+(\texttt{3.40}, \texttt{3.42}); on wellorderable sets it is strict
+cardinal inequality. Tightness is the equivalence in
+\texttt{DefTightClass} (\texttt{3.47}), not merely downward cardinal closure.
+\end{definition}
 
-\begin{proposition}[Indexed-Union Closure and Universal Class Universe Theorem (\texttt{3.68}, \texttt{3.69})]
+\begin{proposition}[Indexed unions for wellorderable set universes]
 \label{prop:tight_universe_indexed_union}
-Every tight Grothendieck universe $\mathcal{U}$ is closed under set-indexed unions: for every index set $I \in \mathcal{U}$ and every family $A$ assigning to each $i \in I$ a set $A(i) \in \mathcal{U}$, the union $\bigcup_{i \in I} A(i)$ belongs to $\mathcal{U}$. Moreover, the universal class $\V$ satisfies \texttt{3.68} (\texttt{3.69 ThmUniversalClassIsUniverse}).
+If $U$ is a wellorderable set satisfying \texttt{3.68}, $I\in U$,
+and $F$ is a specified class function with $I\subseteq\operatorname{Dom}(F)$
+and $F(i)\in U$ for every $i\in I$, then
+$\bigcup_{i\in I}F(i)\in U$.
 \end{proposition}
 \begin{proof}
-Since $I \in \mathcal{U}$ and $A(i) \in \mathcal{U}$ for each $i \in I$, transitivity of $\mathcal{U}$ implies $A(i) \subseteq \mathcal{U}$ for every $i \in I$, and hence the range $R = \cc{y}{\exists i \in I,\ y = A(i)}$ is a subclass of $\mathcal{U}$ with $|R| \le |I|$. By subset-tightness of $\mathcal{U}$ applied to $I \in \mathcal{U}$ and $R \subseteq \mathcal{U}$, we obtain $R \in \mathcal{U}$. Applying single-set union closure (derived from powerset closure and subset-tightness inside $\mathcal{U}$) yields $\bigcup R = \bigcup_{i \in I} A(i) \in \mathcal{U}$. For $\mathcal{U} = \V$ (Item \texttt{3.69}), transitivity holds because elements of sets are sets, powerset closure holds by the Powerset Axiom, and subset-tightness and indexed-union closure hold by the Axiom of Limitation of Size (Replacement) and the Union Axiom.
+Replacement restricts the specified function to a set family on $I$.
+Transitivity, pairing, $\omega\in U$, and the tightness equivalence
+supply precisely the hypotheses of
+Lemma~\ref{lem:tight_universe_indexed_union}. Its diagonal proof gives
+the conclusion without presupposing unary-union closure.
+For $I=\emptyset$, the union is $\emptyset\in U$: transitivity and
+$\omega\in U$ already give this membership.
 \end{proof}
+
+\paragraph{Universal-class case and kernel-checked statement.}
+Item \texttt{3.69} (\texttt{ThmUniversalClassIsUniverse}) states
+$\operatorname{Universe}(\V)$ in the kernel's class-theory setting.
+Infinity, transitivity, separation, powersets and pairing supply the
+corresponding five conditions. The tightness condition uses the
+class limitation-of-size principle: a subclass of $\V$ is strictly
+smaller than $\V$ exactly when it is a set. Independently, for a
+specified class function on a set $I$, Replacement makes its image a
+set and Union makes its union a set; hence indexed-union closure holds
+for $\V$. Replacement and Limitation of Size are distinct principles.
+The wellordering argument above is not extended to arbitrary proper classes.
+
+\paragraph{Open obligation.}
+The SML helper \texttt{universe\_tight\_indexed\_union\_closure}
+instantiates tightness at $\bigcup\operatorname{Im}(F,I)$; it does not
+supply the strict cardinal bound needed to conclude membership.
+The diagonal argument is a mathematical proof, not a claim that this
+helper kernel-checks indexed-union closure. Its formalization remains open.
 
 \input{END.tex}

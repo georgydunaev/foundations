@@ -1,0 +1,49 @@
+# Reconcile the hierarchy subsection with the actual conditional kernel theorems
+
+**State:** open local draft; not submitted to GitLab
+**Date:** 2026-12-03
+**Priority:** high
+
+## Confirmed discrepancies
+
+In 150_ordinals.tex, the subsection beginning “Grothendieck--Tarski Universes”:
+
+1. The fourth VStageLaws clause asserts that every member of every V_kappa
+   belongs to an earlier V_alpha. This is false at successors: emptyset belongs
+   to V_1 but not V_0. The current SML definition instead has an ordinal
+   zero/successor/limit disjunction, alongside value-based recursion equations.
+2. The text defines VStageGraph using all relations. The current definition
+   intersects class functions satisfying the stage laws. The rank laws also
+   have two parameters R,V in SML, whereas the manuscript shows one.
+3. The text calls the unqualified universe characterization mechanically
+   verified. The exported 3.90 statement and source require stage laws, rank
+   laws, unary-union closure, V(B) in U for B in U intersect On, and R(x) in U
+   for x in U. Specializing the graph names does not discharge those premises.
+4. The text allows arbitrary proper-class universes but calls U intersect On
+   an ordinal. Under the ordinary set-ordinal reading, U=V gives On, which is
+   not a set ordinal. Resolve the project's exact Ord convention before
+   transporting the ordinary set theorem to that setting.
+
+## Evidence and bounded follow-up
+
+Compare def_v_stage_laws_cert, def_v_stage_graph_cert, def_rank_laws_cert, and
+fm_concl_hyp in program/types/universe_definitions.ML with the local generated
+theory_db.json entry ThmUniverseEqVonNeumannStageInterOn (3.90). The generated
+comment already lists the extra hypotheses. Correct the manuscript first;
+do not remove those hypotheses from the kernel theorem to match the prose.
+
+First ticket-sized step: rewrite the displayed stage/rank definitions from
+the current defining expressions, and qualify the verification claim with
+the exact exported premises. A separate mathematical task can discharge
+the stage/rank closure premises for wellorderable set universes.
+
+Acceptance: V_0,V_1,V_2 satisfy the displayed recursion; no continuity at
+successors is asserted; all exported premises remain visible; set universes
+and proper-class universes have explicit, separate scopes.
+
+Primary background for the ordinary set-universe characterization:
+N. H. Williams, *On Grothendieck universes* (1969), Theorems 1–2,
+https://www.numdam.org/article/CM_1969__21_1_1_0.pdf
+
+The missing function/domain guards in IndexedUnionClosed were fixed separately
+in local-2026-12-03-indexed-union-function-guard.md.
