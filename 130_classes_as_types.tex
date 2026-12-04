@@ -265,9 +265,10 @@ an arbitrary formula requires deciding that formula.
 In Obelisk these two laws need no new axiom: for object-level $\varphi$
 they are theorems of the core (Morse--Kelley with Tarski's axiom), by the
 argument just given (MKTD1 model article, ``Conditionals are
-eliminable''). The current MKTD1 kernel still has the conditional as a
-primitive with the two laws as axioms \texttt{IfTrueAx} and
-\texttt{IfFalseAx}; the model article lists this as departure D12.
+eliminable''). The MKTD1 kernel follows this since 2026-12-04: its rule
+\texttt{IfDef} defines the class conditional as the comprehension class
+above, and the library derives the two laws from it. The former axioms
+\texttt{IfTrueAx} and \texttt{IfFalseAx} remain in the kernel, unused.
 
 
 
