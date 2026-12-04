@@ -1,6 +1,7 @@
 # Building the book with Texmaker and TeX Live 2024
 
-For the thesis, select `thesis_schrodinger.tex` as the master document.
+The Schrödinger thesis and notes moved to the repository `thesis2027`
+(`schrodinger_manuscript/README.md` has their build steps).
 For the complete book, select `001_foundations.tex`. Run commands from the
 repository directory. Keep the source encoding UTF-8 and the build-subdirectory
 option disabled (`Tools\OutputDir=false`) for the commands below. The book uses
@@ -87,8 +88,8 @@ scratch copy of the repository; counts taken from the `.log` files):
 | Document | Pages | Errors | Undefined refs/citations | Overfull boxes |
 |---|---|---|---|---|
 | `001_foundations.tex` (book, without chapters 293-296) | 360 | 0 | 0 | 32 |
-| `thesis_schrodinger.tex` (thesis) | 52 | 0 | 0 | 0 |
-| `schrodinger_notes.tex` (notes with detailed proofs) | 45 | 0 | 0 | 0 |
+| `thesis_schrodinger.tex` (thesis; now in `thesis2027`) | 52 | 0 | 0 | 0 |
+| `schrodinger_notes.tex` (notes; now in `thesis2027`) | 45 | 0 | 0 | 0 |
 | `category_theory_topics/category_theory_topics.tex` | 11 | 0 | 0 | 7 |
 | `set_theory_topics/set_theory_topics.tex` | 4 | 0 | 0 | 1 |
 

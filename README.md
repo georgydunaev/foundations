@@ -22,10 +22,8 @@ Obelisk website.
   cited result, sketch, open question).
 - **Separate books**, drafted by an automated assistant and not reviewed or checked in Obelisk:
   `category_theory_topics/`, `set_theory_topics/`.
-- **Schrödinger material**, not part of the book: the thesis `thesis_schrodinger.tex` (the formal
-  document; plan and source review in `THESIS_RESEARCH_PLAN.md`; build steps in
-  `TEXMAKER_BUILD.md`) and the relaxed notes `schrodinger_notes.tex` (explanations and detailed
-  proofs). Both contain chapters 293 to 296.
+- The Schrödinger thesis and notes are no longer here: they are in the repository `thesis2027`,
+  folder `schrodinger_manuscript/`.
 - **Executable illustrations**, not proofs: the Python package `foundations/` and the SML files
   `examples/*.ML`. They compute finite examples; passing their tests does not establish any
   theorem. `presentation.ML` is a design note in SML comments (`PRESENTATION_ML_GUIDE.md`).

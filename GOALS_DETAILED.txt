@@ -119,8 +119,8 @@ Meaning. The title promises applications. Their purpose is to show that ordinary
 (analysis, topology, measure theory, category theory) can be written with classes and
 universes as the core provides them, without leaving the theory.
 
-Where we are. Chapters 230 to 310 exist. Chapters 293 to 296 (Schrödinger kernels) belong only
-to thesis_schrodinger.tex and schrodinger_notes.tex and are not included in the book (operator,
+Where we are. Chapters 230 to 310 exist. Chapters 293 to 296 (Schrödinger kernels) are not part
+of the book; they moved to the repository thesis2027, folder schrodinger_manuscript/ (operator,
 2026-12-04, #8089).
 
 How to tell it is achieved.
@@ -129,8 +129,7 @@ How to tell it is achieved.
     a universe; real numbers are a set).
   - No application chapter claims to be formalised; where an argument relies on choice or on
     universes, the text says so.
-  - 001_foundations.tex does not input chapters 293 to 296; only thesis_schrodinger.tex and
-    schrodinger_notes.tex do.
+  - 001_foundations.tex inputs no Schrödinger chapter (they are in thesis2027).
 
 Tickets: #8089.
 
@@ -169,7 +168,7 @@ How to tell it is achieved.
     repositories).
   - python3 run_tests.py and bash tests/check_preamble.sh pass, and the Python package describes
     itself as illustrations, not proofs.
-  - The thesis, the Schrödinger notes and the two separate draft books each build on their own,
+  - The two separate draft books each build on their own,
     and each draft book says on its first page that it is an unreviewed draft, not formalised in
     Obelisk.
 

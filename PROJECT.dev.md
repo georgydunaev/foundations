@@ -13,15 +13,9 @@ Workspace rules: `/botworkspace/AGENTS.md`. Definitions used by the book's Obeli
   `\def\mypath{../}`. They were drafted by an automated assistant and are not formalised in
   Obelisk: `category_theory_topics/` and `set_theory_topics/` (forcing, clubs, determinacy).
   Build one with `cd <folder> && pdflatex <folder>.tex`.
-- **Schrödinger material**, two documents outside the book, both built in the repository root
-  (pdflatex, biber, pdflatex, pdflatex):
-  - `thesis_schrodinger.tex`: the thesis, the formal document (plan in `THESIS_RESEARCH_PLAN.md`);
-  - `schrodinger_notes.tex`: relaxed notes with explanations, detailed proofs and overviews
-    (formerly `schrodinger_kernel_estimates/schrodinger_kernel_estimates.tex`).
-  Chapters 293 to 296 are input by both and by nothing else; they are not part of the book.
-  When the thesis is condensed, the detailed version moves into the notes, so nothing is lost.
-  Do not adapt this material to MKTD1/MKTD2 unless the operator asks and confirms; keep it
-  readable without knowing MKTD or Obelisk (`GOALS.txt`).
+- **Schrödinger material** (the thesis `thesis_schrodinger.tex`, the notes `schrodinger_notes.tex`,
+  chapters 293 to 296, their plan, figure and scripts) moved on 2026-12-04 to the repository
+  `thesis2027`, folder `schrodinger_manuscript/`. It is not part of this book; do not add it back.
 - **Python package** `foundations/`: finite executable illustrations, not proofs (see its
   docstring). Tests are in `tests/`.
 - **SML** `presentation.ML` and `examples/*.ML`.

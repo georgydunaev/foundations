@@ -2,6 +2,9 @@
 
 Status: open
 
+The files named below moved on 2026-12-04 to the repository `thesis2027`, folder
+`schrodinger_manuscript/`.
+
 ## Background
 
 `THESIS_RESEARCH_PLAN.md` describes three separate problems: an abstract criterion for separately
