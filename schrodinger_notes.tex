@@ -1,0 +1,76 @@
+% Relaxed companion to the formal thesis thesis_schrodinger.tex (see PROJECT.dev.md).
+% Here explanations, detailed proofs, overviews and informal remarks are all welcome.
+% The formal thesis stays concise; this document may say more.
+% Build in this directory: pdflatex, biber, pdflatex, pdflatex on schrodinger_notes.tex;
+% like the thesis, it inputs 000_preamble.tex directly (BEGIN.tex would end the document at the
+% first chapter's END.tex).
+% Rule (operator, 2026-12-04): do not adapt this material to MKTD1/MKTD2 unless asked and
+% confirmed; it must stay readable by a person who knows nothing about MKTD or Obelisk.
+\input{000_preamble.tex}
+\addbibresource{references.bib}
+\title{Schr\"odinger Semigroups and Dynamical Potentials\\
+\large Notes with detailed proofs}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\pagebreak
+
+\section*{About these notes}
+\addcontentsline{toc}{section}{About these notes}
+These notes are the detailed, relaxed companion of the thesis
+\emph{Schr\"odinger Semigroups and Dynamical Potentials}
+(\texttt{thesis\_schrodinger.tex}). The thesis is the formal document. Here
+the same results are developed with full proofs, explanations and remarks,
+and further explanatory material may be added freely. The text uses only
+ordinary analysis; no special foundational framework is needed to read it.
+
+\section*{A route through the chapters}
+\addcontentsline{toc}{section}{A route through the chapters}
+The chapters give an analytic route: the free heat equation and its
+uniqueness class, an abstract criterion for separately continuous kernels,
+bounded-potential semigroups, and quantitative regularity of dynamically
+defined kernels. They explicitly import Fourier--Plancherel and the
+self-adjoint spectral theorem, then prove the perturbation,
+kernel-continuity and parameter estimates. They also use ordinary
+multivariable calculus and Lebesgue product integration, including Tonelli
+and Fubini, as analytic background.
+First spatial derivatives and smooth positive-time dependence are proved
+without differentiating the potential; a discontinuous-potential example
+explains why classical second spatial derivatives require more care.
+The dynamical discussion distinguishes weighted regularity of a canonical
+kernel from strong or norm continuity of the complete operator family.
+Its final spectral application proves a Euclidean specialization of the
+Beckus--Takase localization method from the Gaussian first moment and the
+localized operator estimate. It compares closed heat-spectrum unions over
+invariant subsystems, rather than spectra at arbitrary individual phases;
+the general group theorem is a separate comparison, not a proof premise.
+
+\section*{Four estimates at a glance}
+\addcontentsline{toc}{section}{Four estimates at a glance}
+\label{sec:schrodinger_kernel_estimates}
+The following four estimates for the integral kernel $k_V(t,x,y)$ of the
+Schr\"odinger semigroup with a bounded potential $V$ on $\mathbb{R}^d$ are
+the backbone of the chapters below, where they are stated precisely and
+proved. (This summary was drafted by an automated assistant on 2026-11-15
+and has not yet been reviewed by the author; the chapters are the
+authoritative statements.)
+\begin{enumerate}
+  \item \textbf{Free heat semigroup contraction}: For $t>0$, the free Gaussian kernel $p_t(x-y) = (4\pi t)^{-d/2}\exp(-|x-y|^2/(4t))$ is strictly positive, symmetric in $x$ and $y$, normalized in $L^1(\mathbb{R}^d)$, and contractive on $L^2(\mathbb{R}^d)$.
+  \item \textbf{Separately continuous integral kernel criterion}: Any bounded self-adjoint operator $T_t$ on $L^2(\mathbb{R}^d)$ induced by a continuous, symmetric, Gaussian-dominated kernel determines a unique pointwise kernel representative.
+  \item \textbf{Bounded-potential Dyson--Phillips perturbation series}: For $\|V\|_\infty \leq M$, the $n$-th Dyson--Phillips iterate satisfies $|k_n(t,x,y)| \leq \frac{(Mt)^n}{n!}p_t(x-y)$, yielding absolute uniform convergence $\sum_{n=0}^\infty |k_n(t,x,y)| \leq e^{Mt}p_t(x-y)$ and the two-sided Feynman--Kac positivity sandwich $e^{-Mt}p_t(x-y) \leq k_V(t,x,y) \leq e^{Mt}p_t(x-y)$.
+  \item \textbf{Quantitative Lipschitz regularity}: For $t>0$ and bounded potential $\|V\|_\infty \leq M$, spatial differences of the perturbed kernel satisfy the quantitative Lipschitz bound $|k_V(t,x,y) - k_V(t,x',y)| \leq L(t,M)|x-x'|$ on compact spatial domains.
+\end{enumerate}
+
+\pagebreak
+\input{293_heat_equation.tex}
+\pagebreak
+\input{294_kernel_criterion.tex}
+\pagebreak
+\input{295_schrodinger_semigroups.tex}
+\pagebreak
+\input{296_dynamical_schrodinger_kernels.tex}
+
+\printbibliography[heading=bibintoc,title={References}]
+\end{document}

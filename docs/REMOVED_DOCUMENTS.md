@@ -13,3 +13,4 @@ Restore any of them with
 | 2026-11-24 | `UNFINISHED_SECTIONS_SOLUTIONS.md` | moved to `archive/` next to the archived `unfinished_sections_completions.tex` |
 | 2026-11-24 | 13 orphan `.tex` files | moved to `archive/` (commit 5aefab9) |
 | 2026-12-04 | 96 files of `tickets/` (old local tickets, `obelisk_*.md` comparison notes) | moved to `archive/tickets/` (#8120); `tickets/` keeps Astra's `local-2026-12-03-*.md` files |
+| 2026-12-04 | `schrodinger_kernel_estimates/schrodinger_kernel_estimates.tex` | renamed to `schrodinger_notes.tex` (repository root), now the relaxed companion of the thesis with chapters 293-296; the overview paragraph removed from `summary_of_approaches.tex` in cd70c05 is in its section "A route through the chapters" |

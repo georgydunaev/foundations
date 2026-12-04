@@ -14,14 +14,15 @@ Tarski's axiom of universes (the core), and the project's extensions of it (list
 set_theory_prover/docs/extensions.txt). It also shows how ordinary mathematics is built on the
 core. The prover checks; the book explains.
 
-The repository also holds a separate manuscript on Schrödinger kernels (thesis_schrodinger.tex,
-with its own plan in THESIS_RESEARCH_PLAN.md), and three separate draft books written by an
-automated assistant (category_theory_topics/, set_theory_topics/,
-schrodinger_kernel_estimates/). Their goals are not set here, except that they build on their
-own and stay out of the main book until they are reviewed.
+The repository also holds two documents on Schrödinger kernels: the thesis
+thesis_schrodinger.tex (the formal document, with its own plan in THESIS_RESEARCH_PLAN.md) and
+the relaxed notes schrodinger_notes.tex (explanations, detailed proofs, anything that helps the
+reader). It also holds two separate draft books written by an automated assistant
+(category_theory_topics/, set_theory_topics/). Their goals are not set here, except that they
+build on their own and stay out of the main book until they are reviewed.
 
 Rules for the Schrödinger and thesis material (operator, 2026-12-04): it is kept separate from
-the book (chapters 293 to 296 are input only by thesis_schrodinger.tex). Do not adapt it to
+the book (chapters 293 to 296 are input only by thesis_schrodinger.tex and schrodinger_notes.tex). Do not adapt it to
 MKTD1 or MKTD2 foundations unless the operator asks for that and confirms it: those foundations
 are not yet stable and too unusual for such a task. Work on it is allowed, but it must stay
 readable by a person who knows nothing about MKTD, Obelisk or this project.

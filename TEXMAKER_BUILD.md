@@ -81,6 +81,19 @@ numeric mode when using another version.
 
 ## Verification
 
+Current build (2026-12-04, TeX Live 2024, PdfLaTeX, Biber, two further PdfLaTeX passes in a
+scratch copy of the repository; counts taken from the `.log` files):
+
+| Document | Pages | Errors | Undefined refs/citations | Overfull boxes |
+|---|---|---|---|---|
+| `001_foundations.tex` (book, without chapters 293-296) | 360 | 0 | 0 | 32 |
+| `thesis_schrodinger.tex` (thesis) | 52 | 0 | 0 | 0 |
+| `schrodinger_notes.tex` (notes with detailed proofs) | 45 | 0 | 0 | 0 |
+| `category_theory_topics/category_theory_topics.tex` | 11 | 0 | 0 | 7 |
+| `set_theory_topics/set_theory_topics.tex` | 4 | 0 | 0 | 1 |
+
+The paragraphs below describe earlier builds.
+
 Current follow-up (2026-12-03): TeX Live 2024 also builds the current book
 with PdfLaTeX, Biber and two further PdfLaTeX passes in a scratch directory.
 That build has 420 pages and no undefined references or citations, but still
