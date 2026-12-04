@@ -20,6 +20,12 @@ automated assistant (category_theory_topics/, set_theory_topics/,
 schrodinger_kernel_estimates/). Their goals are not set here, except that they build on their
 own and stay out of the main book until they are reviewed.
 
+Rules for the Schrödinger and thesis material (operator, 2026-12-04): it is kept separate from
+the book (chapters 293 to 296 are input only by thesis_schrodinger.tex). Do not adapt it to
+MKTD1 or MKTD2 foundations unless the operator asks for that and confirms it: those foundations
+are not yet stable and too unusual for such a task. Work on it is allowed, but it must stay
+readable by a person who knows nothing about MKTD, Obelisk or this project.
+
 
 THE GOALS, MOST IMPORTANT FIRST
 

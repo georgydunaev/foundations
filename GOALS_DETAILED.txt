@@ -119,8 +119,9 @@ Meaning. The title promises applications. Their purpose is to show that ordinary
 (analysis, topology, measure theory, category theory) can be written with classes and
 universes as the core provides them, without leaving the theory.
 
-Where we are. Chapters 230 to 310 exist. Chapters 293 to 296 are also the chapters of the
-Schrödinger manuscript; whether they stay in the main book is an open decision (#8089).
+Where we are. Chapters 230 to 310 exist. Chapters 293 to 296 (Schrödinger kernels) belong only
+to the separate manuscript thesis_schrodinger.tex and are not included in the book (operator,
+2026-12-04, #8089).
 
 How to tell it is achieved.
   - Each application chapter starts by saying which notions it uses (from the core, or from a
@@ -128,8 +129,7 @@ How to tell it is achieved.
     a universe; real numbers are a set).
   - No application chapter claims to be formalised; where an argument relies on choice or on
     universes, the text says so.
-  - The operator's decision on chapters 293 to 296 is carried out, so the same chapter is not
-    maintained as two different texts.
+  - 001_foundations.tex does not input chapters 293 to 296; only thesis_schrodinger.tex does.
 
 Tickets: #8089.
 

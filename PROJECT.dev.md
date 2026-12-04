@@ -14,7 +14,9 @@ Workspace rules: `/botworkspace/AGENTS.md`. Definitions used by the book's Obeli
   Obelisk: `category_theory_topics/`, `set_theory_topics/` (forcing, clubs, determinacy) and
   `schrodinger_kernel_estimates/`. Build one with `cd <folder> && pdflatex <folder>.tex`.
 - **Schrödinger thesis** `thesis_schrodinger.tex` (separate document; plan in
-  `THESIS_RESEARCH_PLAN.md`).
+  `THESIS_RESEARCH_PLAN.md`). Chapters 293 to 296 belong to it, not to the book. Do not adapt it
+  to MKTD1/MKTD2 unless the operator asks and confirms; keep it readable without knowing MKTD or
+  Obelisk (`GOALS.txt`).
 - **Python package** `foundations/`: finite executable illustrations, not proofs (see its
   docstring). Tests are in `tests/`.
 - **SML** `presentation.ML` and `examples/*.ML`.
