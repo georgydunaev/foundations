@@ -48,15 +48,7 @@
 
 %Это, конечно, слегка анахронизм, но пока они не перешли на Lean, пусть лучше классы пишут уверенно. (ну или скорее всего только я это буду делать если повезёт там работу найти)
 
-\IfFileExists{references.bib}{%
-  \addbibresource{references.bib}%
-}{%
-  \IfFileExists{../THESIS/TEX/references.bib}{%
-    \addbibresource{../THESIS/TEX/references.bib}%
-  }{%
-    \PackageWarning{foundations}{Bibliography source not found; citations need the companion references.bib}%
-  }%
-}
+\addbibresource{references.bib}
 
 % Capitalize the first, last, and all major words in a book title, headline, or first-level heading. Major words are all words except articles (a, an, the), prepositions (on, in, of, etc.), coordinating conjunctions (and, or, but, etc.), and the word to. This capitalization style is called title case.
 
@@ -479,16 +471,6 @@ val w = normalize ee; (* it will freeze the computations*)
 %\pagebreak
 \input{330_restricted_quantifiers.tex}
 \pagebreak
-%Topological Vector Spaces, Measure Theory, and Functional Analysis 
-%Appendix 2: 
-\IfFileExists{../THESIS/TEX/AcademicWriting.tex}{%
-  \chapter{Topics related to Dunford--Pettis theorem}%
-  \input{../THESIS/TEX/AcademicWriting.tex}%
-  \pagebreak%
-}{%
-  % The optional companion is maintained separately. Chapters 260--290
-  % include the self-contained finite-measure Dunford--Pettis development.
-}
 
 %%%%% For the code.
 %\lstinputlisting[firstline=300,lastline=500]{file.cc}
