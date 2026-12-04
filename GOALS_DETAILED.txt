@@ -156,8 +156,8 @@ Meaning. Anyone can build the book from this repository alone. The documents des
 repository as it is. Nothing claims more than it is.
 
 Where we are. The book builds without errors. 001_foundations.tex optionally includes a file
-from ../THESIS, a frozen project outside this repository (#8089). README.md is outdated and
-calls examples/mktd_foundations.ML "verified" for topics no kernel checks (#8121).
+from ../THESIS, a frozen project outside this repository (#8089). README.md was rewritten on
+2026-12-04 as a short overview that agrees with PROJECT.dev.md and this file (#8121).
 
 How to tell it is achieved.
   - The build commands of PROJECT.dev.md produce the PDF with 0 errors and 0 undefined

@@ -114,7 +114,7 @@ Read `presentation.ML` as a historical mathematical design sketch: `Sets` suppli
 
 ## Executable Standard ML Architecture in `examples/mktd_foundations.ML` (Tickets 7486 & 7487)
 
-Whereas `presentation.ML` is a preserved comment-only design note whose 10,460-byte historical suffix is kept byte-for-byte immutable, the executable Standard ML formalization resides in `examples/mktd_foundations.ML` (verified under both Poly/ML and CakeML SML'97).
+Whereas `presentation.ML` is a preserved comment-only design note whose 10,460-byte historical suffix is kept byte-for-byte immutable, the executable Standard ML illustrations reside in `examples/mktd_foundations.ML` (run with Poly/ML; not a proof kernel, see its header).
 
 ### 1. Segregation of Morse-Kelley Class Primitives from Set-Level Operations (Ticket 7486)
 
