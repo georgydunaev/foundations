@@ -797,7 +797,7 @@ def build_second_incompleteness_certificate(valid: bool = True, as_wip_only: boo
 class TheoryLevel(int, Enum):
     """Theory stratification levels."""
     TAU = 0     # Base theory Tau (effective first-order/class axioms)
-    FAU = 1     # Foundational theory Fau (reflexive/Henkin extension)
+    FAU = 1     # Foundational theory Fau: the theory of the intended model (a fixed admissible structure)
     QAU = 2     # Quotation theory Qau (stratified quotation)
     WAU = 3     # Schematic theory Wau (top level or schematic variable)
 
@@ -816,7 +816,7 @@ def get_standard_theories() -> dict[str, TheorySpecification]:
     """Return standard theories in the Obelisk reflection hierarchy."""
     return {
         "Tau": TheorySpecification("Tau", TheoryLevel.TAU, False, "L_Class", ("ZFC_axioms", "MKTD_axioms")),
-        "Fau": TheorySpecification("Fau", TheoryLevel.FAU, False, "L_Class", ("Tau", "Henkin_property", "Semantic_reflexivity")),
+        "Fau": TheorySpecification("Fau", TheoryLevel.FAU, False, "L_Class", ("Tau", "Theory_of_intended_model", "Semantic_reflexivity")),
         "Qau": TheorySpecification("Qau", TheoryLevel.QAU, False, "L_Quotation", ("Fau", "Stratified_quotation")),
         "Wau": TheorySpecification("Wau", TheoryLevel.WAU, True, "L_Schematic", ("Arbitrary_ambient_theory",)),
     }
@@ -1090,7 +1090,7 @@ def eval_semantic_vs_negation_completeness() -> dict[str, Any]:
     StmSemanticCompletenessOfFullTheory, POmnisSem_prf) from syntactic
     negation-completeness (Item 3.74, StmNegationCompletenessOfFullTheory,
     POmnisNeg_prf) across the recursively enumerable base theory Tau versus
-    the non-r.e. Henkin completion Fau.
+    the non-r.e. theory Fau of the intended model.
 
     Decoupled Catalog Entries:
     - Entry 3.73 (StmSemanticCompletenessOfFullTheory, POmnisSem_prf):
@@ -1106,17 +1106,17 @@ def eval_semantic_vs_negation_completeness() -> dict[str, Any]:
        base theory Tau is NOT syntactically negation-complete (there exists an independent
        Godel sentence G_Tau such that neither Tau |- G_Tau nor Tau |- ~G_Tau), and therefore
        cannot satisfy unrestricted truth-to-provability for the standard model.
-    2. By Lindenbaum-Henkin completion in the ambient metatheory, the full foundational
-       theory Fau (a non-recursively-enumerable maximal consistent Henkin extension of Tau)
-       satisfies both syntactic negation-completeness (3.74) on closed sentences and semantic
-       adequacy (3.73) with respect to its canonical term/Henkin model M_Fau:
-       eval_{M_Fau}(phi) iff (Fau, [] |- phi).
+    2. The full foundational theory Fau is the theory of the intended model M, a fixed
+       admissible structure (set_theory_prover/FACTBOOK.md section 2): the set of sentences
+       true in M. It is not recursively enumerable, and by this definition it satisfies both
+       syntactic negation-completeness (3.74) on closed sentences and semantic adequacy (3.73):
+       eval_M(phi) iff (Fau, [] |- phi).
     """
     theories = get_standard_theories()
     tau_spec = theories["Tau"]
     fau_spec = theories["Fau"]
 
-    # Finite model simulation over sentences {phi_0 (provable in Tau), G_Tau (independent in Tau, true in M_Fau), ~G_Tau}
+    # Finite model simulation over sentences {phi_0 (provable in Tau), G_Tau (independent in Tau, true in M), ~G_Tau}
     sentences = ["phi_0", "G_Tau", "~G_Tau"]
     tau_provable = {"phi_0"}
     m_fau_truth = {"phi_0": True, "G_Tau": True, "~G_Tau": False}
