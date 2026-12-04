@@ -98,8 +98,8 @@ must not be presented as certification of current statements.
 
 The historical family-evaluation discrepancy had an empty-family
 counterexample. The current source and generated theorem include the domain
-guard; see [the resolved local ticket](tickets/obelisk_family_evaluation_domain.md).
-Other comparison tickets in `tickets/obelisk_*.md` distinguish actual
+guard; see [the resolved local ticket](archive/tickets/obelisk_family_evaluation_domain.md).
+Other comparison tickets in `archive/tickets/obelisk_*.md` distinguish actual
 same-setting conflicts from differences of notation, representation, or
 background assumptions. Corrections belong in the upstream ML definitions,
 proofs, or generators, followed by regeneration; generated HTML/JSON is not

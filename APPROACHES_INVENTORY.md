@@ -39,12 +39,12 @@ translation between their semantics is claimed.
   union only on a represented fibre and use `V` otherwise. Preserve this
   difference explicitly. The current source and generated `ThmFamilyEvaluation`
   include the required domain hypothesis; the former mismatch is resolved. See
-  `tickets/obelisk_family_evaluation_domain.md`.
+  `archive/tickets/obelisk_family_evaluation_domain.md`.
 - The book explores the recursive Dunaev pair
   `(a,b) = ({0} × a) ∪ ({1} × b)`, not a Kuratowski pair of proper classes.
   The newer Obelisk `DefDunaevOrderedPair` uses a marker-tagged construction
   with a different empty-pair value. Keep their definitions and projection
-  claims separate; see `tickets/obelisk_classes_pair_conventions.md`.
+  claims separate; see `archive/tickets/obelisk_classes_pair_conventions.md`.
 
 ## 2. Predicates/Formulas-as-Types, Classes-as-Expressions
 
