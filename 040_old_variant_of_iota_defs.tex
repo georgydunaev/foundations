@@ -34,7 +34,9 @@ fibre is nonempty. Declaring every set to be an index permits empty fibres,
 but then the domain no longer records which indices were intended.
 The following encoding introduces a separate record for an empty value.
 This distinction also matters in the newer Obelisk catalog:
-\texttt{DefValueAtArg} returns $V$ on an absent fibre, whereas the
+\texttt{DefValueAtArg},
+{\small \kernelstmt{DefValueAtArg}}
+returns $V$ on an absent fibre, whereas the
 unconditional union convention in this subsection returns $\emptyclass$.
 The two conventions agree when a record exists. A theorem transferring
 between them must therefore state its domain hypothesis.

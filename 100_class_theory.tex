@@ -248,7 +248,8 @@ partial and uncertain semantics supply their own interpretation rules.
 \paragraph{Kernel definition and mathematical list construction.}
 Despite its historical name \texttt{DefClassLists}, catalogue item
 \texttt{3.51} defines the \emph{marking operation}, not the class of finite
-words. Its current defining expression is
+words. Its catalogue export has no formula yet; the defining expression in
+the code is
 \[
 \operatorname{mark}(A,n)=\{\{\emptyset,n\}\}\cup
  \{\{\{\{\{a\}\}\},n\}:a\in A\}.
@@ -300,6 +301,11 @@ class $U$:
       $B\prec U\iff B\in U$;
 \item $\operatorname{Pairful}(U)$: $A,B\in U\implies\{A,B\}\in U$.
 \end{enumerate}
+The exported catalogue statements of \texttt{3.68} and of tightness are
+{\small \kernelstmt{DefGrothendieckUniverse}}
+\[
+\kernelstmt{DefTightClass}
+\]
 Here $\prec$ is the kernel's strict injection comparison
 (\texttt{3.40}, \texttt{3.42}); on wellorderable sets it is strict
 cardinal inequality. Tightness is the equivalence in
@@ -325,7 +331,7 @@ $\omega\in U$ already give this membership.
 
 \paragraph{Universal-class case and kernel-checked statement.}
 Item \texttt{3.69} (\texttt{ThmUniversalClassIsUniverse}) states
-$\operatorname{Universe}(\V)$ in the kernel's class-theory setting.
+$\kernelstmt{ThmUniversalClassIsUniverse}$ in the kernel's class-theory setting.
 Infinity, transitivity, separation, powersets and pairing supply the
 corresponding five conditions. The tightness condition uses the
 class limitation-of-size principle: a subclass of $\V$ is strictly

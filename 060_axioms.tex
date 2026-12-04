@@ -110,7 +110,13 @@ If $Y$ is free in neither $A$ nor $B$, then for all sets $A \in \V$ and $B \in \
 \end{theorem}
 \begin{proof}
 Fix sets $A, B \in \V$. If $A = B$, then for every class $Y$, $A \in Y \iff B \in Y$
-holds by left-membership congruence (\texttt{AxmLeftInSound}). Conversely, assume
+holds because equal classes are members of the same classes
+(\texttt{AxmRightInSound}, 3.09; the book previously cited \texttt{AxmLeftInSound},
+3.08, which is the other direction of congruence, about the members of $X$ and $Y$):
+\[
+\kernelstmt{AxmRightInSound}
+\]
+Conversely, assume
 $\forall Y,\ (A \in Y \iff B \in Y)$. Because $A \in \V$ is a set, the singleton
 class $\{A\} = \cc{x}{x = A}$ contains $A$ as a member ($A \in \{A\}$).
 Instantiating the hypothesis at $Y := \{A\}$ yields $B \in \{A\}$, whence $A = B$.
@@ -132,7 +138,8 @@ Let $0 \eqdef \emptyclass$, $1 \eqdef \{0\}$, $2 \eqdef \{0,1\}$, and let
 $\omega$ be the class of von Neumann natural numbers. For any set $a \in \V$,
 write $S_3(a) \eqdef \{\{\{a\}\}\}$.
 \begin{enumerate}
-  \item \textbf{Coordinate marker operator (\texttt{DefClassLists}, 3.51):}
+  \item \textbf{Coordinate marker operator (compare \texttt{DefClassLists}, 3.51, whose
+  catalogue export has no formula yet, so it cannot be compared here):}
   For any class $A$ and positive natural number $i \in \omega \setminus \{0\}$,
   define
   \[
@@ -145,7 +152,10 @@ write $S_3(a) \eqdef \{\{\{a\}\}\}$.
   \]
   so that $()_D = []_D = \emptyclass$ for $n = 0$, $(A)_D = \operatorname{mark}(A,1)$
   for $n = 1$, and $(A,B)_D = \operatorname{mark}(A,1) \cup \operatorname{mark}(B,2)$
-  for $n = 2$. For any class $T$ and index $i \in \omega \setminus \{0\}$, define
+  for $n = 2$. The case $n=2$ is exactly the catalogue definition
+  {\small \kernelstmt{DefDunaevOrderedPair}}
+  (there $\{\emptyset,\{\emptyset\}\}=\{0,1\}$, $\{\{\{a\}\}\}=S_3(a)$ and
+  $\{\emptyset\}=1$). The catalogue has no entry for general $n$. For any class $T$ and index $i \in \omega \setminus \{0\}$, define
   the $i$-th coordinate projection and the index-set and length functionals by
   \[
   \pr_i(T) \eqdef \cc{a}{\{S_3(a), i\} \in T},\qquad
@@ -759,7 +769,9 @@ F[A] \eqdef \cc{b}{\exists (a\in A),\ (a,b)\in F}.
 \end{definition}
 The newer Obelisk catalog's \texttt{DefRelationalImage} (3.26) instead
 uses the evaluated-image expression
-$\cc{b}{\exists a\in A,\ F(a)=b}$. These agree for class functions with
+\[
+\kernelstmt{DefRelationalImage}
+\] These agree for class functions with
 the proper-class off-domain default, but not for general families. If the
 value at $x$ is a proper class $P$, the evaluated image of $\{x\}$ is
 empty, while its relational image contains the singleton records

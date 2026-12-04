@@ -739,7 +739,9 @@ e(a)=\{\{\{a\}\}\},\qquad
 Here $a$ ranges over set members of $H$, while $k$ is a positive finite
 ordinal. The subscript $2$ only names this marker function.
 This is the convention of entry 3.51; the tagged-pair entry
-\texttt{DefDunaevOrderedPair} (3.76) uses the same payload.
+\texttt{DefDunaevOrderedPair} (3.76),
+{\small \kernelstmt{DefDunaevOrderedPair}}
+uses the same payload.
 We prove the finite-list interpretation of 3.51, rather than inferring
 its correctness from the generated entry's label.
 
@@ -1608,7 +1610,9 @@ has been selected in this argument, so no choice axiom is used.
 \Done
 
 The newer catalog records the dependent-sum membership interface as
-\texttt{ThmSigmaModel} (3.38). Projection and computation additionally
+\texttt{ThmSigmaModel} (3.38):
+{\small \kernelstmt{ThmSigmaModel}}
+Projection and computation additionally
 use the selected pairing model, as the proof shows. This carrier model
 has set-valued coordinates even when $A$ or a fibre is proper: membership
 in a class implies sethood. A predicate model allowing proper-class
@@ -1622,8 +1626,11 @@ for an arbitrary class $B$ (no family hypothesis). Pairing is
 \texttt{ThmDependentSumPairs}: \kernelstmt{ThmDependentSumPairs}
 projections and $\eta$ are \texttt{ThmDependentSumProjections}:
 \kernelstmt{ThmDependentSumProjections}
-and $\beta$ is \texttt{ThmProjectionsOfPair}, with $\pr_1,\pr_2$ defined by
-\texttt{DefFirstProjection} and \texttt{DefSecondProjection}. These are theorems of
+and $\beta$ is \texttt{ThmProjectionsOfPair}: \kernelstmt{ThmProjectionsOfPair}
+with $\pr_1,\pr_2$ defined by
+\texttt{DefFirstProjection}: \kernelstmt{DefFirstProjection}
+and \texttt{DefSecondProjection}: \kernelstmt{DefSecondProjection}.
+These are theorems of
 MKTD1 (core: MK and Tarski's axiom; no added axiom). Their proof terms are in
 \texttt{set\_theory\_prover/program/types/type\_former\_models.ML} and are checked by
 the MKTD1 kernel (\texttt{DefGen.verify}) during the full kernel load. The sethood
@@ -2205,7 +2212,7 @@ Then $\W B$ is also a type.\\
 % https://tex.stackexchange.com/questions/151549/mathscr-latex-or-xelatex
 \paragraph{Formal counterpart in MKTD1.}
 The catalogue model is not the finite-stage construction below but the least class closed
-under forming trees, defined like $\omega$ in \texttt{DefOmega} with a quantifier over
+under forming trees, defined like $\omega$ in \texttt{DefOmega}, \kernelstmt{DefOmega}, with a quantifier over
 classes (Morse--Kelley comprehension). The subtrees of a node form a set function in
 \texttt{DefFunctionSpace}: \kernelstmt{DefFunctionSpace}
 closure is \texttt{DefWClosed}: \kernelstmt{DefWClosed}
@@ -2864,7 +2871,8 @@ choice suffices to provide one, and Global Choice is not needed.
 Obelisk's \texttt{DefTightClass} (3.47) uses this condition, with its
 injection comparison (3.40, 3.42). Consider a wellorderable \emph{set}
 satisfying its universe definition, \texttt{DefGrothendieckUniverse}
-(3.68). It has the indexed-union closure just proved.
+(3.68; both statements are displayed in
+Section~\ref{subsec:tight_universe_indexed_union}). It has the indexed-union closure just proved.
 Its \texttt{Pairful} and \texttt{Powerful} clauses and $\omega\in U$
 supply the other hypotheses of the following proposition. This is a
 proved bridge for set universes, not an assertion of cardinal

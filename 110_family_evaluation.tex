@@ -488,6 +488,14 @@ To ensure that Catalog Items \texttt{3.35} (\texttt{DefSemiSingleton}) and \text
   \forall s,\ \Big(\mathrm{SemiSingleton}(s) &\iff \forall x\,\forall y,\ \big((x \in s \land y \in s) \implies x = y\big)\Big), \label{eq:def_semisingleton_head} \\
   \forall s\,\forall A,\ \Big(\mathrm{Sss}(s, A) &\iff \big(s \subseteq A \land \mathrm{SemiSingleton}(s)\big)\Big). \label{eq:def_sss_head}
 \end{align}
+The exported catalogue statements are
+\[
+\kernelstmt{DefSemiSingleton}
+\]
+\[
+\kernelstmt{DefSemiSingletonSubclass}
+\]
+They are the two biconditionals above, with the conjuncts of the second in the other order.
 In particular, $\emptyclass$ and every singleton $\{q\}$ with $q \in A$ satisfy $\mathrm{Sss}(s, A)$, whereas any class $s$ containing two distinct sets $q_1 \neq q_2$ fails $\mathrm{SemiSingleton}(s)$ and hence fails $\mathrm{Sss}(s, A)$.
 
 \input{END.tex}

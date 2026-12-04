@@ -2121,13 +2121,21 @@ the Section~2 quantifier inference rules---\texttt{RulForallAbstraction} (2.04,
 \texttt{FA\_rul}, rule B1), \texttt{RulExistsAbstraction} (2.05, \texttt{EA\_rul},
 rule B2), and \texttt{RulGeneralisation} (2.06, \texttt{Generalisation\_rul})---are
 presented as theorem-level displays specialized to the empty undischarged
-assumption context $\Gamma = []$. Accordingly, the short generalisation display
+assumption context $\Gamma = []$:
+\[
+\kernelstmt{RulForallAbstraction}\qquad
+\kernelstmt{RulExistsAbstraction}\qquad
+\kernelstmt{RulGeneralisation}
+\]
+(their freshness side conditions are listed separately in the catalogue). Accordingly, the short generalisation display
 (2.06) lists no object-level context freshness condition (as $\neg\operatorname{Ctx.IFV}(x,[])$
 holds vacuously when the undischarged context is empty and background axioms are
 closed), while 2.04 and 2.05 carry the formula freshness side condition
 $\operatorname{NFV}(X, x, \beta)$ ($x \notin \FV(\beta)$). By contrast, the
 context-indexed metatheoretic generalisation rule \texttt{AxmMetaGeneralisation}
-(4.02, \texttt{generalisation\_def\_entry\_fm}) and the primitive sequent kernel
+(4.02, \texttt{generalisation\_def\_entry\_fm}),
+{\small \kernelstmt{AxmMetaGeneralisation}}
+and the primitive sequent kernel
 constructors \texttt{PForaR\_prf} and \texttt{PExisL\_prf} explicitly enforce the
 context freshness restriction $\neg\operatorname{Ctx.IFV}(v, \Gamma)$ ($v \notin \FV(\Gamma)$).
 These presentations agree when the Section~2 rules act on theorems with empty
