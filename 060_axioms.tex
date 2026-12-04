@@ -111,6 +111,7 @@ If $Y$ is free in neither $A$ nor $B$, then for all sets $A \in \V$ and $B \in \
 \begin{proof}
 Fix sets $A, B \in \V$. If $A = B$, then for every class $Y$, $A \in Y \iff B \in Y$
 holds because equal classes are members of the same classes
+% no-kernelstmt: AxmLeftInSound -- named only as the former wrong citation
 (\texttt{AxmRightInSound}, 3.09; the book previously cited \texttt{AxmLeftInSound},
 3.08, which is the other direction of congruence, about the members of $X$ and $Y$):
 \[
@@ -138,13 +139,14 @@ Let $0 \eqdef \emptyclass$, $1 \eqdef \{0\}$, $2 \eqdef \{0,1\}$, and let
 $\omega$ be the class of von Neumann natural numbers. For any set $a \in \V$,
 write $S_3(a) \eqdef \{\{\{a\}\}\}$.
 \begin{enumerate}
-  \item \textbf{Coordinate marker operator (compare \texttt{DefClassLists}, 3.51, whose
-  catalogue export has no formula yet, so it cannot be compared here):}
+  \item \textbf{Coordinate marker operator (\texttt{DefClassLists}, 3.51):}
   For any class $A$ and positive natural number $i \in \omega \setminus \{0\}$,
   define
   \[
   \operatorname{mark}(A, i) \eqdef \{\{0, i\}\} \cup \cc{\{S_3(a), i\}}{a \in A}.
   \]
+  This is the catalogue definition {\small \kernelstmt{DefClassLists}}
+  (with $S_3(a)=\{\{\{a\}\}\}$ and $0=\emptyset$).
   \item \textbf{Dunaev $n$-tuple and projections (\texttt{DefDunaevOrderedPair}, 3.76--3.78):}
   For any $n \in \omega$ and classes $A_1, \dots, A_n$, the Dunaev $n$-tuple is
   \[

@@ -59,7 +59,8 @@ arbitrary classes, with pairing and product defined simultaneously:
 (a,b)\ceq(\{0\}\times a)\cup(\{1\}\times b),
 \]
 This is not an outer Kuratowski pair of proper classes. The newer Obelisk
-entry \texttt{DefDunaev\allowbreak OrderedPair} uses a different marker-tagged encoding.
+entry \texttt{DefDunaev\allowbreak OrderedPair} uses a different marker-tagged encoding,
+{\small \kernelstmt{DefDunaevOrderedPair}}.
 The ordered-pair section distinguishes these constructions and their empty
 pairs; a projection proof for one does not certify the recursive definition
 of the other.
@@ -74,6 +75,7 @@ F_V(x)=
 V,&\text{otherwise}.
 \end{cases}
 \]
+(the exported statement is {\small \kernelstmt{DefValueAtArg}}).
 The subscript here distinguishes conventions for the reader. Unconditional
 union evaluation returns $\emptyclass$ on an absent fibre; guarded evaluation
 returns $V$. Both are total and agree when a fibre is represented. Neither

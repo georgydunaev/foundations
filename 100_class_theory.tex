@@ -248,12 +248,12 @@ partial and uncertain semantics supply their own interpretation rules.
 \paragraph{Kernel definition and mathematical list construction.}
 Despite its historical name \texttt{DefClassLists}, catalogue item
 \texttt{3.51} defines the \emph{marking operation}, not the class of finite
-words. Its catalogue export has no formula yet; the defining expression in
-the code is
+words. Its defining expression is
 \[
 \operatorname{mark}(A,n)=\{\{\emptyset,n\}\}\cup
- \{\{\{\{\{a\}\}\},n\}:a\in A\}.
+ \{\{\{\{\{a\}\}\},n\}:a\in A\},
 \]
+exported as {\small \kernelstmt{DefClassLists}}.
 For $1=\{\emptyset\}$ and $2=\{\emptyset,1\}$, item \texttt{3.76}
 defines $\pair{A}{B}=\operatorname{mark}(A,1)\cup
 \operatorname{mark}(B,2)$. The headers make this pair nonempty,
