@@ -31,6 +31,28 @@ convention with default value $\V$. That convention should be read with
 its own definitions, rather than silently substituted into sections using
 empty-class defaults or partial evaluation.
 
+\paragraph{The core.} The theory that Obelisk implements first, its
+\emph{core}, is Morse--Kelley class theory with global choice and
+Tarski's axiom of universes, in classical first-order logic. Its axioms
+are: class comprehension for formulas that may quantify over classes,
+extensionality, heredity (a subclass of a set is a set), powerset,
+$\in$-induction, limitation of size, pairing of sets, infinity ($\omega$
+is a set), Tarski's axiom (every set is an element of a set-sized
+universe) and global choice. The exact list, with the form in which the
+prover states each axiom, is in the MKTD1 model article on the Obelisk website (section ``Axioms of
+the base theory''). This chapter states some of them in other
+forms: limitation of size, for instance, is stated below through
+class-function images, while the prover states it with cardinalities
+($X\in\V\iff|X|\prec|\V|$); this book does not prove that the two
+forms are equivalent. Everything else in the book (the Dunaev pair,
+families, quotation, explicit substitution and so on) is an extension of
+the core and is experimental (the list of extensions is
+\texttt{docs/extensions.txt} in the prover's repository). The union axiom is
+not part of the list: it follows from the others. The prover derives it
+from Tarski's axiom and heredity (entry 3.100). Levy's proof, in the
+section ``Azriel Levy's Union Theorem'' (\myref{thm:unionisset}), does
+not use Tarski's axiom.
+
 Types provide a second way to describe which objects a construction accepts.
 A predicate on classes can serve as a type even when its instances cannot
 be collected into a class. The section on types develops this distinction

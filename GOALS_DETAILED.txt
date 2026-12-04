@@ -59,7 +59,9 @@ book does not say or suggest that the foundations are consistent in an absolute 
 Obelisk guarantees the truth of what it checks.
 
 Where we are. Many sections contain detailed proofs; others are proposals or sketches.
-010_logic.tex still contains notes such as "DOUBLE CHECK HERE". Review tasks for Levy's union
+The former note "DOUBLE CHECK HERE" in 010_logic.tex is now a labelled open item (the
+encode/decode equalities, ASTRA-F02). Every citation resolved in the build of 2026-12-04
+(pdflatex, biber, pdflatex: no undefined citation or reference). Review tasks for Levy's union
 argument, the encode/decode round trip, limitation of size, de Bruijn substitution and the
 Schrödinger chapters are prepared (AstraTasks/ASTRA-F01 to F05). The introduction poses a
 motivating question (if ZFC is inconsistent, then a certain minimal class theory is
@@ -93,7 +95,10 @@ recursion, universes, and the paradoxes with the way they are avoided. The exten
 example reflection on formulas, class-functions and families, the Dunaev pair) are presented as
 extensions: what they add, why, and how far they are justified.
 
-Where we are. The chapters were written at different times and contain different conventions
+Where we are. Since 2026-12-04 the axioms chapter (060_axioms.tex, paragraph "The core") lists
+the axioms of the core, points to the model article for their exact form, and says that the
+chapter's limitation of size is stated in another form. The chapters were written at different
+times and contain different conventions
 (for example two default values for total evaluation: the empty class in the older prototype
 and V in the class-axiom section and the Obelisk export). 180_many-valued.tex, an alternative
 approach, sits inside the chapter "Classes".
