@@ -29,14 +29,10 @@ diagonal indexed-union theorem. The new class-witness containment lemmas do
 not discharge these requirements. No unconditional export is claimed, and
 this ticket remains open rather than being closed on prose evidence alone.
 
-Concrete dependency found during implementation: the library has no general
-Replacement/image-of-a-set theorem yet. `program/types/entries.ML` explicitly
-records this at thm_dependent_product_lambda, and the header of
-`program/types/type_former_models.ML` lists Replacement and size theorems as
-unformalized. The ordinary proofs here use Replacement to collect the unique
-approximations and rank bounds. The kernel work therefore needs that derived
-library theorem as well as the induction and graph constructions; invoking
-Replacement by name would not be a checked proof.
+The set-image theorem is now checked in MKTD1 entry 3.127. Entry 3.128
+shows that restriction of a class function to a set gives a set graph.
+The hierarchy proof must still construct the stage and rank functions,
+bound their values in the universe, and prove the indexed-union bound.
 
 ## Implementation dependencies
 
