@@ -467,18 +467,27 @@ bridge between their carriers.
   \]
   Concentration requires a unique represented value when the evaluated value
   is a set. Flatness requires singleton records when the evaluated value is
-  proper. Neither condition says that every member of $F$ is a pair record,
-  and \texttt{DefFamily} does not add that graph-purity condition or a prescribed
-  domain/codomain. In particular, ``flat proper values'' does not mean that
-  all values are sets.
+  proper. Neither condition speaks about members of $F$ that are not pairs, so
+  \texttt{DefFamily} adds graph purity (\texttt{DefPureGraph}): every member of
+  $F$ is a pair $\pair{a}{b}$ of two sets. Without it $\{\{\emptyclass\}\}$
+  would be a family with no pairs, distinct from the empty family although both
+  have the empty domain. No domain or codomain is prescribed; in particular,
+  ``flat proper values'' does not mean that all values are sets.
 \end{enumerate}
 
-A stronger, separately specified canonical graph convention may require every
-member of $F$ to be a pair $\pair{x}{y}$ with $x\in A$, $y\in B$, and exactly
-one set value $y$ for each $x\in A$. Under those additional assumptions, equal
-pointwise values determine equal graphs by extensionality. This is a statement
-about that restricted graph convention. It is a mathematical argument here,
-separate from the catalogue definition \texttt{DefFamily}.
+\paragraph{Family extensionality.} If $F$ and $G$ are families,
+$\dom(F)=\dom(G)$ and $F(x)=G(x)$ for every $x\in\dom(F)$, then $F=G$
+(kernel theorem \texttt{thm\_family\_ext}). At a point $a$ of the domain
+the value is a set or a proper class. If it is a set, concentration gives
+exactly one pair $\pair{a}{y}$ in $F$, and $F(a)=y$. If it is proper,
+flatness makes every second component a singleton $\{c\}$, and
+$F(a)=\bigcup\cc{s}{\pair{a}{s}\in F}$ gives $\pair{a}{\{c\}}\in F$
+exactly when $c\in F(a)$. Either way the pairs of $F$ at $a$ are determined
+by $F(a)$, and purity excludes all other members. The hypothesis
+$\dom(F)=\dom(G)$ cannot be dropped: outside its domain a family has the
+value $\V$, and the flat family $\cc{\pair{\emptyclass}{\{c\}}}{c\in\V}$
+has the value $\V$ at $\emptyclass$, like the empty family. Function and
+class-function extensionality are special cases.
 
 \subsection{Explicit Predicate-Head Biconditionals for Semi-Singletons (\texttt{3.35}, \texttt{3.36})}
 \label{subsec:semisingleton_export_heads}
