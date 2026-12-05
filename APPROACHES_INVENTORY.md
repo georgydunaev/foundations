@@ -35,14 +35,14 @@ translation between their semantics is claimed.
   `\exists(x:Class), (x \in Y) \land \varphi(x)`).
 - Total evaluation has two locally documented conventions. The prototype
   `presentation.ML` uses `F(x) := union {s | (x,s) in F}`, with empty default.
-  `060_axioms.tex` and the newer Obelisk export `DefValueAtArg` use that
+  `060_axioms.tex` and the newer Obelisk export `def_value_at_arg` use that
   union only on a represented fibre and use `V` otherwise. Preserve this
-  difference explicitly. The current source and generated `ThmFamilyEvaluation`
+  difference explicitly. The current source and generated `thm_family_evaluation`
   include the required domain hypothesis; the former mismatch is resolved. See
   `archive/tickets/obelisk_family_evaluation_domain.md`.
 - The book explores the recursive Dunaev pair
   `(a,b) = ({0} × a) ∪ ({1} × b)`, not a Kuratowski pair of proper classes.
-  The newer Obelisk `DefDunaevOrderedPair` uses a marker-tagged construction
+  The newer Obelisk `def_dunaev_ordered_pair` uses a marker-tagged construction
   with a different empty-pair value. Keep their definitions and projection
   claims separate; see `archive/tickets/obelisk_classes_pair_conventions.md`.
 
@@ -143,7 +143,7 @@ Across the Obelisk and Foundations architecture (Tickets `7191` and `7305`), the
    - Sequent-calculus and typed-AST formulation built on classical Morse–Kelley / NBG statements about classes (`Class_Expre`, `Fm_Expre`, `Stmt`, `Ctx`, `Theory`, `Prf`).
    - Enforces the Off-by-One level invariant: SML code manipulates syntactic expressions of classes (`Class_Expre`), never raw semantic classes, while all class comprehensions bind `Class` variables (`TClass`) and class-level pairing uses Dunaev Tagged Ordered Pairs (`TagPair` / `DunaevTaggedPair`).
 2. **MKTD2 (`MKTD2-framework`, `MKTD2-system` / `MKTD2-prover`, `MKTD2-theory`)**:
-   - Curry–Howard / Formulas-as-Types variant (classical: the context postulates `ax_dneg_elim` and `ax_peirce`; see `set_theory_prover/FACTBOOK.md` §1) in which formulas are types (implications and universal quantifiers as dependent $\Pi$ types; propositional existentials use the impredicative Prop encoding, while strong $\Sigma$ types carry data witnesses) and proofs are $\lambda$-terms over the same Morse–Kelley / NBG class-theoretic base.
+   - Curry–Howard / Formulas-as-Types variant (classical: the context postulates `pst_dneg_elim` and `pst_peirce`; see `set_theory_prover/FACTBOOK.md` §1) in which formulas are types (implications and universal quantifiers as dependent $\Pi$ types; propositional existentials use the impredicative Prop encoding, while strong $\Sigma$ types carry data witnesses) and proofs are $\lambda$-terms over the same Morse–Kelley / NBG class-theoretic base.
 
 ### Summary Matrix of Historical and Active Files
 

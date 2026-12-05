@@ -60,14 +60,14 @@ arbitrary classes, with pairing and product defined simultaneously:
 \]
 This is not an outer Kuratowski pair of proper classes. The newer Obelisk
 entry \texttt{DefDunaev\allowbreak OrderedPair} uses a different marker-tagged encoding,
-{\small \kernelstmt{DefDunaevOrderedPair}}.
+{\small \kernelstmt{def_dunaev_ordered_pair}}.
 The ordered-pair section distinguishes these constructions and their empty
 pairs; a projection proof for one does not certify the recursive definition
 of the other.
 
 \paragraph{Two total evaluation conventions.}
 The guarded convention in the class-axiom section and in the newer Obelisk
-export \texttt{DefValueAtArg} uses
+export \texttt{def\_value\_at\_arg} uses
 \[
 F_V(x)=
 \begin{cases}
@@ -75,7 +75,7 @@ F_V(x)=
 V,&\text{otherwise}.
 \end{cases}
 \]
-(the exported statement is {\small \kernelstmt{DefValueAtArg}}).
+(the exported statement is {\small \kernelstmt{def_value_at_arg}}).
 The subscript here distinguishes conventions for the reader. Unconditional
 union evaluation returns $\emptyclass$ on an absent fibre; guarded evaluation
 returns $V$. Both are total and agree when a fibre is represented. Neither

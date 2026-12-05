@@ -5,7 +5,7 @@
 
 Follow-up inspection confirmed that def_class_lists_cert in
 set_theory_prover/program/types/universe_definitions.ML defines mark(A,n),
-with a header and triple-singleton payloads. Its historical DefClassLists name
+with a header and triple-singleton payloads. Its historical def_class_lists name
 does not make it the finite-word class. The old manuscript also used an
 intersection over a class of closed classes, accidentally restricting that
 collection to sets.

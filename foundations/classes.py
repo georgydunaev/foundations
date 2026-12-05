@@ -2,14 +2,14 @@
 
 Covers:
 1. Semi-Singletons and Semi-Singleton Subclasses with explicit predicate heads
-   (Items 3.35 DefSemiSingleton, 3.36 DefSemiSingletonSubclass).
+   (Items 3.35 def_semi_singleton, 3.36 def_semi_singleton_subclass).
 2. Finite Class-Lists and Structural Induction/Transport over Dunaev Tagged Ordered Pairs
-   (Item 3.51 DefClassLists).
+   (Item 3.51 def_class_lists).
 3. Canonical Pair-Record Families, Guarded Argument Evaluation F(a), and Relational Image F[A]
-   (Items 3.25 DefValueAtArg, 3.26 DefRelationalImage, 3.29 DefHasConcentratedValues,
-    3.30 DefFlatValues, 3.31 DefFamily).
+   (Items 3.25 def_value_at_arg, 3.26 def_relational_image, 3.29 def_has_concentrated_values,
+    3.30 def_flat_values, 3.31 def_family).
 4. Indexed-Union Closure of Tight Grothendieck Universes and the Universal Class V
-   (Items 3.68 DefGrothendieckUniverse, 3.69 ThmUniversalClassIsUniverse).
+   (Items 3.68 def_grothendieck_universe, 3.69 thm_universal_class_is_universe).
 """
 
 from __future__ import annotations
@@ -42,7 +42,7 @@ from foundations.type_semantics import (
 # ==============================================================================
 
 def eval_semi_singleton(s: Iterable[Any]) -> bool:
-    """Item 3.35 (DefSemiSingleton):
+    """Item 3.35 (def_semi_singleton):
     SemiSingleton(s) iff for all x, y in V, (x in s and y in s) implies x = y.
     Equivalently, s contains at most one element.
     """
@@ -55,7 +55,7 @@ def eval_semi_singleton(s: Iterable[Any]) -> bool:
 
 
 def eval_semi_singleton_subclass(s: Iterable[Any], a: Iterable[Any]) -> bool:
-    """Item 3.36 (DefSemiSingletonSubclass):
+    """Item 3.36 (def_semi_singleton_subclass):
     Sss(s, A) iff (s subseteq A) and SemiSingleton(s).
     """
     s_set = set(s)
@@ -132,7 +132,7 @@ def encode_class_list_dunaev(
     items: Sequence[Any],
     empty_sentinel: Any = EMPTY_LIST_SENTINEL,
 ) -> Any:
-    """Item 3.51 (DefClassLists):
+    """Item 3.51 (def_class_lists):
     Encodes a finite sequence [x_0, ..., x_{n-1}] as right-nested Dunaev Tagged
     Ordered Pairs:
       Nil = empty_sentinel
@@ -174,7 +174,7 @@ def is_valid_class_list_dunaev(
     element_pred: Optional[Callable[[Any], bool]] = None,
     empty_sentinel: Any = EMPTY_LIST_SENTINEL,
 ) -> bool:
-    """Checks whether encoded belongs to Lists(A) (Item 3.51 DefClassLists):
+    """Checks whether encoded belongs to Lists(A) (Item 3.51 def_class_lists):
     The intersection of all classes C containing empty_sentinel and closed under
     mapping (h, t) to dunaev_pair(h, t) for h satisfying element_pred and t in C.
     """
@@ -285,7 +285,7 @@ def eval_family_value_at_arg(
     arg: Any,
     default_val: Any = UNIVERSAL_CLASS,
 ) -> Any:
-    """Item 3.25 (DefValueAtArg):
+    """Item 3.25 (def_value_at_arg):
     Evaluates F(a) = iota y. [a, y]_D in F.
     In total class logic with the Dunaev definite description convention:
     - If there is a unique set y such that dunaev_pair(arg, y) in F, returns y.
@@ -308,7 +308,7 @@ def eval_relational_image(
     relation_pairs: Iterable[DunaevTaggedPair],
     subclass_a: Iterable[Any],
 ) -> FrozenSet[Any]:
-    """Item 3.26 (DefRelationalImage):
+    """Item 3.26 (def_relational_image):
     Relational image F[A] = { y in V | exists x in A. [x, y]_D in F }.
     Collects all set values y paired with any x in A, regardless of whether the fiber
     at x is empty, singleton, or multi-valued.
@@ -345,7 +345,7 @@ def eval_has_concentrated_values(
     relation_pairs: Iterable[Any],
     domain_a: Iterable[Any],
 ) -> bool:
-    """Item 3.29 (DefHasConcentratedValues):
+    """Item 3.29 (def_has_concentrated_values):
     Verifies that for every x in domain_a, there is a unique y such that [x, y]_D in F,
     and for x not in domain_a, no pair [x, y]_D belongs to F.
     """
@@ -367,7 +367,7 @@ def eval_flat_values(
     relation_pairs: Iterable[Any],
     domain_a: Iterable[Any],
 ) -> bool:
-    """Item 3.30 (DefFlatValues):
+    """Item 3.30 (def_flat_values):
     Verifies that every pair [x, y]_D in F has x in domain_a and y a set (not a proper class).
     """
     a_set = set(domain_a)
@@ -385,7 +385,7 @@ def is_canonical_pair_record(
     domain_a: Iterable[Any],
     codomain_b: Iterable[Any],
 ) -> bool:
-    """Item 3.31 (DefFamily):
+    """Item 3.31 (def_family):
     Verifies that F is a canonical family from domain_a to codomain_b:
     1. Every element z in F is a DunaevTaggedPair [x, y]_D with x in A and y in B (no non-pair junk).
     2. F has concentrated values on domain_a (Item 3.29).
@@ -513,7 +513,7 @@ def eval_tight_universe_indexed_union_closure() -> Dict[str, Any]:
     Checks, on the single finite stage V_3, that it is transitive and subset-tight and that one
     indexed family inside V_3 has its indexed union in V_3.  This is an executable sanity check
     on one finite example, NOT a proof of 3.68 or 3.69 (GitLab #8087).  The universal class V
-    is not a finite object and is not checked here: 3.69 ThmUniversalClassIsUniverse is proved
+    is not a finite object and is not checked here: 3.69 thm_universal_class_is_universe is proved
     in the set_theory_prover MKTD1 kernel (v_universe_thm_proof, program/types/universe_definitions.ML).
     """
     # Finite stage V_3 inside ambient V_4
@@ -553,7 +553,7 @@ def eval_tight_universe_indexed_union_closure() -> Dict[str, Any]:
     # verified nothing.  It is now a pointer to the kernel proof and is excluded from all_ok.
     kernel_proof_369 = (
         "not checked by this finite illustration; proved in set_theory_prover MKTD1 kernel: "
-        "ThmUniversalClassIsUniverse (v_universe_thm_proof)"
+        "thm_universal_class_is_universe (v_universe_thm_proof)"
     )
 
     all_ok = (
@@ -4069,7 +4069,7 @@ def proves_bicategories_interchange_law_and_benabou_coherence() -> Dict[str, Any
 
 def set_rank_hereditary(x: Any) -> int:
     """Computes the von Neumann ordinal rank(x) = sup_{y in x} (rank(y) + 1)
-    for hereditarily finite sets (Entry 3.83 DefSetRankLaws & Entry 3.84 DefSetRankGraph).
+    for hereditarily finite sets (Entry 3.83 def_set_rank_laws & Entry 3.84 def_set_rank_graph).
     """
     if not isinstance(x, (set, frozenset)) or len(x) == 0:
         return 0

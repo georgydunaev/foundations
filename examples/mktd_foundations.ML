@@ -5006,7 +5006,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
   (* Six Open Mathematical Tickets Formalization (3.25..3.36, 3.51, 3.68..3.74, Fact 8) *)
   (* ======================================================================== *)
 
-  (* 1. 3.35 DefSemiSingleton & 3.36 DefSemiSingletonSubclass *)
+  (* 1. 3.35 def_semi_singleton & 3.36 def_semi_singleton_subclass *)
   fun eval_semi_singleton in_rel domain s =
     List.all (fn x =>
       List.all (fn y =>
@@ -5035,7 +5035,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
 
   fun prove_def_semi_singleton_subclass s a = axiom_def_semi_singleton_subclass s a
 
-  (* 2. 3.51 DefClassLists finite class-list induction/transport over Dunaev TagPair *)
+  (* 2. 3.51 def_class_lists finite class-list induction/transport over Dunaev TagPair *)
   fun has_kuratowski_term (KuratowskiPair _) = true
     | has_kuratowski_term (TagPair (a, b)) = has_kuratowski_term a orelse has_kuratowski_term b
     | has_kuratowski_term (Singleton a) = has_kuratowski_term a
@@ -5087,7 +5087,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
 
   fun prove_class_list_dunaev_transport h t = axiom_class_list_dunaev_transport h t
 
-  (* 3. 3.25 DefValueAtArg F(a), 3.26 DefRelationalImage F[A], 3.29..3.31 DefFamily *)
+  (* 3. 3.25 def_value_at_arg F(a), 3.26 def_relational_image F[A], 3.29..3.31 def_family *)
   fun eval_family_value_at_arg family_pairs in_dom a =
     if not (in_dom a) then Univ
     else
@@ -5171,7 +5171,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
   fun prove_value_at_arg_vs_relational_image f x =
     axiom_value_at_arg_vs_relational_image f x
 
-  (* 4. Decoupled 3.73 StmSemanticCompletenessOfFullTheory vs 3.74 StmNegationCompletenessOfFullTheory *)
+  (* 4. Decoupled 3.73 stm_semantic_completeness_of_full_theory vs 3.74 stm_negation_completeness_of_full_theory *)
   fun eval_semantic_vs_negation_completeness is_sound is_bivalent is_neg_complete is_sem_complete =
     let
       val neg_implies_sem =
@@ -5299,7 +5299,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
   fun prove_ctx_ifv_quantifier_hygiene x gamma alpha =
     axiom_ctx_ifv_quantifier_hygiene x gamma alpha
 
-  (* 6. 3.68 DefGrothendieckUniverse & 3.69 ThmUniversalClassIsUniverse Indexed-Union Closure *)
+  (* 6. 3.68 def_grothendieck_universe & 3.69 thm_universal_class_is_universe Indexed-Union Closure *)
   fun eval_tight_universe_indexed_union_closure univ_card index_card fiber_cards =
     let
       val is_set_u = univ_card > 0

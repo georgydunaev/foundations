@@ -5,7 +5,7 @@
 **Priority:** medium
 
 100_class_theory.tex's “Indexed-Union Closure of Tight Grothendieck Universes”
-does not state the actual DefTightClass condition. The kernel uses
+does not state the actual def_tight_class condition. The kernel uses
 B subset U implies (B prec U iff B in U), not merely downward cardinal closure
 relative to an x in U. The universe definition has six clauses, which the text
 reduces to three. Its proof then invokes single-set union closure without
@@ -29,8 +29,8 @@ uses in 131_class_polynomial_trees.tex after correcting this subsection.
 ## Completion evidence (2026-12-03)
 
 The manuscript repair is complete. All six clauses were compared with
-DefGrothendieckUniverse in program/newchecker/06_definitions.ML, and Tight
-with DefTightClass. The proposition now requires a wellorderable set universe
+def_grothendieck_universe in program/newchecker/06_definitions.ML, and Tight
+with def_tight_class. The proposition now requires a wellorderable set universe
 and cites the existing diagonal proof, including the empty-family case.
 The universal-class case is separate and does not identify Replacement with
 Limitation of Size. The exact limited role of the SML helper remains explicit.

@@ -1660,18 +1660,18 @@ characterization is justified by \myref{thm:ordViaReg}; the earlier
 definition by transitivity and membership well-ordering remains available
 without global regularity.
 
-The newer Obelisk export \texttt{DefOrdinalClass} (3.16),
+The newer Obelisk export \texttt{def\_ordinal\_class} (3.16),
 \[
-\kernelstmt{DefOrdinalClass}
+\kernelstmt{def_ordinal_class}
 \]
 uses precisely this shorter condition, in a catalog that also assumes
-\texttt{AxmRegularity} (3.14),
+\texttt{axm\_regularity} (3.14),
 \[
-\kernelstmt{AxmRegularity}
+\kernelstmt{axm_regularity}
 \]
-Its \texttt{ThmTransitiveClassInduction} (3.71),
+Its \texttt{thm\_transitive\_class\_induction} (3.71),
 \[
-\kernelstmt{ThmTransitiveClassInduction}
+\kernelstmt{thm_transitive_class_induction}
 \]
 consequently need not repeat foundedness in each statement.
 The extra hypothesis in this chapter's general induction theorem records
@@ -1715,9 +1715,9 @@ characterization is justified by \myref{thm:ordViaReg}; the earlier
 definition by transitivity and membership well-ordering remains available
 without global regularity.
 
-The newer Obelisk export \texttt{DefOrdinalClass} (3.16) uses precisely
+The newer Obelisk export \texttt{def\_ordinal\_class} (3.16) uses precisely
 this shorter condition, in a catalog that also assumes
-\texttt{AxmRegularity} (3.14). Its \texttt{ThmTransitiveClassInduction}
+\texttt{axm\_regularity} (3.14). Its \texttt{thm\_transitive\_class\_induction}
 (3.71) consequently need not repeat foundedness in each statement.
 The extra hypothesis in this chapter's general induction theorem records
 a different local setting, rather than a contradiction between the results.
@@ -1759,7 +1759,7 @@ The kernel convention is
 \[
 \Ord(A)\iffdef\Tr(A)\land\forall B\in A,\ \Tr(B).
 \]
-This is \emph{ordinal class} (\texttt{DefOrdinalClass}, \texttt{3.16}),
+This is \emph{ordinal class} (\texttt{def\_ordinal\_class}, \texttt{3.16}),
 with no sethood conjunct. Thus $\Ord(\On)$ is compatible with $\On$
 being a proper class. Ordinary hierarchy notation $V_\alpha$ below
 uses set ordinal indices unless a class-indexed expression is explicitly
@@ -1851,7 +1851,7 @@ and $\kappa=U\cap\On$. For every class $U$, assume every one of
 &\forall B\in U\cap\On,\ S(B)\in U,\qquad
  \forall x\in U,\ T(x)\in U.
 \end{align*}
-Then \texttt{ThmUniverseEqVonNeumannStageInterOn} concludes
+Then \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} concludes
 \[
 \operatorname{LimitOrd}(\kappa)\land U=S(\kappa).
 \labeltagd{thm}{universeEqVKappa}
@@ -1862,7 +1862,7 @@ This is the canonical specialization of \texttt{fm\_concl\_hyp} in the
 SML source, with the same six premises and both conclusions as the
 local generated \texttt{theory\_db.json} report for \texttt{3.90}
 (status \texttt{Verified}). The exported statement is
-{\small \kernelstmt{ThmUniverseEqVonNeumannStageInterOn}}.
+{\small \kernelstmt{thm_universe_eq_von_neumann_stage_inter_on}}.
 Entries \texttt{3.85}--\texttt{3.89}
 supply intermediate conditional results. Substituting graph names does
 not discharge any premise. In particular the exported universe predicate
@@ -2006,26 +2006,26 @@ constant \texttt{VStageGraph} of \texttt{3.82}.
 \begin{definition}[Domain restriction, transfinite approximations, and the recursion graph]
 Let $F, G, A, g$ be classes. In \texttt{MKTD1-system} (Entries \texttt{3.91}--\texttt{3.94}):
 \begin{enumerate}
-\item The \emph{domain restriction} (\texttt{DefDomainRestriction}, Entry \texttt{3.91}) of $F$ to $A$ is
+\item The \emph{domain restriction} (\texttt{def\_domain\_restriction}, Entry \texttt{3.91}) of $F$ to $A$ is
 \[
 \operatorname{Restrict}(F, A) \equiv F \upharpoonright A \eqdef \{z \mid (z \in F) \land (\operatorname{pr}_1(z) \in A)\}.
 \]
-\item A class $g$ is a \emph{$G$-approximation} (\texttt{DefTransfiniteApproximation}, Entry \texttt{3.92}), written $\operatorname{TransfiniteApprox}(G, g)$, if $g$ is a set-sized function ($\operatorname{function}(g)$), its domain is an ordinal set ($\operatorname{Dom}(g) \in \On$), and
+\item A class $g$ is a \emph{$G$-approximation} (\texttt{def\_transfinite\_approximation}, Entry \texttt{3.92}), written $\operatorname{TransfiniteApprox}(G, g)$, if $g$ is a set-sized function ($\operatorname{function}(g)$), its domain is an ordinal set ($\operatorname{Dom}(g) \in \On$), and
 \[
 \forall \beta,\ \forall X,\ \bigl(((\beta \in \operatorname{Dom}(g)) \land (X = \operatorname{Restrict}(g, \beta))) \implies (g(\beta) = G(X))\bigr).
 \]
-Because $\operatorname{function}(g) \implies (g\ \set)$ by \texttt{DefSetFunction} (\texttt{3.34}), predicative comprehension in NBG forms the class $\mathcal{A}(G) \eqdef \{g \mid \operatorname{TransfiniteApprox}(G, g)\}$ of all $G$-approximations (\texttt{thm\_approx\_is\_set} and \texttt{thm\_in\_approx\_class\_iff}).
-\item The \emph{canonical transfinite recursion graph} (\texttt{DefTransfiniteRecursionGraph}, Entry \texttt{3.93}) is the unary union of all $G$-approximations:
+Because $\operatorname{function}(g) \implies (g\ \set)$ by \texttt{def\_set\_function} (\texttt{3.34}), predicative comprehension in NBG forms the class $\mathcal{A}(G) \eqdef \{g \mid \operatorname{TransfiniteApprox}(G, g)\}$ of all $G$-approximations (\texttt{thm\_approx\_is\_set} and \texttt{thm\_in\_approx\_class\_iff}).
+\item The \emph{canonical transfinite recursion graph} (\texttt{def\_transfinite\_recursion\_graph}, Entry \texttt{3.93}) is the unary union of all $G$-approximations:
 \[
 \operatorname{TransfiniteRec}(G) \eqdef \bigcup \{g \mid \operatorname{TransfiniteApprox}(G, g)\} = \bigcup \mathcal{A}(G).
 \]
-\item The \emph{von Neumann cumulative hierarchy step generator} (\texttt{DefVonNeumannStepGenerator}, Entry \texttt{3.94}) is
+\item The \emph{von Neumann cumulative hierarchy step generator} (\texttt{def\_von\_neumann\_step\_generator}, Entry \texttt{3.94}) is
 \[
 \operatorname{VonNeumannStepG}(f) \eqdef \bigcup \{Y \mid \exists \beta,\ ((\beta \in \operatorname{Dom}(f)) \land (Y = \power(f(\beta))))\}.
 \]
 \end{enumerate}
 The exported statements of \texttt{3.91}--\texttt{3.94} and \texttt{3.34} are
-{\small \kernelstmt{DefDomainRestriction}}; {\small \kernelstmt{DefTransfiniteApproximation}}; {\small \kernelstmt{DefTransfiniteRecursionGraph}}; {\small \kernelstmt{DefVonNeumannStepGenerator}}; {\small \kernelstmt{DefSetFunction}}.
+{\small \kernelstmt{def_domain_restriction}}; {\small \kernelstmt{def_transfinite_approximation}}; {\small \kernelstmt{def_transfinite_recursion_graph}}; {\small \kernelstmt{def_von_neumann_step_generator}}; {\small \kernelstmt{def_set_function}}.
 \end{definition}
 
 \paragraph{What entries \texttt{3.95}--\texttt{3.98} state exactly.}
@@ -2046,7 +2046,7 @@ All variables in the next four statements range over classes; all free
 variables displayed are universally quantified. The local generated
 report gives these conditional statements as \texttt{Verified}.
 \begin{enumerate}
-\item \texttt{3.95}, \texttt{ThmTransfiniteApproxCoherence}:
+\item \texttt{3.95}, \texttt{thm\_transfinite\_approx\_coherence}:
 \[
 \begin{split}
 &\mathsf{A}(G,g)\land\mathsf{A}(G,h)\land\mathsf{Agr}(g,h)
@@ -2056,8 +2056,8 @@ report gives these conditional statements as \texttt{Verified}.
  g(A)=G(\operatorname{Restrict}(g,A))\land g(A)=h(A).
 \end{split}
 \]
-Exported statement: {\small \kernelstmt{ThmTransfiniteApproxCoherence}}.
-\item \texttt{3.96}, \texttt{ThmTransfiniteRecursionEquation}, is the
+Exported statement: {\small \kernelstmt{thm_transfinite_approx_coherence}}.
+\item \texttt{3.96}, \texttt{thm\_transfinite\_recursion\_equation}, is the
 conjunction of these two implications (quantified over $G,g,F,A$):
 \[
 \begin{split}
@@ -2069,8 +2069,8 @@ conjunction of these two implications (quantified over $G,g,F,A$):
 \]
 It assumes coverage; it does not conclude it or identify $F$ with the
 union graph.
-Exported statement: {\small \kernelstmt{ThmTransfiniteRecursionEquation}}.
-\item \texttt{3.97}, \texttt{ThmTransfiniteRecursionUniqueness}:
+Exported statement: {\small \kernelstmt{thm_transfinite_recursion_equation}}.
+\item \texttt{3.97}, \texttt{thm\_transfinite\_recursion\_uniqueness}:
 \[
 \begin{split}
 &\mathsf{Eqn}(G,F)\land\mathsf{Eqn}(G,H)\land\mathsf{Agr}(F,H)
@@ -2081,8 +2081,8 @@ Exported statement: {\small \kernelstmt{ThmTransfiniteRecursionEquation}}.
 \]
 This is pointwise equality on $\On$, not an unguarded equality of arbitrary
 graphs that might contain irrelevant elements.
-Exported statement: {\small \kernelstmt{ThmTransfiniteRecursionUniqueness}}.
-\item \texttt{3.98}, \texttt{ThmVonNeumannHierarchyByTransfiniteRecursion}:
+Exported statement: {\small \kernelstmt{thm_transfinite_recursion_uniqueness}}.
+\item \texttt{3.98}, \texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion}:
 put $P(V,A)=\bigcup\{Y\mid\exists B\in A,\ Y=\power(V(B))\}$ and
 $\mathsf{Step}=\operatorname{VonNeumannStepG}$. The statement is the
 conjunction (quantified over $f,V,A$)
@@ -2096,7 +2096,7 @@ conjunction (quantified over $f,V,A$)
 \end{split}
 \]
 This is a step identity, with no global existence conclusion.
-Exported statement: {\small \kernelstmt{ThmVonNeumannHierarchyByTransfiniteRecursion}}.
+Exported statement: {\small \kernelstmt{thm_von_neumann_hierarchy_by_transfinite_recursion}}.
 \end{enumerate}
 
 \begin{theorem}[Ordinary transfinite recursion on $\On$]

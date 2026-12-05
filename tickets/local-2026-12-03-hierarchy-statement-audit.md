@@ -28,7 +28,7 @@ In 150_ordinals.tex, the subsection beginning â€œGrothendieck--Tarski Universesâ
 
 Compare def_v_stage_laws_cert, def_v_stage_graph_cert, def_rank_laws_cert, and
 fm_concl_hyp in program/types/universe_definitions.ML with the local generated
-theory_db.json entry ThmUniverseEqVonNeumannStageInterOn (3.90). The generated
+theory_db.json entry thm_universe_eq_von_neumann_stage_inter_on (3.90). The generated
 comment already lists the extra hypotheses. Correct the manuscript first;
 do not remove those hypotheses from the kernel theorem to match the prose.
 
@@ -54,7 +54,7 @@ The manuscript repair is complete. Definitions were compared directly with
 `def_v_stage_laws_cert`, `def_v_stage_graph_cert`, `def_rank_laws_cert`, and
 `def_rank_graph_cert`. The six premises and both conclusions of 3.90 match
 `fm_concl_hyp` and the local generated report's `formula_unicode` (Verified).
-The original ordinal concern (item 4) is resolved: DefOrdinalClass (3.16) is
+The original ordinal concern (item 4) is resolved: def_ordinal_class (3.16) is
 transitivity plus transitivity of members, without sethood. Thus Ord(On) is
 not a contradiction. Ordinary set-indexed stages and kernel values at ordinal
 classes are now distinguished. V0, V1 and V2 were checked explicitly; the

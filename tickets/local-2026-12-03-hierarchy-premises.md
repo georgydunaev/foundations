@@ -31,7 +31,7 @@ this ticket remains open rather than being closed on prose evidence alone.
 
 Concrete dependency found during implementation: the library has no general
 Replacement/image-of-a-set theorem yet. `program/types/entries.ML` explicitly
-records this at ThmDependentProductLambda, and the header of
+records this at thm_dependent_product_lambda, and the header of
 `program/types/type_former_models.ML` lists Replacement and size theorems as
 unformalized. The ordinary proofs here use Replacement to collect the unique
 approximations and rank bounds. The kernel work therefore needs that derived

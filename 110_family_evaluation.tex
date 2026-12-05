@@ -426,10 +426,10 @@ The MKTD2 library's guarded value operator follows the same union convention;
 this agreement does not identify the two proof judgements or prove a general
 bridge between their carriers.
 \begin{enumerate}
-  \item \textbf{Guarded union evaluation (\texttt{3.25 DefValueAtArg}).}
+  \item \textbf{Guarded union evaluation (\texttt{3.25 def\_value\_at\_arg}).}
   The exact exported statement is
   \[
-  \kernelstmt{DefValueAtArg}
+  \kernelstmt{def_value_at_arg}
   \]
   A represented fibre triggers union of its set members; an absent fibre
   returns $\V$. There is no uniqueness test in this definition. For example,
@@ -438,11 +438,11 @@ bridge between their carriers.
   evaluates to $y$. Class comprehension still ranges over sets, so a
   proper-class witness is not automatically a member of the fibre class.
 
-  \item \textbf{Evaluated image (\texttt{3.26 DefRelationalImage}).}
+  \item \textbf{Evaluated image (\texttt{3.26 def\_relational\_image}).}
   Despite the historical catalogue name, the exact definition collects
   evaluated values:
   \[
-  \kernelstmt{DefRelationalImage}
+  \kernelstmt{def_relational_image}
   \]
   A different operation, the raw relational image, would be
   $\operatorname{Rel}_F[A]=\cc{y}{\exists x\,(x\in A\land\pair{x}{y}\in F)}$.
@@ -453,22 +453,22 @@ bridge between their carriers.
   absent fibres contribute no evaluated member because $\V\notin\V$.
 
   \item \textbf{Concentrated set values and flat proper values
-  (\texttt{3.29 DefHasConcentratedValues}, \texttt{3.30 DefFlatValues},
-  \texttt{3.31 DefFamily}).}
+  (\texttt{3.29 def\_has\_concentrated\_values}, \texttt{3.30 def\_flat\_values},
+  \texttt{3.31 def\_family}).}
   The catalogue statements are
   \[
-  \kernelstmt{DefHasConcentratedValues}
+  \kernelstmt{def_has_concentrated_values}
   \]
   \[
-  \kernelstmt{DefFlatValues}
+  \kernelstmt{def_flat_values}
   \]
   \[
-  \kernelstmt{DefFamily}
+  \kernelstmt{def_family}
   \]
   Concentration requires a unique represented value when the evaluated value
   is a set. Flatness requires singleton records when the evaluated value is
   proper. Neither condition speaks about members of $F$ that are not pairs, so
-  \texttt{DefFamily} adds graph purity (\texttt{DefPureGraph}): every member of
+  \texttt{def\_family} adds graph purity (\texttt{def\_pure\_graph}): every member of
   $F$ is a pair $\pair{a}{b}$ of two sets. Without it $\{\{\emptyclass\}\}$
   would be a family with no pairs, distinct from the empty family although both
   have the empty domain. No domain or codomain is prescribed; in particular,
@@ -492,17 +492,17 @@ class-function extensionality are special cases.
 \subsection{Explicit Predicate-Head Biconditionals for Semi-Singletons (\texttt{3.35}, \texttt{3.36})}
 \label{subsec:semisingleton_export_heads}
 
-To ensure that Catalog Items \texttt{3.35} (\texttt{DefSemiSingleton}) and \texttt{3.36} (\texttt{DefSemiSingletonSubclass}) can be referenced compositionally in downstream definitions (such as the family and $\Lambda$-operator constructions in \texttt{3.37}), their exported statements must include explicit defined predicate heads connected by a top-level biconditional rather than bare body-only formulas:
+To ensure that Catalog Items \texttt{3.35} (\texttt{def\_semi\_singleton}) and \texttt{3.36} (\texttt{def\_semi\_singleton\_subclass}) can be referenced compositionally in downstream definitions (such as the family and $\Lambda$-operator constructions in \texttt{3.37}), their exported statements must include explicit defined predicate heads connected by a top-level biconditional rather than bare body-only formulas:
 \begin{align}
-  \forall s,\ \Big(\mathrm{SemiSingleton}(s) &\iff \forall x\,\forall y,\ \big((x \in s \land y \in s) \implies x = y\big)\Big), \label{eq:def_semisingleton_head} \\
-  \forall s\,\forall A,\ \Big(\mathrm{Sss}(s, A) &\iff \big(s \subseteq A \land \mathrm{SemiSingleton}(s)\big)\Big). \label{eq:def_sss_head}
+  \forall s,\ \Big(\mathrm{SemiSingleton}(s) &\iff \forall x\,\forall y,\ \big((x \in s \land y \in s) \implies x = y\big)\Big), \label{eq:semisingleton-head} \\
+  \forall s\,\forall A,\ \Big(\mathrm{Sss}(s, A) &\iff \big(s \subseteq A \land \mathrm{SemiSingleton}(s)\big)\Big). \label{eq:sss-head}
 \end{align}
 The exported catalogue statements are
 \[
-\kernelstmt{DefSemiSingleton}
+\kernelstmt{def_semi_singleton}
 \]
 \[
-\kernelstmt{DefSemiSingletonSubclass}
+\kernelstmt{def_semi_singleton_subclass}
 \]
 They are the two biconditionals above, with the conjuncts of the second in the other order.
 In particular, $\emptyclass$ and every singleton $\{q\}$ with $q \in A$ satisfy $\mathrm{Sss}(s, A)$, whereas any class $s$ containing two distinct sets $q_1 \neq q_2$ fails $\mathrm{SemiSingleton}(s)$ and hence fails $\mathrm{Sss}(s, A)$.
