@@ -54,3 +54,21 @@ catalogue identity, printed typed AST, judgements, side conditions and approved
 dependencies once a proof exists. Keep the corresponding ticket reference.
 This check consumes the exporter's proof classifications. Independent proof
 replay and external mathematical review have separate acceptance criteria.
+
+## Checked baseline on 2026-12-05
+
+The full prover gate passed at `20c85541a43367b606d2045dc144542bb921cf68`.
+With the corresponding `generated/KERNEL_PASS.json` and report fingerprint,
+`python3 check_core_library.py` found 7 of 10 targets satisfied and exited
+with status 1. The unordered-set-pair target now passes with entry 3.122.
+The three open targets have distinct proof obligations.
+
+| Target | Evidence still needed | Ticket |
+| --- | --- | --- |
+| The universal class is a universe | A proof of 3.69 within the core profile. The current proof uses `CardLessOrderAx`. | #8114 |
+| Transfinite recursion | Existence of the graph on all ordinals for a total set-valued generator. Entry 3.125 proves uniqueness and 3.132 constructs the empty approximation. | #8159 |
+| Set universes | Derivations of the stage and rank premises that yield the characterization for a wellorderable set universe. | #8168 |
+
+On this two-CPU x86-64 checkout with Poly/ML 5.7.1, the full gate used
+24 minutes 6 seconds of wall time. The maximum resident set size reported
+for a child process was 590,560 KiB. These figures are a single measurement.
