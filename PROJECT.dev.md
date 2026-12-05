@@ -41,3 +41,16 @@ and commit that repository separately.
   statement exactly (GitLab #8088 will generate them).
 - Do not call a Python check a "formalization" or "verification".
 - Removed files are listed in `docs/REMOVED_DOCUMENTS.md`.
+
+Run `python3 check_core_library.py` from this repository to compare the
+book's proposed MKTD1 core library with the sibling prover's certified
+`theory_db.json` export. Exit 0 means every target passes, 1 means a target
+is open, and 2 means the required evidence or configuration is unavailable.
+The proposed inputs live in `docs/core_library_targets.json`. Its statement
+strings and allowed dependencies are a proposed baseline taken from the
+2026-12-05 export. Review changes in the manifest alongside the formal
+statement. To discharge an open obligation, replace its prose with the exact
+catalogue identity, printed typed AST, judgements, side conditions and approved
+dependencies once a proof exists. Keep the corresponding ticket reference.
+This check consumes the exporter's proof classifications. Independent proof
+replay and external mathematical review have separate acceptance criteria.

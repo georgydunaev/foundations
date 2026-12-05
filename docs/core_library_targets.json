@@ -1,0 +1,189 @@
+{
+  "extensionality": {
+    "entry": "thm_extensionality",
+    "number": "3.10",
+    "kernel_ast_unicode": "(∀([X@Variable]:[Class@Type])∀([Y@Variable]:[Class@Type])((∀([z@Variable]:[Class@Type])(([z@Class.Expression]∈[X@Class.Expression])←→([z@Class.Expression]∈[Y@Class.Expression])))—→([X@Class.Expression]=[Y@Class.Expression])))",
+    "judgements_unicode": "",
+    "side_condition_unicode": "",
+    "allowed_axioms": [],
+    "allowed_definitions": [
+      "def_iff",
+      "def_subclass",
+      "def_class_eq"
+    ],
+    "ticket": "local-2026-12-05-release-acceptance-manifest"
+  },
+  "pairs": {
+    "entry": "thm_projections_of_pair",
+    "number": "3.104",
+    "kernel_ast_unicode": "(∀([A@Variable]:[Class@Type])∀([B@Variable]:[Class@Type])((pr1(([A@Class.Expression],[B@Class.Expression]))=[A@Class.Expression])∧(pr2(([A@Class.Expression],[B@Class.Expression]))=[B@Class.Expression])))",
+    "judgements_unicode": "",
+    "side_condition_unicode": "",
+    "allowed_axioms": [
+      "axm_class_comprehension",
+      "axm_left_in_sound",
+      "axm_prop_ex_falso",
+      "axm_omega_is_set",
+      "axm_heredity",
+      "PairSetAx",
+      "axm_prop_verum",
+      "axm_right_in_sound",
+      "axm_prop_neg_elim",
+      "axm_regularity"
+    ],
+    "allowed_definitions": [
+      "def_first_projection",
+      "def_iff",
+      "def_dunaev_ordered_pair",
+      "def_binary_union",
+      "def_empty_set",
+      "def_subclass",
+      "def_class_eq",
+      "def_unordered_pair",
+      "def_singleton_set",
+      "def_universal_class",
+      "def_pairful_class",
+      "def_is_set",
+      "def_power_class",
+      "def_second_projection"
+    ],
+    "ticket": "local-2026-12-05-release-acceptance-manifest"
+  },
+  "functions": {
+    "entry": "thm_evaluation_at_unique_pair",
+    "number": "3.108",
+    "kernel_ast_unicode": "(∀([f@Variable]:[Class@Type])∀([x@Variable]:[Class@Type])∀([y@Variable]:[Class@Type])(((([x@Class.Expression],[y@Class.Expression])∈[f@Class.Expression])∧(([y@Class.Expression] set)∧∀([z@Variable]:[Class@Type])((([x@Class.Expression],[z@Class.Expression])∈[f@Class.Expression])—→([z@Class.Expression]=[y@Class.Expression]))))—→([f@Class.Expression]([x@Class.Expression])=[y@Class.Expression])))",
+    "judgements_unicode": "",
+    "side_condition_unicode": "",
+    "allowed_axioms": [
+      "axm_class_comprehension",
+      "axm_prop_neg_elim",
+      "axm_prop_ex_falso",
+      "axm_prop_disj_elim",
+      "axm_left_in_sound"
+    ],
+    "allowed_definitions": [
+      "def_value_at_arg",
+      "def_class_eq",
+      "def_iff",
+      "def_subclass",
+      "def_is_set",
+      "def_unary_union"
+    ],
+    "ticket": "local-2026-12-05-release-acceptance-manifest"
+  },
+  "ordinals": {
+    "entry": "thm_ordinals_is_ordinal",
+    "number": "3.18",
+    "kernel_ast_unicode": "Ord(On)",
+    "judgements_unicode": "",
+    "side_condition_unicode": "",
+    "allowed_axioms": [
+      "axm_left_in_sound",
+      "axm_class_comprehension"
+    ],
+    "allowed_definitions": [
+      "def_is_set",
+      "def_iff",
+      "def_class_of_ordinals",
+      "def_ordinal_class",
+      "def_transitive_class",
+      "def_subclass"
+    ],
+    "ticket": "local-2026-12-05-release-acceptance-manifest"
+  },
+  "omega": {
+    "entry": "thm_omega_ordinal",
+    "number": "3.62",
+    "kernel_ast_unicode": "Ord(ω)",
+    "judgements_unicode": "",
+    "side_condition_unicode": "",
+    "allowed_axioms": [
+      "axm_left_in_sound",
+      "axm_class_comprehension",
+      "axm_prop_ex_falso",
+      "axm_omega_is_set",
+      "axm_heredity",
+      "axm_right_in_sound"
+    ],
+    "allowed_definitions": [
+      "def_empty_set",
+      "def_iff",
+      "def_subclass",
+      "def_inductive_class",
+      "def_omega",
+      "def_transitive_class",
+      "def_ordinal_class",
+      "def_is_set",
+      "def_binary_union",
+      "def_singleton_set",
+      "def_class_eq"
+    ],
+    "ticket": "local-2026-12-05-release-acceptance-manifest"
+  },
+  "union": {
+    "entry": "thm_union",
+    "number": "3.100",
+    "kernel_ast_unicode": "(∀([x@Variable]:[Class@Type])(([x@Class.Expression] set)—→(⋃[x@Class.Expression] set)))",
+    "judgements_unicode": "",
+    "side_condition_unicode": "",
+    "allowed_axioms": [
+      "axm_tarski_universes",
+      "axm_left_in_sound",
+      "axm_class_comprehension",
+      "axm_heredity"
+    ],
+    "allowed_definitions": [
+      "def_unary_union",
+      "def_iff",
+      "def_grothendieck_universe",
+      "def_transitive_class",
+      "def_subclass"
+    ],
+    "ticket": "local-2026-12-05-release-acceptance-manifest"
+  },
+  "universal-class": {
+    "entry": "thm_universal_class_is_universe",
+    "number": "3.69",
+    "kernel_ast_unicode": "(V universe)",
+    "judgements_unicode": "",
+    "side_condition_unicode": "",
+    "allowed_axioms": [
+      "axm_omega_is_set",
+      "axm_prop_verum",
+      "axm_class_comprehension",
+      "axm_left_in_sound",
+      "axm_heredity",
+      "axm_exponent",
+      "axm_size_limitation",
+      "PairSetAx"
+    ],
+    "allowed_definitions": [
+      "def_iff",
+      "def_universal_class",
+      "def_is_set",
+      "def_subclass",
+      "def_transitive_class",
+      "def_hereditary_class",
+      "def_powerful_class",
+      "def_card_less",
+      "def_tight_class",
+      "def_unordered_pair",
+      "def_pairful_class",
+      "def_grothendieck_universe"
+    ],
+    "ticket": "#8114"
+  },
+  "transfinite-recursion": {
+    "obligation": "Every total set-valued pure generator on V admits a unique pure function on On satisfying the recursion equation at every ordinal.",
+    "ticket": "#8159"
+  },
+  "set-universe": {
+    "obligation": "For each wellorderable set universe U, U equals the canonical von Neumann stage indexed by U intersect On.",
+    "ticket": "#8168"
+  },
+  "unordered-set-pair": {
+    "obligation": "For sets a and b, the unordered pair {a,b} is a set and its members are exactly a and b. Entry 3.49 defines the pair. Supply a checked core theorem with both conclusions.",
+    "ticket": "local-2026-12-05-release-acceptance-manifest"
+  }
+}
