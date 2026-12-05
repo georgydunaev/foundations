@@ -1,0 +1,44 @@
+Title: Add existence and size hypotheses to the pointwise Kan formulas
+Status: implemented locally; untested at user request; not filed in GitLab
+Priority: P2
+Kind: missing hypotheses with counterexample
+Reviewed revision: 18d6a10f6a71a792e4d00faae358ab9ef08a935a
+Source: category_theory_topics/category_theory_topics.tex:20-25
+
+Problem
+The pointwise left/right Kan formulas and their universal properties are
+asserted for arbitrary K:C->D and F:C->E. No existence of the displayed
+comma-category colimits/limits is assumed. The section even permits a
+proper class of objects in C; local smallness does not supply large limits.
+
+Evidence
+Let C be discrete on two objects, D the terminal category, E discrete on
+two objects a,b, K the unique functor, and F take the two values a,b.
+The comma categories are C. The diagram has neither a cocone nor a cone
+in E, hence neither displayed (co)limit exists. A functor D->E selects
+one object, and neither a left nor a right Kan extension can exist.
+For the section's proper-class version, use the discrete category of
+ordinals and let F(0)=a and F(alpha)=b for every alpha>0. The same failure
+persists. Encoding graphs with pairs supplies none of the missing arrows.
+
+Requested change
+State the result conditionally on existence of all indicated (co)limits,
+with a fixed size convention. Give small C plus appropriate completeness
+or cocompleteness of E as a sufficient setting, and justify the induced
+functorial action on d and the universal natural-transformation bijections.
+
+Acceptance criteria
+- The discrete-category examples are excluded by explicit hypotheses.
+- A larger universe is not presented as a proof of (co)limit existence.
+- Both variance directions and universal properties remain correctly typed.
+
+Duplicate review: no matching ticket in foundations/tickets.
+Scope: supplementary unreviewed book.
+
+Implementation — 2026-12-05
+Added separate existence and size assumptions for left and right Kan
+extensions, the induced action on arrows and universal-property argument,
+and finite/proper-class discrete counterexamples.
+
+No tests, executable probes, builds or kernel gates were run for this change.
+Earlier review evidence above is historical, not validation of this edit.

@@ -1,0 +1,44 @@
+Title: Specify tensor structure and the resolved arguments in Tor/Ext
+Status: implemented locally; untested at user request; not filed in GitLab
+Priority: P2
+Kind: undefined operation and ambiguous resolution argument
+Reviewed revision: 18d6a10f6a71a792e4d00faae358ab9ef08a935a
+Source: category_theory_topics/category_theory_topics.tex:103-108
+
+Problem
+The text assumes only an abelian category with enough projectives or
+injectives, then writes Tor_n^A(A,B) = H_n(P_* tensor B). An abelian
+category does not come equipped with a tensor bifunctor. Enough projectives
+does not specify such a bifunctor or its exactness properties.
+The preceding sentence introduces I^* as a resolution of A, but the
+displayed Ext(A,B) formula uses Hom(A,I^*), which requires a resolution of B.
+
+Evidence
+For Ext^0_Z(Z,Z/2), the correct result is Hom(Z,Z/2) = Z/2. If the I^*
+introduced in the text resolves A=Z, H^0 Hom(Z,I^*) is instead Z.
+This is an argument mismatch already in degree zero.
+
+Requested change
+Either specialize Tor to modules over a specified ring (state left/right
+module conventions), or specify an additive right-exact tensor bifunctor
+and the hypotheses used for deriving it and, if claimed, balancing it.
+Write P_* -> A and B -> I^* explicitly. Separate the enough-projectives
+and enough-injectives constructions and state when both compute Ext.
+
+Acceptance criteria
+- Every operation has a declared domain, codomain, and required structure.
+- The degree-zero Tor and Ext formulas recover the intended tensor and Hom.
+- The Z,Z/2 example uses an injective resolution of Z/2.
+
+Reference: Stacks Project, Computing Tor, tag 064F:
+https://stacks.math.columbia.edu/tag/064F
+Duplicate review: no matching ticket in foundations/tickets.
+Scope: supplementary unreviewed book.
+
+Implementation — 2026-12-05
+Separated projective and injective constructions of Ext and explicitly
+resolved B in the latter. Specialized Tor to right/left modules over a
+unital ring, with right exactness, flatness, balancing and degree-zero laws.
+
+No tests, executable probes, builds or kernel gates were run for this change.
+Earlier review evidence above is historical, not validation of this edit.

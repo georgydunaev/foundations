@@ -1,0 +1,44 @@
+Title: Transport horizontal composition through unitors in Eckmann-Hilton
+Status: implemented locally; untested at user request; not filed in GitLab
+Priority: P2
+Kind: ill-typed equation in a general bicategory
+Reviewed revision: 18d6a10f6a71a792e4d00faae358ab9ef08a935a
+Source: category_theory_topics/category_theory_topics.tex:220-224
+
+Problem
+For alpha,beta:1_A => 1_A the text writes beta * alpha = beta . alpha
+as a literal equation in an arbitrary bicategory. The raw horizontal
+composite has source/target 1_A composed with 1_A; the vertical composite
+has source/target 1_A. These 1-cells need only be isomorphic, not equal.
+
+Evidence
+View a non-strict monoidal category as a one-object bicategory. Its unit
+I and I tensor I are connected by a unitor, but are not necessarily
+identical objects. In Set with ordinary cartesian product, choose
+I={empty}; I x I is the singleton containing the ordered pair
+(empty,empty), a different set. The raw composites occupy different Hom
+sets even though their transported versions satisfy Eckmann-Hilton.
+
+Requested change
+Let u:1_A composed with 1_A => 1_A be the canonical unitor. Define the
+horizontal product on End(1_A) as u . (beta * alpha) . u^(-1), and prove
+that it agrees with vertical composition and is commutative. Alternatively
+state the literal equation only after explicitly restricting to a strict
+2-category. Expand the nearby adjunction triangle identities with unitors
+if they are intended as literal equations rather than schematic notation.
+
+Acceptance criteria
+- All compared 2-cells have identical specified sources and targets.
+- State the actual commutative-monoid conclusion for general bicategories.
+- Explain why the simpler formula is valid in the strict case.
+
+Duplicate review: no matching ticket in foundations/tickets.
+Scope: supplementary unreviewed book.
+
+Implementation — 2026-12-05
+Defined horizontal multiplication on End(1_A) by unitor transport, gave
+the interchange argument for commutativity, distinguished the strict case,
+and wrote the adjunction triangle identities with all unitors.
+
+No tests, executable probes, builds or kernel gates were run for this change.
+Earlier review evidence above is historical, not validation of this edit.

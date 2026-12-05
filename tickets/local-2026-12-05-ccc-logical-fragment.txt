@@ -1,0 +1,13 @@
+Title: Specify the logical fragment interpreted by Cartesian closed categories
+Status: implemented locally; validation in progress; not filed in an external tracker
+Priority: P2
+Sources: category_theory_topics/category_theory_topics.tex
+
+Problem and evidence
+Cartesian closure was asserted to model all intuitionistic propositional logic without the finite coproducts and initial object required for disjunction and falsity. Nonempty sets form a CCC but have no initial object: every nonempty candidate has two constant maps to a two-element set.
+
+Resolution / acceptance criteria
+Restrict CCC semantics to top, conjunction and implication; state the bicartesian closed requirements for the full fragment. Include the counterexample and delimit completeness/proof equality.
+
+Validation
+Manually checked the counterexample and categorical hypotheses; document build and repository checks are recorded separately.

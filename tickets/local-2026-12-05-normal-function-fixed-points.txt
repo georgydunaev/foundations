@@ -1,0 +1,13 @@
+Title: Distinguish a normal function from its fixed-point enumeration
+Status: implemented locally; validation in progress; not filed in an external tracker
+Priority: P2
+Sources: set_theory_topics/set_theory_topics.tex
+
+Problem and evidence
+A normal function need not enumerate its own fixed points: F(alpha)=omega^alpha has F(0)=1 and F(1)=omega. The previous universal claim is false.
+
+Resolution / acceptance criteria
+State that fixed points form a closed unbounded proper class, give the iteration argument above any ordinal, and distinguish its normal enumeration and the Veblen construction.
+
+Validation
+Checked the stabilization and non-stabilization cases of countable iteration and closure by continuity; document build and repository checks are recorded separately.

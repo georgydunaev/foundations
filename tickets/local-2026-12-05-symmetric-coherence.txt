@@ -1,0 +1,39 @@
+Title: Restrict symmetric coherence to matching permutations of occurrences
+Status: implemented locally; untested at user request; not filed in GitLab
+Priority: P2
+Kind: overbroad coherence statement with finite counterexample
+Reviewed revision: 18d6a10f6a71a792e4d00faae358ab9ef08a935a
+Source: category_theory_topics/category_theory_topics.tex:183-187
+
+Problem
+The text says every formal diagram made from associators, unitors, and
+symmetries commutes. For repeated objects, matching source and target
+alone does not make two structural maps equal: their permutations matter.
+
+Evidence
+In Set with cartesian product take A={0,1}. Both the identity and the
+symmetry sigma_(A,A) are maps A x A -> A x A. At (0,1), they give (0,1)
+and (1,0) respectively. They are unequal although Set satisfies the
+pentagon, triangle, hexagon, and symmetry axioms. The finite calculation
+was checked during review.
+
+Requested change
+Use the precise symmetric coherence formulation: canonical composites
+with the same induced permutation of labelled tensor-factor occurrences
+agree. Explain the distinction between repeated occurrences and their
+possibly equal object labels; do not conclude sigma_(A,A)=identity.
+
+Acceptance criteria
+- State the occurrence/permutation condition explicitly.
+- Retain the Set swap example as a boundary check or explain its exclusion.
+- Distinguish associativity/unit coherence from the additional symmetry data.
+
+Duplicate review: no matching ticket in foundations/tickets.
+Scope: supplementary unreviewed book.
+
+Implementation — 2026-12-05
+Qualified symmetric coherence by the induced permutation of labelled
+occurrences and included the identity-versus-swap counterexample in Set.
+
+No tests, executable probes, builds or kernel gates were run for this change.
+Earlier review evidence above is historical, not validation of this edit.

@@ -1,0 +1,13 @@
+Title: Require identity and composition equations on chosen Cartesian lifts
+Status: implemented locally; validation in progress; not filed in an external tracker
+Priority: P2
+Sources: category_theory_topics/category_theory_topics.tex
+
+Problem and evidence
+Equalities of reindexed objects alone do not define a split cleavage. For the one-object groupoid functor BC4 -> BC2, all object equations hold, but choosing lifts 0 and 1 violates composition since 1+1=2 rather than 0. No homomorphic section exists.
+
+Resolution / acceptance criteria
+Require equations on the chosen lift morphisms, explaining the object equalities as consequences. Include the finite group counterexample.
+
+Validation
+Exhaustive independent Python probe checks all 8 Cartesian factorization cases and the failed lift composition; retained in /home/gdunaev/math-audit-2026-12-05/split_cleavage.py.
