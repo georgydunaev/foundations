@@ -183,7 +183,24 @@
     "ticket": "#8168"
   },
   "unordered-set-pair": {
-    "obligation": "For sets a and b, the unordered pair {a,b} is a set and its members are exactly a and b. Entry 3.49 defines the pair. Supply a checked core theorem with both conclusions.",
+    "entry": "thm_unordered_set_pair",
+    "number": "3.122",
+    "kernel_ast_unicode": "(∀([a@Variable]:[Class@Type])∀([b@Variable]:[Class@Type])((([a@Class.Expression] set)∧([b@Class.Expression] set))—→(({[a@Class.Expression],[b@Class.Expression]} set)∧∀([z@Variable]:[Class@Type])(([z@Class.Expression]∈{[a@Class.Expression],[b@Class.Expression]})←→(([z@Class.Expression]=[a@Class.Expression])∨([z@Class.Expression]=[b@Class.Expression]))))))",
+    "judgements_unicode": "",
+    "side_condition_unicode": "",
+    "allowed_axioms": [
+      "PairSetAx",
+      "axm_left_in_sound",
+      "axm_class_comprehension",
+      "axm_right_in_sound",
+      "axm_prop_disj_elim"
+    ],
+    "allowed_definitions": [
+      "def_unordered_pair",
+      "def_iff",
+      "def_is_set",
+      "def_class_eq"
+    ],
     "ticket": "local-2026-12-05-release-acceptance-manifest"
   }
 }

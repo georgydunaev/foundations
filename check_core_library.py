@@ -54,6 +54,8 @@ def main():
         receipt = load(prover / "build/KERNEL_PASS.json")
         if receipt != load(generated / "KERNEL_PASS.json"):
             raise ValueError("the exported certificate differs from the current kernel certificate")
+        subprocess.run([sys.executable, str(prover / "tools/kernel_pass.py"),
+                        "check-reports", str(generated)], check=True)
         entries = load(generated / "theory_db.json")["entries"]
         targets = load(ROOT / "docs/core_library_targets.json")
         if not REQUIRED.issubset(targets):

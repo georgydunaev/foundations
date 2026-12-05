@@ -26,19 +26,14 @@ graph construction and uniqueness. The distinction between pure function
 graphs and arbitrary classes containing irrelevant elements is explicit.
 
 Remaining acceptance work: construct kernel derivations of approximation
-existence, Cover and the graph-agreement premises for the constructed graphs.
+existence and Cover for the constructed graph.
 The exported statements remain conditional. The paper proof and passing
 kernel regression checks are not substitutes for those derivations; this
 ticket is not closed.
 
-Concrete dependency found during implementation: the library has no general
-Replacement/image-of-a-set theorem yet. `program/types/entries.ML` explicitly
-records this at thm_dependent_product_lambda, and the header of
-`program/types/type_former_models.ML` lists Replacement and size theorems as
-unformalized. The ordinary proofs here use Replacement to collect the unique
-approximations and rank bounds. The kernel work therefore needs that derived
-library theorem as well as the induction and graph constructions; invoking
-Replacement by name would not be a checked proof.
+Replacement is now available in entry 3.127. The zero approximation,
+coherence and uniqueness are checked. The successor and limit constructions
+and the union graph still need checked proofs.
 
 ## Implementation dependencies
 
@@ -47,3 +42,9 @@ Replacement by name would not be a checked proof.
 - [recursion-existence](../../set_theory_prover/tickets/local-2026-12-03-recursion-existence.md)
 
 **Done when:** The book explains the conditional exports and the separately tracked global existence theorem is supplied by a kernel derivation before the whole ticket closes.
+
+Entries 3.123 through 3.125 now derive membership agreement from ClassFunc,
+coherence from two approximation hypotheses and graph uniqueness from the
+class-function, domain and recurrence hypotheses. Entries 3.126 and 3.127 supply the
+ordinal bound and the set-image theorem. The limit construction must still
+identify the family of earlier approximations to which it applies.

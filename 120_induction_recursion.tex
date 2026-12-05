@@ -52,6 +52,31 @@ so the recurrence holds. Finally, two class solutions would have a least
 ordinal of disagreement; the same earlier-restriction argument excludes
 that disagreement. Thus the solution is unique.
 \end{proof}
+\paragraph{Kernel coverage.}
+MKTD1 entry 3.124 proves that two set approximations for the same generator agree
+on their common ordinal domain. Entry 3.125 proves that two class functions
+with domain $\On$ satisfying the displayed recursion equation are equal.
+Graph membership agreement follows from the definition of a class
+function, including the convention that evaluation outside the domain
+returns the proper class $\V$. Entry 3.132 provides the empty approximation.
+Successor extension, the limit construction, and the assembly of the global
+graph remain to be formalized.
+% no-kernelstmt: thm_approx_coherence_on_overlap -- the quantified sequent exceeds the print width.
+% no-kernelstmt: thm_recursion_graph_unique -- the quantified sequent exceeds the print width.
+
+The set-image theorem used at limits is entry 3.127.
+\[
+\kernelstmt{thm_set_image}
+\]
+Here is the size argument. If $I$ is a set and every set ordinal admitting
+an injection from $I$ also admits one from $X$, then $X$ is a set (3.126).
+The intersection defining $|X|$ is contained in the one defining $|I|$.
+An injection from $|\V|$ into $|X|$ would therefore also inject into $|I|$,
+contradicting limitation of size for $I$. For $X=F[I]$, choose one preimage
+in $I$ for each value and send it through the given ordinal injection.
+Different values have different preimages. This constructs the required
+injection. Entries 3.128 and 3.129 establish sethood of a restriction to a
+set and of the domain of a set graph.
 \paragraph{Syntax and interpretation.}
 A variable is a syntactic symbol, while its assigned value belongs to the
 semantic domain. Similarly, a functional symbol belongs to the language;
