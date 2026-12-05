@@ -1,5 +1,5 @@
 % AUTO-GENERATED FILE -- DO NOT EDIT BY HAND (GitLab #8088)
-% Entry: DefSimpleConditional (3.23 -- simple_if (polymorphic non-dependent conditional over Type))
-% Kind: Definition | Verification: Postulated (Unchecked Kernel Schema, Not Derived)
+% Entry: thm_simple_conditional (3.23 -- simple_if (polymorphic non-dependent conditional over Type))
+% Kind: Theorem | Verification: Verified
 % Generator: set_theory_prover/program/ast_linked_printer.ML via export_theory_db.ML
-\ensuremath{\forall ( T_e : \mathsf{Type} ) ,  ( ( \mathsf{simple\_if} ( [\![  T_e  ]\!] ) : \mathsf{Bool} \rightarrow ( [\![  T_e  ]\!] \rightarrow ( [\![  T_e  ]\!] \rightarrow [\![  T_e  ]\!] ) ) ) \land \forall ( t_1 : [\![  T_e  ]\!] ) \forall ( t_2 : [\![  T_e  ]\!] ) ( ( \mathsf{simple\_if} ( [\![  T_e  ]\!] , \mathsf{true} , t_1 , t_2 ) = t_1 ) \land ( \mathsf{simple\_if} ( [\![  T_e  ]\!] , \mathsf{false} , t_1 , t_2 ) = t_2 ) ) )}%
+\ensuremath{( \forall ( A : \mathsf{Class} ) \forall ( B : \mathsf{Class} ) ( ( [\![  \mathbf{IF}  \top  \mathbf{THEN}  A  \mathbf{ELSE}  B  \mathbf{FI}  ]\!] = A ) \land ( [\![  \mathbf{IF}  \bot  \mathbf{THEN}  A  \mathbf{ELSE}  B  \mathbf{FI}  ]\!] = B ) ) )}%
