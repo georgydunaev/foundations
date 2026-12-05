@@ -1,5 +1,5 @@
 Title: Require identity and composition equations on chosen Cartesian lifts
-Status: implemented locally; validation in progress; not filed in an external tracker
+Status: implemented locally; validated; not filed in an external tracker
 Priority: P2
 Sources: category_theory_topics/category_theory_topics.tex
 
@@ -11,3 +11,9 @@ Require equations on the chosen lift morphisms, explaining the object equalities
 
 Validation
 Exhaustive independent Python probe checks all 8 Cartesian factorization cases and the failed lift composition; retained in /home/gdunaev/math-audit-2026-12-05/split_cleavage.py.
+
+Validation update — 2026-12-05
+Repository suite: 313 tests, OK (1 skipped). Preamble check and 20
+approach/LaTeX checks passed. Both supplementary PDFs and the main book
+built successfully using Tectonic 0.17.0 and biber 2.17. Build output/logs:
+/home/gdunaev/math-build-2026-12-05/. Typesetting warnings remain.

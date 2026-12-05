@@ -1,5 +1,5 @@
 Title: Qualify the Boolean-completion embedding by separativity
-Status: implemented locally; untested at user request; not filed in GitLab
+Status: implemented locally; validated as described below; not filed in GitLab
 Priority: P2
 Kind: false statement with finite counterexample
 Reviewed revision: 18d6a10f6a71a792e4d00faae358ab9ef08a935a
@@ -38,5 +38,11 @@ Made P set-sized; distinguished the dense map from the embedding of the
 separative quotient; stated order reflection and retained the two-element
 chain counterexample. Explained the recursive name translation through e.
 
-No tests, executable probes, builds or kernel gates were run for this change.
-Earlier review evidence above is historical, not validation of this edit.
+The initial implementation was untested at the earlier user request.
+Validation was subsequently authorized and is recorded below.
+
+Validation update — 2026-12-05
+Repository suite: 313 tests, OK (1 skipped). Preamble check and 20
+approach/LaTeX checks passed. Both supplementary PDFs and the main book
+built successfully using Tectonic 0.17.0 and biber 2.17. Build output/logs:
+/home/gdunaev/math-build-2026-12-05/. Typesetting warnings remain.

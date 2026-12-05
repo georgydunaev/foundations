@@ -1,5 +1,5 @@
 Title: Specify the logical fragment interpreted by Cartesian closed categories
-Status: implemented locally; validation in progress; not filed in an external tracker
+Status: implemented locally; validated; not filed in an external tracker
 Priority: P2
 Sources: category_theory_topics/category_theory_topics.tex
 
@@ -11,3 +11,9 @@ Restrict CCC semantics to top, conjunction and implication; state the bicartesia
 
 Validation
 Manually checked the counterexample and categorical hypotheses; document build and repository checks are recorded separately.
+
+Validation update — 2026-12-05
+Repository suite: 313 tests, OK (1 skipped). Preamble check and 20
+approach/LaTeX checks passed. Both supplementary PDFs and the main book
+built successfully using Tectonic 0.17.0 and biber 2.17. Build output/logs:
+/home/gdunaev/math-build-2026-12-05/. Typesetting warnings remain.

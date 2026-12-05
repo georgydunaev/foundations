@@ -1,5 +1,5 @@
 Title: Distinguish a normal function from its fixed-point enumeration
-Status: implemented locally; validation in progress; not filed in an external tracker
+Status: implemented locally; validated; not filed in an external tracker
 Priority: P2
 Sources: set_theory_topics/set_theory_topics.tex
 
@@ -11,3 +11,9 @@ State that fixed points form a closed unbounded proper class, give the iteration
 
 Validation
 Checked the stabilization and non-stabilization cases of countable iteration and closure by continuity; document build and repository checks are recorded separately.
+
+Validation update — 2026-12-05
+Repository suite: 313 tests, OK (1 skipped). Preamble check and 20
+approach/LaTeX checks passed. Both supplementary PDFs and the main book
+built successfully using Tectonic 0.17.0 and biber 2.17. Build output/logs:
+/home/gdunaev/math-build-2026-12-05/. Typesetting warnings remain.
