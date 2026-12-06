@@ -2535,12 +2535,27 @@ notion of a W-type.
 \end{example}
 
 \pagebreak
-\subsection{Implementing M--types by finite paths}
-An M-type allows infinite depth. The author's path-based proposal can be
-made precise using finite addresses: a potentially infinite tree is
-specified by all its finite observations. We now give a set-level model
-and prove its universal property. No finite-branching hypothesis is needed.
-
+\subsection{M-types}
+\label{sec:M_types}
+\subsubsection{Rules for coinductive trees}
+Choose a set $A$ of node labels and a family of sets $B(a)$ indexed by $a\in A$.
+A node labelled $a$ has one child for every $b\in B(a)$. Branches may terminate
+or continue indefinitely. Write $P_B(X)=\sum_{a\in A}X^{B(a)}$.
+An M-type for this signature is a final $P_B$-coalgebra
+\cite{vandenberg-demarchi-mtypes}. In set-theoretic terms its rules are:
+\begin{enumerate}
+\item Formation gives a carrier $M_B$. For formation inside a chosen universe,
+use the closure hypotheses of Proposition~\ref{prop:WM_universe_closure}.
+\item Observation gives $\delta:M_B\to P_B(M_B)$. Observing a tree yields its
+root label and a function assigning a subtree to each branch at that root.
+\item For any set of states $X$ and transition map $c:X\to P_B(X)$,
+corecursion gives a map $h:X\to M_B$. If $c(x)=(a,s)$, its computation law is
+$\delta(h(x))=(a,b\mapsto h(s(b)))$. This is an equality in the model.
+\item Uniqueness says that every map satisfying that equation equals $h$.
+Coinduction lets us establish equality of trees by exhibiting a relation
+preserved by observation.
+\end{enumerate}
+\subsubsection{Model by finite addresses}
 Fix a set $A$ and a set family $(B(a))_{a\in A}$. Put
 \[
 C=\sum_{a\in A}B(a),\qquad
@@ -2579,6 +2594,7 @@ The tree axioms immediately give $t_b\in M_B$. Thus the destructor is
 \delta(t)=(a,b\mapsto t_b).
 \]
 
+\subsubsection{Soundness of the rules}
 \begin{lemma}[Grafting and decomposition]
 The destructor $\delta$ is bijective. Its inverse sends $(a,s)$, where
 $s:B(a)\to M_B$, to the tree with root label $a$ and subtrees $s(b)$.
@@ -2652,6 +2668,14 @@ are their graphs on finite addresses, hence are equal. Equality itself
 has the stated property, proving the final assertion.
 \Done
 
+\subsubsection{Examples}
+If $A$ is empty there can be no root. If every $B(a)$ is empty, the only
+address in any tree is the root, and observation identifies $M_B$ with $A$.
+In contrast, one label $a$ with $B(a)=\omega$ gives a unique tree with a
+child at every natural-number index at every node. Deleting its child at
+index zero violates the exact-child condition even if the remaining
+addresses are prefix closed.
+
 \begin{example}[Streams and the difference from finite trees]
 Let $A=S$ be a set of labels and $B(a)=\{0\}$ for every $a\in S$.
 A tree then has exactly one address at each length, so reading successive
@@ -2662,6 +2686,43 @@ nullary label with which to start. If $S=\emptyclass$, both sets are
 empty. Thus algebraic and coalgebraic fixed points have different
 universal properties, even for the same polynomial functor.
 \end{example}
+
+\begin{example}[The same stream from two state spaces]
+Take labels $\{0,1\}$ with one branch each. One coalgebra outputs its bit
+$i$ and moves to $1-i$. A second outputs $n\bmod 2$ and moves to $n+1$.
+Let $u_i$ and $v_n$ be their respective unfoldings. The relation
+$\{(u_{n\bmod 2},v_n):n\in\omega\}$ pairs streams with equal heads.
+Taking tails gives the pair indexed by $n+1$, since
+$1-(n\bmod 2)=(n+1)\bmod 2$. Coinduction gives $u_0=v_0$.
+\end{example}
+
+\paragraph{MKTD1 representation.}
+For a set family graph $B$, the label set is its domain. Encode the empty
+word by the empty set and a nonempty word by the Dunaev pair of its first
+letter and its suffix. Induction on word length gives the bijection with
+finite words used above. A tree is a set function on such codes.
+Its root is its value at the empty word. Restricting to keys with first
+letter $c$ and removing that letter gives the graph $\mathrm{MTail}(t,c)$.
+The kernel definition collects graphs belonging to some class of graphs
+closed under these observations. Every graph in that class must have a
+labelled root, use finite keys, exclude disabled first letters and have
+a subtree in the class at every enabled letter. Induction on address
+length now gives the three finite-address conditions above. Conversely,
+the class of all valid trees satisfies the invariant by subtree restriction.
+This identifies the catalogue carrier with the model.
+The following three catalogue entries give the carrier definition and the
+two observation laws. Each name links to the full statement and its proof status.
+\begin{description}
+\item[\href{https://obeliskproofassistant.github.io/generated/proofs/def_m_type.html}{Carrier}]
+\kernelstmt{def_m_type}
+\item[\href{https://obeliskproofassistant.github.io/generated/proofs/thm_m_root.html}{Root}]
+\kernelstmt{thm_m_root}
+\item[\href{https://obeliskproofassistant.github.io/generated/proofs/thm_m_branch.html}{Subtree}]
+\kernelstmt{thm_m_branch}
+\end{description}
+The root and branch laws have MKTD1 proof terms; finality and bisimulation
+are proved in this chapter. Theorem~\ref{thm:class_M_final} gives the
+extension to a class of labels with set-sized branch fibres.
 
 \begin{proposition}[Finite trees inside the M-type]
 Under the finite-branching assumptions of the W-model, there is a

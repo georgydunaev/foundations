@@ -12,3 +12,8 @@ Inductive Cou (X:Type) : Type :=
 
 Definition M (A:Type) (F:A->Type) : Type := sigma Type (fun Q => sigma Q (fun _ => Cou (sigma A F))).
 
+
+(* Historical sketch. For A empty, take Q = unit, its unique point,
+   and fin nil. This gives an inhabitant although a labelled tree cannot
+   have a root. The final-coalgebra definition and its finite-address
+   model are in 130_classes_as_types.tex, section "M-types". *)
