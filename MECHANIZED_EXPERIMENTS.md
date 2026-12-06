@@ -137,7 +137,7 @@ inferred from names alone:
 3. $\mathcal{T}$ is the effective object theory in the incompleteness
    discussion. Recursive enumerability, coding, and consistency assumptions
    must remain explicit.
-4. $\mathcal{F}$ is an ideal non-effective theory considered under a chosen
+4. $\mathcal{F}$ is a non-effective theory considered under a chosen
    intended-truth interpretation. Soundness, syntactic negation-completeness,
    and containment of every intended truth are distinct properties. A
    Co-Necessitation rule needs the stated relationship between truth and

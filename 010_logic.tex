@@ -11,7 +11,7 @@
 
 This chapter develops several related projects: a notation for manipulating
 syntax in a proof assistant, a classical predicate calculus, and a framework
-for comparing effective proof with an ideal, non-effective foundational theory.
+for comparing effective proof with a non-effective foundational theory.
 Each project has its own assumptions. In particular, a computation on syntax,
 a derivation in a theory, and truth in an intended interpretation are different
 notions; the notation introduced below is intended to make their interaction
@@ -4347,10 +4347,9 @@ I^v((\varepsilon x. \varphi))
 
 \section{Incompleteness, consistency, serial proofs}
 % Fnds
-This section adopts an ideal theory $\mathcal{F}$ that is complete,
+This section assumes a theory $\mathcal{F}$ that is complete,
 consistent, and not recursively enumerable. It is considered alongside an
-effective theory $\Tau$. The purpose is to distinguish what an ideal
-foundation may assert from what a program can enumerate or certify.
+effective theory $\Tau$. The purpose is to distinguish what $\mathcal{F}$ proves from what a program can enumerate or certify.
 
 The additional reflection principles below concern truth in an intended
 interpretation. Completeness and consistency alone do not specify that
@@ -4396,11 +4395,11 @@ notation is not, by itself, such an arithmetisation.
 
 
 
-\item The ideal theory is intended to reduce repeated shifts of metalevel in
+\item The use of $\mathcal{F}$ is intended to reduce repeated shifts of metalevel in
 mathematical exposition, while the quotation conventions continue to record
 where those shifts occur.
 
-\item An implementation can certify a specified fragment of the ideal theory.
+\item An implementation can certify a specified fragment of $\mathcal{F}$.
 It cannot enumerate all of its theorems. The correspondence between the
 implemented rules and the intended semantics must therefore be established
 for that fragment.
@@ -4801,7 +4800,7 @@ Order the definitions by stage $k = 1, \dots, m$. At a single stage extending $\
 \end{proof}
 
 \section{Informal definitions}
-We now distinguish the effective calculus from its proposed ideal extension.
+We now distinguish the effective calculus from its proposed non-effective extension $\Fau$.
 These conventions apply to the following discussion of $\Tau$ and $\Fau$;
 they do not replace the local foundations of the other chapters.
 
@@ -4813,7 +4812,7 @@ fixed before the claims about enumerability below are applied.%, except for  thi
 
 \begin{definition*}[informal definition of theory $\Tau$]%\ \\
 Let $\Tau$ be the deductive closure of the chosen effective foundational
-axioms under their effective inference rules. The ideal reflection principles
+axioms under their effective inference rules. The reflection principles
 for $\Fau$ are additional metatheoretic assumptions. Under the consistency
 and arithmetic-strength hypotheses used below, $\Tau$ is incomplete.
 %, except for  this section.%, no less, no more.
@@ -5475,8 +5474,7 @@ merely having a formula named ``proof checking'' does not suffice:
 The author also proposes taking $\Wau=\mathcal{F}$. For that instance, the
 representation requirement applies to the certified fragment being used;
 non-enumerability prevents treating all $\Fau$-derivations as the output of
-one effective proof enumeration. The extension to arbitrary ideal
-derivations remains an additional requirement of the framework.
+one effective proof enumeration. The extension to arbitrary derivations in $\Fau$ remains an additional requirement of the framework.
 \iffalse % rejected
 \[
 \frac{
@@ -5522,8 +5520,7 @@ theory must be distinguished from the fixed $\Tau$ in the displayed rule.
 A computer stores a representation of a proof and checks it against specified
 rules. The connection between that certificate and truth depends on the
 interpretation and soundness of those rules. Keeping the certificate and its
-semantic interpretation distinct is the point of the effective/ideal
-comparison.
+semantic interpretation distinct is the point of the comparison between $\Tau$ and $\Fau$.
 \end{note}
 
 \begin{badaxiom}[``cotransitivity'']
@@ -5592,7 +5589,7 @@ choice of proof coding.
 
 \pagebreak
 \section{\texorpdfstring{Completeness of the theory $\Fau$}{Completeness of the theory F}}
-We return to the ideal semantic setting. In this section, ``validity'' means
+We return to the intended interpretation for $\Fau$. In this section, ``validity'' means
 truth in the fixed intended interpretation, not truth in every structure.
 When a formula $\phi$ appears on the truth side of an implication, read it as
 its metatheoretic assertion of truth. Quantification over $\Fm$ is restricted
