@@ -2792,40 +2792,9 @@ def cohen_family_poset(
     Ordering: p <= q iff q subseteq p (condition p extends condition q).
     Maximum element One is frozenset() (the empty condition).
     """
-    from itertools import product as cart_prod
-
-    idx_list = list(indices)
-    om_list = list(omega_domain)
-
-    domain_pairs: List[DunaevTaggedPair] = [
-        DunaevTaggedPair(i, n) for i in idx_list for n in om_list
-    ]
-
-    conditions: List[FrozenSet[DunaevTaggedPair]] = [frozenset()]
-
-    def sublists(lst: List[Any]) -> List[List[Any]]:
-        if not lst:
-            return [[]]
-        rest = sublists(lst[1:])
-        return rest + [[lst[0]] + r for r in rest]
-
-    for sub_dom in sublists(domain_pairs):
-        if not sub_dom:
-            continue
-        for val_tuple in cart_prod([0, 1], repeat=len(sub_dom)):
-            cond_pairs = frozenset(
-                DunaevTaggedPair(sub_dom[k], val_tuple[k])
-                for k in range(len(sub_dom))
-            )
-            conditions.append(cond_pairs)
-
-    def cohen_fam_leq(
-        p: FrozenSet[DunaevTaggedPair],
-        q: FrozenSet[DunaevTaggedPair],
-    ) -> bool:
-        return q.issubset(p)
-
-    return ForcingPoset(carrier=conditions, leq=cohen_fam_leq, one=frozenset())
+    coordinates = tuple(dict.fromkeys(omega_domain))
+    pairs = (DunaevTaggedPair(i, n) for i in dict.fromkeys(indices) for n in coordinates)
+    return cohen_poset(pairs, [0, 1])
 
 
 def verify_ccc_poset(
@@ -2960,17 +2929,9 @@ def verify_cohen_reals_distinct(
     """Verifies that all evaluated Cohen reals a_alpha = val_G(dot{a}_alpha) are mutually distinct.
     Demonstrates that alpha |-> a_alpha is a strictly injective mapping from indices into P(omega).
     """
-    evaluated: Dict[Any, FrozenSet[Any]] = {}
-    for idx, name in names_dict.items():
-        evaluated[idx] = evaluate_cohen_real(name, generic_filter)
-
-    all_distinct = True
-    idx_list = list(names_dict.keys())
-    for i in range(len(idx_list)):
-        for j in range(i + 1, len(idx_list)):
-            if evaluated[idx_list[i]] == evaluated[idx_list[j]]:
-                all_distinct = False
-                break
+    fixed_filter = frozenset(generic_filter)
+    evaluated = {idx: evaluate_cohen_real(name, fixed_filter) for idx, name in names_dict.items()}
+    all_distinct = len(set(evaluated.values())) == len(evaluated)
 
     return {
         "all_distinct": all_distinct,
@@ -2986,25 +2947,20 @@ def continuum_size_and_neg_ch(
     aleph_1: int = 1,
     aleph_2: int = 2,
 ) -> Dict[str, Any]:
-    """Demonstrates that 2^{aleph_0} >= aleph_2 > aleph_1, refuting CH.
+    """Count the image of the sample and compare it with the supplied finite thresholds.
 
-    Since the mapping alpha |-> a_alpha is injective:
-    |P(omega)| >= |I| = aleph_2.
-    Since aleph_1 is preserved (aleph_1^{M[G]} = aleph_1^M < aleph_2),
-    2^{aleph_0} >= aleph_2 > aleph_1, so CH (2^{aleph_0} = aleph_1) is false in M[G].
+    The forcing argument for failure of CH requires an injection indexed by the
+    preserved infinite cardinal aleph_2. Finite counts cannot settle that premise.
     """
-    reals_count = len(cohen_reals)
-    has_at_least_aleph2 = reals_count >= aleph_2
-    neg_ch_holds = has_at_least_aleph2 and (aleph_2 > aleph_1)
-
+    distinct = len(set(cohen_reals.values()))
     return {
-        "distinct_cohen_reals_count": reals_count,
-        "continuum_lower_bound": "aleph_2",
-        "aleph_1": aleph_1,
-        "aleph_2": aleph_2,
-        "ch_holds": False,
-        "neg_ch_holds": neg_ch_holds,
-        "continuum_ge_aleph_2": has_at_least_aleph2,
+        "distinct_cohen_reals_count": distinct,
+        "injective_mapping": distinct == len(cohen_reals),
+        "sample_meets_upper_threshold": distinct >= aleph_2,
+        "sample_thresholds": (aleph_1, aleph_2),
+        "ch_holds": None,
+        "neg_ch_holds": None,
+        "continuum_ge_aleph_2": None,
         "pairing_device": "dunaev_pair",
     }
 
@@ -3053,76 +3009,30 @@ def proves_independence_of_ch(
     indices: Optional[Iterable[Any]] = None,
     omega_domain: Optional[Iterable[Any]] = None,
 ) -> Dict[str, Any]:
-    """Master theorem runner for Ticket 7728:
-    Mechanizing Independence of Continuum Hypothesis & Cohen Reals in MKTD.
+    """Evaluate the finite Cohen-name example accompanying the independence argument."""
+    idx = list(dict.fromkeys([0, 1] if indices is None else indices))
+    coordinates = list(dict.fromkeys([0] if omega_domain is None else omega_domain))
+    poset = cohen_family_poset(idx, coordinates)
+    names = {i: cohen_real_name(i, coordinates, poset) for i in idx}
 
-    Verifies:
-    1. Cohen family poset Fn(I x omega, 2) construction with Dunaev Tagged Ordered Pairs.
-    2. Countable chain condition (c.c.c.) verification.
-    3. Cardinal preservation: aleph_1 and aleph_2 remain cardinals in M[G].
-    4. Canonical Cohen real names dot{a}_alpha construction.
-    5. Generic evaluation showing mutually distinct Cohen reals a_alpha.
-    6. Continuum size lower bound: 2^{aleph_0} >= aleph_2 > aleph_1, refuting CH.
-    7. Relative consistency: Con(ZFC) |- Con(ZFC + 2^{aleph_0} >= aleph_2 + neg_CH).
-    8. Independence: Con(ZFC) |- Con(ZFC + CH) and Con(ZFC + neg_CH).
-    """
-    idx = [0, 1] if indices is None else list(indices)
-    om = [0] if omega_domain is None else list(omega_domain)
-
-    pos = cohen_family_poset(idx, om)
-
-    # 1. Antichain and c.c.c. verification
-    cond_00 = frozenset([DunaevTaggedPair(DunaevTaggedPair(0, 0), 0)])
-    cond_01 = frozenset([DunaevTaggedPair(DunaevTaggedPair(0, 0), 1)])
-    sample_achain = [cond_00, cond_01]
-    ccc_res = verify_ccc_poset(pos, sample_antichain=sample_achain)
-
-    # 2. Cardinal preservation
-    ground_cards = ["aleph_0", "aleph_1", "aleph_2"]
-    card_res = ccc_preserves_cardinals(ground_cards, pos)
-
-    # 3. Cohen real names
-    dot_a0 = cohen_real_name(0, om, pos)
-    dot_a1 = cohen_real_name(1, om, pos)
-    names_dict = {0: dot_a0, 1: dot_a1}
-
-    # Generic filter extending cond_01 and cond_10
-    cond_10 = frozenset([DunaevTaggedPair(DunaevTaggedPair(1, 0), 0)])
-    cond_combined = frozenset([
-        DunaevTaggedPair(DunaevTaggedPair(0, 0), 1),
-        DunaevTaggedPair(DunaevTaggedPair(1, 0), 0),
-    ])
-
-    g_filter = [frozenset(), cond_01, cond_10, cond_combined]
-
-    # 4. Evaluation and distinctness
-    dist_res = verify_cohen_reals_distinct(names_dict, g_filter)
-
-    # 5. Continuum size and refutation of CH
-    ch_res = continuum_size_and_neg_ch(dist_res["cohen_reals"], aleph_1=1, aleph_2=2)
-
-    # 6. Relative consistency & independence
-    rel_con = relative_consistency_neg_ch(con_zfc=True)
-    indep = independence_of_continuum_hypothesis(con_zfc=True)
-
-    independence_of_ch_proven = (
-        ccc_res["has_ccc"]
-        and card_res["cardinals_preserved"]
-        and dist_res["all_distinct"]
-        and ch_res["neg_ch_holds"]
-        and rel_con["relative_consistency_holds"]
-        and indep["ch_is_independent"]
+    # Pick a total assignment on exactly the supplied finite coordinates.
+    # Its weaker conditions form the principal generic filter. Binary words
+    # repeat when there are more indices than possible distinct samples.
+    assignment = frozenset(
+        dunaev_pair(dunaev_pair(i, n), (row >> col) & 1)
+        for row, i in enumerate(idx) for col, n in enumerate(coordinates)
     )
-
+    generic = [p for p in poset.carrier if poset.leq(assignment, p)]
+    evaluated = verify_cohen_reals_distinct(names, generic)
+    sample = continuum_size_and_neg_ch(evaluated["cohen_reals"])
     return {
-        "independence_of_ch_proven": independence_of_ch_proven,
-        "ccc_verified": ccc_res["has_ccc"],
-        "cardinals_preserved": card_res["cardinals_preserved"],
-        "cohen_reals_distinct": dist_res["all_distinct"],
-        "neg_ch_holds": ch_res["neg_ch_holds"],
-        "continuum_ge_aleph_2": ch_res["continuum_ge_aleph_2"],
-        "relative_consistency": rel_con,
-        "independence": indep,
+        "finite_sample": sample,
+        "cohen_reals_distinct": evaluated["all_distinct"],
+        "independence_of_ch_proven": False,
+        "neg_ch_holds": None,
+        "continuum_ge_aleph_2": None,
+        "relative_consistency": relative_consistency_neg_ch(con_zfc=True),
+        "independence": independence_of_continuum_hypothesis(con_zfc=True),
         "pairing_device": "dunaev_pair",
     }
 

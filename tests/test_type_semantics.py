@@ -1342,9 +1342,10 @@ class TestTypeSemantics(unittest.TestCase):
 
         # 7. Continuum size lower bound and refutation of CH
         ch_info = continuum_size_and_neg_ch(dist_info["cohen_reals"], aleph_1=1, aleph_2=2)
-        self.assertFalse(ch_info["ch_holds"])
-        self.assertTrue(ch_info["neg_ch_holds"])
-        self.assertTrue(ch_info["continuum_ge_aleph_2"])
+        self.assertIsNone(ch_info["ch_holds"])
+        self.assertIsNone(ch_info["neg_ch_holds"])
+        self.assertIsNone(ch_info["continuum_ge_aleph_2"])
+        self.assertTrue(ch_info["sample_meets_upper_threshold"])
         self.assertEqual(ch_info["pairing_device"], "dunaev_pair")
 
         # 8. Relative consistency
@@ -1364,12 +1365,11 @@ class TestTypeSemantics(unittest.TestCase):
 
         # 10. Master theorem runner
         master_res = proves_independence_of_ch(indices, omega_domain)
-        self.assertTrue(master_res["independence_of_ch_proven"])
-        self.assertTrue(master_res["ccc_verified"])
-        self.assertTrue(master_res["cardinals_preserved"])
+        self.assertFalse(master_res["independence_of_ch_proven"])
+        self.assertEqual(master_res["finite_sample"]["distinct_cohen_reals_count"], 2)
         self.assertTrue(master_res["cohen_reals_distinct"])
-        self.assertTrue(master_res["neg_ch_holds"])
-        self.assertTrue(master_res["continuum_ge_aleph_2"])
+        self.assertIsNone(master_res["neg_ch_holds"])
+        self.assertIsNone(master_res["continuum_ge_aleph_2"])
         self.assertTrue(master_res["relative_consistency"]["relative_consistency_holds"])
         self.assertTrue(master_res["independence"]["ch_is_independent"])
         self.assertEqual(master_res["pairing_device"], "dunaev_pair")

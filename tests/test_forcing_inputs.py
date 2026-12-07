@@ -80,6 +80,18 @@ class TestForcingInputs(unittest.TestCase):
         self.assertTrue(result["order_reflected"])
         self.assertEqual(result["embedding"], result["canonical_map"])
 
+    def test_finite_cohen_image_counts_values(self):
+        from foundations.type_semantics import continuum_size_and_neg_ch, proves_independence_of_ch
+        empty = frozenset()
+        for values, expected, injective in (({}, 0, True), ({"a": empty, "b": empty}, 1, False),
+                                            ({"a": empty, "b": frozenset({1})}, 2, True)):
+            result = continuum_size_and_neg_ch(values)
+            self.assertEqual(result["distinct_cohen_reals_count"], expected)
+            self.assertEqual(result["injective_mapping"], injective)
+            self.assertEqual(result["sample_meets_upper_threshold"], expected >= 2)
+            self.assertIsNone(result["neg_ch_holds"])
+        self.assertFalse(proves_independence_of_ch(["a", "b", "c"], [3])["cohen_reals_distinct"])
+
     def test_exact_antichain_bound_across_previous_cutoff(self):
         for n in (14, 15):
             top = n - 1
