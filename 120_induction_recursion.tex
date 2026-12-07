@@ -66,8 +66,15 @@ $L$, assuming approximations exist on every smaller ordinal. For each
 $x\in L$, choose an approximation on $x\cup\{x\}$ and use its value at
 $x$. Coherence makes the resulting set graph agree with every earlier
 approximation on its entire domain. At $L=\omega$ the premise ranges
-over all finite ordinals. Ordinal induction to obtain existence at
-every stage and assembly of a graph on all of $\On$ remain open.
+over all finite ordinals. Entry 3.142 discharges this premise by induction on $\On$ for a total
+class function $G$ on $\V$. Fix a set ordinal $A$. For each $x\in A$,
+extend the induction witness on $x$ to an approximation on $x\cup\{x\}$
+using 3.140. These witnesses supply a value at every index of $A$;
+the same gluing construction as in 3.141 produces a set approximation
+on $A$. In particular, existence at $\omega$ now follows from the
+generator assumptions alone. Construction of a single class graph on
+all of $\On$ remains open.
+% no-kernelstmt: thm_ordinal_recursion_approximation -- the quantified sequent exceeds the print width.
 % no-kernelstmt: thm_limit_recursion_approximation -- the quantified sequent exceeds the print width.
 % no-kernelstmt: thm_successor_recursion_approximation -- the quantified sequent exceeds the print width.
 
