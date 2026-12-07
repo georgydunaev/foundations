@@ -1,0 +1,13 @@
+# Construct an approximation on a nonzero limit ordinal
+
+**Status** Open local ticket
+
+**Priority** High
+
+Parent proof obligation is #8159. With the successor extension in MKTD1 entry 3.140, the next independently checkable step in 120_induction_recursion.tex is the limit case. The existing overlap lemma 3.124 supplies agreement below two graph domains. Entry 3.127 proves sethood of a set-indexed image. Neither entry constructs the approximation on the limit.
+
+For a total class-function G on V and a nonzero limit ordinal L, assume that each B in L has a set approximation for G with domain B. Construct a set graph h with Dom(h) = L satisfying TransfiniteApprox(G,h). Show that its restriction to each B agrees with the earlier approximation there. At each index x in L, use that x+1 is still in L to obtain a graph carrying the value at x. The test case L = omega must use the limit hypothesis, without enumerating a fixed finite prefix.
+
+One route is to derive uniqueness on each fixed domain from 3.124 and graph purity, collect those unique sets, and form their union. An equivalent graph-by-comprehension construction can use the available set-image and restriction results. Discharge sethood, functionality, coverage, and the recursion equation in the kernel. Use its marker-pair representation consistently. The global graph on all ordinals remains a separate step under #8159.
+
+Acceptance requires a registered core-only theorem, an exact source-matched export of its sequent and dependencies, and a book coverage update. The successor theorem remains independently usable before this ticket closes.
