@@ -65,6 +65,11 @@ approximations and construct a set graph with the full limit domain. The
 records the statement and acceptance checks under #8159. Chapter 120 describes
 how the paper and kernel encode the argument passed to the generator.
 
+The full prover gate passed at `cc8c00644a4ee77a66c3791c584c6348ffae021e`.
+The corresponding local website export is `441d80e7`. Running
+`python3 check_core_library.py` against it reported 7 of 10 targets
+satisfied, with #8114, #8159 and #8168 open.
+
 ## Checked baseline on 2026-12-05
 
 The full prover gate passed at `20c85541a43367b606d2045dc144542bb921cf68`.
