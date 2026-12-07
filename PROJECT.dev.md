@@ -55,6 +55,16 @@ dependencies once a proof exists. Keep the corresponding ticket reference.
 This check consumes the exporter's proof classifications. Independent proof
 replay and external mathematical review have separate acceptance criteria.
 
+## Recursion progress on 2026-12-07
+
+MKTD1 entry 3.140 extends a set approximation on an ordinal to its successor.
+The kernel checks the zero-to-one instance by applying it to entry 3.132.
+At a nonzero limit, the next obligation is to collect the compatible earlier
+approximations and construct a set graph with the full limit domain. The
+[limit-ordinal ticket](tickets/local-2026-12-07-limit-recursion-approximation.md)
+records the statement and acceptance checks under #8159. Chapter 120 describes
+how the paper and kernel encode the argument passed to the generator.
+
 ## Checked baseline on 2026-12-05
 
 The full prover gate passed at `20c85541a43367b606d2045dc144542bb921cf68`.
