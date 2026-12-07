@@ -91,6 +91,21 @@ class TestTypeSemantics(unittest.TestCase):
         with self.assertRaises(ProperClassError):
             kuratowski_pair(s1, UNIVERSAL_CLASS)
 
+    def test_sethood_of_nested_tagged_pairs(self):
+        zero = frozenset()
+        small = dunaev_pair(zero, zero)
+        self.assertTrue(has_type(small, SET_TYPE))
+        self.assertEqual(kuratowski_pair(small, zero).first, small)
+        for large in (dunaev_pair(UNIVERSAL_CLASS, zero), dunaev_pair(zero, UNIVERSAL_CLASS)):
+            nested = dunaev_pair(small, large)
+            self.assertIs(dunaev_snd(nested), large)
+            for pair in (large, nested):
+                self.assertFalse(has_type(pair, SET_TYPE))
+                with self.assertRaises(ProperClassError):
+                    kuratowski_pair(zero, pair)
+                with self.assertRaises(ProperClassError):
+                    kuratowski_pair(pair, zero)
+
     def test_conglomerate_types(self):
         """Types as conglomerate predicates."""
         s = ClassObject("s", is_set=True)

@@ -51,6 +51,10 @@ class ClassObject:
         return hash((self.name, self.is_set))
 
 
+def _is_set(value: Any) -> bool:
+    return bool(getattr(value, "is_set", True))
+
+
 class DunaevTaggedPair:
     """Dunaev Tagged Ordered Pair: (a, b)_D = ({0} x a) u ({1} x b).
 
@@ -61,6 +65,10 @@ class DunaevTaggedPair:
     def __init__(self, first: Any, second: Any) -> None:
         self.first = first
         self.second = second
+
+    @property
+    def is_set(self) -> bool:
+        return _is_set(self.first) and _is_set(self.second)
 
     def __repr__(self) -> str:
         return f"DOPair({self.first!r}, {self.second!r})"
@@ -100,9 +108,9 @@ class KuratowskiPair:
     """
 
     def __init__(self, first: Any, second: Any) -> None:
-        if getattr(first, "is_set", True) is False:
+        if not _is_set(first):
             raise ProperClassError(f"Kuratowski pair first element must be a set, got {first}")
-        if getattr(second, "is_set", True) is False:
+        if not _is_set(second):
             raise ProperClassError(f"Kuratowski pair second element must be a set, got {second}")
         self.first = first
         self.second = second
@@ -125,7 +133,7 @@ def kuratowski_pair(a: Any, b: Any) -> KuratowskiPair:
 ConglomerateType = Callable[[Any], bool]
 
 CLASS_TYPE: ConglomerateType = lambda c: True
-SET_TYPE: ConglomerateType = lambda c: getattr(c, "is_set", True)
+SET_TYPE: ConglomerateType = _is_set
 
 
 def has_type(term: Any, type_predicate: ConglomerateType) -> bool:
