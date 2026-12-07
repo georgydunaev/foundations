@@ -5,9 +5,8 @@ Covers:
    (Items 3.35 def_semi_singleton, 3.36 def_semi_singleton_subclass).
 2. Finite Class-Lists and Structural Induction/Transport over Dunaev Tagged Ordered Pairs
    (Item 3.51 def_class_lists).
-3. Canonical Pair-Record Families, Guarded Argument Evaluation F(a), and Relational Image F[A]
-   (Items 3.25 def_value_at_arg, 3.26 def_relational_image, 3.29 def_has_concentrated_values,
-    3.30 def_flat_values, 3.31 def_family).
+3. Local unique-witness evaluation, raw relational images and strict pair-record families.
+   The active kernel uses guarded fibre union at 3.25 and evaluated images at 3.26.
 4. Indexed-Union Closure of Tight Grothendieck Universes and the Universal Class V
    (Items 3.68 def_class_universe, 3.69 thm_universal_class_is_class_universe).
 """
@@ -277,8 +276,7 @@ def eval_class_lists_dunaev() -> Dict[str, Any]:
 
 
 # ==============================================================================
-# 3. Family Records, Guarded Evaluation F(a), and Relational Image F[A]
-#    (Items 3.25, 3.26, 3.29, 3.30, 3.31)
+# 3. Local unique-witness, raw-image and strict pair-record conventions
 # ==============================================================================
 
 def eval_family_value_at_arg(
@@ -286,11 +284,10 @@ def eval_family_value_at_arg(
     arg: Any,
     default_val: Any = UNIVERSAL_CLASS,
 ) -> Any:
-    """Item 3.25 (def_value_at_arg):
-    Evaluates F(a) = iota y. [a, y]_D in F.
-    In total class logic with the Dunaev definite description convention:
-    - If there is a unique set y such that dunaev_pair(arg, y) in F, returns y.
-    - If there are 0 witnesses or 2+ witnesses, returns default_val = UNIVERSAL_CLASS (V).
+    """Return the unique recorded value, or default_val for an empty or ambiguous fibre.
+
+    Chapter 110 also gives the active kernel definition 3.25. For its finite
+    guarded fibre-union operation see type_semantics.guarded_evaluation.
     """
     witnesses: List[Any] = []
     for p in family_pairs:
@@ -309,10 +306,9 @@ def eval_relational_image(
     relation_pairs: Iterable[DunaevTaggedPair],
     subclass_a: Iterable[Any],
 ) -> FrozenSet[Any]:
-    """Item 3.26 (def_relational_image):
-    Relational image F[A] = { y in V | exists x in A. [x, y]_D in F }.
-    Collects all set values y paired with any x in A, regardless of whether the fiber
-    at x is empty, singleton, or multi-valued.
+    """Collect raw set-valued outputs of rows whose input belongs to subclass_a.
+
+    The kernel image in 3.26 collects the evaluated values of its arguments.
     """
     a_set = set(subclass_a)
     result: List[Any] = []
@@ -346,7 +342,7 @@ def eval_has_concentrated_values(
     relation_pairs: Iterable[Any],
     domain_a: Iterable[Any],
 ) -> bool:
-    """Item 3.29 (def_has_concentrated_values):
+    """Local unique-output check for the specified record domain.
     Verifies that for every x in domain_a, there is a unique y such that [x, y]_D in F,
     and for x not in domain_a, no pair [x, y]_D belongs to F.
     """
@@ -368,7 +364,7 @@ def eval_flat_values(
     relation_pairs: Iterable[Any],
     domain_a: Iterable[Any],
 ) -> bool:
-    """Item 3.30 (def_flat_values):
+    """Local domain and set-output check.
     Verifies that every pair [x, y]_D in F has x in domain_a and y a set (not a proper class).
     """
     a_set = set(domain_a)
@@ -386,11 +382,11 @@ def is_canonical_pair_record(
     domain_a: Iterable[Any],
     codomain_b: Iterable[Any],
 ) -> bool:
-    """Item 3.31 (def_family):
+    """Test a strict pair-record family in the local example.
     Verifies that F is a canonical family from domain_a to codomain_b:
     1. Every element z in F is a DunaevTaggedPair [x, y]_D with x in A and y in B (no non-pair junk).
-    2. F has concentrated values on domain_a (Item 3.29).
-    3. F has flat set values on domain_a (Item 3.30).
+    2. F has concentrated values on domain_a.
+    3. F has flat set values on domain_a.
     """
     a_set = set(domain_a)
     b_set = set(codomain_b)
@@ -404,13 +400,7 @@ def is_canonical_pair_record(
 
 
 def eval_canonical_family() -> Dict[str, Any]:
-    """Evaluates Items 3.25, 3.26, 3.29, 3.30, 3.31 (obelisk_family_records_and_image_conventions.md):
-    1. Verifies guarded evaluation F(a) returns unique witness y when defined and V when
-       fiber is empty or multi-valued.
-    2. Contrasts relational image F[A] with evaluated image { F(x) | x in A and F(x) in V }
-       on multi-valued relations, and verifies F[A] == { F(x) | x in A } on functional families.
-    3. Verifies canonical family pair-record extensionality (rejecting non-pair junk elements).
-    """
+    """Exercise the unique-witness convention and strict pair-record examples."""
     domain_a = ["x0", "x1"]
     codomain_b = ["y0", "y1", "y2"]
 
@@ -472,7 +462,7 @@ def eval_canonical_family() -> Dict[str, Any]:
 
     return {
         "status": "RESOLVED" if all_ok else "FAILED",
-        "items": ["3.25", "3.26", "3.29", "3.30", "3.31"],
+        "convention": "unique-witness evaluation and strict pair records",
         "unique_arg_eval_returns_witness": val_x0 == "y0",
         "missing_arg_eval_returns_universal_class": val_missing is UNIVERSAL_CLASS,
         "ambiguous_arg_eval_returns_universal_class": val_ambiguous is UNIVERSAL_CLASS,

@@ -1998,6 +1998,14 @@ class TestTypeSemantics(unittest.TestCase):
         self.assertIs(eval_family_value_at_arg(multi_r, "x0"), UNIVERSAL_CLASS)
         self.assertEqual(eval_relational_image(multi_r, ["x0", "x1"]), frozenset(["y0", "y1", "y2"]))
         self.assertEqual(eval_evaluated_image(multi_r, ["x0", "x1"]), frozenset(["y1"]))
+        from foundations.type_semantics import guarded_evaluation
+        left, right = frozenset({0}), frozenset({1})
+        rows = [("x", left), ("x", right)]
+        tagged = [dunaev_pair(x, y) for x, y in rows]
+        self.assertIs(eval_family_value_at_arg(tagged, "x"), UNIVERSAL_CLASS)
+        self.assertEqual(eval_relational_image(tagged, ["x"]), frozenset({left, right}))
+        self.assertEqual(guarded_evaluation(rows, "x", {"x"}), frozenset({0, 1}))
+        self.assertEqual(guarded_evaluation(rows[:1], "x", {"x"}), eval_family_value_at_arg(tagged[:1], "x"))
         fam_res = eval_canonical_family()
         self.assertEqual(fam_res["status"], "RESOLVED")
 

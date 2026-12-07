@@ -1,6 +1,6 @@
 # Identify the local family-record convention in the Python and ML examples
 
-**Status** Open local ticket
+**Status** Implemented locally
 
 **Priority** High
 

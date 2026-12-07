@@ -5090,7 +5090,10 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
 
   fun prove_class_list_dunaev_transport h t = axiom_class_list_dunaev_transport h t
 
-  (* 3. 3.25 def_value_at_arg F(a), 3.26 def_relational_image F[A], 3.29..3.31 def_family *)
+  (* Chapter 110 local examples. The operation below handles selected syntactic
+     fibres, and eval_relational_image collects the raw rows. The kernel uses
+     guarded fibre union (3.25) and its evaluated image (3.26). CanonicalFamily
+     here denotes the stronger pair-record convention. *)
   fun eval_family_value_at_arg family_pairs in_dom a =
     if not (in_dom a) then Univ
     else
