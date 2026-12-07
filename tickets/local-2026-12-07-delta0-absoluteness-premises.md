@@ -1,6 +1,6 @@
 # Validate the syntax and hypotheses of finite Delta-zero absoluteness
 
-**Status** Open local ticket
+**Status** Implemented locally
 
 **Priority** High
 

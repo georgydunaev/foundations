@@ -425,6 +425,8 @@ def model_satisfaction(
         return rel(term_val(formula[1]), term_val(formula[2]))
     elif tag in ("eq", "="):
         return term_val(formula[1]) == term_val(formula[2])
+    elif tag == "is_set":
+        return _is_set(term_val(formula[1]))
     elif tag == "subclass":
         a = term_val(formula[1])
         b = term_val(formula[2])
@@ -1494,36 +1496,43 @@ def proves_v_kappa_models_zfc(
     return all(zfc_eval.values())
 
 
-def is_delta0_formula(formula: Any) -> bool:
-    """Checks whether a formula is Delta_0 (all quantifiers are bounded)."""
-    if not isinstance(formula, tuple) or len(formula) == 0:
-        return False
+def _delta0_parameters(formula, bound=()):
+    """Collect all free terms, rejecting malformed or unbounded formulas."""
+    if not isinstance(formula, tuple) or not formula:
+        raise ValueError("Expected a formula tuple.")
     tag = formula[0]
-    if tag in ("in", "eq", "=", "subclass", "is_set"):
-        return True
-    elif tag == "not":
-        return is_delta0_formula(formula[1])
-    elif tag in ("and", "or", "imp", "implies", "iff"):
-        return is_delta0_formula(formula[1]) and is_delta0_formula(formula[2])
-    elif tag in ("bounded_forall", "bounded_exists"):
-        return is_delta0_formula(formula[3])
-    elif tag == "forall":
-        var = formula[1]
-        body = formula[2]
-        if isinstance(body, tuple) and body[0] in ("imp", "implies"):
-            antecedent = body[1]
-            if isinstance(antecedent, tuple) and antecedent[0] == "in" and antecedent[1] == var:
-                return is_delta0_formula(body[2])
+    if tag in ("eq", "=", "in", "subclass", "is_set"):
+        arity = 1 if tag == "is_set" else 2
+        if len(formula) == arity + 1:
+            return [term for term in formula[1:] if term not in bound]
+    elif tag == "not" and len(formula) == 2:
+        return _delta0_parameters(formula[1], bound)
+    elif tag in ("and", "or", "imp", "implies", "iff") and len(formula) == 3:
+        return _delta0_parameters(formula[1], bound) + _delta0_parameters(formula[2], bound)
+    elif tag in ("forall", "exists") and len(formula) == 3:
+        _, var, body = formula
+        connectives = ("imp", "implies") if tag == "forall" else ("and",)
+        if isinstance(body, tuple) and len(body) == 3 and body[0] in connectives:
+            guard = body[1]
+            if isinstance(guard, tuple) and len(guard) == 3 and guard[:2] == ("in", var):
+                if guard[2] != var:
+                    return _delta0_parameters(("bounded_forall", var, guard[2], body[2]), bound)
+    elif tag in ("bounded_forall", "bounded_exists") and len(formula) == 4:
+        _, var, limit, body = formula
+        if isinstance(var, str):
+            # In explicit bounded syntax the limit is evaluated before binding var.
+            params = [] if limit in bound else [limit]
+            return params + _delta0_parameters(body, (*bound, var))
+    raise ValueError("Malformed formula or unbounded quantifier.")
+
+
+def is_delta0_formula(formula: Any) -> bool:
+    """Check all arities and quantifier bounds in the finite formula syntax."""
+    try:
+        _delta0_parameters(formula)
+    except ValueError:
         return False
-    elif tag == "exists":
-        var = formula[1]
-        body = formula[2]
-        if isinstance(body, tuple) and body[0] == "and":
-            antecedent = body[1]
-            if isinstance(antecedent, tuple) and antecedent[0] == "in" and antecedent[1] == var:
-                return is_delta0_formula(body[2])
-        return False
-    return False
+    return True
 
 
 def definable_subset(
@@ -1601,15 +1610,31 @@ def verify_delta0_absoluteness(
     assignment: Optional[Dict[str, Any]] = None,
     in_rel: Optional[Callable[[Any, Any], bool]] = None,
 ) -> bool:
-    """Verifies that Delta_0 formula truth is absolute between transitive submodel and ambient model."""
-    if not is_delta0_formula(formula):
+    """Check bounded truth for a downward-closed substructure of a finite structure.
+
+    Free strings resolve through the assignment, or denote their literal value
+    as in model_satisfaction. Every free parameter must belong to the submodel.
+    Downward closure is relative to the ambient carrier and membership relation.
+    """
+    try:
+        free_terms = _delta0_parameters(formula)
+    except ValueError:
         return False
-    sub_list = list(submodel_domain)
-    amb_list = list(ambient_domain)
+    sub_list, amb_list = list(submodel_domain), list(ambient_domain)
+    if any(x not in amb_list for x in sub_list):
+        return False
     assign = dict(assignment) if assignment is not None else {}
-    val_sub = model_satisfaction(sub_list, formula, assign, in_rel=in_rel)
-    val_amb = model_satisfaction(amb_list, formula, assign, in_rel=in_rel)
-    return val_sub == val_amb
+    for term in free_terms:
+        value = assign.get(term, term) if isinstance(term, str) else term
+        if value not in sub_list:
+            return False
+    relation = in_rel if in_rel is not None else lambda x, y: x in y
+    outside = [x for x in amb_list if x not in sub_list]
+    if any(relation(x, y) for x in outside for y in sub_list):
+        return False
+    return model_satisfaction(sub_list, formula, assign, relation) == model_satisfaction(
+        amb_list, formula, assign, relation
+    )
 
 
 def pairing_formula_delta0(x: str, y: str, p: str) -> Any:

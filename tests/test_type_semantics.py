@@ -803,6 +803,18 @@ class TestTypeSemantics(unittest.TestCase):
         self.assertFalse(is_delta0_formula(phi_unbounded_ex))
         self.assertFalse(is_delta0_formula(("or", phi_atom_in, phi_unbounded_fa)))
 
+        for malformed in (("in",), ("not",), ("not", phi_atom_eq, phi_atom_eq),
+                          ("forall", "x", ("imp", ("in", "x", "x"), phi_atom_eq))):
+            self.assertFalse(is_delta0_formula(malformed))
+        relation = lambda x, y: (x, y) == (0, 1)
+        reflexive = ("eq", "p", "p")
+        self.assertFalse(verify_delta0_absoluteness([0], [1], reflexive, {"p": 0}, relation))
+        self.assertFalse(verify_delta0_absoluteness([0], [0, 1], reflexive, {"p": 1}, relation))
+        self.assertFalse(verify_delta0_absoluteness([1], [0, 1], reflexive, {"p": 1}, relation))
+        self.assertTrue(verify_delta0_absoluteness([0], [0, 1], ("is_set", "p"), {"p": 0}, relation))
+        self.assertTrue(verify_delta0_absoluteness([0, 1], [0, 1],
+            ("exists", "x", ("and", ("in", "x", "p"), ("eq", "x", "x"))), {"p": 1}, relation))
+
         # 2. Def(X) and L_alpha hierarchy stages
         l_0 = constructible_hierarchy_stage(0)
         self.assertEqual(len(l_0), 0)
