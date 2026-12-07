@@ -3,7 +3,7 @@
 import unittest
 
 from foundations.type_semantics import (
-    canonical_check_name, cohen_poset, forces, forcing_poset_check, compat, incompat, is_antichain, is_dense, is_dense_below,
+    canonical_check_name, cohen_poset, eval_regular_open_completion, forces, forcing_poset_check, compat, incompat, is_antichain, is_dense, is_dense_below,
     is_generic, mk_poset, verify_truth_lemma,
 )
 
@@ -64,6 +64,21 @@ class TestForcingInputs(unittest.TestCase):
                         forces(1, atom, p, {"x": frozenset()}, sample)
                 with self.assertRaises(ValueError):
                     verify_truth_lemma(g, p, atom, {"x": frozenset()}, [g])
+
+    def test_dense_completion_map_can_identify_conditions(self):
+        chain = eval_regular_open_completion(self.poset)
+        self.assertEqual(chain["canonical_map"][0], chain["canonical_map"][1])
+        self.assertTrue(chain["dense_image"])
+        self.assertFalse(chain["injective"])
+        self.assertFalse(chain["order_reflected"])
+        self.assertFalse(chain["dense_embedding_verified"])
+        self.assertIsNone(chain["embedding"])
+
+        branching = cohen_poset([0], [0, 1])
+        result = eval_regular_open_completion(branching)
+        self.assertTrue(result["dense_embedding_verified"])
+        self.assertTrue(result["order_reflected"])
+        self.assertEqual(result["embedding"], result["canonical_map"])
 
     def test_exact_antichain_bound_across_previous_cutoff(self):
         for n in (14, 15):

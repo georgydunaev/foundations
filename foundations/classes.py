@@ -615,10 +615,9 @@ def eval_is_complete_boolean_algebra(
 
 
 def eval_regular_open_completion(poset: ForcingPoset) -> Dict[str, Any]:
-    """Computes the regular-open completion ro(P) of a forcing poset (P, leq, 1_P)
-    and verifies the dense embedding e: P -> ro(P) \\ {0_B} defined by
-    e(p) = (downarrow p)^{perp perp}, checking order preservation and incompatibility
-    preservation (p perp q iff e(p) meet e(q) = 0_B).
+    """Compute finite regular-open cuts and test the canonical map from conditions.
+
+    A general forcing preorder can identify conditions under this map.
     """
     carrier = list(poset.carrier)
 
@@ -646,36 +645,46 @@ def eval_regular_open_completion(poset: ForcingPoset) -> Dict[str, Any]:
     bot_cut: FrozenSet[Any] = frozenset()
     top_cut: FrozenSet[Any] = frozenset(carrier)
 
-    embedding: Dict[Any, FrozenSet[Any]] = {
+    canonical_map: Dict[Any, FrozenSet[Any]] = {
         p: ro_closure(down_closure([p])) for p in carrier
     }
 
-    non_zero_ok = all(embedding[p] != bot_cut for p in carrier)
+    non_zero_ok = all(canonical_map[p] != bot_cut for p in carrier)
     order_preserved = all(
-        (not poset.leq(p, q)) or embedding[p].issubset(embedding[q])
+        (not poset.leq(p, q)) or canonical_map[p].issubset(canonical_map[q])
         for p in carrier
         for q in carrier
     )
     incompat_preserved = all(
-        (not compat(p, q, poset)) == ((embedding[p] & embedding[q]) == bot_cut)
+        (not compat(p, q, poset)) == ((canonical_map[p] & canonical_map[q]) == bot_cut)
         for p in carrier
         for q in carrier
     )
     dense_ok = all(
-        u == bot_cut or any(embedding[p].issubset(u) for p in carrier)
+        u == bot_cut or any(canonical_map[p].issubset(u) for p in carrier)
         for u in regular_open_cuts
     )
 
+    injective = len(set(canonical_map.values())) == len(carrier)
+    reflects_order = all(
+        not canonical_map[p].issubset(canonical_map[q]) or poset.leq(p, q)
+        for p in carrier for q in carrier
+    )
+    is_embedding = injective and order_preserved and reflects_order
     return {
         "regular_open_cuts": regular_open_cuts,
         "num_cuts": len(regular_open_cuts),
         "bot_cut": bot_cut,
         "top_cut": top_cut,
-        "embedding": embedding,
+        "canonical_map": canonical_map,
+        "embedding": canonical_map if is_embedding else None,
+        "injective": injective,
+        "order_reflected": reflects_order,
+        "dense_image": non_zero_ok and dense_ok,
         "non_zero_embedding": non_zero_ok,
         "order_preserved": order_preserved,
         "incompatibility_preserved": incompat_preserved,
-        "dense_embedding_verified": dense_ok,
+        "dense_embedding_verified": is_embedding and non_zero_ok and dense_ok and incompat_preserved,
     }
 
 
