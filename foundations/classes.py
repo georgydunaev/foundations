@@ -1200,17 +1200,49 @@ def _extract_strategy_map(strat_pairs: Iterable[Any]) -> Dict[Tuple[int, ...], i
                 raise ProperClassError(
                     "Kuratowski pairs are forbidden as strategy moves."
                 )
-            strat[pos] = int(item.second)
+            move = int(item.second)
         elif isinstance(item, tuple) and len(item) == 2:
             pos = _extract_dunaev_position(item[0])
             if isinstance(item[1], KuratowskiPair):
                 raise ProperClassError(
                     "Kuratowski pairs are forbidden as strategy moves."
                 )
-            strat[pos] = int(item[1])
+            move = int(item[1])
         else:
             raise TypeError(f"Invalid strategy entry: {item!r}")
+        if pos in strat and strat[pos] != move:
+            raise ValueError(f"Conflicting strategy moves at {pos}")
+        strat[pos] = move
     return strat
+
+
+def _wins_finite_game(plays, payoff_a, strategy, player):
+    """Check all reachable leaves of the finite tree specified by terminal plays."""
+    terminals = {_extract_dunaev_position(p) for p in plays}
+    if not terminals:
+        return False
+    payoff = {_extract_dunaev_position(p) for p in payoff_a}
+    choices = _extract_strategy_map(strategy)
+    children = {}
+    for play in terminals:
+        for index, move in enumerate(play):
+            children.setdefault(play[:index], set()).add(move)
+    if terminals.intersection(children):
+        raise ValueError("A terminal play cannot be a prefix of another play")
+    pending = [()]
+    while pending:
+        pos = pending.pop()
+        if pos in terminals:
+            if (pos in payoff) != (player == 0):
+                return False
+        elif len(pos) % 2 == player:
+            move = choices.get(pos)
+            if move not in children[pos]:
+                return False
+            pending.append(pos + (move,))
+        else:
+            pending.extend(pos + (move,) for move in children[pos])
+    return True
 
 
 def eval_is_winning_strategy_p1(
@@ -1218,23 +1250,8 @@ def eval_is_winning_strategy_p1(
     payoff_a: Iterable[Any],
     strat_p1: Iterable[Any],
 ) -> bool:
-    """Verifies whether strat_p1 (encoded via DunaevTaggedPair(position, move)) is a
-    winning strategy for Player I in G(T, A): every terminal play consistent with
-    strat_p1 at even indices belongs to payoff_a.
-    """
-    play_list = [_extract_dunaev_position(p) for p in plays]
-    payoff_set = {_extract_dunaev_position(p) for p in payoff_a}
-    strat_map = _extract_strategy_map(strat_p1)
-
-    consistent = [
-        pl
-        for pl in play_list
-        if all(
-            pl[:k] in strat_map and strat_map[pl[:k]] == pl[k]
-            for k in range(0, len(pl), 2)
-        )
-    ]
-    return bool(consistent) and all(pl in payoff_set for pl in consistent)
+    """Check whether I can follow this strategy to a payoff leaf against every reply."""
+    return _wins_finite_game(plays, payoff_a, strat_p1, 0)
 
 
 def eval_is_winning_strategy_p2(
@@ -1242,23 +1259,8 @@ def eval_is_winning_strategy_p2(
     payoff_a: Iterable[Any],
     strat_p2: Iterable[Any],
 ) -> bool:
-    """Verifies whether strat_p2 (encoded via DunaevTaggedPair(position, move)) is a
-    winning strategy for Player II in G(T, A): every terminal play consistent with
-    strat_p2 at odd indices lies outside payoff_a.
-    """
-    play_list = [_extract_dunaev_position(p) for p in plays]
-    payoff_set = {_extract_dunaev_position(p) for p in payoff_a}
-    strat_map = _extract_strategy_map(strat_p2)
-
-    consistent = [
-        pl
-        for pl in play_list
-        if all(
-            pl[:k] in strat_map and strat_map[pl[:k]] == pl[k]
-            for k in range(1, len(pl), 2)
-        )
-    ]
-    return bool(consistent) and all(pl not in payoff_set for pl in consistent)
+    """Check whether II can follow this strategy to a non-payoff leaf against every reply."""
+    return _wins_finite_game(plays, payoff_a, strat_p2, 1)
 
 
 def eval_strategy_exclusivity(
@@ -1270,8 +1272,9 @@ def eval_strategy_exclusivity(
     """Verifies that Player I and Player II cannot simultaneously win with strat_p1
     and strat_p2 in the same Gale-Stewart game G(T, A).
     """
-    p1_w = eval_is_winning_strategy_p1(plays, payoff_a, strat_p1)
-    p2_w = eval_is_winning_strategy_p2(plays, payoff_a, strat_p2)
+    leaves, payoff = list(plays), list(payoff_a)
+    p1_w = eval_is_winning_strategy_p1(leaves, payoff, strat_p1)
+    p2_w = eval_is_winning_strategy_p2(leaves, payoff, strat_p2)
     return {
         "p1_wins": p1_w,
         "p2_wins": p2_w,
@@ -1285,14 +1288,14 @@ def eval_gale_stewart_closed_determinacy(
     p1_strategies: Iterable[Iterable[Any]],
     p2_strategies: Iterable[Iterable[Any]],
 ) -> Dict[str, Any]:
-    """Verifies Gale-Stewart open/closed determinacy: exactly one of Player I or
-    Player II has a winning strategy in G(T, A).
+    """Check for a winner among supplied strategies on a finite terminal tree.
     """
     play_list = list(plays)
     payoff_list = list(payoff_a)
     p1_has = any(eval_is_winning_strategy_p1(play_list, payoff_list, s) for s in p1_strategies)
     p2_has = any(eval_is_winning_strategy_p2(play_list, payoff_list, s) for s in p2_strategies)
     return {
+        "finite_horizon": max((len(_extract_dunaev_position(p)) for p in play_list), default=0),
         "p1_has_winning": p1_has,
         "p2_has_winning": p2_has,
         "is_determined": p1_has != p2_has,
@@ -1306,12 +1309,12 @@ def eval_martin_borel_determinacy(
     p1_strategies: Iterable[Iterable[Any]],
     p2_strategies: Iterable[Iterable[Any]],
 ) -> Dict[str, Any]:
-    """Verifies Martin's Borel Determinacy Theorem for a Borel payoff A of rank
-    borel_rank >= 1 in MKTD1-theory and MKTD2-theory.
+    """Run the finite terminal-game example with a supplied positive rank label.
     """
     valid_rank = borel_rank >= 1
     gs = eval_gale_stewart_closed_determinacy(plays, payoff_a, p1_strategies, p2_strategies)
     return {
+        "finite_horizon": gs["finite_horizon"],
         "borel_rank": borel_rank,
         "is_valid_rank": valid_rank,
         "is_determined": valid_rank and gs["is_determined"],
@@ -1386,8 +1389,9 @@ def proves_borel_projective_determinacy_and_gale_stewart_games() -> Dict[str, An
         "game_tree_verified": gt_ok and gt_unpruned_fail,
         "kuratowski_rejected": kuratowski_rejected,
         "strategy_exclusivity_verified": excl_res["mutually_exclusive"],
-        "gale_stewart_determinacy_verified": gs_res["is_determined"],
-        "martin_borel_determinacy_verified": borel_res["is_determined"],
+        "finite_horizon": gs_res["finite_horizon"],
+        "finite_game_determined": gs_res["is_determined"],
+        "rank_labelled_example_determined": borel_res["is_determined"],
     }
 
 

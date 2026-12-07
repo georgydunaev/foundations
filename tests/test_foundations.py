@@ -540,8 +540,9 @@ class TestFoundations(unittest.TestCase):
         self.assertTrue(res["game_tree_verified"])
         self.assertTrue(res["kuratowski_rejected"])
         self.assertTrue(res["strategy_exclusivity_verified"])
-        self.assertTrue(res["gale_stewart_determinacy_verified"])
-        self.assertTrue(res["martin_borel_determinacy_verified"])
+        self.assertEqual(res["finite_horizon"], 2)
+        self.assertTrue(res["finite_game_determined"])
+        self.assertTrue(res["rank_labelled_example_determined"])
 
     def test_ticket_gl067_schrodinger_semigroup_lipschitz_regularity_and_feynman_kac(self):
         """Ticket 67: verify Heat Semigroup Contraction, Integral Kernel Criterion, Dyson-Phillips, and Lipschitz Regularity."""
