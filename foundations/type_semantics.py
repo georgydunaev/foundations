@@ -4484,21 +4484,13 @@ def forcing_poset_check(
     else:
         ccc_holds = valid_poset and (max_antichain_size <= ccc_bound)
 
-    dense_checks = (
-        [is_dense(d, poset) for d in dense_family]
-        if dense_family is not None
-        else []
-    )
-    all_dense_valid = all(dense_checks)
+    dense_sets = [frozenset(d) for d in dense_family] if dense_family is not None else []
+    all_dense_valid = all(is_dense(d, poset) for d in dense_sets)
 
     if candidate_filter is not None:
         g_list = list(candidate_filter)
         filter_valid = is_filter(g_list, poset)
-        generic_valid = (
-            is_generic(g_list, poset, dense_family)
-            if dense_family is not None
-            else filter_valid
-        )
+        generic_valid = is_generic(g_list, poset, dense_sets)
     else:
         filter_valid = False
         generic_valid = False

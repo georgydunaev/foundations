@@ -33,6 +33,13 @@ class TestForcingInputs(unittest.TestCase):
         self.assertTrue(is_generic(iter([0, 1]), self.poset, iter([iter([0])])))
         self.assertFalse(is_generic(iter([1]), self.poset, iter([iter([0])])))
 
+    def test_poset_summary_reuses_dense_iterators(self):
+        for candidate, expected in (([0, 1], True), ([1], False)):
+            single_pass = forcing_poset_check(self.poset, candidate, [iter([0])])
+            self.assertEqual(single_pass, forcing_poset_check(self.poset, candidate, [{0}]))
+            self.assertTrue(single_pass["all_dense_subsets_valid"])
+            self.assertEqual(single_pass["is_m_generic_filter"], expected)
+
     def test_antichains_are_subsets_not_lists_with_multiplicity(self):
         self.assertTrue(is_antichain(iter([0, 0]), self.poset))
         self.assertFalse(is_antichain(iter([0, 1, 0]), self.poset))

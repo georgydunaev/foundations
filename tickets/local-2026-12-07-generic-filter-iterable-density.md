@@ -1,6 +1,6 @@
 # Reuse dense-set iterables across the forcing checks
 
-**Status** Open local ticket
+**Status** Implemented locally
 
 **Priority** Medium
 
