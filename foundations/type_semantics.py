@@ -145,9 +145,19 @@ def total_evaluation(
     matches = [s for (x, s) in family_graph if x == argument]
     if not matches:
         return empty_default
-    if len(matches) == 1:
-        return matches[0]
-    return matches
+    first = matches[0]
+    if all(s == first for s in matches[1:]):
+        return first
+    # Finite sets have explicit members. Opaque values support singleton
+    # evaluation, but supply no membership operation for a mixed fibre.
+    members = set()
+    for value in matches:
+        if isinstance(value, ClassObject) and value.is_set:
+            value = value.elements
+        if not isinstance(value, (set, frozenset)):
+            raise TypeError("Union of a multi-valued fibre requires explicit finite sets")
+        members.update(value)
+    return frozenset(members)
 
 
 def guarded_evaluation(
@@ -159,12 +169,7 @@ def guarded_evaluation(
     """Guarded evaluation: returns union {s | (x, s) in F} if x in domain, else V."""
     if argument not in domain:
         return universe_default
-    matches = [s for (x, s) in family_graph if x == argument]
-    if not matches:
-        return universe_default
-    if len(matches) == 1:
-        return matches[0]
-    return matches
+    return total_evaluation(family_graph, argument, empty_default=universe_default)
 
 
 # Well-founded class relations and transfinite recursion under MKTD

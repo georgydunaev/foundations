@@ -116,6 +116,17 @@ class TestTypeSemantics(unittest.TestCase):
         self.assertEqual(guarded_evaluation(graph, "x", domain), "val_x")
         self.assertEqual(guarded_evaluation(graph, "z", domain), UNIVERSAL_CLASS)
 
+    def test_fibre_union_is_extensional(self):
+        a, b = frozenset({1, 2}), frozenset({2, 3})
+        for graph in ([("x", a), ("x", b)], [("x", b), ("x", a), ("x", b)]):
+            self.assertEqual(total_evaluation(graph, "x"), a | b)
+            self.assertEqual(guarded_evaluation(graph, "x", {"x"}), a | b)
+            self.assertIs(guarded_evaluation(graph, "y", {"x"}), UNIVERSAL_CLASS)
+        self.assertEqual(total_evaluation([("x", a), ("x", a)], "x"), a)
+        self.assertEqual(total_evaluation([("x", "v"), ("x", "v")], "x"), "v")
+        with self.assertRaises(TypeError):
+            total_evaluation([("x", "v"), ("x", "w")], "x")
+
     def test_well_founded_relation_and_recursion(self):
         """Test well-founded relation detection and transfinite recursion."""
         domain = {0, 1, 2, 3}
