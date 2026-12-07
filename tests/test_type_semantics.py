@@ -2060,8 +2060,10 @@ class TestTypeSemantics(unittest.TestCase):
 
         veb_0_2 = eval_veblen_fixed_point(0, 2)
         veb_1_1 = eval_veblen_fixed_point(1, 1)
-        self.assertTrue(veb_0_2["is_fixed_point_of_lower"])
-        self.assertTrue(veb_1_1["is_fixed_point_of_lower"])
+        self.assertIsNone(veb_0_2["is_fixed_point_of_lower"])
+        self.assertEqual(veb_1_1["phi_alpha_beta"], 9)
+        self.assertEqual(eval_veblen_fixed_point(0, 9)["phi_alpha_beta"], 19)
+        self.assertFalse(veb_1_1["is_fixed_point_of_lower"])
         self.assertGreater(veb_1_1["phi_alpha_beta"], veb_0_2["phi_alpha_beta"])
 
         club_valid = eval_is_club_in_regular(5, [2, 4], [1, 2, 3, 4])

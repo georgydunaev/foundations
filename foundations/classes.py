@@ -934,34 +934,31 @@ def eval_is_normal_ordinal_function(
     }
 
 
-def _veblen_phi_int(alpha: int, beta: int) -> int:
-    if alpha <= 0:
-        return 2 * beta + 1
-    acc = _veblen_phi_int(alpha - 1, 1)
+def _veblen_phi_int(alpha: int, beta: int, cap: Optional[int] = None) -> int:
+    """Evaluate the finite growth recurrence, optionally saturating at cap."""
+    if alpha == 0:
+        value = 2 * beta + 1
+        return value if cap is None else min(value, cap)
+    acc = _veblen_phi_int(alpha - 1, 1, cap)
     for _ in range(beta):
-        acc = _veblen_phi_int(alpha - 1, acc + 1)
+        if cap is not None and acc >= cap:
+            break
+        acc = _veblen_phi_int(alpha - 1, acc + 1, cap)
     return acc
 
 
 def eval_veblen_fixed_point(alpha: int, beta: int) -> Dict[str, Any]:
-    """Evaluates a finite-ordinal scaling model of the Veblen normal function hierarchy
-    phi_alpha(beta), where phi_0(beta) = 2*beta + 1 and for alpha > 0, phi_alpha(beta)
-    iterates the lower Veblen derivative phi_{alpha-1}, dominating all lower stages.
-    """
+    """Evaluate a finite growth example and test equality with its lower iterate."""
     if alpha < 0 or beta < 0:
-        return {
-            "alpha": alpha,
-            "beta": beta,
-            "phi_alpha_beta": 0,
-            "is_fixed_point_of_lower": False,
-        }
-    val = _veblen_phi_int(alpha, beta)
-    fp_ok = (val > beta) if alpha == 0 else (val >= _veblen_phi_int(alpha - 1, beta))
+        raise ValueError("Growth recurrence indices must be nonnegative")
+    value = _veblen_phi_int(alpha, beta)
+    # Once the lower value exceeds this candidate equality is impossible.
+    fixed = None if alpha == 0 else _veblen_phi_int(alpha - 1, value, value + 1) == value
     return {
         "alpha": alpha,
         "beta": beta,
-        "phi_alpha_beta": val,
-        "is_fixed_point_of_lower": fp_ok,
+        "phi_alpha_beta": value,
+        "is_fixed_point_of_lower": fixed,
     }
 
 
@@ -1081,8 +1078,8 @@ def proves_ordinal_veblen_hierarchy_and_club_stationary_filters() -> Dict[str, A
     veb_0_2 = eval_veblen_fixed_point(0, 2)
     veb_1_1 = eval_veblen_fixed_point(1, 1)
     veb_ok = (
-        veb_0_2["is_fixed_point_of_lower"]
-        and veb_1_1["is_fixed_point_of_lower"]
+        veb_0_2["is_fixed_point_of_lower"] is None
+        and veb_1_1["is_fixed_point_of_lower"] is False
         and veb_1_1["phi_alpha_beta"] > veb_0_2["phi_alpha_beta"]
     )
 
@@ -1129,7 +1126,7 @@ def proves_ordinal_veblen_hierarchy_and_club_stationary_filters() -> Dict[str, A
         "status": "RESOLVED" if all_ok else "FAILED",
         "normal_function_verified": norm_ok_res["is_normal"] and not norm_fail_res["is_normal"],
         "kuratowski_rejected": kuratowski_rejected,
-        "veblen_hierarchy_verified": veb_ok,
+        "finite_growth_example_checked": veb_ok,
         "club_filter_verified": club_ok,
         "stationary_verified": stat_ok,
         "diagonal_intersection_verified": diag_ok,

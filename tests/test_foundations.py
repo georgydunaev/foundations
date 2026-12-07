@@ -512,7 +512,7 @@ class TestFoundations(unittest.TestCase):
         self.assertEqual(res["status"], "RESOLVED")
         self.assertTrue(res["normal_function_verified"])
         self.assertTrue(res["kuratowski_rejected"])
-        self.assertTrue(res["veblen_hierarchy_verified"])
+        self.assertTrue(res["finite_growth_example_checked"])
         self.assertTrue(res["club_filter_verified"])
         self.assertTrue(res["stationary_verified"])
         self.assertTrue(res["diagonal_intersection_verified"])
