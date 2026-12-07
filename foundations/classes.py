@@ -905,32 +905,31 @@ def eval_is_normal_ordinal_function(
     pair_items: Iterable[Any],
     limit_points: Iterable[int] = (),
 ) -> Dict[str, Any]:
-    """Verifies whether an ordinal class function graph encoded via Dunaev Tagged Ordered
-    Pairs is normal: strictly increasing (alpha < beta implies f(alpha) < f(beta)) and
-    continuous at all specified limit stages lambda > 0 (f(lambda) = sup_{alpha < lambda} f(alpha)).
-    Raises ProperClassError if any KuratowskiPair is encountered.
+    """Check functionality and strict increase on a finite sample of ordinal pairs.
+
+    Integer samples have no nonzero limit ordinal. Requested continuity checks
+    are reported as unresolved.
     """
-    raw_pairs = _extract_dunaev_ordinal_pairs(pair_items)
-    pairs = [(a, int(v)) for a, v in raw_pairs]
-    inc_ok = all(
-        v1 < v2
-        for a1, v1 in pairs
-        for a2, v2 in pairs
-        if a1 < a2
-    )
-    pair_map = dict(pairs)
-    cont_ok = True
-    for lam in limit_points:
-        if lam <= 0 or lam not in pair_map:
-            continue
-        below = [v for a, v in pairs if a < lam]
-        if not below or pair_map[lam] != max(below):
-            cont_ok = False
-            break
+    pairs = _extract_dunaev_ordinal_pairs(pair_items)
+    values = {}
+    functional = True
+    for a, v in pairs:
+        if not isinstance(v, int) or a < 0 or v < 0:
+            raise ValueError("Expected pairs of nonnegative finite ordinals")
+        if a in values and values[a] != v:
+            functional = False
+        values[a] = v
+    domain = sorted(values)
+    increasing = functional and all(values[a] < values[b] for a, b in zip(domain, domain[1:]))
+    requested = sorted(set(limit_points))
+    if any(point <= 0 for point in requested):
+        raise ValueError("A requested limit point must be positive")
     return {
-        "strictly_increasing": inc_ok,
-        "continuous_at_limits": cont_ok,
-        "is_normal": inc_ok and cont_ok,
+        "is_function": functional,
+        "strictly_increasing": increasing,
+        "continuous_at_limits": None if requested else True,
+        "unchecked_limit_points": requested,
+        "finite_sample_passes": increasing and not requested,
     }
 
 
@@ -1113,8 +1112,8 @@ def proves_ordinal_veblen_hierarchy_and_club_stationary_filters() -> Dict[str, A
     )
 
     all_ok = (
-        norm_ok_res["is_normal"]
-        and not norm_fail_res["is_normal"]
+        norm_ok_res["finite_sample_passes"]
+        and not norm_fail_res["finite_sample_passes"]
         and kuratowski_rejected
         and veb_ok
         and club_ok
@@ -1124,7 +1123,7 @@ def proves_ordinal_veblen_hierarchy_and_club_stationary_filters() -> Dict[str, A
     )
     return {
         "status": "RESOLVED" if all_ok else "FAILED",
-        "normal_function_verified": norm_ok_res["is_normal"] and not norm_fail_res["is_normal"],
+        "finite_increase_checked": norm_ok_res["finite_sample_passes"] and not norm_fail_res["finite_sample_passes"],
         "kuratowski_rejected": kuratowski_rejected,
         "finite_growth_example_checked": veb_ok,
         "club_filter_verified": club_ok,

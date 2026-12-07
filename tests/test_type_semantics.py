@@ -2054,7 +2054,16 @@ class TestTypeSemantics(unittest.TestCase):
             [dunaev_pair(0, 1), dunaev_pair(1, 2), dunaev_pair(2, 3)],
             limit_points=[],
         )
-        self.assertTrue(norm_ok["is_normal"])
+        self.assertTrue(norm_ok["finite_sample_passes"])
+        conflicting = eval_is_normal_ordinal_function([(0, 2), (0, 3)])
+        self.assertFalse(conflicting["is_function"])
+        self.assertFalse(conflicting["finite_sample_passes"])
+        ordered = eval_is_normal_ordinal_function([(1, 3), (0, 2), (1, 3)])
+        self.assertTrue(ordered["finite_sample_passes"])
+        incomplete = eval_is_normal_ordinal_function([(0, 2)], limit_points=[2])
+        self.assertIsNone(incomplete["continuous_at_limits"])
+        self.assertEqual(incomplete["unchecked_limit_points"], [2])
+        self.assertFalse(incomplete["finite_sample_passes"])
         with self.assertRaises(ProperClassError):
             eval_is_normal_ordinal_function([KuratowskiPair(0, 1)])
 

@@ -510,7 +510,7 @@ class TestFoundations(unittest.TestCase):
 
         res = foundations.proves_ordinal_veblen_hierarchy_and_club_stationary_filters()
         self.assertEqual(res["status"], "RESOLVED")
-        self.assertTrue(res["normal_function_verified"])
+        self.assertTrue(res["finite_increase_checked"])
         self.assertTrue(res["kuratowski_rejected"])
         self.assertTrue(res["finite_growth_example_checked"])
         self.assertTrue(res["club_filter_verified"])
