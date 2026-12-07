@@ -109,6 +109,25 @@ class TestForcingInputs(unittest.TestCase):
         self.assertTrue(result["all_distinct"])
         self.assertEqual(result["cohen_reals"], {i: frozenset({i}) for i in coordinates})
 
+    def test_finite_cohen_difference_can_fail_density(self):
+        from foundations.type_semantics import (
+            cohen_family_poset, cohen_real_name, dense_cohen_difference, dunaev_pair,
+            verify_cohen_reals_distinct,
+        )
+        p = cohen_family_poset(["a", "b"], [0])
+        difference = dense_cohen_difference("a", "b", [0], p)
+        self.assertEqual(len(difference), 2)
+        self.assertFalse(is_dense(difference, p))
+        names = {i: cohen_real_name(i, [0], p) for i in ("a", "b")}
+        for other in (0, 1):
+            total = frozenset(dunaev_pair(dunaev_pair(i, 0), bit)
+                              for i, bit in (("a", 0), ("b", other)))
+            generic = [q for q in p if p.leq(total, q)]
+            result = forcing_poset_check(p, generic, [difference])
+            self.assertEqual(result["meets_supplied_family"], bool(other))
+            self.assertFalse(result["is_m_generic_filter"])
+            self.assertEqual(verify_cohen_reals_distinct(names, generic)["all_distinct"], bool(other))
+
     def test_exact_antichain_bound_across_previous_cutoff(self):
         for n in (14, 15):
             top = n - 1

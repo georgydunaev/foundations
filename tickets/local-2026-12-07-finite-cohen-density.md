@@ -1,6 +1,6 @@
 # Distinguish finite Cohen difference conditions from a dense subset
 
-**Status** Open local ticket
+**Status** Implemented locally
 
 **Priority** Medium
 

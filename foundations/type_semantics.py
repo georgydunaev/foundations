@@ -2938,8 +2938,10 @@ def dense_cohen_difference(
     omega_domain: Iterable[Any],
     poset: ForcingPoset,
 ) -> FrozenSet[Any]:
-    """Dense subset D_{alpha, beta} = { p in P | exists k in omega, p(alpha, k) != p(beta, k) }.
-    Guarantees that under any generic filter G, val_G(dot{a}_alpha) != val_G(dot{a}_beta).
+    """Return conditions which force the two sampled rows to differ somewhere.
+
+    In infinite Cohen forcing a fresh coordinate witnesses density. In a finite
+    sample a total condition assigning equal rows has no such extension.
     """
     om_list = list(omega_domain)
     dense_conditions: List[Any] = []
@@ -4528,12 +4530,12 @@ def forcing_poset_check(
     all_dense_valid = all(is_dense(d, poset) for d in dense_sets)
 
     if candidate_filter is not None:
-        g_list = list(candidate_filter)
-        filter_valid = is_filter(g_list, poset)
-        generic_valid = is_generic(g_list, poset, dense_sets)
+        g_set = frozenset(candidate_filter)
+        filter_valid = is_filter(g_set, poset)
+        meets_family = all(g_set & d for d in dense_sets)
     else:
         filter_valid = False
-        generic_valid = False
+        meets_family = False
 
     return {
         "is_valid_forcing_poset": valid_poset,
@@ -4547,7 +4549,8 @@ def forcing_poset_check(
         "ccc_holds": ccc_holds,
         "all_dense_subsets_valid": all_dense_valid,
         "is_filter": filter_valid,
-        "is_m_generic_filter": generic_valid,
+        "meets_supplied_family": meets_family,
+        "is_m_generic_filter": valid_poset and filter_valid and all_dense_valid and meets_family,
         "pairing_device": "dunaev_pair",
     }
 
