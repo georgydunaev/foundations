@@ -1,6 +1,6 @@
 # Preserve singleton-valued coordinates when reading a Cohen name
 
-**Status** Open local ticket
+**Status** Implemented locally
 
 **Priority** High
 

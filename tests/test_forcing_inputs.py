@@ -99,6 +99,16 @@ class TestForcingInputs(unittest.TestCase):
             self.assertIsNone(result["neg_ch_holds"])
         self.assertFalse(proves_independence_of_ch(["a", "b", "c"], [3])["cohen_reals_distinct"])
 
+    def test_cohen_check_names_preserve_singleton_coordinates(self):
+        from foundations.type_semantics import mk_name, verify_cohen_reals_distinct
+        zero = frozenset()
+        one = frozenset({zero})
+        coordinates = [zero, one, frozenset({one}), 7, frozenset({7})]
+        names = {i: mk_name([(canonical_check_name(i, 0), 0)]) for i in coordinates}
+        result = verify_cohen_reals_distinct(names, iter([0]))
+        self.assertTrue(result["all_distinct"])
+        self.assertEqual(result["cohen_reals"], {i: frozenset({i}) for i in coordinates})
+
     def test_exact_antichain_bound_across_previous_cutoff(self):
         for n in (14, 15):
             top = n - 1

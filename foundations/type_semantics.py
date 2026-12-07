@@ -2883,18 +2883,33 @@ def evaluate_cohen_real(
     name: Any,
     generic_filter: Iterable[Any],
 ) -> FrozenSet[Any]:
-    """Evaluates Cohen real name dot{a}_alpha under generic filter G.
-    Returns the set of n in omega forced to belong to a_alpha = val_G(dot{a}_alpha).
+    """Read the selected coordinates of a finite Cohen name under the filter.
+
+    canonical_check_name encodes Python atoms as a one-entry name whose child
+    is the atom itself. A ground set, including a singleton, has check names as
+    its children. Decode those distinct representations before erasing tags.
     """
     g_set = frozenset(generic_filter)
-    val = val_G(name, g_set)
-    elements = set()
-    for item in val:
-        if isinstance(item, (frozenset, set)) and len(item) == 1:
-            elements.add(next(iter(item)))
-        else:
-            elements.add(item)
-    return frozenset(elements)
+
+    def decode_coordinate(coordinate):
+        if not isinstance(coordinate, (frozenset, set, list)):
+            return coordinate
+        if len(coordinate) == 1:
+            entry = next(iter(coordinate))
+            if isinstance(entry, DunaevTaggedPair) and entry.second in g_set:
+                if not isinstance(entry.first, (frozenset, set, list)):
+                    return entry.first
+        return frozenset(
+            decode_coordinate(entry.first)
+            for entry in coordinate
+            if isinstance(entry, DunaevTaggedPair) and entry.second in g_set
+        )
+
+    return frozenset(
+        decode_coordinate(entry.first)
+        for entry in name
+        if isinstance(entry, DunaevTaggedPair) and entry.second in g_set
+    )
 
 
 def dense_cohen_difference(
