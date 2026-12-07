@@ -487,9 +487,8 @@ class TestFoundations(unittest.TestCase):
         self.assertEqual(res["status"], "RESOLVED")
         self.assertTrue(res["cba_verified"])
         self.assertTrue(res["regular_open_completion_verified"])
-        self.assertTrue(res["bval_zfc_axioms_valid"])
+        self.assertTrue(res["finite_boolean_name_examples"])
         self.assertTrue(res["kuratowski_bname_rejected"])
-        self.assertTrue(res["dunaev_pname_bval_equivalence_verified"])
 
     def test_ticket_gl065_ordinal_veblen_hierarchy_and_club_stationary_filters(self):
         """Ticket 65: verify Normal Ordinal Functions, Veblen Hierarchy, Club Filter, and Fodor's Lemma."""

@@ -2016,7 +2016,7 @@ class TestTypeSemantics(unittest.TestCase):
         b = frozenset([a])
         u_name = [dunaev_pair(a, 1), dunaev_pair(b, 3)]
         v_name = [dunaev_pair(a, 3), dunaev_pair(b, 3)]
-        self.assertEqual(eval_bval_membership([dunaev_pair(a, 3)], u_name, 3), 1)
+        self.assertEqual(eval_bval_membership([dunaev_pair(a, 3)], u_name, 3), 3)
         self.assertEqual(eval_bval_equality(u_name, u_name, 3), 3)
         self.assertEqual(eval_bval_equality(u_name, v_name, 3), 1)
 
@@ -2024,7 +2024,7 @@ class TestTypeSemantics(unittest.TestCase):
             eval_bval_membership([KuratowskiPair(a, 1)], u_name, 3)
 
         zfc_res = eval_bval_zfc_axioms_valid(3)
-        self.assertTrue(zfc_res["all_valid"])
+        self.assertTrue(zfc_res["all_examples_pass"])
         self.assertEqual(zfc_res["extensionality"], 3)
         self.assertEqual(zfc_res["pairing"], 3)
         self.assertEqual(zfc_res["union"], 3)
@@ -2033,7 +2033,7 @@ class TestTypeSemantics(unittest.TestCase):
 
         master = proves_boolean_valued_models_and_ro_completion()
         self.assertEqual(master["status"], "RESOLVED")
-        self.assertTrue(master["dunaev_pname_bval_equivalence_verified"])
+        self.assertTrue(master["finite_boolean_name_examples"])
 
     def test_ticket_gl065_ordinal_veblen_hierarchy_and_club_stationary_filters(self):
         """Ticket 65: Normal Ordinal Functions, Veblen Hierarchy, Club Filter, and Fodor's Lemma."""

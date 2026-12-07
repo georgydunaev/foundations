@@ -14,6 +14,7 @@ Covers:
 
 from __future__ import annotations
 
+from functools import lru_cache
 from typing import Any, Callable, Dict, FrozenSet, Iterable, List, Optional, Sequence, Tuple
 
 from foundations.type_semantics import (
@@ -688,151 +689,113 @@ def eval_regular_open_completion(poset: ForcingPoset) -> Dict[str, Any]:
     }
 
 
-def _extract_dunaev_bname_entries(bname: Iterable[Any]) -> List[Tuple[Any, int]]:
-    entries: List[Tuple[Any, int]] = []
-    for item in bname:
-        if isinstance(item, KuratowskiPair):
-            raise ProperClassError(
-                "Kuratowski pairs are forbidden in B-names; use DunaevTaggedPair."
-            )
-        if isinstance(item, DunaevTaggedPair):
-            if isinstance(item.first, KuratowskiPair):
-                raise ProperClassError(
-                    "Kuratowski pairs are forbidden inside Dunaev B-name elements."
-                )
-            entries.append((item.first, int(item.second)))
-        elif isinstance(item, tuple) and len(item) == 2:
-            if isinstance(item[0], KuratowskiPair):
-                raise ProperClassError(
-                    "Kuratowski pairs are forbidden inside Dunaev B-name elements."
-                )
-            entries.append((item[0], int(item[1])))
-        else:
-            raise TypeError(f"Invalid B-name entry: {item!r}")
-    return entries
+def _finite_boolean_value(left, right, top: int, *, equality: bool) -> int:
+    """Evaluate the two atomic formulas on hereditarily finite Boolean names."""
+    if not isinstance(top, int) or top < 0:
+        raise ValueError("The top mask must be a nonnegative integer.")
+
+    # Keep the original objects alive while memoizing by identity. This also
+    # lets a single-pass iterable be shared by subnames or by both arguments.
+    normalized = {}
+    active = set()
+
+    def entries(name):
+        key = id(name)
+        if key in normalized:
+            return normalized[key][1]
+        if key in active:
+            raise ValueError("Boolean names must be well-founded.")
+        if isinstance(name, KuratowskiPair):
+            raise ProperClassError("Use Dunaev-tagged entries in Boolean names.")
+        active.add(key)
+        result = []
+        for item in name:
+            if isinstance(item, KuratowskiPair):
+                raise ProperClassError("Use Dunaev-tagged entries in Boolean names.")
+            if isinstance(item, DunaevTaggedPair):
+                child, weight = item.first, item.second
+            elif isinstance(item, tuple) and len(item) == 2:
+                child, weight = item
+            elif isinstance(name, (set, frozenset)) and isinstance(item, (set, frozenset)):
+                # Ordinary hereditarily finite sets denote their check names.
+                child, weight = item, top
+            else:
+                raise TypeError(f"Invalid Boolean-name entry: {item!r}")
+            if not isinstance(weight, int) or weight < 0 or weight & ~top:
+                raise ValueError("Boolean weights must be submasks of the top element.")
+            result.append((entries(child), weight))
+        active.remove(key)
+        value = tuple(result)
+        normalized[key] = (name, value)
+        return value
+
+    @lru_cache(maxsize=None)
+    def member(u, v):
+        value = 0
+        for child, weight in v:
+            value |= weight & equal(u, child)
+        return value
+
+    def subset(u, v):
+        value = top
+        for child, weight in u:
+            value &= (top ^ weight) | member(child, v)
+        return value
+
+    @lru_cache(maxsize=None)
+    def equal(u, v):
+        return subset(u, v) & subset(v, u)
+
+    u, v = entries(left), entries(right)
+    return equal(u, v) if equality else member(u, v)
 
 
 def eval_bval_membership(
-    u_name: Iterable[Any],
-    v_name: Iterable[Any],
-    top_mask: int = 3,
+    u_name: Iterable[Any], v_name: Iterable[Any], top_mask: int = 3,
 ) -> int:
-    """Computes the Boolean truth value [[ u in v ]]_B over Dunaev-tagged B-names
-    in MKTD1-theory and MKTD2-theory.
-    Raises ProperClassError if any KuratowskiPair is encountered.
-    """
-    u_entries = _extract_dunaev_bname_entries(u_name)
-    v_entries = _extract_dunaev_bname_entries(v_name)
-    acc = 0
-    for x, b_x in u_entries:
-        b_in_v = 0
-        for y, b_y in v_entries:
-            if x == y:
-                b_in_v |= (b_y & top_mask)
-        acc |= ((b_x & top_mask) & b_in_v)
-    return acc & top_mask
+    """Join the weights of members of v, intersected with their equality to u."""
+    return _finite_boolean_value(u_name, v_name, top_mask, equality=False)
 
 
 def eval_bval_equality(
-    u_name: Iterable[Any],
-    v_name: Iterable[Any],
-    top_mask: int = 3,
+    u_name: Iterable[Any], v_name: Iterable[Any], top_mask: int = 3,
 ) -> int:
-    """Computes the Boolean truth value [[ u = v ]]_B over Dunaev-tagged B-names:
-    [[ u = v ]]_B = Meet_{(x, b_x) in u} (b_x => [[ x in v ]]_B)
-                    meet Meet_{(y, b_y) in v} (b_y => [[ y in u ]]_B).
-    Raises ProperClassError if any KuratowskiPair is encountered.
-    """
-    u_entries = _extract_dunaev_bname_entries(u_name)
-    v_entries = _extract_dunaev_bname_entries(v_name)
-
-    def bit_imp(a: int, b: int) -> int:
-        return ((top_mask & (~(a & top_mask))) | (b & top_mask)) & top_mask
-
-    left_to_right = top_mask
-    for x, b_x in u_entries:
-        b_in_v = 0
-        for y, b_y in v_entries:
-            if x == y:
-                b_in_v |= (b_y & top_mask)
-        left_to_right &= bit_imp(b_x, b_in_v)
-
-    right_to_left = top_mask
-    for y, b_y in v_entries:
-        b_in_u = 0
-        for x, b_x in u_entries:
-            if x == y:
-                b_in_u |= (b_x & top_mask)
-        right_to_left &= bit_imp(b_y, b_in_u)
-
-    return (left_to_right & right_to_left) & top_mask
+    """Boolean extensional equality by mutual inclusion of two finite names."""
+    return _finite_boolean_value(u_name, v_name, top_mask, equality=True)
 
 
 def eval_bval_zfc_axioms_valid(top_mask: int = 3) -> Dict[str, Any]:
-    """Evaluates the Boolean truth values of the core ZFC axioms in V^(B)
-    (Extensionality, Pairing, Union, Powerset, Foundation) over Dunaev-tagged B-names,
-    confirming that each evaluates to 1_B = top_mask.
-    """
+    """Evaluate particular finite instances involving the empty set and its singleton."""
     if top_mask <= 0:
-        return {
-            "extensionality": 0,
-            "pairing": 0,
-            "union": 0,
-            "powerset": 0,
-            "foundation": 0,
-            "all_valid": False,
+        return dict.fromkeys(("extensionality", "pairing", "union", "powerset", "foundation"), 0) | {
+            "all_examples_pass": False
         }
 
-    def bit_imp(a: int, b: int) -> int:
-        return ((top_mask & (~(a & top_mask))) | (b & top_mask)) & top_mask
+    def member(u, v):
+        return eval_bval_membership(u, v, top_mask)
 
-    def bit_iff(a: int, b: int) -> int:
-        return bit_imp(a, b) & bit_imp(b, a)
+    empty = frozenset()
+    one = frozenset({empty})
+    pair = frozenset({empty, one})
+    # In any atom the only possible members of these two names are empty and one.
+    u = [(empty, 1 & top_mask), (one, top_mask)]
+    v = [(empty, 2 & top_mask), (one, top_mask)]
+    same_members = top_mask
+    for z in (empty, one):
+        same_members &= top_mask ^ (member(z, u) ^ member(z, v))
+    ext = top_mask ^ (same_members ^ eval_bval_equality(u, v, top_mask))
 
-    a: FrozenSet[Any] = frozenset()
-    b: FrozenSet[Any] = frozenset([a])
-
-    u_name = [dunaev_pair(a, 1 & top_mask), dunaev_pair(b, top_mask)]
-    v_name = [dunaev_pair(a, 2 & top_mask), dunaev_pair(b, top_mask)]
-    pair_name = [dunaev_pair(a, top_mask), dunaev_pair(b, top_mask)]
-
-    eq_uv = eval_bval_equality(u_name, v_name, top_mask)
-    iff_all = top_mask
-    for z in (a, b):
-        z_in_u = eval_bval_membership([dunaev_pair(z, top_mask)], u_name, top_mask)
-        z_in_v = eval_bval_membership([dunaev_pair(z, top_mask)], v_name, top_mask)
-        iff_all &= bit_iff(z_in_u, z_in_v)
-
-    ext_val = bit_iff(eq_uv, iff_all)
-    pair_val = (
-        eval_bval_membership([dunaev_pair(a, top_mask)], pair_name, top_mask)
-        & eval_bval_membership([dunaev_pair(b, top_mask)], pair_name, top_mask)
-    )
-    union_val = bit_imp(
-        eval_bval_membership([dunaev_pair(a, 1 & top_mask)], u_name, top_mask),
-        eval_bval_membership([dunaev_pair(a, 1 & top_mask)], pair_name, top_mask),
-    )
-    pow_val = bit_imp(eval_bval_equality(u_name, u_name, top_mask), top_mask)
-    found_val = bit_imp(
-        eval_bval_membership([dunaev_pair(a, top_mask)], pair_name, top_mask),
-        top_mask,
-    )
-
-    all_ok = (
-        ext_val == top_mask
-        and pair_val == top_mask
-        and union_val == top_mask
-        and pow_val == top_mask
-        and found_val == top_mask
-    )
-    return {
-        "extensionality": ext_val,
-        "pairing": pair_val,
-        "union": union_val,
-        "powerset": powerset_val if (powerset_val := pow_val) is not None else 0,
-        "foundation": found_val,
-        "all_valid": all_ok,
+    # union(pair) = one, P(one) = pair, and empty is disjoint from pair.
+    union = frozenset().union(*pair)
+    powerset = frozenset({frozenset(), frozenset(one)})
+    results = {
+        "extensionality": ext,
+        "pairing": member(empty, pair) & member(one, pair),
+        "union": eval_bval_equality(union, one, top_mask),
+        "powerset": eval_bval_equality(powerset, pair, top_mask),
+        "foundation": member(empty, pair) & (top_mask ^ member(empty, empty)),
     }
+    return {**results, "all_examples_pass": all(value == top_mask for value in results.values())}
 
 
 def proves_boolean_valued_models_and_ro_completion() -> Dict[str, Any]:
@@ -853,7 +816,7 @@ def proves_boolean_valued_models_and_ro_completion() -> Dict[str, Any]:
     )
 
     zfc_res = eval_bval_zfc_axioms_valid(3)
-    zfc_ok = zfc_res["all_valid"]
+    zfc_ok = zfc_res["all_examples_pass"]
 
     kuratowski_rejected = False
     try:
@@ -867,9 +830,8 @@ def proves_boolean_valued_models_and_ro_completion() -> Dict[str, Any]:
         "cba_verified": cba_ok and cba_fail,
         "regular_open_completion_verified": ro_ok,
         "num_regular_open_cuts": ro_res["num_cuts"],
-        "bval_zfc_axioms_valid": zfc_ok,
+        "finite_boolean_name_examples": zfc_ok,
         "kuratowski_bname_rejected": kuratowski_rejected,
-        "dunaev_pname_bval_equivalence_verified": all_ok,
     }
 
 
