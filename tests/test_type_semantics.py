@@ -907,6 +907,14 @@ class TestTypeSemantics(unittest.TestCase):
         self.assertGreater(gn_and, gn_atom)
         self.assertGreater(gn_bnd, 0)
 
+        names = ["abcdef", "fbcdea", "", '"', "\0", "é", "e\u0301", "α", "😀", "true"]
+        atoms = [(op, a, b) for a in names for b in names for op in ("in", "=", "eq")]
+        formulas = names + atoms + [("not", atom) for atom in atoms]
+        self.assertEqual(len(set(map(godel_number_formula, formulas))), len(formulas))
+        for malformed in (("bad",), ("in", "x"), ("and", "x", 5), ("forall", 0, "true")):
+            with self.assertRaises(ValueError):
+                godel_number_formula(malformed)
+
         # 2. Canonical well-ordering <_{L_alpha}
         l_0_pairs = canonical_l_order_stage(0)
         l_1_pairs = canonical_l_order_stage(1)

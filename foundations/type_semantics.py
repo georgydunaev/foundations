@@ -1651,37 +1651,43 @@ def proves_l_models_zfc(stage_domain: Optional[Iterable[Any]] = None) -> Dict[st
 
 
 def godel_number_formula(formula: Any) -> int:
-    """Computes a canonical Godel number for a formula AST."""
+    """Encode the finite string/tuple formula syntax as a uniquely readable integer.
+
+    Truth constants retain codes 0 and 1. Other codes contain a leading byte 1
+    and a UTF-8 JSON string or array. Constructor spellings (including aliases)
+    are retained, so different syntax trees always have different numbers.
+    """
+    import json
+
     if formula == "false":
         return 0
     if formula == "true":
         return 1
-    if isinstance(formula, str):
-        return 2 + sum(ord(c) * (31 ** (i % 5)) for i, c in enumerate(formula))
-    if isinstance(formula, tuple) and formula:
-        tag = formula[0]
-        if tag in ("in", "="):
-            t1 = godel_number_formula(formula[1])
-            t2 = godel_number_formula(formula[2])
-            offset = 10 if tag == "in" else 20
-            return offset + 3 * t1 + 7 * t2
-        elif tag == "not":
-            return 30 + 5 * godel_number_formula(formula[1])
-        elif tag in ("and", "or", "imp", "iff"):
-            tag_offset = {"and": 40, "or": 50, "imp": 60, "iff": 70}[tag]
-            return tag_offset + 3 * godel_number_formula(formula[1]) + 7 * godel_number_formula(formula[2])
-        elif tag in ("forall", "exists"):
-            tag_offset = 80 if tag == "forall" else 90
-            var_num = godel_number_formula(formula[1])
-            sub_num = godel_number_formula(formula[2])
-            return tag_offset + 3 * var_num + 7 * sub_num
-        elif tag in ("bounded_forall", "bounded_exists"):
-            tag_offset = 100 if tag == "bounded_forall" else 110
-            var_num = godel_number_formula(formula[1])
-            bnd_num = godel_number_formula(formula[2])
-            sub_num = godel_number_formula(formula[3])
-            return tag_offset + 3 * var_num + 7 * bnd_num + 11 * sub_num
-    return 999
+
+    # Each signature gives the number of initial variable names and subformulas.
+    signatures = {
+        "in": (2, 0), "=": (2, 0), "eq": (2, 0), "subclass": (2, 0), "is_set": (1, 0),
+        "not": (0, 1), "and": (0, 2), "or": (0, 2), "imp": (0, 2),
+        "implies": (0, 2), "iff": (0, 2), "forall": (1, 1), "exists": (1, 1),
+        "exists_unique": (1, 1), "bounded_forall": (2, 1), "bounded_exists": (2, 1),
+    }
+
+    def validate(node):
+        if isinstance(node, str):
+            return
+        if not isinstance(node, tuple) or not node or not isinstance(node[0], str):
+            raise ValueError("Expected a variable, truth constant or formula tuple.")
+        if node[0] not in signatures:
+            raise ValueError(f"Unknown formula constructor: {node[0]}")
+        names, bodies = signatures[node[0]]
+        if len(node) != 1 + names + bodies or not all(isinstance(v, str) for v in node[1:1+names]):
+            raise ValueError(f"Invalid arguments for {node[0]}.")
+        for child in node[1+names:]:
+            validate(child)
+
+    validate(formula)
+    encoded = json.dumps(formula, ensure_ascii=False, separators=(",", ":")).encode("utf-8", "surrogatepass")
+    return int.from_bytes(bytes([1]) + encoded, byteorder="big")
 
 
 def canonical_l_order_stage(stage_num: int) -> List[Tuple[Any, Any]]:

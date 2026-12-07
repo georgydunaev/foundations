@@ -1,6 +1,6 @@
 # Make formula Gödel numbers injective
 
-**Status** Open local ticket
+**Status** Implemented locally
 
 **Priority** High
 
