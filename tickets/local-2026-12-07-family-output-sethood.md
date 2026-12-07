@@ -1,6 +1,6 @@
 # Apply the shared sethood predicate to finite family outputs
 
-**Status** Open local ticket
+**Status** Implemented locally
 
 **Priority** Medium
 

@@ -18,6 +18,7 @@ from typing import Any, Callable, Dict, FrozenSet, Iterable, List, Optional, Seq
 
 from foundations.type_semantics import (
     UNIVERSAL_CLASS,
+    _is_set,
     ClassObject,
     DunaevTaggedPair,
     ForcingPoset,
@@ -315,7 +316,7 @@ def eval_relational_image(
     for p in relation_pairs:
         if isinstance(p, DunaevTaggedPair) and dunaev_fst(p) in a_set:
             y = dunaev_snd(p)
-            if not isinstance(y, UniversalClass):
+            if _is_set(y):
                 result.append(y)
     return frozenset(result)
 
@@ -333,7 +334,7 @@ def eval_evaluated_image(
     result: List[Any] = []
     for x in subclass_a:
         val = eval_family_value_at_arg(pairs_list, x, default_val=default_val)
-        if val != default_val and not isinstance(val, UniversalClass):
+        if val != default_val and _is_set(val):
             result.append(val)
     return frozenset(result)
 
@@ -372,7 +373,7 @@ def eval_flat_values(
         if isinstance(el, DunaevTaggedPair):
             x = dunaev_fst(el)
             y = dunaev_snd(el)
-            if x not in a_set or isinstance(y, UniversalClass):
+            if x not in a_set or not _is_set(y):
                 return False
     return True
 

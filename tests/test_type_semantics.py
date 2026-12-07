@@ -2010,6 +2010,13 @@ class TestTypeSemantics(unittest.TestCase):
         self.assertEqual(eval_relational_image(tagged, ["x"]), frozenset({left, right}))
         self.assertEqual(guarded_evaluation(rows, "x", {"x"}), frozenset({0, 1}))
         self.assertEqual(guarded_evaluation(rows[:1], "x", {"x"}), eval_family_value_at_arg(tagged[:1], "x"))
+        from foundations.type_semantics import ClassObject, eval_flat_values
+        for proper in (ClassObject("C", is_set=False), dunaev_pair(UNIVERSAL_CLASS, left)):
+            graph = [dunaev_pair("x", proper), dunaev_pair("y", left)]
+            self.assertIs(eval_family_value_at_arg(graph, "x"), proper)
+            self.assertEqual(eval_relational_image(graph, ["x", "y"]), frozenset({left}))
+            self.assertEqual(eval_evaluated_image(graph, ["x", "y"]), frozenset({left}))
+            self.assertFalse(eval_flat_values(graph, ["x", "y"]))
         fam_res = eval_canonical_family()
         self.assertEqual(fam_res["status"], "RESOLVED")
 
