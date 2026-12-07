@@ -1105,7 +1105,7 @@ class TestMKTDML(unittest.TestCase):
         )
 
     def test_kernelstmt_references_exist_in_theory_db_and_generated_latex(self):
-        """GitLab #8088: Every \\kernelstmt{EntryId} in foundations/*.tex exists in theory_db.json and is verified."""
+        """Check displayed and explicitly omitted kernel statements against the export."""
         import json
         import re
 
@@ -1114,14 +1114,15 @@ class TestMKTDML(unittest.TestCase):
         db = json.loads(db_path.read_text(encoding="utf-8"))
         entries_by_id = {e["id"]: e for e in db.get("entries", [])}
 
-        pattern = re.compile(r"\\kernelstmt\{([A-Za-z0-9_]+)\}")
+        displayed = re.compile(r"\\kernelstmt\{([A-Za-z0-9_]+)\}")
+        omitted = re.compile(r"^\s*%\s*no-kernelstmt:\s*([A-Za-z0-9_]+)", re.MULTILINE)
         found_ids = []
         for tex_file in sorted(ROOT.glob("*.tex")):
             if tex_file.name == "000_preamble.tex":
                 continue
             text = tex_file.read_text(encoding="utf-8")
-            for m in pattern.finditer(text):
-                found_ids.append((tex_file.name, m.group(1)))
+            for pattern in (displayed, omitted):
+                found_ids.extend((tex_file.name, m.group(1)) for m in pattern.finditer(text))
 
         self.assertGreaterEqual(len(found_ids), 3, "Expected at least 3 \\kernelstmt{...} invocations in foundations")
         for tex_name, entry_id in found_ids:
@@ -1130,10 +1131,15 @@ class TestMKTDML(unittest.TestCase):
             # [WHY] the book also cites axioms, rules and metatheorems (3.72-3.75); only a cited
             # theorem must be Verified, and none may be without a kernel statement.
             if entry.get("kind") == "Theorem":
-                self.assertIn("Verified", entry.get("verification", ""), f"Theorem {entry_id} is not marked Verified: {entry.get('verification')}")
+                for field in ("status", "verification"):
+                    self.assertEqual(entry[field], "Verified", f"{entry_id} has {field} {entry[field]}")
             self.assertNotIn("No Kernel Proof Linked", entry.get("verification", ""), f"Entry {entry_id}: {entry.get('verification')}")
             ltx_file = ROOT / "generated" / "latex" / f"{entry_id}.tex"
             self.assertTrue(ltx_file.is_file(), f"Missing generated LaTeX statement file {ltx_file}")
+            exported = db_path.parent / "latex" / ltx_file.name
+            self.assertTrue(exported.is_file(), f"Missing export snippet {exported}")
+            self.assertTrue(ltx_file.read_bytes() == exported.read_bytes(),
+                            f"{tex_name} cites {entry_id}, but its local snippet differs from the export")
             ltx_text = ltx_file.read_text(encoding="utf-8")
             self.assertIn("\\ensuremath{", ltx_text)
             self.assertNotIn("\\href{", ltx_text)

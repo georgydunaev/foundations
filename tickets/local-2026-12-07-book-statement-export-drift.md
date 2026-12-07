@@ -1,6 +1,6 @@
 # Check the book’s generated statement copies against the prover export
 
-**Status** Open local ticket
+**Status** Implemented locally
 
 **Priority** High
 
