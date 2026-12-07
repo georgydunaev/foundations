@@ -327,6 +327,18 @@ class TestTypeSemantics(unittest.TestCase):
         ]
         self.assertTrue(eta.check_naturality(morphisms, ["val1", "val2"]))
 
+    def test_functor_law_uses_composition_in_target(self):
+        f, g, gf = dunaev_pair(0, 1), dunaev_pair(1, 2), dunaev_pair(0, 2)
+        def compose(g, f):
+            self.assertEqual(f.second, g.first)
+            return dunaev_pair(f.first, g.second)
+
+        identity = ClassFunctor(lambda x: x, lambda m: m)
+        broken = ClassFunctor(lambda x: x, lambda m: f if m == gf else m)
+        self.assertTrue(identity.check_composition([(f, g, gf)], compose))
+        self.assertFalse(broken.check_composition([(f, g, gf)], compose))
+        self.assertTrue(identity.check_composition([(f, g, dunaev_pair(g, f))]))
+
     def test_coproduct_and_copairing(self):
         """Dunaev coproduct and universal copairing morphism."""
         class_a = {"a1", "a2"}

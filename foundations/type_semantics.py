@@ -633,10 +633,15 @@ class ClassFunctor:
     def check_composition(
         self,
         composable_triples: Iterable[Tuple[Any, Any, Any]],
+        target_compose: Callable[[Any, Any], Any] = dunaev_pair,
     ) -> bool:
-        """Verifies F(g circ f) = F(g) circ F(f) for (f, g, g_circ_f)."""
+        """Check F(g ∘ f) = compose(F(g), F(f)) on triples (f, g, g ∘ f).
+
+        The default represents a formal composite by the tagged pair (g, f).
+        Supply the composition operation for a concrete target category.
+        """
         for f, g, gf in composable_triples:
-            if self.map_mor(gf) != dunaev_pair(self.map_mor(g), self.map_mor(f)):
+            if self.map_mor(gf) != target_compose(self.map_mor(g), self.map_mor(f)):
                 return False
         return True
 

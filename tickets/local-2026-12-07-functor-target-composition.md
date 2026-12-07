@@ -1,6 +1,6 @@
 # Use target-category composition in the finite functor law
 
-**Status** Open local ticket
+**Status** Implemented locally
 
 **Priority** Medium
 
