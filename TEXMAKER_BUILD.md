@@ -82,7 +82,18 @@ numeric mode when using another version.
 
 ## Verification
 
-Current build (2026-12-04, TeX Live 2024, PdfLaTeX, Biber, two further PdfLaTeX passes in a
+On 2026-12-07, TeX Live 2024 built the 385-page book, the 12-page category
+theory supplement and the four-page set theory supplement with pdfLaTeX and
+Biber. Their final logs reported zero overfull boxes and zero unresolved
+references or citations. The book still has underfull boxes. Both supplements
+have an empty bibliography.
+
+The book reads the datatype listing directly between the PDF markers in the
+companion prover's `program/newchecker/01_core_ast.ML`. Keep the two checkouts
+next to each other to include it. A standalone foundations checkout prints
+the explanatory note in its place.
+
+Earlier build (2026-12-04, TeX Live 2024, PdfLaTeX, Biber, two further PdfLaTeX passes in a
 scratch copy of the repository; counts taken from the `.log` files):
 
 | Document | Pages | Errors | Undefined refs/citations | Overfull boxes |

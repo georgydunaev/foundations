@@ -55,13 +55,13 @@ def _companion_block():
     matches = []
     for match in re.finditer(r"\\IfFileExists\b", source):
         filename, end = _group(source, match.end())
-        if "CONTENT.ML" not in filename:
+        if "01_core_ast.ML" not in filename:
             continue
         _, end = _group(source, end)
         _, end = _group(source, end)
         matches.append(source[match.start():end])
     if len(matches) != 1:
-        raise ValueError("Expected one optional CONTENT.ML listing in 010_logic.tex")
+        raise ValueError("Expected one optional 01_core_ast.ML listing in 010_logic.tex")
     return matches[0]
 
 
@@ -83,10 +83,14 @@ class TestOptionalListingCompatibility(unittest.TestCase):
             book = root / "book"
             book.mkdir()
             if companion_present:
-                companion = root / "set_theory_prover" / "program"
+                companion = root / "set_theory_prover" / "program" / "newchecker"
                 companion.mkdir(parents=True)
-                (companion / "CONTENT.ML").write_text(
-                    "datatype term = Variable of string\n", encoding="utf-8"
+                (companion / "01_core_ast.ML").write_text(
+                    "(*!\\typeout{LISTING-BEFORE}!*)\n"
+                    "(*** TO PDF PART BEGIN ***)\n"
+                    "datatype term = Variable of string (*!\\typeout{LISTING-INSIDE}!*)\n"
+                    "(*** TO PDF PART END ***)\n"
+                    "(*!\\typeout{LISTING-AFTER}!*)\n", encoding="utf-8"
                 )
             # Keep the book's package order: underscore is active when the
             # listing's filename is read. These environments avoid importing
@@ -94,6 +98,7 @@ class TestOptionalListingCompatibility(unittest.TestCase):
             document = r"""\documentclass{article}
 \usepackage{underscore}
 \usepackage{listings}
+\lstset{escapeinside={(*!}{!*)}}
 \newenvironment{nolinenumbers}{\typeout{OPTIONAL-CONTENT-PRESENT}}{}
 \newenvironment{note}[1][]{\typeout{OPTIONAL-CONTENT-MISSING}}{}
 \begin{document}
@@ -117,6 +122,10 @@ class TestOptionalListingCompatibility(unittest.TestCase):
             other = "MISSING" if companion_present else "PRESENT"
             self.assertIn("OPTIONAL-CONTENT-" + expected, result.stdout)
             self.assertNotIn("OPTIONAL-CONTENT-" + other, result.stdout)
+            if companion_present:
+                self.assertIn("LISTING-INSIDE", result.stdout)
+                self.assertNotIn("LISTING-BEFORE", result.stdout)
+                self.assertNotIn("LISTING-AFTER", result.stdout)
 
     def test_companion_present_with_underscored_path(self):
         """The optional listing compiles when the companion checkout exists."""

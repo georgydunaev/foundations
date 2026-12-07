@@ -285,7 +285,7 @@ These are mathematical list constructions, not the exported definition
 \texttt{3.51}. Universe membership for the encoding is proved in
 Proposition~\ref{prop:tagged_tree_universe_closure}.
 
-\subsection{Indexed-Union Closure of Tight Grothendieck Universes (\texttt{3.68}, \texttt{3.69})}
+\subsection{Indexed unions in set universes and the universal class (\texttt{3.68}, \texttt{3.69})}
 \label{subsec:tight_universe_indexed_union}
 
 \begin{definition}[Class-universe (\texttt{3.68})]
@@ -336,6 +336,9 @@ $\omega\in U$ already give this membership.
 \paragraph{Universal-class case and kernel-checked statement.}
 Item \texttt{3.69} (\texttt{thm\_universal\_class\_is\_class\_universe}) states
 $\kernelstmt{thm_universal_class_is_class_universe}$ in the kernel's class-theory setting.
+Its checked derivation uses the additional cardinal comparison axiom
+\texttt{CardLessOrderAx}. A derivation from the listed core axioms alone
+remains open.
 Infinity, transitivity, separation, powersets and pairing supply the
 corresponding five conditions. The tightness condition uses the
 class limitation-of-size principle: a subclass of $\V$ is strictly

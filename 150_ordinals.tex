@@ -1745,10 +1745,10 @@ etc ...
 ...(many standard definitions are ommited here)...
 \fi
 
-\subsection{Grothendieck--Tarski Universes and the Canonical Cumulative Hierarchy $U = V_{U \cap \On}$}
+\subsection{Grothendieck--Tarski Universes and the Canonical Cumulative Hierarchy \texorpdfstring{$U = V_{U \cap \On}$}{U = V at the ordinal height of U}}
 
 This subsection separates the definitions and conditional kernel result
-in \texttt{program/types/universe\_definitions.ML} (\texttt{3.79}--\texttt{3.90})
+in \path{program/types/universe_definitions.ML} (\texttt{3.79}--\texttt{3.90})
 from the ordinary mathematical characterization.
 Here $\operatorname{Universe}(U)$ always means all six conditions of
 \texttt{3.68}, stated in Subsection~\ref{subsec:tight_universe_indexed_union}.
@@ -1987,11 +1987,11 @@ $\V$, not the intended graph. In particular its value at $0$ is $\V$
 The repair changes the quantifier placement, not the conditional
 statement of \texttt{3.90} or any kernel inference rule.
 
-\subsection{NBG Transfinite Recursion on $\On$ and Construction of the Von Neumann Hierarchy $V_\alpha$}
+\subsection{NBG Transfinite Recursion on \texorpdfstring{$\On$}{On} and Construction of the Von Neumann Hierarchy \texorpdfstring{$V_\alpha$}{V(alpha)}}
 
 The following is an ordinary NBG mathematical construction of the
 hierarchy on set ordinals. The related kernel entries \texttt{3.91}--\texttt{3.98}
-in \texttt{program/types/universe\_definitions.ML} provide definitions and
+in \path{program/types/universe_definitions.ML} provide definitions and
 conditional lemmas, not an exported unconditional existence theorem.
 In particular \texttt{3.96} assumes coherent approximations at every ordinal,
 \texttt{3.95} and \texttt{3.97} retain graph-agreement premises, and
@@ -2069,7 +2069,10 @@ conjunction of these two implications (quantified over $G,g,F,A$):
 \]
 It assumes coverage; it does not conclude it or identify $F$ with the
 union graph.
-Exported statement: {\small \kernelstmt{thm_transfinite_recursion_equation}}.
+Exported statement:
+\begin{center}
+\small\kernelstmt{thm_transfinite_recursion_equation}.
+\end{center}
 \item \texttt{3.97}, \texttt{thm\_transfinite\_recursion\_uniqueness}:
 \[
 \begin{split}

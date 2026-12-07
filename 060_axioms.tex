@@ -182,9 +182,11 @@ write $S_3(a) \eqdef \{\{\{a\}\}\}$.
   $\{\emptyset\}=1$). The index has no entry for general $n$. For any class $T$ and index $i \in \omega \setminus \{0\}$, define
   the $i$-th coordinate projection and the index-set and length functionals by
   \[
-  \pr_i(T) \eqdef \cc{a}{\{S_3(a), i\} \in T},\qquad
-  \operatorname{Idx}_D(T) \eqdef \cc{i \in \omega \setminus \{0\}}{\{0, i\} \in T},\qquad
-  \operatorname{len}_D(T) \eqdef \bigcup\cc{i \in \omega \setminus \{0\}}{\{0, i\} \in T}.
+  \begin{aligned}
+  \pr_i(T) &\eqdef \cc{a}{\{S_3(a), i\} \in T},\\
+  \operatorname{Idx}_D(T) &\eqdef \cc{i \in \omega \setminus \{0\}}{\{0, i\} \in T},\\
+  \operatorname{len}_D(T) &\eqdef \bigcup\cc{i \in \omega \setminus \{0\}}{\{0, i\} \in T}.
+  \end{aligned}
   \]
   \item \textbf{Dunaev Cartesian powers and Kleene star $X^*$:}
   For any class $X$ and natural number $n \in \omega$, define the $n$-fold
@@ -277,7 +279,10 @@ $A_1, \dots, A_n$, we write
 \forall A_1 \in X \dots \forall A_n \in X,\ \varphi(A_1, \dots, A_n),
 \]
 which by Theorem~\ref{thm:dunaev_kleene_star_disjointness} is equivalent to
-$\forall t \in X^*,\ \big(\operatorname{Idx}_D(t) = \{1, \dots, n\} \implies \varphi(\pr_1(t), \dots, \pr_n(t))\big)$.
+
+\[
+\forall t \in X^*,\ \big(\operatorname{Idx}_D(t) = \{1, \dots, n\} \implies \varphi(\pr_1(t), \dots, \pr_n(t))\big).
+\]
 In this notation, the set-restricted Leibniz membership-profile equivalence
 (\ref{thm:set_leibniz_equality}) takes the compact form:
 \[

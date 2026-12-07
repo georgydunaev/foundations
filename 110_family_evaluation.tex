@@ -417,7 +417,7 @@ $x=\V$ and insert $\langle\V,\emptyclass\rangle=\emptyclass$ into
 the graph. The empty class is not a Kuratowski pair of sets. The sethood
 condition on $t$ likewise excludes records for proper-class values.
 
-\subsection{Guarded Argument Evaluation $F(a)$ vs.\ Relational Image $F[A]$ and Canonical Family Records (\texttt{3.25}--\texttt{3.31})}
+\subsection{Guarded Argument Evaluation \texorpdfstring{$F(a)$}{F(a)} vs.\ Relational Image \texorpdfstring{$F[A]$}{F[A]} and Canonical Family Records (\texttt{3.25}--\texttt{3.31})}
 \label{subsec:family_records_and_image_conventions}
 
 The following paragraphs describe the active MKTD1 index definitions,
@@ -428,9 +428,9 @@ bridge between their carriers.
 \begin{enumerate}
   \item \textbf{Guarded union evaluation (\texttt{3.25 def\_value\_at\_arg}).}
   The exact exported statement is
-  \[
+  \begin{center}
   \kernelstmt{def_value_at_arg}
-  \]
+  \end{center}
   A represented fibre triggers union of its set members; an absent fibre
   returns $\V$. There is no uniqueness test in this definition. For example,
   if the fibre consists of $\emptyclass$ and $\{\emptyclass\}$, its value is
@@ -445,7 +445,9 @@ bridge between their carriers.
   \kernelstmt{def_relational_image}
   \]
   A different operation, the raw relational image, would be
-  $\operatorname{Rel}_F[A]=\cc{y}{\exists x\,(x\in A\land\pair{x}{y}\in F)}$.
+  \[
+  \operatorname{Rel}_F[A]=\cc{y}{\exists x\,(x\in A\land\pair{x}{y}\in F)}.
+  \]
   These operations need not agree. For $A=\{a\}$ and the two-element fibre
   above, the raw image contains both $\emptyclass$ and $\{\emptyclass\}$,
   whereas the evaluated image is $\{\{\emptyclass\}\}$.
@@ -456,15 +458,15 @@ bridge between their carriers.
   (\texttt{3.29 def\_has\_concentrated\_values}, \texttt{3.30 def\_flat\_values},
   \texttt{3.31 def\_family}).}
   The index statements are
-  \[
+  \begin{center}
   \kernelstmt{def_has_concentrated_values}
-  \]
-  \[
+  \end{center}
+  \begin{center}
   \kernelstmt{def_flat_values}
-  \]
-  \[
+  \end{center}
+  \begin{center}
   \kernelstmt{def_family}
-  \]
+  \end{center}
   Concentration requires a unique represented value when the evaluated value
   is a set. Flatness requires singleton records when the evaluated value is
   proper. Neither condition speaks about members of $F$ that are not pairs, so
