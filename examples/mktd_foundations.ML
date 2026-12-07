@@ -1005,6 +1005,9 @@ signature MKTD_FOUNDATIONS = sig
   (* Ticket 64: Complete Boolean Algebras & Boolean-Valued Models V^(B) vs Dunaev-Tagged Forcing Names V^P *)
   val eval_is_complete_boolean_algebra : int list -> int -> int -> bool
   val eval_regular_open_completion : (class_term -> class_term -> bool) -> class_term list -> class_term list list
+  datatype boolean_name = BName of (boolean_name * int) list
+  val finite_bval_membership : int -> boolean_name -> boolean_name -> int
+  val finite_bval_equality : int -> boolean_name -> boolean_name -> int
   val eval_bval_membership : (class_term * int) list -> (class_term * int) list -> int
   val eval_bval_equality : (class_term * int) list -> (class_term * int) list -> int -> int
   val eval_bval_zfc_axioms_valid : int -> {
@@ -1013,7 +1016,7 @@ signature MKTD_FOUNDATIONS = sig
     union : int,
     powerset : int,
     foundation : int,
-    all_valid : bool
+    all_examples_pass : bool
   }
   val axiom_ro_embedding_preserves_incompatibility : class_term -> thm
   val prove_ro_embedding_preserves_incompatibility : class_term -> thm
@@ -5448,98 +5451,75 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
       dedup_term_lists closures
     end
 
-  fun check_no_kuratowski_bname entries =
-    List.app (fn (t, _) =>
-      case t of
-          KuratowskiPair _ => raise ProperClassKuratowskiException
-        | _ => ()
-    ) entries
+  datatype boolean_name = BName of (boolean_name * int) list
 
-  fun lookup_bval_join x entries =
-    List.foldl (fn ((y, b_y), acc) =>
-      if x = y then bit_or acc b_y else acc
-    ) 0 entries
+  local
+    fun check top (BName entries) =
+      let fun entry (child, weight) =
+        if weight < 0 orelse bit_and weight top <> weight then raise Domain
+        else check top child
+      in if top < 0 then raise Domain else List.app entry entries end
 
-  fun eval_bval_membership u_entries v_entries =
+    fun member top u (BName entries) =
+      List.foldl (fn ((v, w), acc) => bit_or acc (bit_and w (equal top u v))) 0 entries
+    and subset top (BName entries) v =
+      List.foldl (fn ((u, w), acc) => bit_and acc (bit_imp top w (member top u v))) top entries
+    and equal top u v = bit_and (subset top u v) (subset top v u)
+
+    fun evaluate operation top u v = (check top u; check top v; operation top u v)
+  in
+    val finite_bval_membership = evaluate member
+    val finite_bval_equality = evaluate equal
+  end
+
+  (* Compatibility input: weighted lists whose children are concrete ground sets. *)
+  fun ground_bname top term =
+    case term of
+        Empty => BName []
+      | Singleton a => BName [(ground_bname top a, top)]
+      | UnorderedPair (a, b) => BName [(ground_bname top a, top), (ground_bname top b, top)]
+      | KuratowskiPair _ => raise ProperClassKuratowskiException
+      | _ => raise Domain
+
+  fun weighted_ground_names top entries =
+    BName (List.map (fn (t, w) => (ground_bname top t, w)) entries)
+
+  fun eval_bval_membership u v =
     let
-      val _ = check_no_kuratowski_bname u_entries
-      val _ = check_no_kuratowski_bname v_entries
-    in
-      List.foldl (fn ((x, b_x), acc) =>
-        let
-          val b_in_v = lookup_bval_join x v_entries
-        in
-          bit_or acc (bit_and b_x b_in_v)
-        end
-      ) 0 u_entries
-    end
+      (* Only atoms present in the outer weights of v can contribute. Include
+         both lists' weights so that validation sees the full sample algebra. *)
+      val top = List.foldl (fn ((_, w), acc) => bit_or w acc) 0 (u @ v)
+    in finite_bval_membership top (weighted_ground_names top u) (weighted_ground_names top v) end
 
-  fun eval_bval_equality u_entries v_entries top_mask =
-    let
-      val _ = check_no_kuratowski_bname u_entries
-      val _ = check_no_kuratowski_bname v_entries
-      val left_to_right =
-        List.foldl (fn ((x, b_x), acc) =>
-          bit_and acc (bit_imp top_mask b_x (lookup_bval_join x v_entries))
-        ) top_mask u_entries
-      val right_to_left =
-        List.foldl (fn ((y, b_y), acc) =>
-          bit_and acc (bit_imp top_mask b_y (lookup_bval_join y u_entries))
-        ) top_mask v_entries
-    in
-      bit_and left_to_right right_to_left
-    end
+  fun eval_bval_equality u v top =
+    finite_bval_equality top (weighted_ground_names top u) (weighted_ground_names top v)
 
-  fun eval_bval_zfc_axioms_valid top_mask =
-    if top_mask <= 0 then
-      {extensionality = 0, pairing = 0, union = 0, powerset = 0, foundation = 0, all_valid = false}
-    else
-      let
-        val a = Empty
-        val b = Singleton Empty
-        val u_name = [(a, bit_and 1 top_mask), (b, top_mask)]
-        val v_name = [(a, bit_and 2 top_mask), (b, top_mask)]
-        val eq_uv = eval_bval_equality u_name v_name top_mask
-        val iff_all =
-          List.foldl (fn (z, acc) =>
-            let
-              val z_in_u = eval_bval_membership [(z, top_mask)] u_name
-              val z_in_v = eval_bval_membership [(z, top_mask)] v_name
-            in
-              bit_and acc (bit_iff top_mask z_in_u z_in_v)
-            end
-          ) top_mask [a, b]
-        val ext_val = bit_iff top_mask eq_uv iff_all
-        val pair_name = [(a, top_mask), (b, top_mask)]
-        val pair_val =
-          bit_and (eval_bval_membership [(a, top_mask)] pair_name)
-                  (eval_bval_membership [(b, top_mask)] pair_name)
-        val union_val =
-          bit_imp top_mask
-            (eval_bval_membership [(a, bit_and 1 top_mask)] u_name)
-            (eval_bval_membership [(a, bit_and 1 top_mask)] pair_name)
-        val pow_val =
-          bit_imp top_mask
-            (eval_bval_equality u_name u_name top_mask)
-            top_mask
-        val found_val =
-          bit_imp top_mask
-            (eval_bval_membership [(a, top_mask)] pair_name)
-            top_mask
-        val valid =
-          (ext_val = top_mask)
-          andalso (pair_val = top_mask)
-          andalso (union_val = top_mask)
-          andalso (pow_val = top_mask)
-          andalso (found_val = top_mask)
-      in
-        {extensionality = ext_val,
-         pairing = pair_val,
-         union = union_val,
-         powerset = pow_val,
-         foundation = found_val,
-         all_valid = valid}
-      end
+  (* Specific witnesses over the empty set and its singleton. *)
+  fun eval_bval_zfc_axioms_valid top =
+    if top <= 0 then
+      {extensionality = 0, pairing = 0, union = 0, powerset = 0, foundation = 0, all_examples_pass = false}
+    else let
+      val zero = BName []
+      val one = BName [(zero, top)]
+      val pair = BName [(zero, top), (one, top)]
+      val u = BName [(zero, bit_and 1 top), (one, top)]
+      val v = BName [(zero, bit_and 2 top), (one, top)]
+      val mem = finite_bval_membership top
+      val eq = finite_bval_equality top
+      val sameMembers = List.foldl (fn (z, acc) =>
+        bit_and acc (bit_iff top (mem z u) (mem z v))) top [zero, one]
+      val ext = bit_iff top (eq u v) sameMembers
+      val pairing = bit_and (mem zero pair) (mem one pair)
+      (* The union of {0,1} is 1. Its only element is 0. *)
+      val union = bit_and (mem zero one) (bit_not top (mem one one))
+      (* The subsets of 1 are 0 and 1; the set {1} is a non-subset. *)
+      val pow = bit_and pairing (bit_not top (mem (BName [(one, top)]) pair))
+      val foundation = bit_and (mem zero pair) (bit_not top (mem zero zero))
+    in
+      {extensionality = ext, pairing = pairing, union = union, powerset = pow,
+       foundation = foundation, all_examples_pass = List.all (fn b => b = top)
+         [ext, pairing, union, pow, foundation]}
+    end
 
   fun axiom_ro_embedding_preserves_incompatibility pos =
     Thm ([], Imp (IsForcingPoset (pos, PosetLeq pos, PosetOne pos),
@@ -8993,7 +8973,17 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
       val ro_cuts_ok = (List.length ro_cuts = 4)
       val bname_u = [(Empty, 1), (Singleton Empty, 3)]
       val bname_v = [(Empty, 3), (Singleton Empty, 3)]
-      val bval_mem_ok = (eval_bval_membership [(Empty, 3)] bname_u = 1)
+      val emptyBN = BName []
+      val oneBN = BName [(emptyBN, 3)]
+      val sameEmptyBN = BName [(oneBN, 0)]
+      val partialBN = BName [(emptyBN, 1)]
+      val bval_mem_ok = eval_bval_membership [] [(Empty, 3)] = 3
+        andalso eval_bval_membership [(Empty, 3)] bname_u = 3
+        andalso finite_bval_membership 3 oneBN oneBN = 0
+        andalso finite_bval_membership 3 sameEmptyBN oneBN = 3
+        andalso finite_bval_equality 3 partialBN oneBN = 1
+        andalso finite_bval_equality 3 partialBN emptyBN = 2
+        andalso finite_bval_membership 3 partialBN oneBN = 2
       val bval_eq_same_ok = (eval_bval_equality bname_u bname_u 3 = 3)
       val bval_eq_diff_ok = (eval_bval_equality bname_u bname_v 3 = 1)
       val bval_kuratowski_rejected =
@@ -9001,7 +8991,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
          handle ProperClassKuratowskiException => true)
       val bval_zfc_res = eval_bval_zfc_axioms_valid 3
       val bval_zfc_ok =
-        (#all_valid bval_zfc_res)
+        (#all_examples_pass bval_zfc_res)
         andalso (#extensionality bval_zfc_res = 3)
         andalso (#pairing bval_zfc_res = 3)
         andalso (#union bval_zfc_res = 3)
