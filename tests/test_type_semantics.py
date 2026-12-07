@@ -2120,6 +2120,19 @@ class TestTypeSemantics(unittest.TestCase):
         ]
         self.assertEqual(eval_diagonal_intersection_club(4, diag_seq), [0, 1, 2, 3])
 
+        for invalid in ([], [(1, [])], [(0, [0]), (0, [])], [(0, [1])], [(0.5, [])]):
+            with self.assertRaises(ValueError):
+                eval_diagonal_intersection_club(1, invalid)
+        self.assertEqual(eval_diagonal_intersection_club(1, [(0, []), (0, [])]), [0])
+        self.assertEqual(eval_diagonal_intersection_club(0, []), [])
+
+        for graph in ([(1, 1), (1, 0)], [(1, 0), (1, 1)], [(1, 0), (2, 0)], []):
+            result = eval_fodors_lemma_regressive_constant([1], graph, [[1]])
+            self.assertFalse(result["is_regressive"])
+            self.assertIsNone(result["constant_value"])
+        self.assertTrue(eval_fodors_lemma_regressive_constant(
+            [1], [(1, 0), (1, 0)], [[1]])["fiber_is_stationary"])
+
         fodor_res = eval_fodors_lemma_regressive_constant(
             [1, 2, 3],
             [dunaev_pair(1, 0), dunaev_pair(2, 0), dunaev_pair(3, 1)],

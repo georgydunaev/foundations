@@ -1,6 +1,6 @@
 # Validate indices and functionality in finite club and pressing-down examples
 
-**Status** Open local ticket
+**Status** Implemented locally
 
 **Priority** Medium
 

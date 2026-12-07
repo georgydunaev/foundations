@@ -839,6 +839,12 @@ def proves_boolean_valued_models_and_ro_completion() -> Dict[str, Any]:
 # 6. Club Filter, Stationary Subclasses, Fodor's Lemma, and Veblen Hierarchy
 # ==============================================================================
 
+def _finite_ordinal(value: Any) -> int:
+    if type(value) is not int or value < 0:
+        raise ValueError("Expected a nonnegative integer ordinal.")
+    return value
+
+
 def _extract_dunaev_ordinal_pairs(pair_items: Iterable[Any]) -> List[Tuple[int, Any]]:
     pairs: List[Tuple[int, Any]] = []
     for item in pair_items:
@@ -851,13 +857,13 @@ def _extract_dunaev_ordinal_pairs(pair_items: Iterable[Any]) -> List[Tuple[int, 
                 raise ProperClassError(
                     "Kuratowski pairs are forbidden inside Dunaev ordinal pair elements."
                 )
-            pairs.append((int(item.first), item.second))
+            pairs.append((_finite_ordinal(item.first), item.second))
         elif isinstance(item, tuple) and len(item) == 2:
             if isinstance(item[0], KuratowskiPair) or isinstance(item[1], KuratowskiPair):
                 raise ProperClassError(
                     "Kuratowski pairs are forbidden inside ordinal pair elements."
                 )
-            pairs.append((int(item[0]), item[1]))
+            pairs.append((_finite_ordinal(item[0]), item[1]))
         else:
             raise TypeError(f"Invalid Dunaev ordinal pair entry: {item!r}")
     return pairs
@@ -975,13 +981,18 @@ def eval_diagonal_intersection_club(
     { beta < kappa | forall alpha < beta, beta in C_alpha } from a Dunaev-tagged sequence
     of pairs TagPair(alpha, C_alpha). Raises ProperClassError on KuratowskiPair.
     """
-    raw_seq = _extract_dunaev_ordinal_pairs(seq_pairs)
-    seq = [(a, frozenset(int(x) for x in c_a)) for a, c_a in raw_seq]
-    result: List[int] = []
-    for beta in range(kappa):
-        if all(beta in c_a for a, c_a in seq if a < beta):
-            result.append(beta)
-    return result
+    kappa = _finite_ordinal(kappa)
+    seq = {}
+    for index, values in _extract_dunaev_ordinal_pairs(seq_pairs):
+        subset = frozenset(_finite_ordinal(x) for x in values)
+        if index >= kappa or any(x >= kappa for x in subset):
+            raise ValueError("Sequence indices and members must lie below kappa.")
+        if index in seq and seq[index] != subset:
+            raise ValueError("Conflicting sets at one sequence index.")
+        seq[index] = subset
+    if len(seq) != kappa:
+        raise ValueError("A diagonal intersection requires a set at each index below kappa.")
+    return [beta for beta in range(kappa) if all(beta in seq[a] for a in range(beta))]
 
 
 def eval_fodors_lemma_regressive_constant(
@@ -989,32 +1000,33 @@ def eval_fodors_lemma_regressive_constant(
     f_pairs: Iterable[Any],
     club_family: Iterable[Iterable[int]],
 ) -> Dict[str, Any]:
-    """Verifies Fodor's Pressing-Down Lemma: for any stationary subset S subseteq kappa
-    and regressive function f: S \\ {0} -> kappa (with f(alpha) < alpha for all alpha in S \\ {0})
-    encoded via Dunaev Tagged Ordered Pairs, there exists gamma_0 < kappa such that the
-    preimage fiber f^{-1}({gamma_0}) cap S is stationary.
+    """Find a constant fibre meeting every supplied club in a finite sample.
+
+    The function graph must have domain S minus zero. Duplicate identical rows
+    denote one value. A range violation, conflicting or missing row, or extra
+    argument makes the supplied graph ineligible for a witness.
     """
-    raw_pairs = _extract_dunaev_ordinal_pairs(f_pairs)
-    f_map = {a: int(v) for a, v in raw_pairs}
-    s_pos = [int(a) for a in s_set if int(a) > 0]
-    clubs = [list(c) for c in club_family]
-    reg_ok = bool(s_pos) and all(a in f_map and 0 <= f_map[a] < a for a in s_pos)
-    stationary_gamma: Optional[int] = None
-    if reg_ok:
-        seen_gammas: List[int] = []
-        for _, v in raw_pairs:
-            iv = int(v)
-            if iv not in seen_gammas:
-                seen_gammas.append(iv)
-        for g in seen_gammas:
-            fiber = [a for a in s_pos if f_map.get(a) == g]
+    s_pos = {_finite_ordinal(a) for a in s_set} - {0}
+    clubs = [frozenset(_finite_ordinal(x) for x in c) for c in club_family]
+    values = {}
+    regressive = True
+    for a, raw in _extract_dunaev_ordinal_pairs(f_pairs):
+        v = _finite_ordinal(raw)
+        if v >= a or (a in values and values[a] != v):
+            regressive = False
+        values[a] = v
+    regressive = regressive and values.keys() == s_pos
+    witness = None
+    if regressive:
+        for v in sorted(set(values.values())):
+            fiber = {a for a in s_pos if values[a] == v}
             if eval_is_stationary_in_regular(fiber, clubs):
-                stationary_gamma = g
+                witness = v
                 break
     return {
-        "is_regressive": reg_ok,
-        "constant_value": stationary_gamma,
-        "fiber_is_stationary": stationary_gamma is not None,
+        "is_regressive": regressive,
+        "constant_value": witness,
+        "fiber_is_stationary": witness is not None,
     }
 
 
