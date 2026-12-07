@@ -59,11 +59,13 @@ replay and external mathematical review have separate acceptance criteria.
 
 MKTD1 entry 3.140 extends a set approximation on an ordinal to its successor.
 The kernel checks the zero-to-one instance by applying it to entry 3.132.
-At a nonzero limit, the next obligation is to collect the compatible earlier
-approximations and construct a set graph with the full limit domain. The
-[limit-ordinal ticket](tickets/local-2026-12-07-limit-recursion-approximation.md)
-records the statement and acceptance checks under #8159. Chapter 120 describes
-how the paper and kernel encode the argument passed to the generator.
+Entry 3.141 constructs an approximation on a nonzero set limit ordinal from
+earlier witnesses. Entry 3.142 in prover commit `f9aa748` applies induction
+on On to the class of stages carrying an approximation. Its omega instance
+requires a total class function on V. Chapter 120 describes the encoding of
+the generator's argument. The remaining obligation is to
+[assemble the global class graph](tickets/local-2026-12-07-recursion-global-assembly.md)
+and derive its domain and recursion law under #8159.
 
 The full prover gate passed at `cc8c00644a4ee77a66c3791c584c6348ffae021e`.
 The corresponding local website export is `441d80e7`. Running
