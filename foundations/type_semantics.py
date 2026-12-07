@@ -1325,25 +1325,22 @@ def is_strongly_inaccessible_cardinal(kappa: Any) -> bool:
     return bool(getattr(kappa, "is_strongly_inaccessible", False))
 
 
-def cumulative_hierarchy_stage(alpha: Any) -> FrozenSet[Any]:
-    """Generates the cumulative hierarchy stage V_alpha.
-
-    - For integer n: V_n = cumulative_hierarchy_v(n)
-    - For Ordinal zero: V_0 = empty
-    - For Ordinal finite n: V_n = cumulative_hierarchy_v(n)
-    - For Ordinal omega: V_omega = Union_{n < omega} V_n
-    """
-    if isinstance(alpha, int):
-        return cumulative_hierarchy_v(alpha)
+def _finite_stage_index(alpha: Union[int, Ordinal]) -> int:
     if isinstance(alpha, Ordinal):
-        if alpha.is_zero():
-            return frozenset()
-        if alpha.is_finite():
-            return cumulative_hierarchy_v(alpha.terms[0][1])
-        if alpha == Ordinal.omega():
-            v_stages = [cumulative_hierarchy_v(i) for i in range(5)]
-            return frozenset().union(*v_stages)
-    return cumulative_hierarchy_v(int(alpha) if isinstance(alpha, (int, float)) else 3)
+        index = alpha.to_int()
+        if index is None:
+            raise ValueError("An infinite hierarchy stage cannot be enumerated as a finite set")
+        return index
+    if not isinstance(alpha, int):
+        raise TypeError("Expected a nonnegative integer or a finite Ordinal")
+    if alpha < 0:
+        raise ValueError("Hierarchy stage cannot be negative")
+    return alpha
+
+
+def cumulative_hierarchy_stage(alpha: Union[int, Ordinal]) -> FrozenSet[Any]:
+    """Enumerate the exact finite stage V_alpha."""
+    return cumulative_hierarchy_v(_finite_stage_index(alpha))
 
 
 def dunaev_relation_from_predicate(
@@ -1568,29 +1565,12 @@ def definable_powerset(
     return frozenset(subsets)
 
 
-def constructible_hierarchy_stage(alpha: Any) -> FrozenSet[Any]:
-    """Generates the constructible hierarchy stage L_alpha.
-
-    - L_0 = empty
-    - L_{alpha+1} = Def(L_alpha)
-    - L_lambda = Union_{beta < lambda} L_beta
-    """
-    if isinstance(alpha, int):
-        if alpha < 0:
-            raise ValueError("Constructible hierarchy level must be non-negative")
-        l_stage: FrozenSet[Any] = frozenset()
-        for _ in range(alpha):
-            l_stage = frozenset(definable_powerset(l_stage))
-        return l_stage
-    if isinstance(alpha, Ordinal):
-        if alpha.is_zero():
-            return frozenset()
-        if alpha.is_finite():
-            return constructible_hierarchy_stage(alpha.terms[0][1])
-        if alpha == Ordinal.omega():
-            stages = [constructible_hierarchy_stage(i) for i in range(5)]
-            return frozenset().union(*stages)
-    return constructible_hierarchy_stage(int(alpha) if isinstance(alpha, (int, float)) else 3)
+def constructible_hierarchy_stage(alpha: Union[int, Ordinal]) -> FrozenSet[Any]:
+    """Enumerate the exact finite stage L_alpha using definability with parameters."""
+    stage = frozenset()
+    for _ in range(_finite_stage_index(alpha)):
+        stage = definable_powerset(stage)
+    return stage
 
 
 def is_constructible(x: Any, max_alpha: int = 4, max_stage: Optional[int] = None) -> bool:

@@ -644,6 +644,18 @@ class TestTypeSemantics(unittest.TestCase):
             )
         )
 
+    def test_hierarchy_stages_are_exact_finite_indices(self):
+        from foundations.type_semantics import constructible_hierarchy_stage, cumulative_hierarchy_stage
+        for stage in (constructible_hierarchy_stage, cumulative_hierarchy_stage):
+            for n in range(5):
+                self.assertEqual(stage(Ordinal.from_int(n)), stage(n))
+            for invalid in (-1, Ordinal.omega(), Ordinal.omega() + 1):
+                with self.assertRaises(ValueError):
+                    stage(invalid)
+            for invalid in (3.5, "ordinal"):
+                with self.assertRaises(TypeError):
+                    stage(invalid)
+
     def test_strongly_inaccessible_cardinals_and_cumulative_stages(self):
         """Strongly inaccessible cardinals: regularity, strong limit, and cumulative stages."""
         from foundations.type_semantics import (
@@ -683,10 +695,8 @@ class TestTypeSemantics(unittest.TestCase):
         # Ordinal stages
         v_ord_0 = cumulative_hierarchy_stage(Ordinal.zero())
         v_ord_1 = cumulative_hierarchy_stage(Ordinal.one())
-        v_ord_omega = cumulative_hierarchy_stage(Ordinal.omega())
         self.assertEqual(len(v_ord_0), 0)
         self.assertEqual(len(v_ord_1), 1)
-        self.assertGreater(len(v_ord_omega), len(v_3))
 
     def test_internalized_model_satisfaction_with_dunaev_pairs(self):
         """Internalized Tarskian satisfaction and ZFC fragments using Dunaev Tagged Pairs."""
@@ -801,11 +811,9 @@ class TestTypeSemantics(unittest.TestCase):
         l_ord_0 = constructible_hierarchy_stage(Ordinal.zero())
         l_ord_1 = constructible_hierarchy_stage(Ordinal.one())
         l_ord_2 = constructible_hierarchy_stage(Ordinal.from_int(2))
-        l_ord_omega = constructible_hierarchy_stage(Ordinal.omega())
         self.assertEqual(len(l_ord_0), 0)
         self.assertEqual(len(l_ord_1), 1)
         self.assertEqual(len(l_ord_2), 2)
-        self.assertGreater(len(l_ord_omega), len(l_3))
 
         # Definable subset operator
         empty_set = frozenset()
