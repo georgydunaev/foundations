@@ -4546,20 +4546,41 @@ def forcing_poset_check(
     )
     valid_poset = one_in_carrier and is_reflexive and one_is_top and is_transitive
 
-    compat_count = sum(1 for p in carrier for q in carrier if compat(p, q, poset))
-    incompat_count = sum(1 for p in carrier for q in carrier if incompat(p, q, poset))
-
-    max_antichain_size = 0
+    # For invalid preorders the incompatibility graph still defines a statistic.
+    neighbors = [0 for _ in carrier]
+    compat_count = 0
+    for i, p in enumerate(carrier):
+        for j, q in enumerate(carrier):
+            if compat(p, q, poset):
+                compat_count += 1
+            elif not valid_poset and i != j:
+                neighbors[i] |= 1 << j
     n = len(carrier)
-    if n <= 14:
-        for mask in range(1 << n):
-            subset = [carrier[i] for i in range(n) if (mask & (1 << i))]
-            if len(subset) > max_antichain_size and is_antichain(subset, poset):
-                max_antichain_size = len(subset)
-    else:
+    incompat_count = n * n - compat_count
+    if valid_poset:
+        # Every condition has a minimal strengthening in a finite preorder.
+        # Incompatible conditions have distinct minimal classes, and one
+        # representative of each minimal class gives an antichain of that size.
+        minimal = []
         for p in carrier:
-            if is_antichain([p], poset):
-                max_antichain_size = max(max_antichain_size, 1)
+            if any(leq(q, p) and not leq(p, q) for q in carrier):
+                continue
+            if not any(leq(q, p) for q in minimal):
+                minimal.append(p)
+        max_antichain_size = len(minimal)
+    else:
+        # Keep reporting the actual incompatibility statistic on invalid input.
+        max_antichain_size = 0
+        pending = [(0, (1 << n) - 1)]
+        while pending:
+            size, candidates = pending.pop()
+            if size + candidates.bit_count() <= max_antichain_size:
+                continue
+            index = candidates.bit_length() - 1
+            rest = candidates ^ (1 << index)
+            pending.append((size, rest))
+            max_antichain_size = max(max_antichain_size, size + 1)
+            pending.append((size + 1, rest & neighbors[index]))
 
     if ccc_bound is None:
         ccc_holds = valid_poset
