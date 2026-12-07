@@ -1054,7 +1054,7 @@ ordinal-valued cardinality convention.
 \section{Various induction and recursion principles}
 \subsection{Induction principles}
 \begin{note}[successor--inductive (Peano--inductive) classes and $\omega$ as the $\subseteq$--minimal successor--inductive class]
-Because several distinct induction principles appear in class theory (countable Peano successor--induction, transfinite $\in$--induction on ordinals, and $\power$--induction on well--founded sets), the predicate $\mathrm{Ind}(X)$ (Entry 3.55 in the Obelisk catalog) uses ``inductive'' in its narrowest possible sense, namely \textbf{successor--inductive} (or \textbf{Peano--inductive} / $0$--successor--closed):
+Because several distinct induction principles appear in class theory (countable Peano successor--induction, transfinite $\in$--induction on ordinals, and $\power$--induction on well--founded sets), the predicate $\mathrm{Ind}(X)$ (Entry 3.55 in the Obelisk index) uses ``inductive'' in its narrowest possible sense, namely \textbf{successor--inductive} (or \textbf{Peano--inductive} / $0$--successor--closed):
 \[
 \mathrm{Ind}(X) \iffdef (\emptyclass \in X) \land (\forall (a:\Class),\ (a \in X) \implies ((a \cup \{a\}) \in X)).
 \]
@@ -1664,7 +1664,7 @@ The newer Obelisk export \texttt{def\_ordinal\_class} (3.16),
 \[
 \kernelstmt{def_ordinal_class}
 \]
-uses precisely this shorter condition, in a catalog that also assumes
+uses precisely this shorter condition, in an index that also assumes
 \texttt{axm\_regularity} (3.14),
 \[
 \kernelstmt{axm_regularity}
@@ -1676,7 +1676,7 @@ Its \texttt{thm\_transitive\_class\_induction} (3.71),
 consequently need not repeat foundedness in each statement.
 The extra hypothesis in this chapter's general induction theorem records
 a different local setting, rather than a contradiction between the results.
-The predicate $\mathrm{Ord}$ of the catalogue and of this chapter also
+The predicate $\mathrm{Ord}$ of the index and of this chapter also
 admits ordinal classes. The set instances are collected in $\On$; the
 predicate itself must not be identified with membership in $\On$.
 \begin{definition} predicates on classes "is transitive" and "is ordinal"
@@ -1716,7 +1716,7 @@ definition by transitivity and membership well-ordering remains available
 without global regularity.
 
 The newer Obelisk export \texttt{def\_ordinal\_class} (3.16) uses precisely
-this shorter condition, in a catalog that also assumes
+this shorter condition, in an index that also assumes
 \texttt{axm\_regularity} (3.14). Its \texttt{thm\_transitive\_class\_induction}
 (3.71) consequently need not repeat foundedness in each statement.
 The extra hypothesis in this chapter's general induction theorem records

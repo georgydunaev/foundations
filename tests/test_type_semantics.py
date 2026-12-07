@@ -1943,7 +1943,7 @@ class TestTypeSemantics(unittest.TestCase):
         self.assertEqual(univ_res["status"], "RESOLVED")
         self.assertTrue(univ_res["indexed_union_in_universe"])
         # 3.69 is not checked by the finite illustration; it must point to the kernel proof (#8087)
-        self.assertIn("thm_universal_class_is_universe", univ_res["universal_class_is_universe_369"])
+        self.assertIn("thm_universal_class_is_class_universe", univ_res["universal_class_is_universe_369"])
 
         master = proves_foundations_classes_and_families()
         self.assertEqual(master["ticket_applications_semisingleton_export"]["status"], "RESOLVED")

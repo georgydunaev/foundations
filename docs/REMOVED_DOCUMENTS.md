@@ -1,5 +1,8 @@
 # Removed documents and files
 
+The archive snapshots were removed on 2026-12-07. Historical paths below identify files in earlier Git revisions.
+
+
 Restore any of them with
 
     git -C /botworkspace/foundations log --diff-filter=D --format=%h -1 -- <path>

@@ -7,7 +7,7 @@ Workspace rules: `/botworkspace/AGENTS.md`. Definitions used by the book's Obeli
 
 - **The book** `001_foundations.tex`: preamble `000_preamble.tex`, chapters `0NN_*.tex` to
   `3NN_*.tex` included with `\input`, bibliography `references.bib`. Only files reachable from
-  `001_foundations.tex` are part of the book. Unused drafts are in `archive/`.
+  `001_foundations.tex` are part of the book.
 - **Separate books** in subfolders, split from the main book on 2026-11-28. Each one is
   `<folder>/<folder>.tex` and reuses `000_preamble.tex`, `BEGIN.tex` and `END.tex` through
   `\def\mypath{../}`. They were drafted by an automated assistant and are not formalised in
@@ -50,7 +50,7 @@ The proposed inputs live in `docs/core_library_targets.json`. Its statement
 strings and allowed dependencies are a proposed baseline taken from the
 2026-12-05 export. Review changes in the manifest alongside the formal
 statement. To discharge an open obligation, replace its prose with the exact
-catalogue identity, printed typed AST, judgements, side conditions and approved
+index identity, printed typed AST, judgements, side conditions and approved
 dependencies once a proof exists. Keep the corresponding ticket reference.
 This check consumes the exporter's proof classifications. Independent proof
 replay and external mathematical review have separate acceptance criteria.

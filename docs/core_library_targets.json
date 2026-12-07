@@ -136,16 +136,17 @@
     "allowed_definitions": [
       "def_unary_union",
       "def_iff",
-      "def_grothendieck_universe",
+      "def_universe",
+      "def_class_universe",
       "def_transitive_class",
       "def_subclass"
     ],
     "ticket": "local-2026-12-05-release-acceptance-manifest"
   },
   "universal-class": {
-    "entry": "thm_universal_class_is_universe",
+    "entry": "thm_universal_class_is_class_universe",
     "number": "3.69",
-    "kernel_ast_unicode": "(V universe)",
+    "kernel_ast_unicode": "(V class-universe)",
     "judgements_unicode": "",
     "side_condition_unicode": "",
     "allowed_axioms": [
@@ -170,7 +171,7 @@
       "def_tight_class",
       "def_unordered_pair",
       "def_pairful_class",
-      "def_grothendieck_universe"
+      "def_class_universe"
     ],
     "ticket": "#8114"
   },

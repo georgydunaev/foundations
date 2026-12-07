@@ -167,7 +167,7 @@ write $S_3(a) \eqdef \{\{\{a\}\}\}$.
   \[
   \operatorname{mark}(A, i) \eqdef \{\{0, i\}\} \cup \cc{\{S_3(a), i\}}{a \in A}.
   \]
-  This is the catalogue definition {\small \kernelstmt{def_class_lists}}
+  This is the index definition {\small \kernelstmt{def_class_lists}}
   (with $S_3(a)=\{\{\{a\}\}\}$ and $0=\emptyset$).
   \item \textbf{Dunaev $n$-tuple and projections (\texttt{def\_dunaev\_ordered\_pair}, 3.76--3.78):}
   For any $n \in \omega$ and classes $A_1, \dots, A_n$, the Dunaev $n$-tuple is
@@ -176,10 +176,10 @@ write $S_3(a) \eqdef \{\{\{a\}\}\}$.
   \]
   so that $()_D = []_D = \emptyclass$ for $n = 0$, $(A)_D = \operatorname{mark}(A,1)$
   for $n = 1$, and $(A,B)_D = \operatorname{mark}(A,1) \cup \operatorname{mark}(B,2)$
-  for $n = 2$. The case $n=2$ is exactly the catalogue definition
+  for $n = 2$. The case $n=2$ is exactly the index definition
   {\small \kernelstmt{def_dunaev_ordered_pair}}
   (there $\{\emptyset,\{\emptyset\}\}=\{0,1\}$, $\{\{\{a\}\}\}=S_3(a)$ and
-  $\{\emptyset\}=1$). The catalogue has no entry for general $n$. For any class $T$ and index $i \in \omega \setminus \{0\}$, define
+  $\{\emptyset\}=1$). The index has no entry for general $n$. For any class $T$ and index $i \in \omega \setminus \{0\}$, define
   the $i$-th coordinate projection and the index-set and length functionals by
   \[
   \pr_i(T) \eqdef \cc{a}{\{S_3(a), i\} \in T},\qquad
@@ -791,7 +791,7 @@ F[A] \eqdef \cc{b}{\exists (a\in A),\ (a,b)\in F}.
 \clabeltagd{def}{image}
 \]
 \end{definition}
-The newer Obelisk catalog's \texttt{def\_relational\_image} (3.26) instead
+The newer Obelisk index's \texttt{def\_relational\_image} (3.26) instead
 uses the evaluated-image expression
 \[
 \kernelstmt{def_relational_image}

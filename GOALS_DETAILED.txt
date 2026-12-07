@@ -34,13 +34,13 @@ chapters were moved into separate draft books on 2026-11-28, and the unfounded "
 MKTD" wording was removed. tools/check_references.py reported 0 issues for the book on
 2026-11-28.
 
-Next steps. Match each theorem of the main line with its catalogue entry and show the kernel
+Next steps. Match each theorem of the main line with its index entry and show the kernel
 statement next to it (#8123). Refresh generated/latex after every site export.
 
 How to tell it is achieved.
   - python3 tools/check_references.py (in set_theory_prover) reports 0 issues for the book after
     the latest export.
-  - Every main-line result that has a catalogue entry shows its \kernelstmt, with one sentence
+  - Every main-line result that has an index entry shows its \kernelstmt, with one sentence
     on how the book's wording relates to it.
   - A grep of the book for "formalised", "formalized", "verified", "machine-checked" and
     "certified" finds each occurrence next to an entry whose generated status is "Verified", or

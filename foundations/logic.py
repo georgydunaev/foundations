@@ -1080,7 +1080,7 @@ def eval_ctx_ifv_quantifier_hygiene() -> dict[str, Any]:
         "exis_l_rejected_when_fm_ifv_in_psi": not exis_l_psi_captured_ok,
         "exis_l_counterexample_premise_valid": exis_l_premise_valid,
         "exis_l_counterexample_conclusion_invalid": not exis_l_conclusion_at_a,
-        "aligned_catalog_items": ["2.04", "2.05", "2.06", "4.02"],
+        "aligned_index_items": ["2.04", "2.05", "2.06", "4.02"],
     }
 
 
@@ -1092,7 +1092,7 @@ def eval_semantic_vs_negation_completeness() -> dict[str, Any]:
     POmnisNeg_prf) across the recursively enumerable base theory Tau versus
     the non-r.e. theory Fau of the intended model.
 
-    Decoupled Catalog Entries:
+    Decoupled Index Entries:
     - Entry 3.73 (stm_semantic_completeness_of_full_theory, POmnisSem_prf):
       Semantic Adequacy / Omniscience (Truth-to-Provability in Model M):
       forall (phi : Fm). eval_M(phi) implies (W, [] |- phi)
@@ -1169,7 +1169,7 @@ def eval_semantic_vs_negation_completeness() -> dict[str, Any]:
         "negation_completeness_item_id": "3.74",
         "negation_completeness_entry": "stm_negation_completeness_of_full_theory",
         "negation_completeness_constructor": "POmnisNeg_prf",
-        "aligned_catalog_items": ["3.73", "3.74"],
+        "aligned_index_items": ["3.73", "3.74"],
         "decoupled": True,
         "tau_is_recursively_enumerable": True,
         "fau_is_recursively_enumerable": False,

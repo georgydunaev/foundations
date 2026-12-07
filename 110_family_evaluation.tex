@@ -420,7 +420,7 @@ condition on $t$ likewise excludes records for proper-class values.
 \subsection{Guarded Argument Evaluation $F(a)$ vs.\ Relational Image $F[A]$ and Canonical Family Records (\texttt{3.25}--\texttt{3.31})}
 \label{subsec:family_records_and_image_conventions}
 
-The following paragraphs describe the active MKTD1 catalogue definitions,
+The following paragraphs describe the active MKTD1 index definitions,
 not the partial or unguarded-union conventions earlier in this chapter.
 The MKTD2 library's guarded value operator follows the same union convention;
 this agreement does not identify the two proof judgements or prove a general
@@ -439,7 +439,7 @@ bridge between their carriers.
   proper-class witness is not automatically a member of the fibre class.
 
   \item \textbf{Evaluated image (\texttt{3.26 def\_relational\_image}).}
-  Despite the historical catalogue name, the exact definition collects
+  Despite the historical index name, the exact definition collects
   evaluated values:
   \[
   \kernelstmt{def_relational_image}
@@ -455,7 +455,7 @@ bridge between their carriers.
   \item \textbf{Concentrated set values and flat proper values
   (\texttt{3.29 def\_has\_concentrated\_values}, \texttt{3.30 def\_flat\_values},
   \texttt{3.31 def\_family}).}
-  The catalogue statements are
+  The index statements are
   \[
   \kernelstmt{def_has_concentrated_values}
   \]
@@ -492,12 +492,12 @@ class-function extensionality are special cases.
 \subsection{Explicit Predicate-Head Biconditionals for Semi-Singletons (\texttt{3.35}, \texttt{3.36})}
 \label{subsec:semisingleton_export_heads}
 
-To ensure that Catalog Items \texttt{3.35} (\texttt{def\_semi\_singleton}) and \texttt{3.36} (\texttt{def\_semi\_singleton\_subclass}) can be referenced compositionally in downstream definitions (such as the family and $\Lambda$-operator constructions in \texttt{3.37}), their exported statements must include explicit defined predicate heads connected by a top-level biconditional rather than bare body-only formulas:
+To ensure that Index Items \texttt{3.35} (\texttt{def\_semi\_singleton}) and \texttt{3.36} (\texttt{def\_semi\_singleton\_subclass}) can be referenced compositionally in downstream definitions (such as the family and $\Lambda$-operator constructions in \texttt{3.37}), their exported statements must include explicit defined predicate heads connected by a top-level biconditional rather than bare body-only formulas:
 \begin{align}
   \forall s,\ \Big(\mathrm{SemiSingleton}(s) &\iff \forall x\,\forall y,\ \big((x \in s \land y \in s) \implies x = y\big)\Big), \label{eq:semisingleton-head} \\
   \forall s\,\forall A,\ \Big(\mathrm{Sss}(s, A) &\iff \big(s \subseteq A \land \mathrm{SemiSingleton}(s)\big)\Big). \label{eq:sss-head}
 \end{align}
-The exported catalogue statements are
+The exported index statements are
 \[
 \kernelstmt{def_semi_singleton}
 \]

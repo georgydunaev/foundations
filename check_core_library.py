@@ -29,7 +29,7 @@ def check_target(target, entries):
         if entry[field] != target[field]:
             problems.append(f"changed {field}")
     if entry["num"] != target["number"] or entry["kind"] != "Theorem":
-        problems.append("catalogue identity changed")
+        problems.append("index identity changed")
     if entry["status"] != "Verified" or entry["verification"] != "Verified":
         problems.append(f"proof status {entry['status']} / {entry['verification']}")
     if entry["core_only"] is not True or entry["extensions_used"] != []:

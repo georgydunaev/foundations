@@ -455,7 +455,7 @@ class TestContextFreshnessAndCompleteness(unittest.TestCase):
             res["negation_completeness_entry"], "stm_negation_completeness_of_full_theory"
         )
         self.assertEqual(res["negation_completeness_constructor"], "POmnisNeg_prf")
-        self.assertEqual(res["aligned_catalog_items"], ["3.73", "3.74"])
+        self.assertEqual(res["aligned_index_items"], ["3.73", "3.74"])
         self.assertTrue(res["decoupled"])
         self.assertTrue(res["tau_is_recursively_enumerable"])
         self.assertFalse(res["fau_is_recursively_enumerable"])

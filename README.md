@@ -29,7 +29,7 @@ Obelisk website.
   theorem. `presentation.ML` is a design note in SML comments (`PRESENTATION_ML_GUIDE.md`).
 - **Older experiments** in other proof assistants (`Coq/`, `code/`). They are not part of the
   book or of Obelisk.
-- **Unused drafts** in `archive/`; removed files are listed in `docs/REMOVED_DOCUMENTS.md`.
+- Removed documents are listed in `docs/REMOVED_DOCUMENTS.md`.
 
 ## Approaches
 

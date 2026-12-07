@@ -22,12 +22,6 @@ class TestActiveApproachDecision(unittest.TestCase):
         logic = book.index(r"\chapter{Logical framework}")
         self.assertLess(guide, logic)
 
-    def test_active_pair_summary_uses_dunaev_tags(self):
-        content = read("archive/010_ordered_pairs.tex")
-        self.assertIn(r"(a,b)\ceq(\{0\}\times a)\cup(\{1\}\times b)", content)
-        self.assertIn("not the outer Kuratowski construction", content)
-        self.assertNotIn(r"Ordered pair: $(x, y) = \{x, y\}$", content)
-
     def test_active_type_uniqueness_is_explicit(self):
         inventory = read("APPROACHES_INVENTORY.md")
         summary = read("summary_of_approaches.tex")
@@ -36,13 +30,6 @@ class TestActiveApproachDecision(unittest.TestCase):
             self.assertIn("predicates/formulas-as-types", normalized)
             self.assertIn("classes-as-expressions", normalized)
             self.assertIn("uniqueness", normalized)
-
-    def test_no_semantic_switch_is_claimed(self):
-        interface = read("archive/050_unified_interface.tex")
-        self.assertIn("not a unified semantics", interface)
-        self.assertIn("No Semantic Switch", interface)
-        self.assertNotIn("modifying the \\\\topic", interface)
-
 
 class TestHistoricalAlternativePreservation(unittest.TestCase):
     def test_uncertain_descriptor_sources_retain_three_operators(self):
@@ -88,33 +75,13 @@ class TestApproachDocumentation(unittest.TestCase):
         self.assertEqual(content.count("**Status:** preserved alternative"), 2)
         self.assertIn("**Status:** preserved `[OUTDATED]` alternative", content)
 
-    def test_rejected_unification_drafts_are_non_normative(self):
-        for name in ("archive/025_unified_descriptors.tex", "archive/035_unified_type_semantics.tex"):
-            with self.subTest(name=name):
-                content = read(name)
-                self.assertIn("[OUTDATED]", content)
-                self.assertIn("non-normative", content)
-                self.assertNotIn("configuration parameter", content.split("Independent Alternatives")[0])
-        self.assertNotIn("A general descriptor is a tuple", read("archive/025_unified_descriptors.tex"))
-
     def test_navigation_tex_has_no_literal_newline_escape_artifacts(self):
         names = (
-            "archive/010_ordered_pairs.tex",
-            "archive/025_unified_descriptors.tex",
-            "archive/035_unified_type_semantics.tex",
-            "archive/040_partial_functions.tex",
-            "archive/050_descriptor_systems.tex",
-            "archive/050_unified_interface.tex",
             "summary_of_approaches.tex",
         )
         for name in names:
             with self.subTest(name=name):
                 self.assertIsNone(re.search(r"\\n(?![A-Za-z])", read(name)))
-
-    def test_secondary_class_abstraction_draft_does_not_assert_sethood(self):
-        content = read("archive/050_descriptor_systems.tex")
-        self.assertIn("not\nautomatically a set", content)
-        self.assertIn("no\nset or class of all classes", content)
 
     def test_readme_uses_real_many_valued_filename_and_alternative_statuses(self):
         content = read("README.md")
@@ -124,7 +91,7 @@ class TestApproachDocumentation(unittest.TestCase):
         self.assertIn("*(Preserved Alternative 4)*", content)
         self.assertIn("**[OUTDATED] Preserved Alternative 5**", content)
 
-    def test_mechanized_experiments_cross_references_obelisk_catalog(self):
+    def test_mechanized_experiments_cross_references_obelisk_index(self):
         content = read("MECHANIZED_EXPERIMENTS.md")
         self.assertIn("110_family_evaluation.tex", content)
         self.assertIn("130_classes_as_types.tex", content)

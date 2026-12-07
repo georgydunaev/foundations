@@ -21,7 +21,7 @@ No kernel/API change was made in this manuscript batch.
 The library now defines each graph by `{z | forall F, qualifies(F) -> z in F}`.
 Only z is subject to comprehension's membership sethood restriction; F ranges
 over arbitrary classes. The conservative definition certificates retain their
-names and the catalogue identifiers. Their extra-bound variable lists and all
+names and the index identifiers. Their extra-bound variable lists and all
 KernelDef instantiations were updated together. No inference rule changed.
 Producer text in symbol_pages.ML and the FACTBOOK/sidecar describe the new scope;
 generated site files were not hand-edited or published.

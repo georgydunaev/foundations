@@ -55,10 +55,10 @@ class object. The term \emph{valuation homomorphism}
 can be used for the resulting semantic interpretation when preservation of
 the relevant constructors has been proved. That preservation is an
 obligation of the model, not a consequence of the map's displayed type.
-% no-kernelstmt: axm_meta_generalisation -- about its catalogue comment; the statement is shown in 010_logic.tex
-% no-kernelstmt: def_grothendieck_universe -- shown in 100_class_theory.tex (subsec:tight_universe_indexed_union)
+% no-kernelstmt: axm_meta_generalisation -- about its index comment; the statement is shown in 010_logic.tex
+% no-kernelstmt: def_class_universe -- shown in 100_class_theory.tex (subsec:tight_universe_indexed_union)
 % no-kernelstmt: def_tight_class -- shown in 100_class_theory.tex (subsec:tight_universe_indexed_union)
-The companion catalog's comment on \texttt{axm\_meta\_generalisation} (4.02)
+The companion index's comment on \texttt{axm\_meta\_generalisation} (4.02)
 likewise describes a typed expression translation. Its symbol page for
 $\mu_A$ instead uses $A$ for an assignment and describes semantic
 valuation. These are different local signatures; the notation here is
@@ -736,8 +736,8 @@ separate marker convention. Transport between the encodings must
 preserve length and decoded entries explicitly.
 %\subsection{Self--contained presentation of dependent types}
 %\subsection{Families of definable classes, abstraction and evaluation.}
-\subsubsection{Transport to the catalog's finite marker lists}
-The Obelisk catalogue entry \texttt{def\_class\_lists} (3.51) uses a different
+\subsubsection{Transport to the index's finite marker lists}
+The Obelisk index entry \texttt{def\_class\_lists} (3.51) uses a different
 representation; its kernel statement is \kernelstmt{def_class_lists}.
 Its payload $\{\{\{\{a\}\}\},k\}$ is an \emph{unordered} pair: one member is
 $\{\{\{a\}\}\}$ and the other is the tag $k$. To keep the brace depth
@@ -835,7 +835,7 @@ one. Substituting these domain and value equations into $\mathcal M$
 gives the three displayed identities.
 \Done
 
-The last two identities give precisely the catalog's singleton-list and
+The last two identities give precisely the index's singleton-list and
 two-entry-list formulas, and $D_1,D_2$ give its stated projections on
 their represented indices. They concern a translation of representations,
 not equality of a semisingleton-record list with its marker encoding.
@@ -1620,7 +1620,7 @@ union is empty and the conclusion still holds. No member of a fibre
 has been selected in this argument, so no choice axiom is used.
 \Done
 
-The newer catalog records the dependent-sum membership interface as
+The newer index records the dependent-sum membership interface as
 \texttt{thm\_sigma\_model} (3.38):
 {\small \kernelstmt{thm_sigma_model}}
 Projection and computation additionally
@@ -1631,7 +1631,7 @@ coordinates needs its own pairing interpretation; it is not obtained
 by treating those coordinates as members of this carrier.
 
 \paragraph{Formal counterpart in MKTD1.}
-The class $\Sigma B$ is the catalogue definition \texttt{def\_dependent\_sum},
+The class $\Sigma B$ is the index definition \texttt{def\_dependent\_sum},
 \kernelstmt{def_dependent_sum}
 for an arbitrary class $B$ (no family hypothesis). Pairing is
 \texttt{thm\_dependent\_sum\_pairs}: \kernelstmt{thm_dependent_sum_pairs}
@@ -1906,7 +1906,7 @@ Two families with the same domain need not form a section. For example,
 take $B=f=\{(0,\emptyclass)\}$. Both domains are $\{0\}$, but
 $f(0)=B(0)=\emptyclass$, and $\emptyclass\notin\emptyclass$. The pointwise
 membership condition must therefore be part of the section predicate. The
-Obelisk catalogue entry \texttt{thm\_pi\_predicate\_model} (3.39) includes it
+Obelisk index entry \texttt{thm\_pi\_predicate\_model} (3.39) includes it
 among the hypotheses: \kernelstmt{thm_pi_predicate_model}.
 The predicate defined below retains the same condition.
 \end{remark}
@@ -2173,7 +2173,7 @@ domain the predicate model remains available, but its proper-class
 function graphs cannot be members of this class of set graphs.
 
 \paragraph{Formal counterpart in MKTD1.}
-The catalogue states the product of Theorem~\ref{thm:pi_carrier_model} in an equivalent
+The index states the product of Theorem~\ref{thm:pi_carrier_model} in an equivalent
 form, \texttt{def\_dependent\_product}: \kernelstmt{def_dependent_product}
 that is, sets $f\subseteq\Sigma B$ that give every $x\in\Dom(B)$ exactly one value.
 The rules are theorems of MKTD1:
@@ -2229,7 +2229,7 @@ Then $\W B$ is also a type.\\
 \subsubsection{Model of $\text{W}$--types}
 % https://tex.stackexchange.com/questions/151549/mathscr-latex-or-xelatex
 \paragraph{Formal counterpart in MKTD1.}
-The catalogue model is not the finite-stage construction below but the least class closed
+The index model is not the finite-stage construction below but the least class closed
 under forming trees, defined like $\omega$ in \texttt{def\_omega}, \kernelstmt{def_omega}, with a quantifier over
 classes (Morse--Kelley comprehension). The subtrees of a node form a set function in
 \texttt{def\_function\_space}: \kernelstmt{def_function_space}
@@ -2709,8 +2709,8 @@ labelled root, use finite keys, exclude disabled first letters and have
 a subtree in the class at every enabled letter. Induction on address
 length now gives the three finite-address conditions above. Conversely,
 the class of all valid trees satisfies the invariant by subtree restriction.
-This identifies the catalogue carrier with the model.
-The following three catalogue entries give the carrier definition and the
+This identifies the index carrier with the model.
+The following three index entries give the carrier definition and the
 two observation laws. Each name links to the full statement and its proof status.
 \begin{description}
 \item[\href{https://obeliskproofassistant.github.io/generated/proofs/def_m_type.html}{Carrier}]
@@ -2949,7 +2949,7 @@ This lemma uses only a wellordering of the particular set $U$; set
 choice suffices to provide one, and Global Choice is not needed.
 Obelisk's \texttt{def\_tight\_class} (3.47) uses this condition, with its
 injection comparison (3.40, 3.42). Consider a wellorderable \emph{set}
-satisfying its universe definition, \texttt{def\_grothendieck\_universe}
+satisfying its universe definition, \texttt{def\_class\_universe}
 (3.68; both statements are displayed in
 Section~\ref{subsec:tight_universe_indexed_union}). It has the indexed-union closure just proved.
 Its \texttt{Pairful} and \texttt{Powerful} clauses and $\omega\in U$

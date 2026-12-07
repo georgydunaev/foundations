@@ -246,7 +246,7 @@ partial and uncertain semantics supply their own interpretation rules.
 \label{subsec:class_lists_dunaev}
 
 \paragraph{Kernel definition and mathematical list construction.}
-Despite its historical name \texttt{def\_class\_lists}, catalogue item
+Despite its historical name \texttt{def\_class\_lists}, index item
 \texttt{3.51} defines the \emph{marking operation}, not the class of finite
 words. Its defining expression is
 \[
@@ -288,8 +288,8 @@ Proposition~\ref{prop:tagged_tree_universe_closure}.
 \subsection{Indexed-Union Closure of Tight Grothendieck Universes (\texttt{3.68}, \texttt{3.69})}
 \label{subsec:tight_universe_indexed_union}
 
-\begin{definition}[Tight Grothendieck universe (\texttt{3.68})]
-The predicate \texttt{def\_grothendieck\_universe} has six conditions on a
+\begin{definition}[Class-universe (\texttt{3.68})]
+The predicate \texttt{def\_class\_universe} has six conditions on a
 class $U$:
 \begin{enumerate}
 \item $\omega\in U$;
@@ -301,8 +301,8 @@ class $U$:
       $B\prec U\iff B\in U$;
 \item $\operatorname{Pairful}(U)$: $A,B\in U\implies\{A,B\}\in U$.
 \end{enumerate}
-The exported catalogue statements of \texttt{3.68} and of tightness are
-{\small \kernelstmt{def_grothendieck_universe}}
+The exported index statements of \texttt{3.68} and of tightness are
+{\small \kernelstmt{def_class_universe}}
 \[
 \kernelstmt{def_tight_class}
 \]
@@ -310,9 +310,13 @@ Here $\prec$ is the kernel's strict injection comparison
 (\texttt{3.40}, \texttt{3.42}); on wellorderable sets it is strict
 cardinal inequality. Tightness is the equivalence in
 \texttt{def\_tight\_class} (\texttt{3.47}), not merely downward cardinal closure.
+A universe is a class-universe that is a set:
+\[
+\kernelstmt{def_universe}
+\]
 \end{definition}
 
-\begin{proposition}[Indexed unions for wellorderable set universes]
+\begin{proposition}[Indexed unions for wellorderable universes]
 \label{prop:tight_universe_indexed_union}
 If $U$ is a wellorderable set satisfying \texttt{3.68}, $I\in U$,
 and $F$ is a specified class function with $I\subseteq\operatorname{Dom}(F)$
@@ -330,8 +334,8 @@ $\omega\in U$ already give this membership.
 \end{proof}
 
 \paragraph{Universal-class case and kernel-checked statement.}
-Item \texttt{3.69} (\texttt{thm\_universal\_class\_is\_universe}) states
-$\kernelstmt{thm_universal_class_is_universe}$ in the kernel's class-theory setting.
+Item \texttt{3.69} (\texttt{thm\_universal\_class\_is\_class\_universe}) states
+$\kernelstmt{thm_universal_class_is_class_universe}$ in the kernel's class-theory setting.
 Infinity, transitivity, separation, powersets and pairing supply the
 corresponding five conditions. The tightness condition uses the
 class limitation-of-size principle: a subclass of $\V$ is strictly

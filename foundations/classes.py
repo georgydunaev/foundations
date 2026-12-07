@@ -9,7 +9,7 @@ Covers:
    (Items 3.25 def_value_at_arg, 3.26 def_relational_image, 3.29 def_has_concentrated_values,
     3.30 def_flat_values, 3.31 def_family).
 4. Indexed-Union Closure of Tight Grothendieck Universes and the Universal Class V
-   (Items 3.68 def_grothendieck_universe, 3.69 thm_universal_class_is_universe).
+   (Items 3.68 def_class_universe, 3.69 thm_universal_class_is_class_universe).
 """
 
 from __future__ import annotations
@@ -513,7 +513,7 @@ def eval_tight_universe_indexed_union_closure() -> Dict[str, Any]:
     Checks, on the single finite stage V_3, that it is transitive and subset-tight and that one
     indexed family inside V_3 has its indexed union in V_3.  This is an executable sanity check
     on one finite example, NOT a proof of 3.68 or 3.69 (GitLab #8087).  The universal class V
-    is not a finite object and is not checked here: 3.69 thm_universal_class_is_universe is proved
+    is not a finite object and is not checked here: 3.69 thm_universal_class_is_class_universe is proved
     in the set_theory_prover MKTD1 kernel (v_universe_thm_proof, program/types/universe_definitions.ML).
     """
     # Finite stage V_3 inside ambient V_4
@@ -553,7 +553,7 @@ def eval_tight_universe_indexed_union_closure() -> Dict[str, Any]:
     # verified nothing.  It is now a pointer to the kernel proof and is excluded from all_ok.
     kernel_proof_369 = (
         "not checked by this finite illustration; proved in set_theory_prover MKTD1 kernel: "
-        "thm_universal_class_is_universe (v_universe_thm_proof)"
+        "thm_universal_class_is_class_universe (v_universe_thm_proof)"
     )
 
     all_ok = (

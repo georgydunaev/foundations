@@ -63,7 +63,7 @@ class DunaevTaggedPair:
         self.second = second
 
     def __repr__(self) -> str:
-        return f"DunaevPair({self.first!r}, {self.second!r})"
+        return f"DOPair({self.first!r}, {self.second!r})"
 
     def __eq__(self, other: object) -> bool:
         if isinstance(other, DunaevTaggedPair):

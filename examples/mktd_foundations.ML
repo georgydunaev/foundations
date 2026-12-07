@@ -5299,7 +5299,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
   fun prove_ctx_ifv_quantifier_hygiene x gamma alpha =
     axiom_ctx_ifv_quantifier_hygiene x gamma alpha
 
-  (* 6. 3.68 def_grothendieck_universe & 3.69 thm_universal_class_is_universe Indexed-Union Closure *)
+  (* 6. 3.68 def_class_universe & 3.69 thm_universal_class_is_class_universe Indexed-Union Closure *)
   fun eval_tight_universe_indexed_union_closure univ_card index_card fiber_cards =
     let
       val is_set_u = univ_card > 0
