@@ -11,3 +11,5 @@ For a total class-function G on V and a nonzero limit ordinal L, assume that eac
 One route is to derive uniqueness on each fixed domain from 3.124 and graph purity, collect those unique sets, and form their union. An equivalent graph-by-comprehension construction can use the available set-image and restriction results. Discharge sethood, functionality, coverage, and the recursion equation in the kernel. Use its marker-pair representation consistently. The global graph on all ordinals remains a separate step under #8159.
 
 Acceptance requires a registered core-only theorem, an exact source-matched export of its sequent and dependencies, and a book coverage update. The successor theorem remains independently usable before this ticket closes.
+
+Prover commit `6e32191` constructs the set graph on L from the values of chosen successor-domain witnesses. It proves equality of the whole restriction at each earlier domain. Pipeline and slow replay passed in the targeted kernel run. The omega specialization discharges the ordinal and limit guards.

@@ -61,8 +61,14 @@ function, including the convention that evaluation outside the domain
 returns the proper class $\V$. Entry 3.132 provides the empty approximation.
 Entry 3.140 extends a set approximation $g$ on $A$ to an approximation
 $h$ on $A\cup\{A\}$, with $h\restriction A=g$ and $h(A)=G(g)$.
-The limit construction and assembly of a graph on all of $\On$ remain
-open kernel obligations.
+Entry 3.141 constructs an approximation on a nonzero set limit ordinal
+$L$, assuming approximations exist on every smaller ordinal. For each
+$x\in L$, choose an approximation on $x\cup\{x\}$ and use its value at
+$x$. Coherence makes the resulting set graph agree with every earlier
+approximation on its entire domain. At $L=\omega$ the premise ranges
+over all finite ordinals. Ordinal induction to obtain existence at
+every stage and assembly of a graph on all of $\On$ remain open.
+% no-kernelstmt: thm_limit_recursion_approximation -- the quantified sequent exceeds the print width.
 % no-kernelstmt: thm_successor_recursion_approximation -- the quantified sequent exceeds the print width.
 
 The statement applies to the kernel's marker-pair graphs. The paper
