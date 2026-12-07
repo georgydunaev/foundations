@@ -1878,29 +1878,21 @@ def mostowski_collapse(
 
 
 def condensation_lemma_scaffold(lambda_bound: int = 3) -> Dict[str, Any]:
-    """Scaffolding for the Condensation Lemma in MKTD class theory.
-
-    If M <_elem L_lambda, then the Mostowski collapse pi(M) is an initial segment L_alpha for alpha <= lambda.
-    """
-    l_lambda = constructible_hierarchy_stage(lambda_bound)
-    l_sub = constructible_hierarchy_stage(2)
-    e_pairs = [
-        DunaevTaggedPair(x, y)
-        for y in l_sub
-        for x in l_sub
-        if (isinstance(y, frozenset) and x in y)
-    ]
-    collapse = mostowski_collapse(l_sub, e_pairs)
-    collapsed_image = frozenset(collapse.values())
-    is_trans = is_transitive_set(collapsed_image)
-    matches_l_alpha = (collapsed_image == constructible_hierarchy_stage(2))
-
+    """Compare the collapse of the fixed finite sample L_2 with stages up to lambda."""
+    ambient = constructible_hierarchy_stage(lambda_bound)
+    sample = constructible_hierarchy_stage(2)
+    result = condensation_lemma(sample, min(lambda_bound, 2))
+    included = sample.issubset(ambient)
+    matched = result["collapsed_stage_alpha"] if included else None
     return {
-        "condensation_holds": is_trans and matches_l_alpha,
-        "is_transitive": is_trans,
-        "collapsed_stage": 2,
+        "sample_stage": 2,
+        "sample_in_ambient": included,
+        "stage_matches": matched is not None,
+        "is_transitive": result["is_transitive"],
+        "collapsed_stage": matched,
         "lambda_bound": lambda_bound,
-        "image_size": len(collapsed_image),
+        "image_size": result["image_size"],
+        "condensation_holds": None,
         "pairing_device": "dunaev_pair",
     }
 

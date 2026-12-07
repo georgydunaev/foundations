@@ -985,10 +985,14 @@ class TestTypeSemantics(unittest.TestCase):
         self.assertEqual(collapsed_image, l_2_stage)
 
         # 7. Condensation Lemma Scaffolding
-        cond_res = condensation_lemma_scaffold(3)
-        self.assertTrue(cond_res["condensation_holds"])
-        self.assertTrue(cond_res["is_transitive"])
-        self.assertEqual(cond_res["pairing_device"], "dunaev_pair")
+        for bound in range(4):
+            cond_res = condensation_lemma_scaffold(bound)
+            self.assertEqual(cond_res["sample_in_ambient"], bound >= 2)
+            self.assertEqual(cond_res["stage_matches"], bound >= 2)
+            self.assertEqual(cond_res["collapsed_stage"], 2 if bound >= 2 else None)
+            self.assertIsNone(cond_res["condensation_holds"])
+            self.assertTrue(cond_res["is_transitive"])
+            self.assertEqual(cond_res["pairing_device"], "dunaev_pair")
 
     def test_godel_condensation_lemma_and_gch_in_l(self):
         """Ticket 7725: Godel's Condensation Lemma, Lowenheim-Skolem reflection, rank bounding, and GCH in L."""

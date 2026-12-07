@@ -1,6 +1,6 @@
 # Respect the ambient bound in the finite condensation scaffold
 
-**Status** Open local ticket
+**Status** Implemented locally
 
 **Priority** High
 
