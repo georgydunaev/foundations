@@ -48,3 +48,5 @@ coherence from two approximation hypotheses and graph uniqueness from the
 class-function, domain and recurrence hypotheses. Entries 3.126 and 3.127 supply the
 ordinal bound and the set-image theorem. The limit construction must still
 identify the family of earlier approximations to which it applies.
+
+2026-12-07. MKTD1 entry 3.140 supplies successor extension. The chapter now distinguishes its marker-pair histories from the paper’s Kuratowski histories. Limit and global existence remain open under #8159.

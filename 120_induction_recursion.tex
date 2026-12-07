@@ -59,8 +59,24 @@ with domain $\On$ satisfying the displayed recursion equation are equal.
 Graph membership agreement follows from the definition of a class
 function, including the convention that evaluation outside the domain
 returns the proper class $\V$. Entry 3.132 provides the empty approximation.
-Successor extension, the limit construction, and the assembly of the global
-graph remain to be formalized.
+Entry 3.140 extends a set approximation $g$ on $A$ to an approximation
+$h$ on $A\cup\{A\}$, with $h\restriction A=g$ and $h(A)=G(g)$.
+The limit construction and assembly of a graph on all of $\On$ remain
+open kernel obligations.
+% no-kernelstmt: thm_successor_recursion_approximation -- the quantified sequent exceeds the print width.
+
+The statement applies to the kernel's marker-pair graphs. The paper
+construction above uses Kuratowski graphs. This distinction matters for
+a generator that inspects its argument as a set. Write $K$ and $D$ for
+the Kuratowski and marker pairs of Section~\ref{sec:ordered_pairs_foundations}.
+Define $G(s)=1$ when $s=\{K(0,0)\}$, and $G(s)=0$ otherwise.
+Both recursions start at zero since $G(\emptyset)=0$. At stage one
+their histories are $\{K(0,0)\}$ and $\{D(0,0)\}$.
+The Kuratowski pair has one member and the marker pair has two, so the
+next values are respectively one and zero. To compare the outputs for
+an arbitrary paper generator, decode the marker history to its
+Kuratowski graph before applying that generator. Generators invariant
+under this recoding already give the same values.
 % no-kernelstmt: thm_approx_coherence_on_overlap -- the quantified sequent exceeds the print width.
 % no-kernelstmt: thm_recursion_graph_unique -- the quantified sequent exceeds the print width.
 
