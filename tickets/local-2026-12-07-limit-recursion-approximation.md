@@ -1,6 +1,6 @@
 # Construct an approximation on a nonzero limit ordinal
 
-**Status** Open local ticket
+**Status** Implemented and certified locally
 
 **Priority** High
 
@@ -13,3 +13,5 @@ One route is to derive uniqueness on each fixed domain from 3.124 and graph puri
 Acceptance requires a registered core-only theorem, an exact source-matched export of its sequent and dependencies, and a book coverage update. The successor theorem remains independently usable before this ticket closes.
 
 Prover commit `6e32191` constructs the set graph on L from the values of chosen successor-domain witnesses. It proves equality of the whole restriction at each earlier domain. Pipeline and slow replay passed in the targeted kernel run. The omega specialization discharges the ordinal and limit guards.
+
+Full gate and source-matched export checks passed for 3.141 at 6e32191.
