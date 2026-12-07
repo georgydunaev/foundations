@@ -1638,25 +1638,14 @@ def empty_set_formula_delta0(x: str) -> Any:
 
 
 def proves_l_models_zfc(stage_domain: Optional[Iterable[Any]] = None) -> Dict[str, Any]:
-    """Verifies that Godel's constructible universe L satisfies ZFC in Morse-Kelley class theory."""
+    """Check six axioms on the supplied finite structure (default L_2)."""
     dom = stage_domain if stage_domain is not None else constructible_hierarchy_stage(2)
-    zfc_eval = models_zfc_fragment(dom)
-    stage_satisfied = zfc_eval["extensionality"] and zfc_eval["empty_set"] and zfc_eval["foundation"]
+    stage_eval = models_zfc_fragment(dom)
     return {
-        "l_models_zfc": stage_satisfied,
-        "stage_eval": zfc_eval,
-        "axioms": [
-            "extensionality",
-            "pairing",
-            "union",
-            "separation",
-            "replacement",
-            "powerset",
-            "infinity",
-            "foundation",
-            "choice",
-            "constructibility_v_equals_l",
-        ],
+        "stage_models_fragment": all(stage_eval.values()),
+        "stage_eval": stage_eval,
+        "axioms": list(stage_eval),
+        "l_models_zfc": None,
         "pairing_device": "dunaev_pair",
     }
 

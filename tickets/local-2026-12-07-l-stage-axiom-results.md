@@ -1,6 +1,6 @@
 # Report which axioms a sampled constructible stage satisfies
 
-**Status** Open local ticket
+**Status** Implemented locally
 
 **Priority** High
 

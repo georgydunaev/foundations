@@ -865,19 +865,16 @@ class TestTypeSemantics(unittest.TestCase):
         abs_bounded = verify_delta0_absoluteness(l_2, l_3, bounded_formula, {"p": one_set, "x": empty_set})
         self.assertTrue(abs_bounded)
 
-        # 5. Schema verification: L models ZFC
+        # Six finite-stage checks, including the pairing and powerset failures of L_2.
         l_zfc = proves_l_models_zfc()
-        self.assertTrue(l_zfc["l_models_zfc"])
-        self.assertIn("extensionality", l_zfc["axioms"])
-        self.assertIn("pairing", l_zfc["axioms"])
-        self.assertIn("union", l_zfc["axioms"])
-        self.assertIn("separation", l_zfc["axioms"])
-        self.assertIn("replacement", l_zfc["axioms"])
-        self.assertIn("powerset", l_zfc["axioms"])
-        self.assertIn("infinity", l_zfc["axioms"])
-        self.assertIn("foundation", l_zfc["axioms"])
-        self.assertIn("choice", l_zfc["axioms"])
-        self.assertIn("constructibility_v_equals_l", l_zfc["axioms"])
+        self.assertEqual(l_zfc, proves_l_models_zfc(iter(l_2)))
+        self.assertIsNone(l_zfc["l_models_zfc"])
+        self.assertFalse(l_zfc["stage_models_fragment"])
+        self.assertFalse(l_zfc["stage_eval"]["pairing"])
+        self.assertFalse(l_zfc["stage_eval"]["powerset"])
+        self.assertEqual(set(l_zfc["axioms"]), {
+            "extensionality", "empty_set", "pairing", "union", "powerset", "foundation",
+        })
         self.assertIn("dunaev_pair", l_zfc["pairing_device"])
 
     def test_canonical_well_ordering_and_choice_in_l(self):
