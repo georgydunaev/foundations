@@ -2620,6 +2620,25 @@ def generic_name(poset: ForcingPoset) -> FrozenSet[DunaevTaggedPair]:
     )
 
 
+def _forcing_atom(formula, names_env):
+    """Resolve the two bound name operands before evaluating any filter."""
+    if len(formula) != 3 or formula[0] not in ("eq", "in"):
+        raise ValueError("Expected an atomic forcing formula ('eq' or 'in' and two names)")
+    operator, left, right = formula
+    if left not in names_env or right not in names_env:
+        raise ValueError("Unbound name in forcing formula")
+    return operator, names_env[left], names_env[right]
+
+
+def _atom_holds(atom, generic_filter):
+    operator, left, right = atom
+    left_value = val_G(left, generic_filter)
+    right_value = val_G(right, generic_filter)
+    if operator == "eq":
+        return left_value == right_value
+    return isinstance(right_value, (set, frozenset)) and left_value in right_value
+
+
 def forces(
     p: Any,
     formula: Tuple[str, ...],
@@ -2627,34 +2646,18 @@ def forces(
     names_env: Dict[str, Any],
     generic_filters: Optional[Iterable[FrozenSet[Any]]] = None,
 ) -> bool:
-    """Constructive forcing relation p ||- phi.
+    """Test a bound equality or membership atom over the supplied generic filters.
 
-    In semantic terms (via the Truth Lemma):
-    p ||- phi iff for every generic filter G containing p, M[G] |= phi.
+    Without a sample only reflexive equality can be established here.
     """
+    atom = _forcing_atom(formula, names_env)
+    if p not in poset.carrier:
+        raise ValueError("Forcing condition outside the poset")
     if generic_filters is None:
-        op = formula[0] if formula else ""
-        if op == "eq":
-            tau1 = names_env.get(formula[1], formula[1])
-            tau2 = names_env.get(formula[2], formula[2])
-            return tau1 == tau2
-        return True
-
-    for g in generic_filters:
-        if p in g:
-            eval_env = {k: val_G(v, g) for k, v in names_env.items()}
-            op = formula[0]
-            if op == "eq":
-                val1 = eval_env.get(formula[1], formula[1])
-                val2 = eval_env.get(formula[2], formula[2])
-                if val1 != val2:
-                    return False
-            elif op == "in":
-                val1 = eval_env.get(formula[1], formula[1])
-                val2 = eval_env.get(formula[2], formula[2])
-                if not isinstance(val2, (set, frozenset)) or val1 not in val2:
-                    return False
-    return True
+        if atom[0] == "eq" and atom[1] == atom[2]:
+            return True
+        raise ValueError("This forcing query requires a generic-filter sample")
+    return all(_atom_holds(atom, g) for g in generic_filters if p in g)
 
 
 def verify_truth_lemma(
@@ -2664,33 +2667,24 @@ def verify_truth_lemma(
     names_env: Dict[str, Any],
     all_generic_filters: Iterable[FrozenSet[Any]],
 ) -> Dict[str, Any]:
-    """Verifies the Fundamental Theorem of Forcing (Truth Lemma):
-    M[G] |= phi(val_G(tau)) <==> exists p in G such that p ||- phi(tau).
-    """
+    """Compare atomic satisfaction and forcing for one filter in a finite sample."""
+    atom = _forcing_atom(formula, names_env)
     g_set = frozenset(generic_filter)
-    eval_env = {k: val_G(v, g_set) for k, v in names_env.items()}
-
-    op = formula[0]
-    if op == "eq":
-        sat_in_mg = (eval_env.get(formula[1]) == eval_env.get(formula[2]))
-    elif op == "in":
-        container = eval_env.get(formula[2])
-        sat_in_mg = isinstance(container, (set, frozenset)) and eval_env.get(formula[1]) in container
-    else:
-        sat_in_mg = True
-
-    forcing_condition = None
-    for p in g_set:
-        if forces(p, formula, poset, names_env, generic_filters=all_generic_filters):
-            forcing_condition = p
-            break
-
-    truth_lemma_holds = (sat_in_mg == (forcing_condition is not None))
-
+    filters = tuple(all_generic_filters)
+    if g_set not in filters or not is_filter(g_set, poset):
+        raise ValueError("Expected a filter on the poset included in the sample")
+    sat_in_mg = _atom_holds(atom, g_set)
+    # Evaluate each sampled extension once. A condition witnesses forcing
+    # precisely when it occurs in none of the counterexample filters.
+    counterexamples = set()
+    for g in filters:
+        if not _atom_holds(atom, g):
+            counterexamples.update(g)
+    witnesses = g_set.difference(counterexamples)
     return {
-        "truth_lemma_holds": truth_lemma_holds,
+        "truth_lemma_holds": sat_in_mg == bool(witnesses),
         "sat_in_mg": sat_in_mg,
-        "forcing_condition": forcing_condition,
+        "forcing_condition": next(iter(witnesses), None),
         "generic_filter": g_set,
         "pairing_device": "dunaev_pair",
     }

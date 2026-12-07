@@ -3,8 +3,8 @@
 import unittest
 
 from foundations.type_semantics import (
-    cohen_poset, forcing_poset_check, compat, incompat, is_antichain, is_dense, is_dense_below,
-    is_generic, mk_poset,
+    canonical_check_name, cohen_poset, forces, forcing_poset_check, compat, incompat, is_antichain, is_dense, is_dense_below,
+    is_generic, mk_poset, verify_truth_lemma,
 )
 
 
@@ -36,6 +36,34 @@ class TestForcingInputs(unittest.TestCase):
     def test_antichains_are_subsets_not_lists_with_multiplicity(self):
         self.assertTrue(is_antichain(iter([0, 0]), self.poset))
         self.assertFalse(is_antichain(iter([0, 1, 0]), self.poset))
+
+    def test_truth_and_forcing_use_the_same_atoms(self):
+        poset = mk_poset([0], lambda p, q: p == q, 0)
+        g = frozenset({0})
+        empty = frozenset()
+        names = {"x": empty, "y": canonical_check_name(frozenset({empty}), 0)}
+        for atom, expected in ((("eq", "x", "x"), True), (("eq", "x", "y"), False),
+                               (("in", "x", "y"), True), (("in", "y", "x"), False)):
+            with self.subTest(atom=atom):
+                self.assertEqual(forces(0, atom, poset, names, [g]), expected)
+                result = verify_truth_lemma(g, poset, atom, names, iter([g]))
+                self.assertEqual(result["sat_in_mg"], expected)
+                self.assertTrue(result["truth_lemma_holds"])
+                self.assertEqual(result["forcing_condition"], 0 if expected else None)
+        self.assertTrue(forces(0, ("eq", "x", "x"), poset, names))
+        with self.assertRaises(ValueError):
+            forces(0, ("in", "x", "y"), poset, names)
+
+    def test_malformed_forcing_atoms_are_rejected_before_sampling(self):
+        p = self.poset
+        g = frozenset({0, 1})
+        for atom in ((), ("eq", "x"), ("unknown", "x", "x"), ("eq", "x", "absent")):
+            with self.subTest(atom=atom):
+                for sample in (None, [], [g]):
+                    with self.assertRaises(ValueError):
+                        forces(1, atom, p, {"x": frozenset()}, sample)
+                with self.assertRaises(ValueError):
+                    verify_truth_lemma(g, p, atom, {"x": frozenset()}, [g])
 
     def test_exact_antichain_bound_across_previous_cutoff(self):
         for n in (14, 15):
