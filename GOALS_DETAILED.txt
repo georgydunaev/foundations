@@ -124,7 +124,11 @@ Meaning. The title promises applications. Their purpose is to show that ordinary
 (analysis, topology, measure theory, category theory) can be written with classes and
 universes as the core provides them, without leaving the theory.
 
-Where we are. Chapters 230 to 310 exist. Chapters 293 to 296 (Schrödinger kernels) are not part
+Where we are. Chapters 230 to 310 exist. Since 2026-12-08 each of them starts with a paragraph
+"Foundations used": what it takes from the core (set-sized carriers; Tarski's universes in the
+category-theory chapter), that the real numbers are taken as given sets (the book does not
+construct them), that its choice principles follow from global choice, what it demonstrates,
+and that nothing in it is formalised. Not yet reviewed by a second reader. Chapters 293 to 296 (Schrödinger kernels) are not part
 of the book; they moved to the repository thesis2027, folder schrodinger_manuscript/ (operator,
 2026-12-04, #8089).
 
