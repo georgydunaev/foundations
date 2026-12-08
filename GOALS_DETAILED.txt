@@ -107,10 +107,10 @@ times and contain different conventions
 and V in the class-axiom section and the Obelisk export). Since 2026-12-08 the axioms chapter
 says that the main line uses V and that the empty-class default and partial evaluation are used
 only in the chapter "Various logic-related ideas". 180_many-valued.tex, an alternative
-approach, sits inside the chapter "Classes". Since 2026-12-08 the main-line chapters 070 to 220
+approach, sits inside the chapter "Classes". Since 2026-12-08 the main-line chapters 010 to 220
 (ordered pairs, class theory, sethood, unions, images, ordinals, induction and recursion,
 paradoxes, Levy, limitation of size) start with a paragraph "Uses and provides", built from
-their cross-references and section titles; 010 (logic) and 060 (axioms) have none yet.
+their cross-references and section titles; so do 010 (logic) and 060 (axioms).
 
 How to tell it is achieved.
   - The notation of the main line agrees with set_theory_prover/NOTATION.txt and its words with
