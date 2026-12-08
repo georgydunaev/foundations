@@ -97,6 +97,21 @@ The image $f[K]\subseteq a$ is a set by heredity. The inverse graph of $f$
 is a class function on $f[K]$ with image $K$. Preservation of sethood under
 class-function images therefore gives $K\in V$.
 \end{proof}
+This direction does not use the set-size assumption.
+
+\begin{remark}[Agreement with the kernel axiom]
+The prover states limitation of size as $(X\in V)\iff(|X|\prec|V|)$
+(\texttt{axm\_size\_limitation}), where $A\prec B$ means
+$\neg(B\preccurlyeq A)$ (\texttt{def\_card\_less}). Assuming heredity and
+set-image, $|K|\prec|V|$ is equivalent to $|K|\neq|V|$, so the two lemmas
+derive the kernel's form.
+Indeed, by the definition of $|K|$, either the class $C$ above is empty
+and $|K|=\On$, or $|K|$ is the least member of $C$, an ordinal set. In the
+first case $|K|=|V|$ and $\On\preccurlyeq\On$, so $|K|\prec|V|$ fails.
+In the second case, an injection $\On\to|K|$ would make $\On$ a set
+(heredity for its range, set-image for its inverse, as in the second
+lemma), which it is not; so $|K|\prec|V|$ holds.
+\end{remark}
 
 \subsection{What this cardinal criterion does and does not establish}
 The proved equivalence uses the primary cardinal convention. Under the
