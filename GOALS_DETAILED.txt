@@ -65,7 +65,11 @@ encode/decode equalities, ASTRA-F02). Every citation resolved in the build of 20
 argument, the encode/decode round trip, limitation of size, de Bruijn substitution and the
 Schrödinger chapters are prepared (AstraTasks/ASTRA-F01 to F05). The introduction poses a
 motivating question (if ZFC is inconsistent, then a certain minimal class theory is
-inconsistent) and says that it is not yet a precise statement.
+inconsistent) and says that it is not yet a precise statement. Since 2026-12-08 it also shows
+that for exactly the listed system the implication is equivalent, in Peano arithmetic, to
+Con(ZFC) (the system has a finite model, theorem thm:minimal_class_countermodel), so ZFC cannot
+prove it unless ZFC is inconsistent; the version for a stronger system is labelled "Open
+question".
 
 Next steps. ASTRA-F01 first (it also feeds the derivation of the union axiom in the prover),
 then F02, F04, F03, F05. Make the motivating question precise, or label it "open" with the

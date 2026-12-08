@@ -160,6 +160,21 @@ needs additional principles. It does not address a richer language with
 extra constructors or reflection rules. Identifying those extra principles
 is part of making the motivating proposal precise.
 
+For exactly the system listed above (classical first-order logic with
+$=$ and $\in$, class extensionality, set-guarded class comprehension and the
+existence of a set), the question is settled, and not in the intended
+way. Peano arithmetic proves that this system is consistent: truth in the
+finite model of Theorem~\ref{thm:minimal_class_countermodel} is definable
+in arithmetic, every axiom holds in it, and the rules of first-order logic
+preserve truth in it. Hence, provably in Peano arithmetic, the quoted
+implication is equivalent to the consistency of ZFC. By G\"odel's second
+incompleteness theorem, ZFC (and therefore Peano arithmetic) does not prove
+it unless ZFC is inconsistent. The proposal thus needs a system strictly
+stronger than the one listed, one that has no such finite model.
+\emph{Open question:} which extension of that system, by constructors or
+reflection rules, makes the implication provable, for example in Peano
+arithmetic? It is not yet stated precisely.
+
 Another central idea is \emph{predicates-as-types, classes-as-expressions}.
 It connects the language used to state mathematical properties with the
 representations used to check proofs. The later type-theoretic sections
