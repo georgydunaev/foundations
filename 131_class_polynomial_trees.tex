@@ -152,41 +152,29 @@ is exactly one class function $h:X\to\mathcal M_B$ satisfying
 \]
 \end{theorem}
 \Proof
-Write $\gamma(y)=(a_y,s_y)$. Fix $x\in X$. Construct the reached
-address/state pairs by natural-number recursion:
+The proof of Theorem~\ref{thm:M_final_coalgebra} works locally at one
+state $x$ and applies here; only the existence steps change, because
+$X$ and $\gamma$ may be proper classes. Write $\gamma(y)=(a_y,s_y)$ and
+collect the reached address/state pairs by natural-number recursion:
 \[
 L_0=\{(\epsilon,x)\},\qquad
 L_{n+1}=\{(p(a_y,b),s_y(b)):(p,y)\in L_n,\ b\in B(a_y)\}.
 \]
-Each successor is a set: for each record of the set $L_n$, Replacement
-on $B(a_y)$ forms its next records; Replacement over $L_n$ and union
-collect them. The operation is uniquely specified with fixed class
-parameter $\gamma$, so ordinary set-valued recursion on $\omega$
-applies. It can be made total on other set inputs by returning the
-empty set there. Inductively every reached state belongs to $X$, so
-that default is never used. Replacement over $\omega$ and union give
-the set $L=\bigcup_nL_n$.
+Each $L_{n+1}$ is a set: Replacement on each set $B(a_y)$ and over the
+set $L_n$, then union. The step is uniquely specified with the fixed
+class parameter $\gamma$; returning the empty set on other inputs makes
+it total, and inductively every reached state lies in $X$, so this
+default is never used. Set-valued recursion on $\omega$ and Replacement
+over $\omega$ give the set $L=\bigcup_nL_n$, and the tree $t_x$ is
+obtained from it as in the set case; it is a set by
+Lemma~\ref{lem:class_tree_is_set}. The coalgebra equation and the
+uniqueness argument by induction on address length are unchanged.
 
-At each length an address reaches at most one state: remove its last
-letter and use the uniqueness of the preceding state and of the
-transition $s_y(b)$. Different lengths have disjoint address domains.
-Thus $L$ is functional. Replacing each reached state $y$ by its label
-$a_y$ gives a set graph $t_x$. Its domain contains the root, is prefix
-closed, and has exactly the children prescribed by the reached state's
-arity. Consequently $t_x\in\mathcal M_B$.
-
-Its root has label $a_x$. After the first letter $(a_x,b)$ the same
-transition construction starts from $s_x(b)$, so its subtree is
-$t_{s_x(b)}$. This proves the equation for $h(x)=t_x$.
-The construction uniquely specifies a set graph for each $x$ using
-set quantifiers and the fixed parameters. Elementary class comprehension
-therefore gives the class function $h$, even when $X$ is proper.
-
-If $k:X\to\mathcal M_B$ also satisfies the equation, its root at $x$
-has label $a_x$ and its $b$-subtree is $k(s_x(b))$. Induction on word
-length, simultaneously for all $x\in X$, gives the same admissible
-addresses and labels as the transition construction. Every address is
-finite, so the graphs agree at each $x$, and $k=h$.
+The one genuine difference is the last step: for a set $X$, Replacement
+makes $h$ a set function, while here $X$ may be proper. The graph
+$t_x$ is uniquely specified from $x$ by a formula with set quantifiers
+and the fixed parameters, so elementary class comprehension gives the
+class function $h(x)=t_x$.
 \Done
 
 \begin{corollary}[Class bisimulation]
@@ -253,30 +241,23 @@ An elementary predicate with fixed class parameters holds throughout
 $\mathcal W_B$ if it is preserved by grafting from all immediate subtrees.
 \end{theorem}
 \Proof
-Apply Theorem~\ref{thm:setlike_class_recursion} to the relation established
-in Lemma~\ref{lem:class_W_founded}. At a tree $t=\delta^{-1}(a,s)$,
-let $P_t$ be its set of immediate subtrees. For a set function $g$
-with domain $P_t$ and range contained in $X$, Replacement on $B(a)$
-forms $k(b)=g(s(b))$. Then $(a,k)\in P_B(X)$, so define the step
-value to be $\alpha(a,k)$. On every other set input return the empty
-set. This is a total set-valued class operation, defined by elementary
-comprehension with the specified class parameters.
+This is Theorem~\ref{thm:general_W_recursion} with the constant family
+$E(t)=X$ and $e(a,s,k)=\alpha(a,k)$, as in the corollary after it,
+applied to the founded set-like relation of
+Lemma~\ref{lem:class_W_founded}. The step (with the empty set as default
+on all other inputs) is a total set-valued class operation defined by
+elementary comprehension from the class parameter $\alpha$, and
+Theorem~\ref{thm:setlike_class_recursion} accepts such a step on a class.
+Typing, the morphism equation and uniqueness follow by the same founded
+induction. Only the last step of the set proof is dropped: $\mathcal W_B$
+and $X$ may be proper, so $r$ is a class function whose graph need not
+be a set.
 
-Founded recursion gives a class function $r:\mathcal W_B\to\V$.
-Founded induction shows $r(t)\in X$: if this holds at all immediate
-subtrees, the restricted predecessor graph is correctly typed, and the
-step gives the value $\alpha(a,b\mapsto r(s(b)))\in X$. Thus the
-default never occurs and the displayed morphism equation holds.
-If two such class maps agree on the predecessors of a tree, their
-equations give equal values there. A minimal disagreement is therefore
-impossible, proving uniqueness. Repeated identical subtrees present no
-ambiguity: the predecessor graph supplies one value for that subtree
-at every occurrence.
-
-For the induction assertion, elementary comprehension makes the class
-of counterexamples. If nonempty, it has a minimal tree by the founded
-subtree relation. All its immediate subtrees satisfy the predicate, so
-grafting preservation contradicts its being a counterexample.
+For the induction assertion, the predicate must be elementary so that
+comprehension forms the class of counterexamples. If that class is
+nonempty, it has a minimal tree for the founded subtree relation; all
+immediate subtrees satisfy the predicate, and grafting preservation
+contradicts its being a counterexample.
 \Done
 
 \subsection{Scope and a proper-class example}
