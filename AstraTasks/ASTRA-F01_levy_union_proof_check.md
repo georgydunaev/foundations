@@ -143,3 +143,8 @@ references or citations; it still has layout/font/bookmark warnings, so this
 is a successful compilation, not a clean typography audit. The 313 Python
 tests passed (one skipped). No tracked PDF was overwritten. Kernel graph
 transport and axiom retirement remain outside this paper review's completion.
+
+### F01-build done (2026-12-08, Claude Opus 5.5)
+The scratch build of PROJECT.dev.md (pdflatex, biber with BIBINPUTS, pdflatex) at foundations
+252b1bb gives 0 errors, 0 undefined references and 0 undefined citations; chapter 080 is included.
+F01-kernel-ordinals and F01-kernel-graphs remain open, so the status stays "partial".
