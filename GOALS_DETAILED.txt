@@ -176,6 +176,10 @@ repository as it is. Nothing claims more than it is.
 Where we are. The book builds without errors. 001_foundations.tex optionally includes a file
 from ../THESIS, a frozen project outside this repository (#8089). README.md was rewritten on
 2026-12-04 as a short overview that agrees with PROJECT.dev.md and this file (#8121).
+Checked 2026-12-08 (commit 252b1bb): the build commands of PROJECT.dev.md in a scratch directory
+give 0 errors, 0 undefined references and 0 undefined citations; both draft books build on
+their own and carry the unreviewed-draft notice on their first page; run_tests.py (331 tests)
+and tests/check_preamble.sh pass.
 
 How to tell it is achieved.
   - The build commands of PROJECT.dev.md produce the PDF with 0 errors and 0 undefined
