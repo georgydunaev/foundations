@@ -600,7 +600,14 @@ $R$ relates only trees of $\mathrm M(B)$ with equal roots, and relates the
 two $\mathrm{MTail}$ subtrees at every branch $b\in B(t(\emptyclass))$ of
 related trees $t,u$, then $t\mathrel R u$ implies $t=u$. Its proof is the
 induction over $\mathrm{MPaths}$ used in the \emph{Onto} step above.
-Finality and corecursion are proved in this book only.
+Uniqueness of corecursion is the MKTD1 theorem
+\texttt{thm\_m\_corecursion\_unique} (\texttt{3.144}, same file): if
+$h,k$ send every state $x\in X$ to a tree of $\mathrm M(B)$ with root $a(x)$,
+and for each $b\in B(a(x))$ the state $s(x)(b)$ lies in $X$ and
+$\mathrm{MTail}(h(x),(a(x),b))=h(s(x)(b))$ (likewise for $k$), then $h(x)=k(x)$
+for all $x\in X$. Its proof applies \texttt{thm\_m\_bisimulation} to
+$R=\{(h(x),k(x)) : x\in X\}$.
+Existence of corecursion and finality are proved in this book only.
 
 
 \input{END.tex}
