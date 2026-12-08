@@ -101,7 +101,10 @@ chapter's limitation of size is stated in another form. The chapters were writte
 times and contain different conventions
 (for example two default values for total evaluation: the empty class in the older prototype
 and V in the class-axiom section and the Obelisk export). 180_many-valued.tex, an alternative
-approach, sits inside the chapter "Classes".
+approach, sits inside the chapter "Classes". Since 2026-12-08 the main-line chapters 070 to 220
+(ordered pairs, class theory, sethood, unions, images, ordinals, induction and recursion,
+paradoxes, Levy, limitation of size) start with a paragraph "Uses and provides", built from
+their cross-references and section titles; 010 (logic) and 060 (axioms) have none yet.
 
 How to tell it is achieved.
   - The notation of the main line agrees with set_theory_prover/NOTATION.txt and its words with
