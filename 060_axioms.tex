@@ -29,7 +29,12 @@ limitation of size are stated separately so that their uses remain visible.
 The discussion of functions and families also records a local evaluation
 convention with default value $\V$. That convention should be read with
 its own definitions, rather than silently substituted into sections using
-empty-class defaults or partial evaluation.
+empty-class defaults or partial evaluation. The main line uses this
+convention: where a main-line section evaluates a family outside its
+domain, the value is $\V$, as for \texttt{ValOf} in the prover's MKTD2.
+The empty-class default and partial evaluation are used only in the
+chapter ``Various logic--related ideas'' (family evaluation, descriptors,
+alternative semantics).
 
 \paragraph{The core.} The theory that Obelisk implements first, its
 \emph{core}, is Morse--Kelley class theory with global choice and
