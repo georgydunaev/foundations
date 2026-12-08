@@ -32,16 +32,18 @@ they are sets even when $A$ is proper.
 
 For any class $X$, define
 \[
-F_B(X)=\{(a,s):a\in A,\ s\text{ is a set function }B(a)\to X\}.
+P_B(X)=\{(a,s):a\in A,\ s\text{ is a set function }B(a)\to X\}.
 \]
+This extends the polynomial functor of Section~\ref{sec:polynomial_WM}
+from sets to classes.
 This is a class of set pair codes. For a class function $u:X\to Y$,
 Replacement on the set $B(a)$ makes $u\circ s$ a set graph, and
 \[
-F_B(u)(a,s)=(a,u\circ s)
+P_B(u)(a,s)=(a,u\circ s)
 \]
-defines a class function $F_B(X)\to F_B(Y)$. The equations
-$F_B(1_X)=1_{F_B(X)}$ and
-$F_B(v\circ u)=F_B(v)\circ F_B(u)$ follow by evaluation at each branch.
+defines a class function $P_B(X)\to P_B(Y)$. The equations
+$P_B(1_X)=1_{P_B(X)}$ and
+$P_B(v\circ u)=P_B(v)\circ P_B(u)$ follow by evaluation at each branch.
 
 The universal properties below mean statements for every specified
 class $X$ and class structure map, with existence and uniqueness of a
@@ -109,7 +111,7 @@ every functional class tree with this finite-address interface.
 \label{lem:class_tree_grafting}
 There is a class bijection
 \[
-\delta:\mathcal M_B\longrightarrow F_B(\mathcal M_B),\qquad
+\delta:\mathcal M_B\longrightarrow P_B(\mathcal M_B),\qquad
 \delta(t)=(a,b\mapsto t_b),\quad a=t(\epsilon),
 \]
 where $t_b$ is obtained by removing the initial letter $(a,b)$ from
@@ -124,7 +126,7 @@ D_{t_b}=\{q:(a,b)q\in D_t\},\qquad t_b(q)=t((a,b)q).
 The tree conditions hold after removing the prefix. Replacement on
 the set $B(a)$ then gives the set function $b\mapsto t_b$.
 
-Conversely, given $(a,s)\in F_B(\mathcal M_B)$, use the domain
+Conversely, given $(a,s)\in P_B(\mathcal M_B)$, use the domain
 \[
 D=\{\epsilon\}\cup
 \{(a,b)q:b\in B(a),\ q\in D_{s(b)}\}.
@@ -143,10 +145,10 @@ set outputs define class maps by elementary comprehension.
 \subsection{Corecursion for class state spaces}
 \begin{theorem}[Finality for class coalgebras with set arities]
 \label{thm:class_M_final}
-For every class $X$ and class function $\gamma:X\to F_B(X)$, there
+For every class $X$ and class function $\gamma:X\to P_B(X)$, there
 is exactly one class function $h:X\to\mathcal M_B$ satisfying
 \[
-\delta\circ h=F_B(h)\circ\gamma.
+\delta\circ h=P_B(h)\circ\gamma.
 \]
 \end{theorem}
 \Proof
@@ -195,7 +197,7 @@ subtrees at every branch, then $t\mathrel Q u$ implies $t=u$.
 \Proof
 For each related pair with common root label $a$, Replacement on $B(a)$
 forms the set function $b\mapsto(t_b,u_b)$. It defines a class
-coalgebra $Q\to F_B(Q)$. Both projections to $\mathcal M_B$ satisfy
+coalgebra $Q\to P_B(Q)$. Both projections to $\mathcal M_B$ satisfy
 the coalgebra-morphism equation. Theorem~\ref{thm:class_M_final} makes
 them equal, proving the assertion.
 \Done
@@ -211,37 +213,19 @@ assertion that no infinite branch has been chosen.
 \begin{lemma}[Founded grafting and the subtree relation]
 \label{lem:class_W_founded}
 Grafting restricts to a class bijection
-$F_B(\mathcal W_B)\to\mathcal W_B$. The immediate-root-subtree
+$P_B(\mathcal W_B)\to\mathcal W_B$. The immediate-root-subtree
 relation on $\mathcal W_B$ is founded and set-like.
 \end{lemma}
 \Proof
-For $t=\delta^{-1}(a,s)$, foundedness of $t$ implies foundedness of
-each $s(b)$ by prefixing a nonempty subset of subtree addresses with
-$(a,b)$ and taking a minimal member. Conversely, suppose every $s(b)$
-is founded and take a nonempty subset $S$ of $D_t$. If $S$ contains
-only the root, the root is minimal. Otherwise take a nonroot address
-in $S$ with first letter $(a,b)$. The suffixes of the addresses of $S$
-with that first letter form a nonempty subset of $D_{s(b)}$. A minimal
-suffix there gives a minimal address in all of $S$, because immediate
-children preserve the first letter. This proves the grafting assertion
-using Lemma~\ref{lem:class_tree_grafting}.
+The proof of Lemma~\ref{lem:W_wf_grafting} uses only the set $B(a)$ and
+the set address domains of the trees involved, so it applies verbatim;
+with Lemma~\ref{lem:class_tree_grafting} it gives the grafting assertion.
 
-First construct heights on individual address sets, without assuming
-foundedness of the relation between trees. Founded recursion on the set
-relation for $t$ gives the unique ordinal assignment
-\[
-r_t(p)=\sup\{r_t(q)+1:q\text{ is an immediate child of }p\}.
-\]
-This is the ordinal-rank construction following
-Theorem~\ref{thm:setlike_class_recursion}; Replacement and ordinal union
-give each supremum. Put $h(t)=r_t(\epsilon)$. Removing a subtree's
-initial letter preserves its child relation. Transporting the restriction
-of $r_t$ along $q\mapsto(a,b)q$ gives the subtree's rank assignment,
-by uniqueness of founded recursion:
-\[
-r_{t_b}(q)=r_t((a,b)q).
-\]
-Hence
+Heights are constructed on individual address sets, without assuming
+foundedness of the relation between trees, exactly as in
+Lemma~\ref{lem:W_heights}: founded recursion on the set relation of $t$
+(Theorem~\ref{thm:setlike_class_recursion}) gives the rank assignment
+$r_t$, and $h(t)=r_t(\epsilon)$ satisfies
 \[
 h(t)=\sup_{b\in B(t(\epsilon))}(h(t_b)+1),\qquad h(t_b)<h(t).
 \]
@@ -260,10 +244,10 @@ would be smaller. This proves foundedness on the class of trees.
 
 \begin{theorem}[Initiality for class algebras with set arities]
 \label{thm:class_W_initial}
-For every class $X$ and class function $\alpha:F_B(X)\to X$, there
+For every class $X$ and class function $\alpha:P_B(X)\to X$, there
 is exactly one class function $r:\mathcal W_B\to X$ satisfying
 \[
-r\circ\delta^{-1}=\alpha\circ F_B(r).
+r\circ\delta^{-1}=\alpha\circ P_B(r).
 \]
 An elementary predicate with fixed class parameters holds throughout
 $\mathcal W_B$ if it is preserved by grafting from all immediate subtrees.
@@ -273,7 +257,7 @@ Apply Theorem~\ref{thm:setlike_class_recursion} to the relation established
 in Lemma~\ref{lem:class_W_founded}. At a tree $t=\delta^{-1}(a,s)$,
 let $P_t$ be its set of immediate subtrees. For a set function $g$
 with domain $P_t$ and range contained in $X$, Replacement on $B(a)$
-forms $k(b)=g(s(b))$. Then $(a,k)\in F_B(X)$, so define the step
+forms $k(b)=g(s(b))$. Then $(a,k)\in P_B(X)$, so define the step
 value to be $\alpha(a,k)$. On every other set input return the empty
 set. This is a total set-valued class operation, defined by elementary
 comprehension with the specified class parameters.
@@ -412,5 +396,225 @@ For a proper class of labels the earlier class-valued universal
 properties still apply, but they do not assert that the carriers belong
 to a set universe. The proposition asserts closure only under its
 explicit set-label and universe hypotheses.
+
+\subsection{Formal counterparts in MKTD1}
+\label{sec:WM_MKTD1}
+The kernel definitions use the kernel's ordered pair, the Dunaev pair
+(\texttt{3.76}), written $\langle x,y\rangle$ in this subsection (the generated kernel
+statements display it as $(x,y)$), and set
+function graphs made of such pairs. The constructions above use ordinary
+Kuratowski pairs $(x,y)$. The two codings are different and are never
+identified; the propositions below relate them by explicit recoding
+bijections. A Dunaev pair is never empty, because each of its two marked
+components contains its header (Subsection~\ref{subsec:class_lists_dunaev}),
+and $\langle x,y\rangle=\langle x',y'\rangle$ implies $x=x'$ and $y=y'$.
+
+\paragraph{Signature.}
+A class $B$ is read as a signature: its labels are the members of
+$\Dom(B)$, and the arity of a label $r$ is the value $B(r)$. The kernel
+function space is \texttt{def\_function\_space}:
+\par\smallskip\noindent{\small \kernelstmt{def_function_space}\par}\smallskip
+\noindent Its members are sets $f$, and totality on $Y$ makes $Y\subseteq\Dom(f)$.
+So $\mathrm{Arrow}(Y,X)$ is empty when $Y$ is a proper class. Put
+\[
+A'=\{r\in\Dom(B): B(r)\text{ is a set}\}.
+\]
+Labels outside $A'$ occur in no tree of either kernel type, as the
+proofs below show. The signature $(A',B)$ has set fibres, so
+Section~\ref{sec:class_polynomial_trees} applies to it, giving
+$\mathcal W_{B}$ and $\mathcal M_{B}$ for this signature. For a class
+$X$ let
+\[
+\rho_X:P_B(X)\to P^{\mathrm D}_B(X),\qquad
+\rho_X(a,s)=\bigl\langle a,\{\langle b,s(b)\rangle:b\in B(a)\}\bigr\rangle,
+\]
+where $P^{\mathrm D}_B(X)=\{\langle a,f\rangle:a\in A',\
+f\in\mathrm{Arrow}(B(a),X)\}$. Injectivity of both pairings makes
+$\rho_X$ a bijection, natural in $X$.
+
+\subsubsection{W--types}
+The kernel W-type is the least class closed under forming trees, defined
+like $\omega$ in \texttt{def\_omega} by a quantifier over classes.
+\par\smallskip\noindent{\small \kernelstmt{def_w_closed}\par}\smallskip
+\par\smallskip\noindent{\small \kernelstmt{def_w_type}\par}\smallskip
+Introduction, induction and inversion are MKTD1 theorems, with proof
+terms in \texttt{set\_theory\_prover/program/types/type\_former\_models.ML}.
+\par\smallskip\noindent{\small \kernelstmt{thm_w_type_introduction}\par}\smallskip
+\par\smallskip\noindent{\small \kernelstmt{thm_w_type_induction}\par}\smallskip
+\par\smallskip\noindent{\small \kernelstmt{thm_w_type_inversion}\par}\smallskip
+
+\begin{proposition}[The kernel W-type is the initial algebra]
+\label{prop:MKTD1_W_initial}
+Put $\sigma(a,s)=\langle a,f\rangle$ where $\langle a,f\rangle=\rho(a,s)$.
+Then $\sigma:P_B(\mathrm W(B))\to\mathrm W(B)$ is a class bijection,
+the relation
+\[
+u\lhd w\iff w=\langle a,f\rangle\text{ and }u\in\operatorname{ran}(f)
+\]
+is founded and set-like on $\mathrm W(B)$, and $(\mathrm W(B),\sigma)$
+is an initial algebra in the class sense of
+Theorem~\ref{thm:class_W_initial}. Consequently there is exactly one
+class bijection $\Theta:\mathcal W_B\to\mathrm W(B)$ with
+$\Theta(\delta^{-1}(a,s))=\sigma(a,\Theta\circ s)$. When $A'$ is a set,
+$\mathrm W(B)$ is a set in bijection with $W_B^{\mathrm{wf}}$ of
+Section~\ref{sec:W_set_arities}, and with the finite-stage carrier of
+Section~\ref{sec:W_finite_arities} if all arities are finite.
+\end{proposition}
+\Proof
+\emph{Bijection.} By \texttt{thm\_w\_type\_introduction}, $\sigma$ maps
+into $\mathrm W(B)$. By \texttt{thm\_w\_type\_inversion}, each
+$w\in\mathrm W(B)$ is $\langle a,f\rangle$ with $a\in\Dom(B)$ and
+$f\in\mathrm{Arrow}(B(a),\mathrm W(B))$. Since $f$ is a set total on
+$B(a)$, $B(a)$ is a set, so $a\in A'$ and $w=\sigma(\rho^{-1}(w))$.
+Injectivity follows from that of $\rho$.
+
+\emph{Foundedness.} Let $S$ be a subclass of $\mathrm W(B)$ without a
+$\lhd$-minimal member, and let $Q=\mathrm W(B)\setminus S$. We show
+$\mathrm{WClosed}(B,Q)$. Let $r\in\Dom(B)$ and
+$f\in\mathrm{Arrow}(B(r),Q)$. As $Q\subseteq\mathrm W(B)$, also
+$f\in\mathrm{Arrow}(B(r),\mathrm W(B))$, so
+$\langle r,f\rangle\in\mathrm W(B)$. All its $\lhd$-predecessors lie in
+$\operatorname{ran}(f)\subseteq Q$, that is, outside $S$. If
+$\langle r,f\rangle$ were in $S$ it would be $\lhd$-minimal there.
+Hence $\langle r,f\rangle\in Q$. Now \texttt{thm\_w\_type\_induction}
+gives $\mathrm W(B)\subseteq Q$, so $S=\emptyclass$. The predecessors
+of $\langle a,f\rangle$ form the set $\operatorname{ran}(f)$, so
+$\lhd$ is set-like.
+
+\emph{Initiality.} The proof of Theorem~\ref{thm:class_W_initial} uses
+only three facts about $(\mathcal W_B,\delta^{-1})$: the structure map is
+a bijection, the immediate-subtree relation is founded and set-like, and
+the subtrees of $\delta^{-1}(a,s)$ are the values of $s$. The first two
+paragraphs establish these facts for $(\mathrm W(B),\sigma)$ and $\lhd$,
+so the same recursion through Theorem~\ref{thm:setlike_class_recursion}
+proves initiality.
+
+\emph{Comparison.} Let $\Theta$ and $\Psi$ be the unique morphisms
+between the two initial algebras in both directions. Then $\Psi\circ\Theta$
+and the identity are both morphisms from $\mathcal W_B$ to itself, so
+they are equal by uniqueness; likewise $\Theta\circ\Psi$ is the identity.
+For a set $A'$, the last paragraph of
+Section~\ref{sec:class_polynomial_trees} identifies $\mathcal W_B$
+with $W_B^{\mathrm{wf}}$, and the agreement proposition of
+Section~\ref{sec:W_set_arities} identifies the latter with the
+finite-stage carrier for finite arities.
+\Done
+
+The formal recursion rule with its computation equation
+(W--elim and W--comp) is not yet an MKTD1 theorem; the proof above shows
+what it needs.
+
+\subsubsection{M--types}
+A word over $\V$ is coded by the empty set or by a Dunaev pair of its
+first letter and the code of its suffix. The class of codes, its tail
+operation and the carrier are as follows.
+\par\smallskip\noindent{\small \kernelstmt{def_m_paths}\par}\smallskip
+\par\smallskip\noindent{\small \kernelstmt{def_m_tail}\par}\smallskip
+\par\smallskip\noindent{\small \kernelstmt{def_m_type}\par}\smallskip
+Here $\mathrm{MPaths}$ is the least class containing $\emptyclass$ and
+closed under $q\mapsto\langle c,q\rangle$ for sets $c$, and
+$\mathrm{MTail}(u,c)=\{\langle q,x\rangle:\langle\langle c,q\rangle,x\rangle\in u\}$.
+A class $X$ satisfies $\mathrm{MInvariant}(B,X)$ when every $u\in X$ is a
+single-valued set graph of Dunaev pairs with $\emptyclass\in\Dom(u)$,
+$u(\emptyclass)\in\Dom(B)$, every key in $\mathrm{MPaths}$ and equal to
+$\emptyclass$ or of the form $\langle\langle u(\emptyclass),i\rangle,q\rangle$
+with $i\in B(u(\emptyclass))$, and
+$\mathrm{MTail}(u,\langle u(\emptyclass),b\rangle)\in X$ for every
+$b\in B(u(\emptyclass))$. The two observation laws are MKTD1 theorems:
+\begin{description}
+\item[\href{https://obeliskproofassistant.github.io/generated/proofs/thm_m_root.html}{Root}]
+\par\smallskip\noindent{\small \kernelstmt{thm_m_root}\par}\smallskip
+\item[\href{https://obeliskproofassistant.github.io/generated/proofs/thm_m_branch.html}{Subtree}]
+{\small \kernelstmt{thm_m_branch}\par}
+\end{description}
+
+For a word $p$ over $C=\{(a,b):a\in A',\ b\in B(a)\}$ define its code by
+$\kappa(\epsilon)=\emptyclass$ and
+$\kappa((a,b)p)=\langle\langle a,b\rangle,\kappa(p)\rangle$, and for
+$t\in\mathcal M_B$ put
+$\widehat t=\{\langle\kappa(p),t(p)\rangle:p\in D_t\}$.
+
+\begin{proposition}[The kernel M-type is the class of address trees]
+\label{prop:MKTD1_M_trees}
+The map $t\mapsto\widehat t$ is a class bijection
+$\mathcal M_B\to\mathrm M(B)$. It satisfies
+$\widehat t(\emptyclass)=t(\epsilon)$ and
+$\mathrm{MTail}(\widehat t,\langle t(\epsilon),b\rangle)=\widehat{t_b}$
+for $b\in B(t(\epsilon))$. Consequently $\mathrm M(B)$ with root and
+$\mathrm{MTail}$ is a final coalgebra in the class sense of
+Theorem~\ref{thm:class_M_final}. When $A'$ is a set it is a set in
+bijection with $M_B$ of Section~\ref{sec:M_types}.
+\end{proposition}
+\Proof
+\emph{Codes.} Induction on length shows $\kappa(p)\in\mathrm{MPaths}$,
+and, since no Dunaev pair is empty and Dunaev pairs are injective, that
+$\kappa$ is injective. Minimality of $\mathrm{MPaths}$ shows that each
+of its members is $\emptyclass$ or $\langle c,q\rangle$ with $c$ a set
+and $q\in\mathrm{MPaths}$, and it justifies induction over
+$\mathrm{MPaths}$ along $q\mapsto\langle c,q\rangle$.
+
+\emph{Observation.} By definition $\widehat t(\emptyclass)=t(\epsilon)$.
+For $a=t(\epsilon)$ and $b\in B(a)$, a member
+$\langle\langle\langle a,b\rangle,q\rangle,x\rangle$ of $\widehat t$ has
+key $\kappa(p)$ for some nonempty $p\in D_t$. The first letter of $p$
+is $(a,b)$ by injectivity, so $p=(a,b)p'$ with $q=\kappa(p')$ and
+$x=t((a,b)p')=t_b(p')$. Hence
+$\mathrm{MTail}(\widehat t,\langle a,b\rangle)=\widehat{t_b}$.
+
+\emph{Into $\mathrm M(B)$.} Let $X_0=\{\widehat t:t\in\mathcal M_B\}$,
+an elementary class since trees are sets
+(Lemma~\ref{lem:class_tree_is_set}). Each $\widehat t$ is a
+single-valued set graph of Dunaev pairs because $t$ is a function and
+$\kappa$ is injective. Its root $t(\epsilon)\in A'\subseteq\Dom(B)$, its
+keys are codes, hence in $\mathrm{MPaths}$, and by the exact-child
+condition at the root every nonempty key starts with a letter
+$\langle t(\epsilon),i\rangle$, $i\in B(t(\epsilon))$. Its tails are
+$\widehat{t_b}\in X_0$ by the observation step. So
+$\mathrm{MInvariant}(B,X_0)$ holds and $\widehat t\in\mathrm M(B)$.
+
+\emph{Onto.} Let $u\in\mathrm M(B)$, witnessed by $u\in X$ with
+$\mathrm{MInvariant}(B,X)$. For $v\in X$ define $v_\epsilon=v$ and
+$v_{p(a,b)}=\mathrm{MTail}(v_p,\langle a,b\rangle)$, and let $D(v)$ be the
+words $p=c_1\cdots c_n$ such that each $c_{k+1}$ is
+$(v_{c_1\cdots c_k}(\emptyclass),b)$ for some
+$b\in B(v_{c_1\cdots c_k}(\emptyclass))$. Induction on length, using
+the subtree clause of the invariant, gives $v_p\in X$ for $p\in D(v)$.
+Each root label $r=v_p(\emptyclass)$ lies in $A'$: the tails at all
+$b\in B(r)$ have $\emptyclass$ in their domains, so
+$b\mapsto\langle\langle r,b\rangle,\emptyclass\rangle$ injects $B(r)$
+into the set $\Dom(v_p)$. Put $t_v(p)=v_p(\emptyclass)$ on $D(v)$. Then
+$\epsilon\in D(v)$, $D(v)$ is prefix closed, and the exact-child
+condition holds by the definition of $D(v)$, so
+$t_v\in\mathcal M_B$.
+
+It remains to show $v=\widehat{t_v}$. For $\widehat{t_v}\subseteq v$,
+induct on the length of $p\in D(v)$, for all $v\in X$ at once: the root
+gives $\langle\emptyclass,v(\emptyclass)\rangle\in v$, and for
+$p=(a,b)p'$ the hypothesis for $v'=\mathrm{MTail}(v,\langle a,b\rangle)$
+gives $\langle\kappa(p'),t_{v'}(p')\rangle\in v'$, that is,
+$\langle\kappa(p),t_v(p)\rangle\in v$. For $v\subseteq\widehat{t_v}$,
+induct over $\mathrm{MPaths}$ on the key $k$, again for all $v\in X$:
+if $\langle k,x\rangle\in v$ and $k=\emptyclass$, then $x=t_v(\epsilon)$
+by single-valuedness. If $k=\langle c,q\rangle$, the key condition of the
+invariant gives $c=\langle v(\emptyclass),i\rangle$ with
+$i\in B(v(\emptyclass))$, and $\langle q,x\rangle$ belongs to
+$v'=\mathrm{MTail}(v,c)\in X$. The hypothesis for $q$ gives
+$q=\kappa(p')$ with $p'\in D(v')$ and $x=t_{v'}(p')$, so
+$k=\kappa((v(\emptyclass),i)p')$ and $x=t_v((v(\emptyclass),i)p')$.
+Every key of $v$ lies in $\mathrm{MPaths}$, so the induction covers $v$.
+Hence $u=\widehat{t_u}$.
+
+\emph{Injective and final.} $\widehat t$ determines $D_t$ and the labels
+because $\kappa$ is injective. Transporting $\delta$ along the bijection
+gives the root and $\mathrm{MTail}$ observation of $\mathrm M(B)$ by
+the observation step, so Theorem~\ref{thm:class_M_final} transfers. For
+a set $A'$, Section~\ref{sec:class_polynomial_trees} identifies
+$\mathcal M_B$ with $M_B$.
+\Done
+
+Finality, corecursion and bisimulation for $\mathrm M(B)$ are thus proved
+in this book; as MKTD1 theorems only the root and subtree laws exist so
+far.
+
 
 \input{END.tex}

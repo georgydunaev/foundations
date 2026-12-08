@@ -316,6 +316,55 @@ A universe is a class-universe that is a set:
 \]
 \end{definition}
 
+\begin{lemma}[Indexed unions from the tight set-universe condition]
+\label{lem:tight_universe_indexed_union}
+Let $U$ be a wellorderable transitive set containing $\omega$ as an
+element and closed under unordered pairing. Suppose that
+\[
+B\subseteq U\quad\Longrightarrow\quad
+(B\prec U\iff B\in U).
+\]
+Here, for these wellorderable sets, $B\prec U$ means $|B|<|U|$;
+equivalently there is no injection $U\to B$. Then for every specified
+set family $(X_i)_{i\in I}$ with $I\in U$ and every $X_i\in U$, one
+has $\bigcup_{i\in I}X_i\in U$.
+\end{lemma}
+\Proof
+Fix a wellordering of $U$, and write $\kappa=|U|$. Transitivity and
+the displayed condition give $|I|<\kappa$ and $|X_i|<\kappa$.
+For any function $f:I\to U$, use the ordinary Kuratowski graph.
+Since $i\in I\in U$, transitivity gives $i\in U$; pairing closure
+then puts $(i,f(i))=\{\{i\},\{i,f(i)\}\}$ in $U$. Thus the graph
+of $f$ is a subset of $U$ of cardinality $|I|<\kappa$, and the
+displayed condition gives $f\in U$.
+
+Put $Y=\bigcup_{i\in I}X_i$. Transitivity gives $Y\subseteq U$.
+If $I$ is empty, then $Y=\emptyclass\in U$ by the displayed condition.
+Otherwise suppose $Y\notin U$. Since $Y$ and $U$ are wellorderable,
+the condition implies $|Y|=\kappa$; fix a bijection $e:Y\to U$.
+For each $i\in I$, form
+\[
+D_i=\{f(i):f\in e[X_i],\ f\text{ is a function }I\to U\}.
+\]
+This image has cardinality at most $|X_i|<\kappa$: the functions
+being evaluated form a subset of $e[X_i]$, and its inherited
+wellordering selects a least preimage for each value. Therefore
+$U\setminus D_i$ is nonempty. Let $t(i)$ be its least element in the
+fixed wellordering. Replacement gives a function $t:I\to U$, and
+the graph argument above gives $t\in U$. Surjectivity of $e$ gives
+$t\in e[X_j]$ for some $j\in I$, so the definition of $D_j$ gives
+$t(j)\in D_j$, contrary to the choice of $t(j)$. Hence $Y\in U$.
+\Done
+
+This lemma uses only a wellordering of the particular set $U$; set
+choice suffices to provide one, and Global Choice is not needed.
+Its displayed condition is the tightness clause of the definition above
+(\texttt{def\_tight\_class}, \texttt{3.47}), with the injection comparison
+of \texttt{3.40} and \texttt{3.42}. The following proposition applies it
+to a wellorderable set satisfying \texttt{3.68}. This is a proved bridge
+for set universes, not an assertion of cardinal comparability for
+arbitrary proper classes.
+
 \begin{proposition}[Indexed unions for wellorderable universes]
 \label{prop:tight_universe_indexed_union}
 If $U$ is a wellorderable set satisfying \texttt{3.68}, $I\in U$,

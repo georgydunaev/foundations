@@ -2190,251 +2190,199 @@ The proofs of the size and abstraction theorems are in
 \texttt{set\_theory\_prover/program/types/set\_images.ML}.
 % no-kernelstmt: thm_operation_lambda -- the quantified sequent exceeds the print width.
 \pagebreak
-\subsection{Implementing W--types}
-A W-type describes well-founded trees: a label $a$ determines the type
-$B(a)$ of branches. The rules first state the intended interface. The
-finite-stage model developed afterward is restricted to finite branching,
-that is, finite $B(a)$ for each label $a$. This restriction is what allows
-all branches of a node to fit in one finite stage. Infinite branching
-requires a further construction: after constructing
-the M-type, we obtain the general set-arity W-type as its well-founded
-part. It is not supplied by the finite-stage formulas alone.
+\subsection{Polynomial functors, W--types and M--types}
+\label{sec:polynomial_WM}
+A W-type consists of well-founded trees; an M-type consists of trees
+that may also have infinite branches. Both are determined by a
+\emph{signature}: a collection $A$ of node labels and, for every
+$a\in A$, a collection $B(a)$ of branch indices. A node labelled $a$
+has exactly one child for each $b\in B(a)$. In this section $A$ and
+every $B(a)$ are sets; Section~\ref{sec:class_polynomial_trees} allows
+a proper class of labels.
 
-\subsubsection{Axioms of W--types}
-\underline{Formation of W--type:}\\
-Let $B$ be a family of types.\\
-Then $\W B$ is also a type.\\
-\underline{Introduction of terms of W--type:}
+\subsubsection{Algebras and coalgebras of a polynomial functor}
+The signature determines the \emph{polynomial functor} on sets
 \[
-\sup(B):\prod_{(a\in \Dom(B))}((B(a)\to\mbox{W}B)\to \mbox{W}B)
+P_B(X)=\sum_{a\in A}X^{B(a)}=\{(a,s):a\in A,\ s:B(a)\to X\},
+\qquad
+P_B(u)(a,s)=(a,u\circ s)\quad(u:X\to Y).
 \]
-\underline{Elimination of terms of W--type:}
-\[
-\begin{aligned}
-\mbox{W}_\mathrm{rect}:{}&
-\prod_{(A : \Un)} \prod_{(B : A \to \Un)} \prod_{(P : \mathrm{W}B\to \Un)}\\
-&\quad\left(\begin{aligned}
-&\prod_{(a : A)} \prod_{(w : B(a) \to \mathrm{W}B)}\\
-&\quad\left(\prod_{(f : B(a))} P(w(f))\right)\to P(\sup(B)(a)(w))
-\end{aligned}\right)\\
-&\quad\to\left(\prod_{(w : \mathrm{W}B)} P(w)\right)
-\end{aligned}
-\]
-\underline{Computation of terms of W--type:}
-\[
-\mbox{W}_{\mathrm{rect}} (A,B,E,e,\sup(B,a,f))
-\eqdef e(a, f, \lambda(b:B(a))\mapsto \mbox{W}_{\mathrm{rect}} (A,B,E,e, f(b)))
-\]
-\pagebreak
-\subsubsection{Model of $\text{W}$--types}
-% https://tex.stackexchange.com/questions/151549/mathscr-latex-or-xelatex
-\paragraph{Formal counterpart in MKTD1.}
-The index model is not the finite-stage construction below but the least class closed
-under forming trees, defined like $\omega$ in \texttt{def\_omega}, \kernelstmt{def_omega}, with a quantifier over
-classes (Morse--Kelley comprehension). The subtrees of a node form a set function in
-\texttt{def\_function\_space}: \kernelstmt{def_function_space}
-closure is \texttt{def\_w\_closed}: \kernelstmt{def_w_closed}
-and the W-type is \texttt{def\_w\_type}: \kernelstmt{def_w_type}
-It has no finite-branching restriction; branch classes $B(a)$ that are proper contribute
-no trees, because a subtree function must be a set. Introduction
-(\texttt{thm\_w\_type\_introduction}), induction (\texttt{thm\_w\_type\_induction}) and inversion
-(\texttt{thm\_w\_type\_inversion}) are theorems of MKTD1:
-\kernelstmt{thm_w_type_introduction}
-\kernelstmt{thm_w_type_induction}
-\kernelstmt{thm_w_type_inversion}
-Proof terms: \texttt{set\_theory\_prover/program/types/type\_former\_models.ML}, checked by
-the MKTD1 kernel (\texttt{DefGen.verify}) during the full kernel load. Not formalised: the
-recursion rule $\mathrm{W}_{\mathrm{rect}}$ with its computation equation (it needs founded
-class recursion on the immediate-subtree relation, as in
-Theorem~\ref{thm:class_W_initial}), and the agreement of $\mathrm{WType}(B)$ with the
-finite-stage union below for finitely branching $B$.
+Postcomposition preserves identities and composites, so
+$P_B(\mathrm{id}_X)=\mathrm{id}_{P_B(X)}$ and
+$P_B(v\circ u)=P_B(v)\circ P_B(u)$.
 
-\underline{Formation of W--type:}
+\begin{definition}[Algebras and coalgebras]
+A \emph{$P_B$-algebra} is a set $X$ with a map $\alpha:P_B(X)\to X$.
+A morphism $(X,\alpha)\to(Y,\beta)$ is a map $u:X\to Y$ with
+$u\circ\alpha=\beta\circ P_B(u)$. Dually, a \emph{$P_B$-coalgebra} is
+a set $X$ with a map $\gamma:X\to P_B(X)$, and a morphism
+$(X,\gamma)\to(Y,\gamma')$ is a map $u$ with
+$\gamma'\circ u=P_B(u)\circ\gamma$. An algebra is \emph{initial} if it
+has exactly one morphism into every algebra. A coalgebra is
+\emph{final} if every coalgebra has exactly one morphism into it.
+\end{definition}
 
-Assume $B$ is a family of classes with domain $A$.
-Equivalently, regard $B$ as a dependent class indexed by $\Dom(B)$,
-where $\Dom(B)=A$.
-The following stage formulas retain that general proposal. Constructor
-closure below assumes finite branch sets $B(a)$; the set-model recursion
-theorem additionally assumes that $A$ is a set. Neither argument asserts
-the unrestricted class-valued elimination rule.
-
-%\EuScript{W}
-%\mathscr{W}
-\[
-(\mathrm{W}_{\mathrm{fun}}B)(0)\eqdef \emptyclass
-\]
-\[
-(\mathrm{W}_{\mathrm{fun}}B)(n+1)\eqdef \cc{(r,s)}{ (r\in \Dom(B))\land (s:B(r)\to (\mathrm{W}_{\mathrm{fun}}B)(n) )}
-\]
-% why \textbf{N} instead of \mathbb{N}
-\[
-\mathrm{W}B \eqdef\bigcup_{n\in\omega}((\mathrm{W}_{\mathrm{fun}}B)(n)),
-\]
-Equivalently, when all stages are sets, this is the union of the range:
-\[
-\mathrm{W}B \eqdef\bigcup\ran(\mathrm{W}_{\mathrm{fun}}B).
-\]
-The range alone collects the stages, whereas its union collects their trees.
-
-A variant for definable families uses %class--theoretic implementations of
-sigma types and the empty type:
-\[
-\mbox{W}_{\mathrm{fun}}':\text{Family.Expression}
-\to
-(
-\mathbb{N}
-%\text{.Expression}
-\to
-\Type
-)
-\]
-\[
-(\mbox{W}_{\mathrm{fun}}'B)(0)\equivdef \mathrm{Void}
-\]
-\[
-(\mbox{W}_{\mathrm{fun}}'B)(n+1)\ \equivdef
-\sum_{(r: \Dom(B))} (B(r)\to (\mbox{W}_{\mathrm{fun}}'B)(n) )
-\]
-%\Pi\Sigma\mathop{\dum}\limits_{(r\in \Dom(B))} \sum
-%\mathop{\LARGE\ensuremath \mathrm{\LARGE \vphantom\sum W}\mathlarger{W}}\limits
-\[
-\mbox{W}':\text{Family.Expression}\to\Type
-\]
-\[
-\mbox{W}'B\equivdef\bigsqcup_{n:\mathbb{N}} ((\mbox{W}_{\mathrm{fun}}'B)(n))
-\]
-
-For the finite-branching model, the intended fixed-point equation is
-%=
-\[
-F(X)\cong X,
-\]
-where the functor $F$ is the polynomial functor $P_B$:
-\[
-P_B(X)
-\cequiv
-\sum_{a:A}
-(B(a)
-\to
-X)
-\]
-\[
-F(X)\cequiv P_B(X)
-\]
-For a polynomial functor $P$ with finite arities, define
-\[
-P_{\text{fun}}(0)\equivdef \text{Void}
-\]
-\[
-P_{\text{fun}}(n+1)\equivdef P(P_{\text{fun}}(n))
-\]
-and the corresponding fixed-point type is
-\[
-\text{Fix}(P) \equivdef \bigsqcup_{n:\textbf{Nat}} P_{\text{fun}}(n).
-\]
-%$\big\Sigma$
-%\scalebox{1.5}{$\Sigma$}
-%\scalebox{2}{$\Sigma$}
-
-%\vphantom{p}_B
-\begin{lemma}[levels of W--types are cumulative]
-For all $n\in\N$,
-\[
-(\mbox{W}_{\mathrm{fun}}B)(n)
-\subseteq
-(\mbox{W}_{\mathrm{fun}}B)(n+1).
-\]
-\Proof
-By induction on $n$,\\
-\underline{Base}: n=0.\\
- Trivially, $\emptyclass \subseteq (\mbox{W}_{\mathrm{fun}}B)(1)$.\\
-\underline{Step of induction}:\\
-Assume \[
-(\mbox{W}_{\mathrm{fun}}B)(n)
-\subseteq
-(\mbox{W}_{\mathrm{fun}}B)(n+1).
-\]
-To show:
-\[
-(\mbox{W}_{\mathrm{fun}}B)(n+1)
-\subseteq
-(\mbox{W}_{\mathrm{fun}}B)(n+2).
-\]
-The induction hypothesis gives
-\[
-(B(r)\to(\mbox{W}_{\mathrm{fun}}B)(n))
-\subseteq
-(B(r)\to(\mbox{W}_{\mathrm{fun}}B)(n+1)).
-\]
-Therefore
-\[
-\sum_{(r\in \Dom(B))} (B(r)\to(\mbox{W}_{\mathrm{fun}}B)(n))
-\subseteq
-\sum_{(r\in \Dom(B))} (B(r)\to(\mbox{W}_{\mathrm{fun}}B)(n+1)).
-\]
-Hence
-\[
-(\mbox{W}_{\mathrm{fun}}B)(n+1)
-\subseteq
-(\mbox{W}_{\mathrm{fun}}B)(n+2).
-\]
-\Done
+\begin{lemma}[Lambek, for $P_B$]
+\label{lem:lambek_polynomial}
+The structure map of an initial $P_B$-algebra, and that of a final
+$P_B$-coalgebra, is a bijection. (The general form for an arbitrary
+endofunctor is Lemma~\ref{lem:lambek}.)
 \end{lemma}
-
-
-
-\underline{Introduction of terms of W--type:}\\
-\begin{definition}[constructor of W--type]
-For fixed function $B$,
+\Proof
+Let $(W,\sigma)$ be initial. Since $(P_B(W),P_B(\sigma))$ is an
+algebra, there is a morphism $u:W\to P_B(W)$, that is,
+$u\circ\sigma=P_B(\sigma)\circ P_B(u)$. Then $\sigma\circ u$ is a
+morphism from $(W,\sigma)$ to itself:
 \[
-\sup(B):\prod_{(a\in \Dom(B))}((B(a)\to\mbox{W}B)\to \mbox{W}B)
+(\sigma\circ u)\circ\sigma
+=\sigma\circ P_B(\sigma)\circ P_B(u)
+=\sigma\circ P_B(\sigma\circ u).
 \]
-Assume $(a\in \Dom(B))$ and $(s:B(a)\to\mbox{W}B)$. Since the branch
-set $B(a)$ is finite, its image $s[B(a)]$ is finite. If this image is
-nonempty, let $m$ be the maximum of the least stage indices of its
-elements; if it is empty, take $m=0$. Then
-$s[B(a)]\subseteq (\mbox{W}_{\mathrm{fun}}B)(m)$, so
-$s:B(a)\to(\mbox{W}_{\mathrm{fun}}B)(m)$. It follows that
-$(a,s)\in (\mbox{W}_{\mathrm{fun}}B)(m+1)$, which is a subset of
-$\mbox{W}B$, and hence $(a,s)\in\mbox{W}B$. We can therefore define
-$\sup$ by
+The identity is another such morphism, so initiality gives
+$\sigma\circ u=\mathrm{id}_W$. Consequently
+$u\circ\sigma=P_B(\sigma\circ u)=\mathrm{id}_{P_B(W)}$. The coalgebra
+case is the dual argument.
+\Done
+
+Both carriers are therefore fixed points, $P_B(X)\cong X$. Being a
+fixed point does not determine them: in Example~\ref{ex:streams} the
+initial algebra is empty while the final coalgebra is not. The
+defining property of a W-type is initiality, that of an M-type
+finality.
+
+\subsubsection{Rules of W--types and M--types}
+The rules below are those of Martin-L\"of type theory, for a universe
+$\Un$. Judgmental equality is written $\equiv$. The signature $A$, $B$
+is an implicit parameter of $\sup$, $\mathrm{wrec}$, $\mathrm{root}$,
+$\mathrm{child}$ and $\mathrm{corec}$. Throughout, $a$ is a label,
+$b$ a branch index and $s:B(a)\to\W$ a family of subtrees.
+
+\begin{prooftree}
+\AxiomC{$A:\Un$\quad\quad$x:A\vdash B(x):\Un$}
+\RightLabel{W--form}
+\UnaryInfC{$\W_{(x:A)}B(x):\Un$}
+\end{prooftree}
+Below, $\W$ abbreviates $\W_{(x:A)}B(x)$.
+\begin{prooftree}
+\AxiomC{$a:A$\quad\quad$s:B(a)\to\W$}
+\RightLabel{W--intro}
+\UnaryInfC{$\sup(a,s):\W$}
+\end{prooftree}
+\begin{prooftree}
+\AxiomC{$\begin{array}{c}
+w:\W\vdash P(w):\Un\qquad t:\W\\
+a:A,\ s:B(a)\to\W,\ k:\prod_{(b:B(a))}P(s(b))\vdash e(a,s,k):P(\sup(a,s))
+\end{array}$}
+\RightLabel{W--elim}
+\UnaryInfC{$\mathrm{wrec}(P,e,t):P(t)$}
+\end{prooftree}
+\begin{prooftree}
+\AxiomC{(premises of W--elim for $P$ and $e$)\quad\quad$a:A$\quad\quad$s:B(a)\to\W$}
+\RightLabel{W--comp}
+\UnaryInfC{$\mathrm{wrec}(P,e,\sup(a,s))\equiv
+e\bigl(a,s,\lambda(b:B(a)).\,\mathrm{wrec}(P,e,s(b))\bigr):P(\sup(a,s))$}
+\end{prooftree}
+The step $e$ receives the label, the subtrees and the values $k(b)$ of
+the recursion at the subtrees. For constant $P$ the rules describe
+recursion; for $P$ valued in propositions, structural induction.
+
+For M--types, $\mathrm{M}$ abbreviates $\mathrm{M}_{(x:A)}B(x)$; the
+formation rule is that of W--types with $\mathrm{M}$ in place of $\W$.
+\begin{prooftree}
+\AxiomC{$m:\mathrm{M}$}
+\RightLabel{M--root}
+\UnaryInfC{$\mathrm{root}(m):A$}
+\end{prooftree}
+\begin{prooftree}
+\AxiomC{$m:\mathrm{M}$\quad\quad$b:B(\mathrm{root}(m))$}
+\RightLabel{M--child}
+\UnaryInfC{$\mathrm{child}(m,b):\mathrm{M}$}
+\end{prooftree}
+\begin{prooftree}
+\AxiomC{$\begin{array}{c}
+X:\Un\qquad x:X\\
+y:X\vdash \ell(y):A\qquad y:X,\ b:B(\ell(y))\vdash n(y,b):X
+\end{array}$}
+\RightLabel{M--corec}
+\UnaryInfC{$\mathrm{corec}(\ell,n,x):\mathrm{M}$}
+\end{prooftree}
+\begin{prooftree}
+\AxiomC{(premises of M--corec)\quad\quad$b:B(\ell(x))$}
+\RightLabel{M--comp}
+\UnaryInfC{$\begin{array}{c}
+\mathrm{root}(\mathrm{corec}(\ell,n,x))\equiv\ell(x):A\\
+\mathrm{child}(\mathrm{corec}(\ell,n,x),b)\equiv\mathrm{corec}(\ell,n,n(x,b)):\mathrm{M}
+\end{array}$}
+\end{prooftree}
+The second equation is well typed because of the first.
+Uniqueness of corecursion is stated with the identity type: if
+$h:X\to\mathrm{M}$ satisfies both equations of M--comp in place of
+$\mathrm{corec}(\ell,n,{-})$, then
+$\prod_{(x:X)}\mathrm{Id}_{\mathrm{M}}(h(x),\mathrm{corec}(\ell,n,x))$.
+Together $\mathrm{root}$ and $\mathrm{child}$ form the destructor
+$\delta(m)=(\mathrm{root}(m),\,b\mapsto\mathrm{child}(m,b))$, and
+$(\ell,n)$ is a coalgebra $x\mapsto(\ell(x),\,b\mapsto n(x,b))$.
+
+\paragraph{What a set model must provide.}
+In the set models below $\Un$-typed objects are sets, $P$ and $E$ are
+families of sets, and judgmental equality is equality. A model of the
+W--rules is an initial $P_B$-algebra $(W,\sigma)$, with
+$\sup(a,s)=\sigma(a,s)$, for which dependent recursion into any family
+of sets $(E(w))_{w\in W}$ holds
+(Theorems~\ref{thm:Wcomp} and~\ref{thm:general_W_recursion}). A model of
+the M--rules is a final $P_B$-coalgebra $(M,\delta)$
+(Theorem~\ref{thm:M_final_coalgebra}). Interpreting the conclusion
+$\W:\Un$ (or $\mathrm{M}:\Un$) of the formation rule additionally
+requires the carrier to be a member of the chosen universe;
+Section~\ref{sec:WM_universe} gives a sufficient condition.
+
+The subsections proceed in dependency order: the elementary finite-stage
+W--model for finite arities; M--types by finite addresses; W--types for
+arbitrary set arities as the well-founded part of the M--type; universe
+closure. Section~\ref{sec:class_polynomial_trees} treats a proper class
+of labels and the formal MKTD1 definitions.
+
+\subsection{Implementing W--types with finite arities}
+\label{sec:W_finite_arities}
+Throughout this subsection $A$ is a set and every $B(a)$ is a finite
+set. Define the stages by recursion on $\omega$:
 \[
-\sup(B) \eqdef ((a\in \Dom(B))\mapsto ((s:B(a)\to\mbox{W}B)\mapsto (a,s)) ).
+W_0=\emptyclass,\qquad
+W_{n+1}=P_B(W_n)=\{(a,s):a\in A,\ s:B(a)\to W_n\},\qquad
+W=\bigcup_{n\in\omega}W_n .
 \]
-%Therefore $\sup(B) = \id(\mbox{W}B)$ and $\sup(B)\restriction  = \id(\mbox{W}B)$.
-\end{definition}
+Powerset and Replacement make each $W_n$ a set, and Replacement and
+Union make $W$ a set. Pairs are ordinary injective set pairs. The
+union is the colimit along the inclusions $W_n\subseteq W_{n+1}$ of
+the next lemma: a tree of $W_n$ is the same element of every later
+stage. A disjoint union would instead keep a separate tagged copy of
+the tree for every stage.
 
-\underline{Elimination of terms of W--type:}\\
-\begin{definition}[destructor of W--type]
-\[
-\begin{aligned}
-\mbox{W}_\mathrm{rect}:{}&
-\prod_{(A : \Un)} \prod_{(B : A \to \Un)} \prod_{(P : \mathrm{W}B\to \Un)}\\
-&\quad\left(\begin{aligned}
-&\prod_{(a : A)} \prod_{(w : B(a) \to \mathrm{W}B)}\\
-&\quad\left(\prod_{(f : B(a))} P(w(f))\right)\to P(\sup(B)(a)(w))
-\end{aligned}\right)\\
-&\quad\to\left(\prod_{(w : \mathrm{W}B)} P(w)\right)
-\end{aligned}
-\]
-\begin{lstlisting}
-W_rect
-     : forall (A : Type) (B : A -> Type) (P : W B -> Type),
-       (forall (a : A) (w : B a -> W B), (forall f : B a, P (w f)) -> P (sup B a w)) ->
-       forall w : W B, P w
-\end{lstlisting}
-\end{definition}
+\begin{lemma}[The stages are cumulative]
+\label{lem:W_stages_cumulative}
+$W_n\subseteq W_{n+1}$ for every $n\in\omega$.
+\end{lemma}
+\Proof
+By induction on $n$. For $n=0$, $\emptyclass\subseteq W_1$. If
+$W_n\subseteq W_{n+1}$, every $s:B(a)\to W_n$ is also a map
+$s:B(a)\to W_{n+1}$, so
+$W_{n+1}=P_B(W_n)\subseteq P_B(W_{n+1})=W_{n+2}$.
+\Done
 
-\underline{Computation of terms of W--type:}
-
-By finiteness of each branch set $B(a)$ and $(\mbox{W}_{\mathrm{fun}}B)(0)=\emptyclass$, it holds that
-\[
-\sup(B,a,f)\in (\mbox{W}_{\mathrm{fun}}B)(m+1)
-\]
-for some $m\in\N$.
-
-
+\begin{lemma}[Constructor]
+\label{lem:W_finite_constructor}
+The map $\sigma:P_B(W)\to W$, $\sigma(a,s)=(a,s)$, is well defined and
+bijective. Thus $\sup(a,s)=(a,s)$ interprets W--intro.
+\end{lemma}
+\Proof
+Let $a\in A$ and $s:B(a)\to W$. Since $B(a)$ is finite, so is the
+image $s[B(a)]$. If it is nonempty, let $m$ be the maximum of the least
+stage indices of its elements; otherwise let $m=0$. By
+Lemma~\ref{lem:W_stages_cumulative}, $s[B(a)]\subseteq W_m$, so
+$(a,s)\in W_{m+1}\subseteq W$. Every element of $W$ lies in some
+$W_{n+1}$, hence is a pair $(a,s)$ with $s:B(a)\to W_n\subseteq W$;
+so $\sigma$ is onto. It is injective because pairs are.
+\Done
 \begin{theorem}[Dependent recursion for the finite-branching set model]
 \label{thm:Wcomp}
 Work in the usual set theory with powerset, replacement, and recursion on
@@ -2451,8 +2399,8 @@ function $r$ on $W$ with $r(w)\in E(w)$ and
 \[
 r((a,s))=e\bigl(a,s,b\mapsto r(s(b))\bigr).
 \]
-This interprets the displayed $\mathrm W_{\mathrm{rect}}$ elimination
-and computation equations in this set model. Interpreting a formation
+With $\mathrm{wrec}(P,e,w)=r(w)$ for $E=P$, this interprets W--elim
+and W--comp of Section~\ref{sec:polynomial_WM} in this set model. Interpreting a formation
 rule that additionally asserts $\mathrm WB\in\Un$ requires closure of
 the chosen universe under this construction. Sethood alone does not
 give that membership; Proposition~\ref{prop:WM_universe_closure} below
@@ -2466,8 +2414,8 @@ W_{n+1}=\sum_{a\in A}W_n^{B(a)}
 \]
 a set.
 Recursion on $\omega$, replacement, and union give the set $W$.
-The earlier cumulative-stage and finite-branching arguments show that
-$W$ is closed under $(a,s)$ and that each node has a unique such
+Lemmas~\ref{lem:W_stages_cumulative} and~\ref{lem:W_finite_constructor}
+show that $W$ is closed under $(a,s)$ and that each node has a unique such
 decomposition. In particular, a node in $W_{n+1}$ has every child in
 $W_n$.
 
@@ -2510,18 +2458,6 @@ map into the empty set exists only when its domain is empty, and the
 theorem then still applies.
 \Done
 
-\begin{remark}[Stages are identified along their inclusions]
-In this cumulative set model, the notation $\bigsqcup_n W_n$ above
-must mean the union, or equivalently the colimit along the inclusions
-$W_n\subseteq W_{n+1}$. It cannot mean the disjoint union of the stages:
-that would retain a separate tagged copy of a tree at each later stage,
-and the proof would not identify their recursor values automatically.
-The compatibility argument above supplies precisely the identification
-needed by the model. A model with a proper class of labels or genuinely
-class-valued dependent outputs requires additional representation and
-recursion arguments and is not asserted by this set-model theorem.
-\end{remark}
-
 \begin{example}[Why the finite-stage proof needs finite branching]
 Take distinct labels $z,u,c$, with $B(z)=\emptyclass$,
 $B(u)=\{0\}$, and $B(c)=\omega$. The finite trees $t_0=(z,\emptyclass)$ and
@@ -2534,7 +2470,192 @@ of this construction for infinite branching, not failure of the general
 notion of a W-type.
 \end{example}
 
-\subsection{Implementing W-types with arbitrary set arities}
+\pagebreak
+\subsection{Implementing M-types}
+\label{sec:M_types}
+The rules M--form, M--root, M--child, M--corec and M--comp are stated
+in Section~\ref{sec:polynomial_WM} \cite{vandenberg-demarchi-mtypes}.
+A model must provide a final $P_B$-coalgebra. Coinduction then lets us
+establish equality of trees by exhibiting a relation preserved by
+observation.
+\subsubsection{Model by finite addresses}
+Fix a set $A$ and a set family $(B(a))_{a\in A}$. Put
+\[
+C=\sum_{a\in A}B(a),\qquad
+C^{<\omega}=\bigcup_{n<\omega} C^n.
+\]
+Elements of $C^{<\omega}$ are finite words; the empty word is $\epsilon$,
+and concatenation is denoted by $pq$. A letter $(a,b)$ records the
+parent label as well as its branch index, so overlapping branch sets do
+not cause ambiguity.
+
+\begin{definition}[Trees described by finite addresses]
+Let $M_B$ consist of the partial functions $t:C^{<\omega}\rightharpoonup A$
+with domain $D_t$ satisfying:
+\begin{enumerate}
+\item $\epsilon\in D_t$;
+\item $D_t$ is prefix closed;
+\item if $p\in D_t$ and $c\in C$, then
+\[
+pc\in D_t\iff c=(t(p),b)\text{ for some }b\in B(t(p)).
+\]
+\end{enumerate}
+These are conditions on a subset of $C^{<\omega}\times A$, so powerset
+and separation make $M_B$ a set. In particular $M_B=\emptyclass$ if
+$A=\emptyclass$. Partial functions here are ordinary functional graphs;
+their values are used only on their stated domains.
+\end{definition}
+
+For $t\in M_B$, let $a=t(\epsilon)$. For each $b\in B(a)$ define its
+subtree $t_b$ by
+\[
+D_{t_b}=\{q:(a,b)q\in D_t\},\qquad t_b(q)=t((a,b)q).
+\]
+The tree axioms immediately give $t_b\in M_B$. Thus the destructor is
+\[
+\delta:M_B\longrightarrow P_B(M_B),\qquad
+\delta(t)=(a,b\mapsto t_b).
+\]
+In the notation of the rules, $\mathrm{root}(t)=t(\epsilon)$ and
+$\mathrm{child}(t,b)=t_b$.
+
+\subsubsection{Soundness of the rules}
+\begin{lemma}[Grafting and decomposition]
+The destructor $\delta$ is bijective. Its inverse sends $(a,s)$, where
+$s:B(a)\to M_B$, to the tree with root label $a$ and subtrees $s(b)$.
+\end{lemma}
+\Proof
+Define $t$ on the set
+\[
+D_t=\{\epsilon\}\cup
+\{(a,b)q:b\in B(a),\ q\in D_{s(b)}\}
+\]
+by $t(\epsilon)=a$ and $t((a,b)q)=s(b)(q)$.
+Each nonempty address has a unique first letter and suffix, so this
+is well defined. Prefix closure and the exact-child condition follow
+at the root from the indexing set $B(a)$, and below it from the
+corresponding conditions on each $s(b)$. Hence $t\in M_B$, with
+$\delta(t)=(a,s)$. Conversely, decomposing any tree and grafting its
+subtrees recovers every nonempty address and its label, as well as the
+root. The constructions are inverse.
+\Done
+
+\begin{theorem}[Final coalgebra and corecursion]
+\label{thm:M_final_coalgebra}
+For every set $X$ and map $\gamma:X\to P_B(X)$ there is exactly one
+$h:X\to M_B$ satisfying
+\[
+\delta\circ h=P_B(h)\circ\gamma,
+\qquad P_B(h)(a,s)=(a,h\circ s).
+\]
+Thus $(M_B,\delta)$ is a final coalgebra for $P_B$ on sets.
+For a coalgebra $\gamma(x)=(\ell(x),\,b\mapsto n(x,b))$ this interprets
+M--corec and M--comp by $\mathrm{corec}(\ell,n,x)=h(x)$.
+Here $P_B$ is a functor: postcomposition preserves identities and
+composition, so $P_B(\operatorname{id})=\operatorname{id}$ and
+$P_B(k\circ h)=P_B(k)\circ P_B(h)$.
+\end{theorem}
+\Proof
+Write $\gamma(x)=(a_x,s_x)$, where $s_x:B(a_x)\to X$.
+Starting from a state $x$, define the state reached at a finite address
+recursively on its length. The empty address reaches $x$. If $p$ reaches
+$y$, then precisely the letters $(a_y,b)$ with $b\in B(a_y)$ are
+admissible next, and $p(a_y,b)$ reaches $s_y(b)$. A word whose prefix
+is inadmissible remains inadmissible. This is finite recursion with
+unique transitions, and replacement collects the reached states on
+each length; union over $\omega$ collects all valid addresses.
+
+Label each valid address by $a_y$ for its reached state $y$. The result
+$t_x$ satisfies the tree axioms by construction. Its root label is $a_x$,
+and its subtree at $b$ is $t_{s_x(b)}$, because both use the identical
+transition rule starting from $s_x(b)$. Thus $h(x)=t_x$ satisfies the
+coalgebra equation. Replacement gives a set function $h$.
+
+If $k:X\to M_B$ satisfies that equation, its root at $x$ has label
+$a_x$ and its $b$-subtree is $k(s_x(b))$. Induction on address length
+therefore proves that $k(x)$ and $t_x$ have exactly the same admissible
+addresses of each length and the same labels there. Every address is
+finite, so their graphs coincide. Consequently $k=h$.
+The proof uses no selection of an infinite path and no choice function.
+\Done
+
+\begin{theorem}[Coinduction by bisimulation]
+Let $R\subseteq M_B\times M_B$ have the following property: whenever
+$t\mathrel R u$, their root labels agree, say with value $a$, and
+$t_b\mathrel R u_b$ for every $b\in B(a)$. Then $t\mathrel R u$
+implies $t=u$. In particular, equality is the largest such relation.
+\end{theorem}
+\Proof
+For any related pair, the root labels agree. Inductively, equal labels
+at a common address give exactly the same admissible next letters.
+At each of those letters the corresponding subtrees are again related,
+so their labels agree by the hypothesis. Induction on length proves
+identical address domains and labels at every finite level. The trees
+are their graphs on finite addresses, hence are equal. Equality itself
+has the stated property, proving the final assertion.
+\Done
+
+\subsubsection{Examples}
+If $A$ is empty there can be no root. If every $B(a)$ is empty, the only
+address in any tree is the root, and observation identifies $M_B$ with $A$.
+In contrast, one label $a$ with $B(a)=\omega$ gives a unique tree with a
+child at every natural-number index at every node. Deleting its child at
+index zero violates the exact-child condition even if the remaining
+addresses are prefix closed.
+
+\begin{example}[Streams and the difference from finite trees]
+\label{ex:streams}
+Let $A=S$ be a set of labels and $B(a)=\{0\}$ for every $a\in S$.
+A tree then has exactly one address at each length, so reading successive
+labels identifies $M_B$ with the stream set $S^\omega$. The destructor
+reads the first label and the tail. If $S$ is nonempty, a constant stream
+exists, while the finite-stage W-construction is empty: it has no
+nullary label with which to start. If $S=\emptyclass$, both sets are
+empty. Thus algebraic and coalgebraic fixed points have different
+universal properties, even for the same polynomial functor.
+\end{example}
+
+\begin{example}[The same stream from two state spaces]
+Take labels $\{0,1\}$ with one branch each. One coalgebra outputs its bit
+$i$ and moves to $1-i$. A second outputs $n\bmod 2$ and moves to $n+1$.
+Let $u_i$ and $v_n$ be their respective unfoldings. The relation
+$\{(u_{n\bmod 2},v_n):n\in\omega\}$ pairs streams with equal heads.
+Taking tails gives the pair indexed by $n+1$, since
+$1-(n\bmod 2)=(n+1)\bmod 2$. Coinduction gives $u_0=v_0$.
+\end{example}
+
+\begin{proposition}[Finite trees inside the M-type]
+\label{prop:finite_trees_inside_M}
+Under the finite-branching assumptions of the W-model, there is a
+canonical injective map $j:W\to M_B$. Its image consists exactly of
+trees whose valid addresses have bounded finite length.
+\end{proposition}
+\Proof
+Use the initiality of $W$ with the grafting algebra
+$\delta^{-1}:P_B(M_B)\to M_B$. The resulting map satisfies
+$j((a,s))=\delta^{-1}(a,j\circ s)$. Induction on the W-stage shows that
+$j(w)$ has bounded address length.
+
+To prove injectivity, use structural induction on $w$ with the stronger
+assertion that for every $v\in W$, equality $j(w)=j(v)$ implies $w=v$.
+Write $w=(a,s)$ and $v=(d,t)$. Applying $\delta$ to the equality gives
+$a=d$ and $j(s(b))=j(t(b))$ for each $b\in B(a)$. The induction
+hypotheses for the children $s(b)$ apply to these arbitrary children
+$t(b)$, giving $s(b)=t(b)$. Function extensionality then gives $s=t$
+and hence $w=v$.
+
+Conversely, induct on an upper bound $n$ for the address lengths of a
+tree $u$. If $n=0$, the root has no children, so its label $a$ has
+$B(a)=\emptyclass$ and $u=j((a,\emptyclass))$. If $n>0$, every root
+subtree has address lengths at most $n-1$, hence is $j(w_b)$ for some
+$w_b\in W$. Injectivity makes each $w_b$ unique, so replacement gives
+the function $b\mapsto w_b$ without a choice axiom. Constructor closure
+of $W$ gives the node $(a,b\mapsto w_b)$, and its image under $j$ is
+$u$ by grafting. This completes the induction.
+\Done
+
+\subsection{Implementing W--types with arbitrary set arities}
+\label{sec:W_set_arities}
 The finite-stage construction fails for some infinite arities, but the
 M-type of Section~\ref{sec:M_types} supplies a set in which to isolate the well-founded trees. Keep
 $A$ and every $B(a)$ sets; no finiteness assumption is made here.
@@ -2551,6 +2672,7 @@ condition, not merely an assertion that no infinite path has been chosen.
 \end{definition}
 
 \begin{lemma}[Grafting preserves and detects well-foundedness]
+\label{lem:W_wf_grafting}
 For $t=\delta^{-1}(a,s)$, one has
 \[
 t\in W_B^{\mathrm{wf}}
@@ -2576,6 +2698,7 @@ proved grafting/decomposition bijection on $M_B$.
 \Done
 
 \begin{lemma}[Ordinal heights and the subtree relation]
+\label{lem:W_heights}
 Every $t\in W_B^{\mathrm{wf}}$ has a uniquely determined ordinal height
 $h(t)$, with
 \[
@@ -2685,57 +2808,17 @@ union. Its address relation is founded by the grafting lemma, and its
 ordinal height is $\omega$. This is precisely the extra behavior supplied
 by arbitrary set arities.
 
-\begin{lemma}[Indexed unions from the tight set-universe condition]
-\label{lem:tight_universe_indexed_union}
-Let $U$ be a wellorderable transitive set containing $\omega$ as an
-element and closed under unordered pairing. Suppose that
-\[
-B\subseteq U\quad\Longrightarrow\quad
-(B\prec U\iff B\in U).
-\]
-Here, for these wellorderable sets, $B\prec U$ means $|B|<|U|$;
-equivalently there is no injection $U\to B$. Then for every specified
-set family $(X_i)_{i\in I}$ with $I\in U$ and every $X_i\in U$, one
-has $\bigcup_{i\in I}X_i\in U$.
-\end{lemma}
-\Proof
-Fix a wellordering of $U$, and write $\kappa=|U|$. Transitivity and
-the displayed condition give $|I|<\kappa$ and $|X_i|<\kappa$.
-For any function $f:I\to U$, use the ordinary Kuratowski graph.
-Since $i\in I\in U$, transitivity gives $i\in U$; pairing closure
-then puts $(i,f(i))=\{\{i\},\{i,f(i)\}\}$ in $U$. Thus the graph
-of $f$ is a subset of $U$ of cardinality $|I|<\kappa$, and the
-displayed condition gives $f\in U$.
 
-Put $Y=\bigcup_{i\in I}X_i$. Transitivity gives $Y\subseteq U$.
-If $I$ is empty, then $Y=\emptyclass\in U$ by the displayed condition.
-Otherwise suppose $Y\notin U$. Since $Y$ and $U$ are wellorderable,
-the condition implies $|Y|=\kappa$; fix a bijection $e:Y\to U$.
-For each $i\in I$, form
-\[
-D_i=\{f(i):f\in e[X_i],\ f\text{ is a function }I\to U\}.
-\]
-This image has cardinality at most $|X_i|<\kappa$: the functions
-being evaluated form a subset of $e[X_i]$, and its inherited
-wellordering selects a least preimage for each value. Therefore
-$U\setminus D_i$ is nonempty. Let $t(i)$ be its least element in the
-fixed wellordering. Replacement gives a function $t:I\to U$, and
-the graph argument above gives $t\in U$. Surjectivity of $e$ gives
-$t\in e[X_j]$ for some $j\in I$, so the definition of $D_j$ gives
-$t(j)\in D_j$, contrary to the choice of $t(j)$. Hence $Y\in U$.
-\Done
-
-This lemma uses only a wellordering of the particular set $U$; set
-choice suffices to provide one, and Global Choice is not needed.
-Obelisk's \texttt{def\_tight\_class} (3.47) uses this condition, with its
-injection comparison (3.40, 3.42). Consider a wellorderable \emph{set}
-satisfying its universe definition, \texttt{def\_class\_universe}
-(3.68; both statements are displayed in
-Section~\ref{subsec:tight_universe_indexed_union}). It has the indexed-union closure just proved.
-Its \texttt{Pairful} and \texttt{Powerful} clauses and $\omega\in U$
-supply the other hypotheses of the following proposition. This is a
-proved bridge for set universes, not an assertion of cardinal
-comparability for arbitrary proper classes.
+\subsection{W-- and M--carriers inside a universe}
+\label{sec:WM_universe}
+The formation rules conclude $\W:\Un$ and $\mathrm{M}:\Un$. In a set
+model this needs more than sethood of the carriers: they must be
+members of the chosen universe. The following proposition gives a
+sufficient condition. For a wellorderable set universe in the sense of
+\texttt{def\_class\_universe} (\texttt{3.68}) its indexed-union hypothesis
+is Proposition~\ref{prop:tight_universe_indexed_union}, and the
+\texttt{Pairful} and \texttt{Powerful} clauses together with
+$\omega\in U$ supply the others.
 
 \begin{proposition}[A sufficient universe condition for W- and M-types]
 \label{prop:WM_universe_closure}
@@ -2805,224 +2888,4 @@ proper classes. Nor do they assert a representation theorem for the
 original finite-or-infinite-path encoding. Those further proposals still
 require an explicit ambient size convention and their own representation
 arguments.
-
-\pagebreak
-\subsection{Implementing M-types}
-\label{sec:M_types}
-\subsubsection{Rules for coinductive trees}
-Choose a set $A$ of node labels and a family of sets $B(a)$ indexed by $a\in A$.
-A node labelled $a$ has one child for every $b\in B(a)$. Branches may terminate
-or continue indefinitely. Write $P_B(X)=\sum_{a\in A}X^{B(a)}$.
-An M-type for this signature is a final $P_B$-coalgebra
-\cite{vandenberg-demarchi-mtypes}. In set-theoretic terms its rules are:
-\begin{enumerate}
-\item Formation gives a carrier $M_B$. For formation inside a chosen universe,
-use the closure hypotheses of Proposition~\ref{prop:WM_universe_closure}.
-\item Observation gives $\delta:M_B\to P_B(M_B)$. Observing a tree yields its
-root label and a function assigning a subtree to each branch at that root.
-\item For any set of states $X$ and transition map $c:X\to P_B(X)$,
-corecursion gives a map $h:X\to M_B$. If $c(x)=(a,s)$, its computation law is
-$\delta(h(x))=(a,b\mapsto h(s(b)))$. This is an equality in the model.
-\item Uniqueness says that every map satisfying that equation equals $h$.
-Coinduction lets us establish equality of trees by exhibiting a relation
-preserved by observation.
-\end{enumerate}
-\subsubsection{Model by finite addresses}
-Fix a set $A$ and a set family $(B(a))_{a\in A}$. Put
-\[
-C=\sum_{a\in A}B(a),\qquad
-C^{<\omega}=\bigcup_{n<\omega} C^n.
-\]
-Elements of $C^{<\omega}$ are finite words; the empty word is $\epsilon$,
-and concatenation is denoted by $pq$. A letter $(a,b)$ records the
-parent label as well as its branch index, so overlapping branch sets do
-not cause ambiguity.
-
-\begin{definition}[Trees described by finite addresses]
-Let $M_B$ consist of the partial functions $t:C^{<\omega}\rightharpoonup A$
-with domain $D_t$ satisfying:
-\begin{enumerate}
-\item $\epsilon\in D_t$;
-\item $D_t$ is prefix closed;
-\item if $p\in D_t$ and $c\in C$, then
-\[
-pc\in D_t\iff c=(t(p),b)\text{ for some }b\in B(t(p)).
-\]
-\end{enumerate}
-These are conditions on a subset of $C^{<\omega}\times A$, so powerset
-and separation make $M_B$ a set. In particular $M_B=\emptyclass$ if
-$A=\emptyclass$. Partial functions here are ordinary functional graphs;
-their values are used only on their stated domains.
-\end{definition}
-
-For $t\in M_B$, let $a=t(\epsilon)$. For each $b\in B(a)$ define its
-subtree $t_b$ by
-\[
-D_{t_b}=\{q:(a,b)q\in D_t\},\qquad t_b(q)=t((a,b)q).
-\]
-The tree axioms immediately give $t_b\in M_B$. Thus the destructor is
-\[
-\delta:M_B\longrightarrow P_B(M_B),\qquad
-\delta(t)=(a,b\mapsto t_b).
-\]
-
-\subsubsection{Soundness of the rules}
-\begin{lemma}[Grafting and decomposition]
-The destructor $\delta$ is bijective. Its inverse sends $(a,s)$, where
-$s:B(a)\to M_B$, to the tree with root label $a$ and subtrees $s(b)$.
-\end{lemma}
-\Proof
-Define $t$ on the set
-\[
-D_t=\{\epsilon\}\cup
-\{(a,b)q:b\in B(a),\ q\in D_{s(b)}\}
-\]
-by $t(\epsilon)=a$ and $t((a,b)q)=s(b)(q)$.
-Each nonempty address has a unique first letter and suffix, so this
-is well defined. Prefix closure and the exact-child condition follow
-at the root from the indexing set $B(a)$, and below it from the
-corresponding conditions on each $s(b)$. Hence $t\in M_B$, with
-$\delta(t)=(a,s)$. Conversely, decomposing any tree and grafting its
-subtrees recovers every nonempty address and its label, as well as the
-root. The constructions are inverse.
-\Done
-
-\begin{theorem}[Final coalgebra and corecursion]
-\label{thm:M_final_coalgebra}
-For every set $X$ and map $\gamma:X\to P_B(X)$ there is exactly one
-$h:X\to M_B$ satisfying
-\[
-\delta\circ h=P_B(h)\circ\gamma,
-\qquad P_B(h)(a,s)=(a,h\circ s).
-\]
-Thus $(M_B,\delta)$ is a final coalgebra for $P_B$ on sets.
-Here $P_B$ is a functor: postcomposition preserves identities and
-composition, so $P_B(\operatorname{id})=\operatorname{id}$ and
-$P_B(k\circ h)=P_B(k)\circ P_B(h)$.
-\end{theorem}
-\Proof
-Write $\gamma(x)=(a_x,s_x)$, where $s_x:B(a_x)\to X$.
-Starting from a state $x$, define the state reached at a finite address
-recursively on its length. The empty address reaches $x$. If $p$ reaches
-$y$, then precisely the letters $(a_y,b)$ with $b\in B(a_y)$ are
-admissible next, and $p(a_y,b)$ reaches $s_y(b)$. A word whose prefix
-is inadmissible remains inadmissible. This is finite recursion with
-unique transitions, and replacement collects the reached states on
-each length; union over $\omega$ collects all valid addresses.
-
-Label each valid address by $a_y$ for its reached state $y$. The result
-$t_x$ satisfies the tree axioms by construction. Its root label is $a_x$,
-and its subtree at $b$ is $t_{s_x(b)}$, because both use the identical
-transition rule starting from $s_x(b)$. Thus $h(x)=t_x$ satisfies the
-coalgebra equation. Replacement gives a set function $h$.
-
-If $k:X\to M_B$ satisfies that equation, its root at $x$ has label
-$a_x$ and its $b$-subtree is $k(s_x(b))$. Induction on address length
-therefore proves that $k(x)$ and $t_x$ have exactly the same admissible
-addresses of each length and the same labels there. Every address is
-finite, so their graphs coincide. Consequently $k=h$.
-The proof uses no selection of an infinite path and no choice function.
-\Done
-
-\begin{theorem}[Coinduction by bisimulation]
-Let $R\subseteq M_B\times M_B$ have the following property: whenever
-$t\mathrel R u$, their root labels agree, say with value $a$, and
-$t_b\mathrel R u_b$ for every $b\in B(a)$. Then $t\mathrel R u$
-implies $t=u$. In particular, equality is the largest such relation.
-\end{theorem}
-\Proof
-For any related pair, the root labels agree. Inductively, equal labels
-at a common address give exactly the same admissible next letters.
-At each of those letters the corresponding subtrees are again related,
-so their labels agree by the hypothesis. Induction on length proves
-identical address domains and labels at every finite level. The trees
-are their graphs on finite addresses, hence are equal. Equality itself
-has the stated property, proving the final assertion.
-\Done
-
-\subsubsection{Examples}
-If $A$ is empty there can be no root. If every $B(a)$ is empty, the only
-address in any tree is the root, and observation identifies $M_B$ with $A$.
-In contrast, one label $a$ with $B(a)=\omega$ gives a unique tree with a
-child at every natural-number index at every node. Deleting its child at
-index zero violates the exact-child condition even if the remaining
-addresses are prefix closed.
-
-\begin{example}[Streams and the difference from finite trees]
-Let $A=S$ be a set of labels and $B(a)=\{0\}$ for every $a\in S$.
-A tree then has exactly one address at each length, so reading successive
-labels identifies $M_B$ with the stream set $S^\omega$. The destructor
-reads the first label and the tail. If $S$ is nonempty, a constant stream
-exists, while the finite-stage W-construction is empty: it has no
-nullary label with which to start. If $S=\emptyclass$, both sets are
-empty. Thus algebraic and coalgebraic fixed points have different
-universal properties, even for the same polynomial functor.
-\end{example}
-
-\begin{example}[The same stream from two state spaces]
-Take labels $\{0,1\}$ with one branch each. One coalgebra outputs its bit
-$i$ and moves to $1-i$. A second outputs $n\bmod 2$ and moves to $n+1$.
-Let $u_i$ and $v_n$ be their respective unfoldings. The relation
-$\{(u_{n\bmod 2},v_n):n\in\omega\}$ pairs streams with equal heads.
-Taking tails gives the pair indexed by $n+1$, since
-$1-(n\bmod 2)=(n+1)\bmod 2$. Coinduction gives $u_0=v_0$.
-\end{example}
-
-\paragraph{MKTD1 representation.}
-For a set family graph $B$, the label set is its domain. Encode the empty
-word by the empty set and a nonempty word by the Dunaev pair of its first
-letter and its suffix. Induction on word length gives the bijection with
-finite words used above. A tree is a set function on such codes.
-Its root is its value at the empty word. Restricting to keys with first
-letter $c$ and removing that letter gives the graph $\mathrm{MTail}(t,c)$.
-The kernel definition collects graphs belonging to some class of graphs
-closed under these observations. Every graph in that class must have a
-labelled root, use finite keys, exclude disabled first letters and have
-a subtree in the class at every enabled letter. Induction on address
-length now gives the three finite-address conditions above. Conversely,
-the class of all valid trees satisfies the invariant by subtree restriction.
-This identifies the index carrier with the model.
-The following three index entries give the carrier definition and the
-two observation laws. Each name links to the full statement and its proof status.
-\begin{description}
-\item[\href{https://obeliskproofassistant.github.io/generated/proofs/def_m_type.html}{Carrier}]
-\kernelstmt{def_m_type}
-\item[\href{https://obeliskproofassistant.github.io/generated/proofs/thm_m_root.html}{Root}]
-\kernelstmt{thm_m_root}
-\item[\href{https://obeliskproofassistant.github.io/generated/proofs/thm_m_branch.html}{Subtree}]
-{\small \kernelstmt{thm_m_branch}\par}
-\end{description}
-The root and branch laws have MKTD1 proof terms; finality and bisimulation
-are proved in this chapter. Theorem~\ref{thm:class_M_final} gives the
-extension to a class of labels with set-sized branch fibres.
-
-\begin{proposition}[Finite trees inside the M-type]
-\label{prop:finite_trees_inside_M}
-Under the finite-branching assumptions of the W-model, there is a
-canonical injective map $j:W\to M_B$. Its image consists exactly of
-trees whose valid addresses have bounded finite length.
-\end{proposition}
-\Proof
-Use the initiality of $W$ with the grafting algebra
-$\delta^{-1}:P_B(M_B)\to M_B$. The resulting map satisfies
-$j((a,s))=\delta^{-1}(a,j\circ s)$. Induction on the W-stage shows that
-$j(w)$ has bounded address length.
-
-To prove injectivity, use structural induction on $w$ with the stronger
-assertion that for every $v\in W$, equality $j(w)=j(v)$ implies $w=v$.
-Write $w=(a,s)$ and $v=(d,t)$. Applying $\delta$ to the equality gives
-$a=d$ and $j(s(b))=j(t(b))$ for each $b\in B(a)$. The induction
-hypotheses for the children $s(b)$ apply to these arbitrary children
-$t(b)$, giving $s(b)=t(b)$. Function extensionality then gives $s=t$
-and hence $w=v$.
-
-Conversely, induct on an upper bound $n$ for the address lengths of a
-tree $u$. If $n=0$, the root has no children, so its label $a$ has
-$B(a)=\emptyclass$ and $u=j((a,\emptyclass))$. If $n>0$, every root
-subtree has address lengths at most $n-1$, hence is $j(w_b)$ for some
-$w_b\in W$. Injectivity makes each $w_b$ unique, so replacement gives
-the function $b\mapsto w_b$ without a choice axiom. Constructor closure
-of $W$ gives the node $(a,b\mapsto w_b)$, and its image under $j$ is
-$u$ by grafting. This completes the induction.
-\Done
 \input{END.tex}
