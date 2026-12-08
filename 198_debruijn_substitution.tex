@@ -136,6 +136,116 @@ For example, in a one-slot outer context,
 The outer variable remains free; returning
 $\operatorname{Lam}(\operatorname{Var}(0))$ would capture it.
 
+\subsection{Commutation lemmas}
+The following lemmas are what an implementation of a typed calculus
+over these terms uses: they let shifts and binder removals be
+exchanged. Every proof is by induction on $t$, with all index
+parameters (cutoffs, depths) universally quantified in the induction
+hypothesis; the application case always follows from the two
+induction hypotheses and is omitted.
+
+\begin{lemma}[Shift composition and commutation]
+\label{lem:debruijn_shift_shift}
+For all terms $t$ and nonnegative integers $a,b,c,c'$:
+\begin{enumerate}
+\item if $c\leq c'\leq c+a$, then
+  $\uparrow^b_{c'}\uparrow^a_c t=\uparrow^{a+b}_c t$;
+\item if $c'\leq c$, then
+  $\uparrow^b_{c'}\uparrow^a_c t=\uparrow^a_{c+b}\uparrow^b_{c'} t$.
+\end{enumerate}
+\end{lemma}
+\Proof
+(1) For $t=\operatorname{Var}(k)$ with $k<c$, both sides are
+$\operatorname{Var}(k)$, since $k<c\leq c'$. For $k\geq c$, the
+inner shift gives $k+a\geq c+a\geq c'$, so the outer shift gives
+$k+a+b$, which is the right-hand side. For $t=\operatorname{Lam}(b_0)$
+both sides are abstractions, and the bodies agree by the induction
+hypothesis for the cutoffs $c+1\leq c'+1\leq (c+1)+a$.
+
+(2) For $t=\operatorname{Var}(k)$ there are three cases. If $k<c'$,
+both sides are $\operatorname{Var}(k)$. If $c'\leq k<c$, the left side
+is $\operatorname{Var}(k+b)$, and so is the right side, because
+$k+b<c+b$. If $k\geq c$, both sides are $\operatorname{Var}(k+a+b)$.
+For an abstraction use the induction hypothesis for $c'+1\leq c+1$.
+\Done
+
+\begin{lemma}[Shift and binder removal]
+\label{lem:debruijn_shift_removal}
+For all terms $s,t$ and nonnegative integers $a,c,d$:
+\begin{enumerate}
+\item (shift inside the local slots) if $c\leq d$, then
+  $\uparrow^a_c R_d(s,t)=R_{d+a}(s,\uparrow^a_c t)$;
+\item (shift inside the outer context) if $d\leq c$, then
+  $\uparrow^a_c R_d(s,t)=R_d(\uparrow^a_{c-d}s,\uparrow^a_{c+1}t)$;
+\item (removing an unused slot) $R_d(s,\uparrow^1_d t)=t$.
+\end{enumerate}
+\end{lemma}
+\Proof
+(1) Let $t=\operatorname{Var}(k)$. If $k<c$, both sides are
+$\operatorname{Var}(k)$. If $c\leq k<d$, both are
+$\operatorname{Var}(k+a)$, since $k+a<d+a$. If $k=d$, the left side is
+$\uparrow^a_c\uparrow^d_0 s$ and the right side is $\uparrow^{d+a}_0 s$
+(the shift sends $\operatorname{Var}(d)$ to $\operatorname{Var}(d+a)$,
+because $d\geq c$); they are equal by
+Lemma~\ref{lem:debruijn_shift_shift}(1), since $0\leq c\leq 0+d$.
+If $k>d$, both sides are $\operatorname{Var}(k+a-1)$. For an
+abstraction use the induction hypothesis for $c+1\leq d+1$.
+
+(2) Let $t=\operatorname{Var}(k)$. If $k<d$, both sides are
+$\operatorname{Var}(k)$. If $k=d$, the left side is
+$\uparrow^a_c\uparrow^d_0 s$; on the right, $d<c+1$ leaves
+$\operatorname{Var}(d)$ unchanged and the removal gives
+$\uparrow^d_0\uparrow^a_{c-d}s$. These agree by
+Lemma~\ref{lem:debruijn_shift_shift}(2) with cutoffs $0\leq c-d$.
+If $d<k\leq c$, both sides are $\operatorname{Var}(k-1)$. If $k>c$,
+both sides are $\operatorname{Var}(k+a-1)$. For an abstraction use
+the induction hypothesis for $d+1\leq c+1$; the term $s$ and its
+shift $\uparrow^a_{c-d}s=\uparrow^a_{(c+1)-(d+1)}s$ are unchanged.
+
+(3) Let $t=\operatorname{Var}(k)$. If $k<d$, both sides are
+$\operatorname{Var}(k)$. If $k\geq d$, the shift gives
+$\operatorname{Var}(k+1)$ with $k+1>d$, and the removal returns
+$\operatorname{Var}(k)$. The slot $d$ never occurs, so $s$ is never
+inserted. For an abstraction use the induction hypothesis for $d+1$.
+\Done
+
+\begin{lemma}[Substitution lemma]
+\label{lem:debruijn_substitution_lemma}
+For all terms $t,u,v$ and nonnegative integers $i\leq j$,
+\[
+R_j(v,R_i(u,t))=R_i\bigl(R_{j-i}(v,u),\,R_{j+1}(v,t)\bigr).
+\]
+\end{lemma}
+In the named reading of Theorem~\ref{thm:debruijn_replacement}, $t$ is
+read in a context $\Delta,x,\Delta',y,\Gamma$ with $|\Delta|=i$ and
+$|\Delta'|=j-i$; $u$ is read in $\Delta',y,\Gamma$ and $v$ in $\Gamma$.
+After $x$ is removed, $y$ is slot $j$; in the context of $u$ it is slot
+$j-i$. The identity is the familiar
+$t[u/x][v/y]=t[v/y][u[v/y]/x]$.
+\Proof
+Let $t=\operatorname{Var}(k)$ and write $u'=R_{j-i}(v,u)$.
+\begin{itemize}
+\item $k<i$: both sides are $\operatorname{Var}(k)$.
+\item $k=i$: the left side is $R_j(v,\uparrow^i_0u)$. On the right,
+  $i<j+1$ leaves $\operatorname{Var}(i)$, and the removal of slot $i$
+  gives $\uparrow^i_0u'$. These agree by
+  Lemma~\ref{lem:debruijn_shift_removal}(1) with $c=0$, $a=i$ and depth
+  $j-i$.
+\item $i<k\leq j$: both sides are $\operatorname{Var}(k-1)$.
+\item $k=j+1$: the left side is $R_j(v,\operatorname{Var}(j))=\uparrow^j_0v$.
+  The right side is $R_i(u',\uparrow^{j+1}_0v)$. By
+  Lemma~\ref{lem:debruijn_shift_shift}(1) (cutoffs $0\leq i\leq j$),
+  $\uparrow^{j+1}_0v=\uparrow^1_i\uparrow^j_0v$, and
+  Lemma~\ref{lem:debruijn_shift_removal}(3) removes the unused slot $i$:
+  the right side is $\uparrow^j_0v$.
+\item $k>j+1$: both sides are $\operatorname{Var}(k-2)$.
+\end{itemize}
+For $t=\operatorname{Lam}(b)$, the left side is
+$\operatorname{Lam}(R_{j+1}(v,R_{i+1}(u,b)))$. The induction hypothesis
+for $i+1\leq j+1$ (note $(j+1)-(i+1)=j-i$) turns its body into
+$R_{i+1}(u',R_{j+2}(v,b))$, which is the body of the right side.
+\Done
+
 \subsection{One step, normal forms, and a finite computation budget}
 The function \texttt{step} below contracts an outer application redex
 first. Otherwise it searches an abstraction's body, or an application's
