@@ -1188,20 +1188,50 @@ For any \underline{formulas}'s terms $\phi$ and $\psi$, the function for encodin
 A bold writing schrift of a predicate symbol notation symbols here means that, if the number of dots is interpreted simply like just a part of the variable's name, then it will be a first--order predicate symbol occurrence in a first--order class term. (After the encoding of both subformulas will be fully computed, of course.)
 \end{definition}
 
+\begin{definition}[decoding an encoded implication]
+For class terms $a$ and $b$,
+\[
+\DecFm(\pmb{(}a \pmb{\implies} b\pmb{)})
+\reductsto
+(\DecFm(a) \implies \DecFm(b)).
+\]
+\end{definition}
+(This clause was implicit; the theorem below needs it.)
+
 \begin{theorem}[]
-For any formula terms $\phi$,
+For any formula $\phi$ built from formula variables and $\implies$,
 \[
 (\DecFm(\EncFm(\phi)) \reductsto \phi)
 \]
-(without proof via structural induction)
+where $\reductsto$ is a finite sequence of the reductions defined above.
 \end{theorem}
+\begin{proof}
+By structural induction on $\phi$. If $\phi$ is a variable
+$\pmb{\phi}$, then $\EncFm(\pmb{\phi})\equiv\pmb{\phi}^\code$ by the
+definition of encoding variables, and
+$\DecFm(\pmb{\phi}^\code)\equiv\pmb{\phi}$ by the translation of
+variables. If $\phi=(\psi\implies\chi)$, the encoding clause gives
+$\DecFm(\EncFm(\phi))\reductsto
+\DecFm(\pmb{(}\EncFm(\psi)\pmb{\implies}\EncFm(\chi)\pmb{)})$, the
+decoding clause above gives
+$(\DecFm(\EncFm(\psi))\implies\DecFm(\EncFm(\chi)))$, and the
+induction hypotheses for $\psi$ and $\chi$ reduce this to
+$(\psi\implies\chi)$. No binder occurs, so no capture can arise.
+\end{proof}
+The theorem covers formulas, not formula terms. A formula term may
+contain $\DecFm(c)$ for a class term $c$; the round trip then needs a
+further clause $\EncFm(\DecFm(c))\reductsto c$, which this section does
+not define. Quantifiers, the other connectives and the class-term
+functions $\EncClass$ and $\DecClass$ are not defined clause by clause
+here, so the equalities below remain unproved.
 
 %If a variable of an arbitrary type is being encoded, then the the quotation marks are used for brevity.\\
 For example, if a class--term $t$ is an occurrence of a variable $\pmb{x}$, then
 
 Left and right sides of these definitional equalities are computationally equivalent (conversions).
-\emph{Not yet checked:} the following equalities are stated without proof; their review is
-the open task \texttt{AstraTasks/ASTRA-F02}.
+\emph{Not yet checked:} the following equalities are stated without proof (the theorem above
+proves the formula case for $\implies$ only); the open part of
+\texttt{AstraTasks/ASTRA-F02} is their proof.
 \[
 t\equiv \DecClass(\EncClass(t))
 \]

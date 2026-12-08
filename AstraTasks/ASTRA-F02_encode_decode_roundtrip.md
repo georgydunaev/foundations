@@ -1,6 +1,6 @@
 # ASTRA-F02: encode/decode round trip in `010_logic.tex`
 
-Status: open
+Status: partial (2026-12-08, Claude Opus 5.5: formula case for implication proved; rest documented below)
 
 ## Background
 
@@ -33,3 +33,24 @@ The proofs in `010_logic.tex` next to the theorems. The book builds.
 ## Done when
 
 Both statements have a full induction proof or a documented counterexample with a fix.
+
+
+## Findings (2026-12-08, Claude Opus 5.5)
+
+1. Definitions present in `010_logic.tex` (section around the theorem): `EncFm` has two clauses,
+   a variable (`EncFm(phi) := phi^code`, by the axiom that gives every formula variable a
+   class-term code) and implication (`EncFm((phi => psi)) := (EncFm(phi) bold=> EncFm(psi))`).
+   `DecFm` has only the variable clause (`phi :== DecFm(phi^code)`). `EncClass` and `DecClass`
+   have no clauses in the book (they appear in the SML sketch near line 403 and in equalities).
+2. Missing clause, added as a definition: `DecFm((a bold=> b)) ~> (DecFm(a) => DecFm(b))`.
+   With it, `DecFm(EncFm(phi)) ~> phi` is proved by structural induction for formulas built from
+   variables and `=>` (proof added next to the theorem). The relation is reduction (`~>`, finitely
+   many steps); conversion `==` follows from it.
+3. Counterexample to the statement as written ("for any formula terms"): for a formula term
+   `DecFm(c)`, `DecFm(EncFm(DecFm(c)))` does not reduce at all, since no clause applies to
+   `EncFm(DecFm(c))`. Smallest fix: the clause `EncFm(DecFm(c)) ~> c` (decoding then encoding
+   cancels). The theorem is now stated for formulas, and the text says so.
+4. Still open: the other connectives and quantifiers (binders: variable handling and capture),
+   quotation/antiquotation cases, and the class-term round trip `t == DecClass(EncClass(t))`,
+   which needs clause-by-clause definitions of `EncClass`/`DecClass` first. The "Not yet
+   checked" note in the book stays for these.
