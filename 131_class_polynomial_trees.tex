@@ -522,9 +522,9 @@ with $i\in B(u(\emptyclass))$, and
 $\mathrm{MTail}(u,\langle u(\emptyclass),b\rangle)\in X$ for every
 $b\in B(u(\emptyclass))$. The two observation laws are MKTD1 theorems:
 \begin{description}
-\item[\href{https://obeliskproofassistant.github.io/generated/proofs/thm_m_root.html}{Root}]
+\item[\href{https://obeliskproofassistant.github.io/generated/MKTD1/theorems/thm_m_root.html}{Root}]
 \par\smallskip\noindent{\small \kernelstmt{thm_m_root}\par}\smallskip
-\item[\href{https://obeliskproofassistant.github.io/generated/proofs/thm_m_branch.html}{Subtree}]
+\item[\href{https://obeliskproofassistant.github.io/generated/MKTD1/theorems/thm_m_branch.html}{Subtree}]
 {\small \kernelstmt{thm_m_branch}\par}
 \end{description}
 
@@ -612,9 +612,14 @@ a set $A'$, Section~\ref{sec:class_polynomial_trees} identifies
 $\mathcal M_B$ with $M_B$.
 \Done
 
-Finality, corecursion and bisimulation for $\mathrm M(B)$ are thus proved
-in this book; as MKTD1 theorems only the root and subtree laws exist so
-far.
+Coinduction by bisimulation is also an MKTD1 theorem,
+\texttt{thm\_m\_bisimulation} (\texttt{3.143},
+\texttt{set\_theory\_prover/program/types/m\_type\_coinduction.ML}): if a class
+$R$ relates only trees of $\mathrm M(B)$ with equal roots, and relates the
+two $\mathrm{MTail}$ subtrees at every branch $b\in B(t(\emptyclass))$ of
+related trees $t,u$, then $t\mathrel R u$ implies $t=u$. Its proof is the
+induction over $\mathrm{MPaths}$ used in the \emph{Onto} step above.
+Finality and corecursion are proved in this book only.
 
 
 \input{END.tex}
