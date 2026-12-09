@@ -416,6 +416,7 @@ $\rho_X$ a bijection, natural in $X$.
 \subsubsection{W--types}
 The kernel W-type is the least class closed under forming trees, defined
 like $\omega$ in \texttt{def\_omega} by a quantifier over classes.
+% no-kernelstmt: def_omega -- named only for comparison; its statement is shown with omega.
 \par\smallskip\noindent{\small \kernelstmt{def_w_closed}\par}\smallskip
 \par\smallskip\noindent{\small \kernelstmt{def_w_type}\par}\smallskip
 Introduction, induction and inversion are MKTD1 theorems, with proof
@@ -600,6 +601,7 @@ $R$ relates only trees of $\mathrm M(B)$ with equal roots, and relates the
 two $\mathrm{MTail}$ subtrees at every branch $b\in B(t(\emptyclass))$ of
 related trees $t,u$, then $t\mathrel R u$ implies $t=u$. Its proof is the
 induction over $\mathrm{MPaths}$ used in the \emph{Onto} step above.
+\par\smallskip\noindent{\small \kernelstmt{thm_m_bisimulation}\par}\smallskip
 Uniqueness of corecursion is the MKTD1 theorem
 \texttt{thm\_m\_corecursion\_unique} (\texttt{3.144}, same file): if
 $h,k$ send every state $x\in X$ to a tree of $\mathrm M(B)$ with root $a(x)$,
@@ -607,6 +609,7 @@ and for each $b\in B(a(x))$ the state $s(x)(b)$ lies in $X$ and
 $\mathrm{MTail}(h(x),(a(x),b))=h(s(x)(b))$ (likewise for $k$), then $h(x)=k(x)$
 for all $x\in X$. Its proof applies \texttt{thm\_m\_bisimulation} to
 $R=\{(h(x),k(x)) : x\in X\}$.
+\par\smallskip\noindent{\small \kernelstmt{thm_m_corecursion_unique}\par}\smallskip
 Existence of corecursion and finality are proved in this book only.
 
 
