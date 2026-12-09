@@ -6,7 +6,7 @@ Status of the code in this package (GitLab #8087):
   means the finite example behaved as the theorem predicts.  It is NOT a proof of the theorem
   for classes, proper classes or infinite sets, and it is not a formalization.
 - Machine-checked proofs live in the set_theory_prover kernels (MKTD1: program/newchecker/,
-  MKTD2: program/dependent_typechecker.ML); the monograph should cite those entries.
+  MKTD3: program/dependent_typechecker.ML); the monograph should cite those entries.
 """
 
 from foundations.descriptors import (

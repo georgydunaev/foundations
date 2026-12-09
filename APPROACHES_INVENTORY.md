@@ -58,7 +58,7 @@ translation between their semantics is claimed.
   are interpreted as types**. In particular, the default type `Class` is the
   constant-true predicate on classes `\lambda(C:Class). \top`.
 - In MKTD1, type expressions have a predicate interpretation and proofs are
-  sequent-derivation objects checked by the kernel. In MKTD2, propositions are
+  sequent-derivation objects checked by the kernel. In MKTD3, propositions are
   types and proofs are terms checked by the separate dependent type checker.
   These are distinct proof judgements, not interchangeable interpretations.
 - Class expressions are syntax. An SML value representing a class expression
@@ -128,22 +128,22 @@ ideas of approaches (3), (4), and (5) are preserved in
 their source files. Presentation edits may clarify their own assumptions and
 proof obligations without replacing them with the active semantics.
 
-## Unification under MKTD1 and MKTD2 and Historical Variant Cross-Reference
+## Unification under MKTD1 and MKTD3 and Historical Variant Cross-Reference
 
 Across the Obelisk and Foundations architecture (Tickets `7191` and `7305`), the active mainline (Approaches 1 and 2) is organized into two co-existing, strictly typed variants:
 
 1. **MKTD1 (`MKTD1-framework`, `MKTD1-system` / `MKTD1-prover`, `MKTD1-theory`)**:
    - Sequent-calculus and typed-AST formulation built on classical Morse–Kelley / NBG statements about classes (`Class_Expre`, `Fm_Expre`, `Stmt`, `Ctx`, `Theory`, `Prf`).
    - Enforces the Off-by-One level invariant: SML code manipulates syntactic expressions of classes (`Class_Expre`), never raw semantic classes, while all class comprehensions bind `Class` variables (`TClass`) and class-level pairing uses Dunaev Tagged Ordered Pairs (`TagPair` / `DunaevTaggedPair`).
-2. **MKTD2 (`MKTD2-framework`, `MKTD2-system` / `MKTD2-prover`, `MKTD2-theory`)**:
+2. **MKTD3 (`MKTD3-framework`, `MKTD3-system` / `MKTD3-prover`, `MKTD3-theory`)**:
    - Curry–Howard / Formulas-as-Types variant (classical: the context postulates `pst_dneg_elim` and `pst_peirce`; see `set_theory_prover/FACTBOOK.md` §1) in which formulas are types (implications and universal quantifiers as dependent $\Pi$ types; propositional existentials use the impredicative Prop encoding, while strong $\Sigma$ types carry data witnesses) and proofs are $\lambda$-terms over the same Morse–Kelley / NBG class-theoretic base.
 
 ### Summary Matrix of Historical and Active Files
 
-| Approach / Variant | Primary Manuscript Files | Executable / Reference Modules | Role in `MKTD1` / `MKTD2` |
+| Approach / Variant | Primary Manuscript Files | Executable / Reference Modules | Role in `MKTD1` / `MKTD3` |
 | --- | --- | --- | --- |
-| Approach 1: Classical MK/NBG + Total Evaluation + Dunaev Pairs | `060_axioms.tex`, `070_ordered_pair.tex`, `100_class_theory.tex`, `110_family_evaluation.tex` | `presentation.ML`, `examples/mktd_foundations.ML`, `foundations/type_semantics.py`, `foundations/classes.py` | Active object-theory base of `MKTD1-theory` and `MKTD2-theory` |
-| Approach 2: Predicates/Formulas-as-Types, Classes-as-Expressions | `001_foundations.tex`, `010_logic.tex`, `130_classes_as_types.tex`, `131_class_polynomial_trees.tex` | `examples/mktd_foundations.ML`, `foundations/logic.py`, `foundations/type_semantics.py` | Active type and proof discipline of `MKTD1-framework` and `MKTD2-framework` |
+| Approach 1: Classical MK/NBG + Total Evaluation + Dunaev Pairs | `060_axioms.tex`, `070_ordered_pair.tex`, `100_class_theory.tex`, `110_family_evaluation.tex` | `presentation.ML`, `examples/mktd_foundations.ML`, `foundations/type_semantics.py`, `foundations/classes.py` | Active object-theory base of `MKTD1-theory` and `MKTD3-theory` |
+| Approach 2: Predicates/Formulas-as-Types, Classes-as-Expressions | `001_foundations.tex`, `010_logic.tex`, `130_classes_as_types.tex`, `131_class_polynomial_trees.tex` | `examples/mktd_foundations.ML`, `foundations/logic.py`, `foundations/type_semantics.py` | Active type and proof discipline of `MKTD1-framework` and `MKTD3-framework` |
 | Historical Iota & Family Drafts | `040_old_variant_of_iota_defs.tex` | `foundations/descriptors.py`, `foundations/classes.py` | Preserved `[OUTDATED]` historical iota and class-family canonicalization notes |
 | Approach 3: Three-Valued / Uncertain Descriptors ($\tau, \epsilon, \varepsilon$) | `020_descriptors.tex`, `180_many-valued.tex` | `foundations/descriptors.py` | Independent preserved alternative (not imported into classical kernel) |
 | Approach 4: Farmer's PFOL ($\iota$-definedness & Kleene equality $\simeq$) | `210_partial_functions_semantics.tex` | `foundations/pfol.py` | Independent preserved alternative |

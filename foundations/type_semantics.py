@@ -4328,7 +4328,7 @@ def inner_model_relativization_check(
 ) -> Dict[str, Any]:
     """Verifies transitive proper-class inner model closure and phi^M relativization.
 
-    Checks over finite transitive stages in MKTD1-theory and MKTD2-theory:
+    Checks over finite transitive stages in MKTD1-theory and MKTD3-theory:
     1. Non-emptiness, ambient inclusion, transitivity, and ordinal containment;
     2. Closure under basic Godel operations F1, F3, F5 (with DunaevTaggedPair),
        set unions, and bounded separation;

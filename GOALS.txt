@@ -20,7 +20,7 @@ build on their own and stay out of the main book until they are reviewed.
 
 The Schrödinger and thesis material (thesis, notes, chapters 293 to 296) is separate from the
 book and lives in the repository thesis2027, folder schrodinger_manuscript/ (operator,
-2026-12-04). Rules for it: do not adapt it to MKTD1 or MKTD2 foundations unless the operator asks for that and confirms it: those foundations
+2026-12-04). Rules for it: do not adapt it to MKTD1 or MKTD3 foundations unless the operator asks for that and confirms it: those foundations
 are not yet stable and too unusual for such a task. Work on it is allowed, but it must stay
 readable by a person who knows nothing about MKTD, Obelisk or this project.
 

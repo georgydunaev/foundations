@@ -1,4 +1,4 @@
-"""Class-Theoretic Formalizations for MKTD1-theory and MKTD2-theory.
+"""Class-Theoretic Formalizations for MKTD1-theory and MKTD3-theory.
 
 Covers:
 1. Semi-Singletons and Semi-Singleton Subclasses with explicit predicate heads

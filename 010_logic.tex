@@ -1553,7 +1553,7 @@ is a notation for
 \section{Predicate calculus as an object language}
 \label{subsec:object_language_predicate_calculus}
 
-In the foundational development, both the object theory and the metatheory operate over classes. To reason rigorously about syntax, substitution, and derivability without conflating object-level formulas and metalevel propositions, we formalize the object language of class theory as an inductive algebraic data type. This aligns directly with the typed abstract syntax tree architecture of the \texttt{MKTD1-framework} (\texttt{MKTD1-system} / \texttt{MKTD1-prover} / \texttt{MKTD1-theory}) and the proof-term interpretation of the \texttt{MKTD2-framework} (\texttt{MKTD2-system} / \texttt{MKTD2-prover} / \texttt{MKTD2-theory}).
+In the foundational development, both the object theory and the metatheory operate over classes. To reason rigorously about syntax, substitution, and derivability without conflating object-level formulas and metalevel propositions, we formalize the object language of class theory as an inductive algebraic data type. This aligns directly with the typed abstract syntax tree architecture of the \texttt{MKTD1-framework} (\texttt{MKTD1-system} / \texttt{MKTD1-prover} / \texttt{MKTD1-theory}) and the proof-term interpretation of the \texttt{MKTD3-framework} (\texttt{MKTD3-system} / \texttt{MKTD3-prover} / \texttt{MKTD3-theory}).
 
 \begin{definition}[Object-language alphabet, variables, and antiquotation fragments]
 \label{def:object_language_alphabet}
@@ -6054,7 +6054,7 @@ In the internalized sequent and Hilbert-style calculus of \textsf{MKTD1-system}
 (Index Items \texttt{2.04}, \texttt{2.05}, \texttt{2.06}, and \texttt{4.02}),
 derivations are parameterized by a finite hypothesis context $\Gamma$.
 The kernel compares these contexts as sets; list notation below is a
-presentation of those assumptions. MKTD2 instead checks terms in typed
+presentation of those assumptions. MKTD3 instead checks terms in typed
 variable/signature telescopes. Its binder hygiene serves a related purpose,
 but the sequent rules displayed here are not its primitive typing rules. When a quantifier rule generalizes an eigen-variable on the right or eliminates an existential witness on the left, the variable $x$ must be fresh with respect to all active assumptions in $\Gamma$. We define the formula and context free-variable predicates:
 \[
@@ -6106,7 +6106,7 @@ To avoid conflating distinct notions of completeness across the theory hierarchy
 For the MKTD1 reflective theory objects, assume an admissible intended
 structure $M$ and an effectively axiomatized arithmetic base $\Tau$ sound in
 $M$. The existence/admissibility assumption is an open model obligation;
-MKTD2's dependent typing judgement is not identified with this hierarchy.
+MKTD3's dependent typing judgement is not identified with this hierarchy.
 Under these assumptions:
 \begin{enumerate}
   \item The base theory $\Tau$ is recursively enumerable and consistent; by G\"odel's first incompleteness theorem, $\Tau$ is not syntactically negation-complete ($\neg \mathrm{NegComplete}(\Tau)$), and cannot satisfy unrestricted truth-to-provability with respect to the standard truth predicate $\mathrm{eval}$.
