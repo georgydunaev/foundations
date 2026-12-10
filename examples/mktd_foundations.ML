@@ -927,7 +927,7 @@ signature MKTD_FOUNDATIONS = sig
   val axiom_generic_extension_inner_model : class_term -> class_term -> class_term -> fm -> thm
   val prove_generic_extension_inner_model : class_term -> class_term -> class_term -> fm -> thm
 
-  (* Six Open Mathematical Tickets Formalization (3.25..3.36, 3.51, 3.68..3.74, Fact 8) *)
+  (* Six Open Mathematical Tickets Formalization (3.27 def_value_at_arg..3.38 def_semi_singleton_subclass, 3.53 def_class_lists, 3.70 def_class_universe..3.76 stm_negation_completeness_of_full_theory, Fact 8) *)
   val eval_semi_singleton : (class_term -> class_term -> bool) -> class_term list -> class_term -> bool
   val eval_semi_singleton_subclass : (class_term -> class_term -> bool) -> class_term list -> class_term -> class_term -> bool
   val axiom_def_semi_singleton : class_term -> thm
@@ -5006,10 +5006,10 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
     axiom_generic_extension_inner_model m g pos phi
 
   (* ======================================================================== *)
-  (* Six Open Mathematical Tickets Formalization (3.25..3.36, 3.51, 3.68..3.74, Fact 8) *)
+  (* Six Open Mathematical Tickets Formalization (3.27 def_value_at_arg..3.38 def_semi_singleton_subclass, 3.53 def_class_lists, 3.70 def_class_universe..3.76 stm_negation_completeness_of_full_theory, Fact 8) *)
   (* ======================================================================== *)
 
-  (* 1. 3.35 def_semi_singleton & 3.36 def_semi_singleton_subclass *)
+  (* 1. 3.37 def_semi_singleton & 3.38 def_semi_singleton_subclass *)
   fun eval_semi_singleton in_rel domain s =
     List.all (fn x =>
       List.all (fn y =>
@@ -5038,7 +5038,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
 
   fun prove_def_semi_singleton_subclass s a = axiom_def_semi_singleton_subclass s a
 
-  (* 2. 3.51 def_class_lists finite class-list induction/transport over Dunaev TagPair *)
+  (* 2. 3.53 def_class_lists finite class-list induction/transport over Dunaev TagPair *)
   fun has_kuratowski_term (KuratowskiPair _) = true
     | has_kuratowski_term (TagPair (a, b)) = has_kuratowski_term a orelse has_kuratowski_term b
     | has_kuratowski_term (Singleton a) = has_kuratowski_term a
@@ -5092,7 +5092,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
 
   (* Chapter 110 local examples. The operation below handles selected syntactic
      fibres, and eval_relational_image collects the raw rows. The kernel uses
-     guarded fibre union (3.25) and its evaluated image (3.26). CanonicalFamily
+     guarded fibre union (3.27 def_value_at_arg) and its evaluated image (3.28 def_relational_image). CanonicalFamily
      here denotes the stronger pair-record convention. *)
   fun eval_family_value_at_arg family_pairs in_dom a =
     if not (in_dom a) then Univ
@@ -5177,7 +5177,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
   fun prove_value_at_arg_vs_relational_image f x =
     axiom_value_at_arg_vs_relational_image f x
 
-  (* 4. Decoupled 3.73 stm_semantic_completeness_of_full_theory vs 3.74 stm_negation_completeness_of_full_theory *)
+  (* 4. Decoupled 3.75 stm_semantic_completeness_of_full_theory vs 3.76 stm_negation_completeness_of_full_theory *)
   fun eval_semantic_vs_negation_completeness is_sound is_bivalent is_neg_complete is_sem_complete =
     let
       val neg_implies_sem =
@@ -5305,7 +5305,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
   fun prove_ctx_ifv_quantifier_hygiene x gamma alpha =
     axiom_ctx_ifv_quantifier_hygiene x gamma alpha
 
-  (* 6. 3.68 def_class_universe & 3.69 thm_universal_class_is_class_universe Indexed-Union Closure *)
+  (* 6. 3.70 def_class_universe & 3.71 thm_universal_class_is_class_universe Indexed-Union Closure *)
   fun eval_tight_universe_indexed_union_closure univ_card index_card fiber_cards =
     let
       val is_set_u = univ_card > 0
@@ -8808,7 +8808,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
                        InnerModelCriterionNBG (GenericExtension (Var "M", Var "G")))) => true
         | _ => false
 
-      (* Tests for Six Open Mathematical Tickets (3.25..3.36, 3.51, 3.68..3.74, Fact 8) *)
+      (* Tests for Six Open Mathematical Tickets (3.27 def_value_at_arg..3.38 def_semi_singleton_subclass, 3.53 def_class_lists, 3.70 def_class_universe..3.76 stm_negation_completeness_of_full_theory, Fact 8) *)
       (* 1. Semi-singleton and semi-singleton subclass *)
       val ss_empty_ok = eval_semi_singleton hf_in v3_stage Empty
       val ss_single_ok = eval_semi_singleton hf_in v3_stage (Singleton Empty)
@@ -8890,7 +8890,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
         andalso can_fam_valid andalso can_fam_nonrecord_rejected
         andalso fam_can_thm_ok andalso fam_img_thm_ok
 
-      (* 4. Decoupled semantic completeness (3.73) vs negation-completeness (3.74) (Tau vs Fau) *)
+      (* 4. Decoupled semantic completeness (3.75 stm_semantic_completeness_of_full_theory) vs negation-completeness (3.76 stm_negation_completeness_of_full_theory) (Tau vs Fau) *)
       val comp_fau = eval_semantic_vs_negation_completeness true true true true
       val comp_tau = eval_semantic_vs_negation_completeness true true false false
       val sem_fau_thm = prove_semantic_completeness_of_fau True
@@ -8936,7 +8936,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
         andalso (#exis_l_admissible qh_fresh)
         andalso qh_thm_ok
 
-      (* 6. Tight universe indexed-union closure (3.68, 3.69) *)
+      (* 6. Tight universe indexed-union closure (3.70 def_class_universe, 3.71 thm_universal_class_is_class_universe) *)
       val tu_valid = eval_tight_universe_indexed_union_closure 16 3 [2, 4, 3]
       val tu_invalid = eval_tight_universe_indexed_union_closure 4 4 [2, 2]
       val tu_thm = prove_tight_universe_indexed_union_closure (Var "U") (Var "I") (Var "Fam")

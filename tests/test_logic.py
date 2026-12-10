@@ -444,18 +444,18 @@ class TestContextFreshnessAndCompleteness(unittest.TestCase):
 
         res = eval_semantic_vs_negation_completeness()
         self.assertEqual(res["status"], "RESOLVED")
-        self.assertEqual(res["item_id"], "3.74")
-        self.assertEqual(res["semantic_completeness_item_id"], "3.73")
+        self.assertEqual(res["item_id"], "stm_negation_completeness_of_full_theory")
+        self.assertEqual(res["semantic_completeness_item_id"], "stm_semantic_completeness_of_full_theory")
         self.assertEqual(
             res["semantic_completeness_entry"], "stm_semantic_completeness_of_full_theory"
         )
         self.assertEqual(res["semantic_completeness_constructor"], "POmnisSem_prf")
-        self.assertEqual(res["negation_completeness_item_id"], "3.74")
+        self.assertEqual(res["negation_completeness_item_id"], "stm_negation_completeness_of_full_theory")
         self.assertEqual(
             res["negation_completeness_entry"], "stm_negation_completeness_of_full_theory"
         )
         self.assertEqual(res["negation_completeness_constructor"], "POmnisNeg_prf")
-        self.assertEqual(res["aligned_index_items"], ["3.73", "3.74"])
+        self.assertEqual(res["aligned_index_items"], ["stm_semantic_completeness_of_full_theory", "stm_negation_completeness_of_full_theory"])
         self.assertTrue(res["decoupled"])
         self.assertTrue(res["tau_is_recursively_enumerable"])
         self.assertFalse(res["fau_is_recursively_enumerable"])

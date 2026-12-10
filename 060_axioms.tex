@@ -57,7 +57,7 @@ families, quotation, explicit substitution and so on) is an extension of
 the core and is experimental (the list of extensions is
 \texttt{docs/extensions.txt} in the prover's repository). The union axiom is
 not part of the list: it follows from the others. The prover derives it
-from Tarski's axiom and heredity (entry 3.100). Levy's proof, in the
+from Tarski's axiom and heredity (entry 3.104~\texttt{thm\_union}). Levy's proof, in the
 section ``Azriel Levy's Union Theorem'' (\myref{thm:unionisset}), does
 not use Tarski's axiom.
 
@@ -143,7 +143,7 @@ Fix sets $A, B \in \V$. If $A = B$, then for every class $Y$, $A \in Y \iff B \i
 holds because equal classes are members of the same classes
 % no-kernelstmt: axm_left_in_sound -- named only as the former wrong citation
 (\texttt{axm\_right\_in\_sound}, 3.09; the book previously cited \texttt{axm\_left\_in\_sound},
-3.08, which is the other direction of congruence, about the members of $X$ and $Y$):
+3.08~\texttt{axm\_left\_in\_sound}, which is the other direction of congruence, about the members of $X$ and $Y$):
 \[
 \kernelstmt{axm_right_in_sound}
 \]
@@ -169,7 +169,7 @@ Let $0 \eqdef \emptyclass$, $1 \eqdef \{0\}$, $2 \eqdef \{0,1\}$, and let
 $\omega$ be the class of von Neumann natural numbers. For any set $a \in \V$,
 write $S_3(a) \eqdef \{\{\{a\}\}\}$.
 \begin{enumerate}
-  \item \textbf{Coordinate marker operator (\texttt{def\_class\_lists}, 3.51):}
+  \item \textbf{Coordinate marker operator (\texttt{def\_class\_lists}, 3.53):}
   For any class $A$ and positive natural number $i \in \omega \setminus \{0\}$,
   define
   \[
@@ -177,7 +177,7 @@ write $S_3(a) \eqdef \{\{\{a\}\}\}$.
   \]
   This is the index definition {\small \kernelstmt{def_class_lists}}
   (with $S_3(a)=\{\{\{a\}\}\}$ and $0=\emptyset$).
-  \item \textbf{Dunaev $n$-tuple and projections (\texttt{def\_dunaev\_ordered\_pair}, 3.76--3.78):}
+  \item \textbf{Dunaev $n$-tuple and projections (3.78~\texttt{def\_dunaev\_ordered\_pair} to 3.80~\texttt{thm\_dunaev\_second\_projection}):}
   For any $n \in \omega$ and classes $A_1, \dots, A_n$, the Dunaev $n$-tuple is
   \[
   (A_1, \dots, A_n)_D \equiv [A_1, \dots, A_n]_D \eqdef \bigcup_{i=1}^{n} \operatorname{mark}(A_i, i),
@@ -804,7 +804,7 @@ F[A] \eqdef \cc{b}{\exists (a\in A),\ (a,b)\in F}.
 \clabeltagd{def}{image}
 \]
 \end{definition}
-The newer Obelisk index's \texttt{def\_relational\_image} (3.26) instead
+The newer Obelisk index's \texttt{def\_relational\_image} (3.28) instead
 uses the evaluated-image expression
 \[
 \kernelstmt{def_relational_image}

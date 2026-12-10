@@ -2191,12 +2191,12 @@ assumption context $\Gamma = []$:
 \kernelstmt{rul_generalisation}
 \]
 (their freshness side conditions are listed separately in the index). Accordingly, the short generalisation display
-(2.06) lists no object-level context freshness condition (as $\neg\operatorname{Ctx.IFV}(x,[])$
+(2.06~\texttt{rul\_generalisation}) lists no object-level context freshness condition (as $\neg\operatorname{Ctx.IFV}(x,[])$
 holds vacuously when the undischarged context is empty and background axioms are
-closed), while 2.04 and 2.05 carry the formula freshness side condition
+closed), while 2.04~\texttt{rul\_forall\_abstraction} and 2.05~\texttt{rul\_exists\_abstraction} carry the formula freshness side condition
 $\operatorname{NFV}(X, x, \beta)$ ($x \notin \FV(\beta)$). By contrast, the
 context-indexed metatheoretic generalisation rule \texttt{axm\_meta\_generalisation}
-(4.02, \texttt{generalisation\_def\_entry\_fm}),
+(4.02~\texttt{axm\_meta\_generalisation}, \texttt{generalisation\_def\_entry\_fm}),
 {\small \kernelstmt{axm_meta_generalisation}}
 and the primitive sequent kernel
 constructors \texttt{PForaR\_prf} and \texttt{PExisL\_prf} explicitly enforce the
@@ -2205,8 +2205,8 @@ These presentations agree when the Section~2 rules act on theorems with empty
 undischarged context $[]$ and closed background axioms. They do not justify an
 unrestricted rule from an arbitrary open assumption $\varphi$ to $\forall x\,\varphi$.
 For example, on $\{0,1\}$ with $P=\{0\}$, the context $P(x)$ is true
-at $x=0$, but $\forall x\,P(x)$ is false. The abstraction rules B1 (2.04) and
-B2 (2.05) likewise require the context freshness restriction
+at $x=0$, but $\forall x\,P(x)$ is false. The abstraction rules B1 (2.04~\texttt{rul\_forall\_abstraction}) and
+B2 (2.05~\texttt{rul\_exists\_abstraction}) likewise require the context freshness restriction
 $\neg\operatorname{Ctx.IFV}(x, \Gamma)$ whenever applied under a non-empty
 assumption context $\Gamma$, in addition to formula freshness $\operatorname{NFV}(X, x, \beta)$
 for the unchanged formula $\beta$. The proof of
@@ -4909,13 +4909,13 @@ chosen interpretation $M$. For an open formula, evaluation also needs an
 assignment, written $\operatorname{eval}_{M,s}(\phi)$. This makes explicit the
 semantic operation that some of the earlier displays leave implicit. In the
 \texttt{MKTD1-system} (\texttt{MKTD1-theory}) database exported by
-\texttt{program/export\_theory\_db.ML}, the companion metatheoretic entries 3.72--3.75
+\texttt{program/export\_theory\_db.ML}, the companion metatheoretic entries 3.74~\texttt{rul\_soundness\_of\_full\_theory}--3.77~\texttt{stm\_base\_subtheory\_of\_full}
 are
 \begin{itemize}
-  \item 3.72: \kernelstmt{rul_soundness_of_full_theory},
-  \item 3.73: \kernelstmt{stm_semantic_completeness_of_full_theory},
-  \item 3.74: \kernelstmt{stm_negation_completeness_of_full_theory},
-  \item 3.75: \kernelstmt{stm_base_subtheory_of_full}.
+  \item 3.74~\texttt{rul\_soundness\_of\_full\_theory}: \kernelstmt{rul_soundness_of_full_theory},
+  \item 3.75~\texttt{stm\_semantic\_completeness\_of\_full\_theory}: \kernelstmt{stm_semantic_completeness_of_full_theory},
+  \item 3.76~\texttt{stm\_negation\_completeness\_of\_full\_theory}: \kernelstmt{stm_negation_completeness_of_full_theory},
+  \item 3.77~\texttt{stm\_base\_subtheory\_of\_full}: \kernelstmt{stm_base_subtheory_of_full}.
 \end{itemize}
 Here $\operatorname{eval}$ is $\operatorname{eval}_M$ for the intended model $M$. The first
 is the soundness axiom of $\Fau$ (\texttt{rul\_soundness\_of\_full\_theory}); the other three
@@ -4931,7 +4931,7 @@ theory $\Fau$ into two separate entries with distinct formulas, constructors,
 and specification comments:
 \begin{enumerate}
   \item \textbf{Semantic Completeness / Omniscience} (\texttt{stm\_semantic\_completeness\_of\_full\_theory},
-  Entry~3.73, a metatheorem (not a kernel rule), formula defined in
+  Entry~3.75~\texttt{stm\_semantic\_completeness\_of\_full\_theory}, a metatheorem (not a kernel rule), formula defined in
   \path{program/types/foundations.ML} by \texttt{semantic\_completeness\_of\_F\_axm\_entry\_fm}):
   \[
   \kernelstmt{stm_semantic_completeness_of_full_theory}
@@ -4940,7 +4940,7 @@ and specification comments:
   $\operatorname{eval}_M$ (\texttt{EEval}) to derivability in $\Fau$ with empty
   undischarged context $[]$.
   \item \textbf{Syntactic Negation-Completeness} (\texttt{stm\_negation\_completeness\_of\_full\_theory},
-  Entry~3.74, a metatheorem (not a kernel rule), formula defined in
+  Entry~3.76~\texttt{stm\_negation\_completeness\_of\_full\_theory}, a metatheorem (not a kernel rule), formula defined in
   \path{program/types/foundations.ML} by \texttt{negation\_completeness\_of\_F\_axm\_entry\_fm}):
   \[
   \kernelstmt{stm_negation_completeness_of_full_theory}
@@ -4951,22 +4951,21 @@ and specification comments:
   $(\Fau, [] \vdash \phi) \lor (\Fau, [] \vdash \neg\phi)$ of Definition~complete theory below).
 \end{enumerate}
 In a fixed classical interpretation $M$, soundness of $\Fau$
-($(\Fau, [] \vdash \psi) \implies \operatorname{eval}_M(\psi)$, Entry~3.72 \texttt{rul\_soundness\_of\_full\_theory}) together with
-syntactic negation-completeness (Entry~3.74) implies semantic completeness (omniscience, Entry~3.73): if
+($(\Fau, [] \vdash \psi) \implies \operatorname{eval}_M(\psi)$, Entry~3.74 \texttt{rul\_soundness\_of\_full\_theory}) together with
+syntactic negation-completeness (Entry~3.76~\texttt{stm\_negation\_completeness\_of\_full\_theory}) implies semantic completeness (omniscience, Entry~3.75~\texttt{stm\_semantic\_completeness\_of\_full\_theory}): if
 $\operatorname{eval}_M(\phi)$ holds, soundness rules out a derivation
 $(\Fau, [] \vdash \neg\phi)$, so syntactic negation-completeness supplies a
-derivation $(\Fau, [] \vdash \phi)$. Conversely, semantic completeness (Entry~3.73) together
+derivation $(\Fau, [] \vdash \phi)$. Conversely, semantic completeness (Entry~3.75~\texttt{stm\_semantic\_completeness\_of\_full\_theory}) together
 with classical semantic bivalence ($\operatorname{eval}_M(\phi) \lor \operatorname{eval}_M(\neg\phi)$)
-implies syntactic negation-completeness (Entry~3.74). Decoupling Entry~3.73
-(\texttt{stm\_semantic\_completeness\_of\_full\_theory}) from Entry~3.74
-(\texttt{stm\_negation\_completeness\_of\_full\_theory})
+implies syntactic negation-completeness (Entry~3.76~\texttt{stm\_negation\_completeness\_of\_full\_theory}). Decoupling Entry~3.75 (\texttt{stm\_semantic\_completeness\_of\_full\_theory}) from
+Entry~3.76 (\texttt{stm\_negation\_completeness\_of\_full\_theory})
 keeps these two notions strictly separate and records the exact hypotheses linking them.
 Both hold for $\Fau$ by its definition as the theory of the intended model; the kernel has no
 rule for either.
 
 % Companion evidence: generated/metatheory.html and generated/theory_db.json,
-% AxmSoundnessOfBaseTheory, rul_soundness_of_full_theory (3.72),
-% stm_semantic_completeness_of_full_theory (3.73), stm_negation_completeness_of_full_theory (3.74), stm_base_subtheory_of_full (3.75);
+% AxmSoundnessOfBaseTheory, rul_soundness_of_full_theory (3.74),
+% stm_semantic_completeness_of_full_theory (3.75), stm_negation_completeness_of_full_theory (3.76), stm_base_subtheory_of_full (3.77);
 % generated/symbols/theory-wau.html and theory-eau.html.
 
 \section{Formal statements}
@@ -5904,7 +5903,7 @@ it does not apply a rule reserved for $\Fau$ to an arbitrary theory.
 \end{proof}
 
 \begin{remark}[co-necessitation and the two contexts]
-The companion rule 4.03 retains a context inside the quoted sequent:
+The companion rule 4.03~\texttt{axm\_meta\_conecessitation} retains a context inside the quoted sequent:
 \[
 \frac{
 \Fau,[]\vdash\langle\Fau,\Gamma\vdash\phi\rangle
@@ -6051,7 +6050,7 @@ gives completeness.
 \label{subsec:ctx_ifv_quantifier_hygiene}
 
 In the internalized sequent and Hilbert-style calculus of \textsf{MKTD1-system}
-(Index Items \texttt{2.04}, \texttt{2.05}, \texttt{2.06}, and \texttt{4.02}),
+(Index Items \texttt{2.04}~\texttt{rul\_forall\_abstraction}, \texttt{2.05}~\texttt{rul\_exists\_abstraction}, \texttt{2.06}~\texttt{rul\_generalisation}, and \texttt{4.02}~\texttt{axm\_meta\_generalisation}),
 derivations are parameterized by a finite hypothesis context $\Gamma$.
 The kernel compares these contexts as sets; list notation below is a
 presentation of those assumptions. MKTD3 instead checks terms in typed
@@ -6067,14 +6066,14 @@ but the sequent rules displayed here are not its primitive typing rules. When a 
 \label{prop:ctx_ifv_quantifier_hygiene}
 Let $\Wau$ be a theory, $\Gamma$ a context of formulas, $\phi(x)$ and $\psi$ formulas, and $x:\mathsf{Class}$ a variable.
 \begin{enumerate}
-  \item \textbf{Right Universal Rule ($\mathrm{ForaR}$, Items \texttt{2.04}, \texttt{2.05}, \texttt{4.02})}:
+  \item \textbf{Right Universal Rule ($\mathrm{ForaR}$, Items \texttt{2.04}~\texttt{rul\_forall\_abstraction}, \texttt{2.05}~\texttt{rul\_exists\_abstraction}, \texttt{4.02}~\texttt{axm\_meta\_generalisation})}:
   \[
   \big((\Wau, \Gamma \vdash \phi(x)) \land \neg \mathrm{Ctx.IFV}(x, \Gamma)\big)
   \implies
   (\Wau, \Gamma \vdash \forall x,\ \phi(x)).
   \]
   Omitting $\neg \mathrm{Ctx.IFV}(x, \Gamma)$ is unsound: for $\Gamma = [x = a]$ and $\phi(x) \equiv (x = a)$, the identity sequent $(\Wau, [x = a] \vdash x = a)$ is valid in every structure, whereas $(\Wau, [x = a] \vdash \forall x,\ x = a)$ fails in any two-element domain $\{a, b\}$ with $a \neq b$ under the valuation assigning $a$ to $x$.
-  \item \textbf{Left Existential Rule ($\mathrm{ExisL}$, Item \texttt{2.06})}:
+  \item \textbf{Left Existential Rule ($\mathrm{ExisL}$, Item \texttt{2.06}~\texttt{rul\_generalisation})}:
   \[
   \big((\Wau, \phi(x) :: \Gamma \vdash \psi) \land \neg \mathrm{Ctx.IFV}(x, \Gamma) \land \neg \mathrm{Fm.IFV}(x, \psi)\big)
   \implies
@@ -6084,17 +6083,17 @@ Let $\Wau$ be a theory, $\Gamma$ a context of formulas, $\phi(x)$ and $\psi$ for
 \end{enumerate}
 \end{proposition}
 
-\subsection{Semantic Adequacy (3.73) and Syntactic Negation-Completeness (3.74)}
+\subsection{Semantic Adequacy (3.75~\texttt{stm\_semantic\_completeness\_of\_full\_theory}) and Syntactic Negation-Completeness (3.76~\texttt{stm\_negation\_completeness\_of\_full\_theory})}
 \label{subsec:semantic_vs_negation_completeness}
 
 To avoid conflating distinct notions of completeness across the theory hierarchy $\Tau \subset \Fau$, the index decouples two distinct properties of the full foundational theory $\Fau$ (and, more generally, of any theory $\Wau$):
 \begin{enumerate}
-  \item \textbf{Semantic Adequacy / Omniscience in the Canonical Model $\mathcal{M}_{\Wau}$ (Index Item \texttt{3.73}, \texttt{stm\_semantic\_completeness\_of\_full\_theory})}:
+  \item \textbf{Semantic Adequacy / Omniscience in the Canonical Model $\mathcal{M}_{\Wau}$ (Index Item \texttt{3.75}, \texttt{stm\_semantic\_completeness\_of\_full\_theory})}:
   \[
   \mathrm{SemComplete}(\Wau, \mathcal{M}_{\Wau}) \iff \forall (\phi:\Fm),\ \big(\mathrm{eval}_{\mathcal{M}_{\Wau}}(\phi) \implies (\Wau, [] \vdash \phi)\big),
   \]
   which for $\Wau = \Fau$ states the truth-to-provability implication $\forall (\phi:\Fm),\ \mathrm{eval}_M(\phi) \implies (\Fau, [] \vdash \phi)$.
-  \item \textbf{Syntactic Negation-Completeness on Closed Sentences (Index Item \texttt{3.74}, \texttt{stm\_negation\_completeness\_of\_full\_theory})}:
+  \item \textbf{Syntactic Negation-Completeness on Closed Sentences (Index Item \texttt{3.76}, \texttt{stm\_negation\_completeness\_of\_full\_theory})}:
   \[
   \mathrm{NegComplete}(\Wau) \iff \forall (\phi:\Fm)\text{ closed},\ \big(\neg(\Wau, [] \vdash \neg \phi) \implies (\Wau, [] \vdash \phi)\big),
   \]

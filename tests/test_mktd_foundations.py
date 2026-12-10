@@ -548,7 +548,7 @@ class TestMKTDML(unittest.TestCase):
         self.assertIn("axiom_generic_extension_inner_model", content)
         self.assertIn("prove_generic_extension_inner_model", content)
 
-        # 6 Obelisk Mathematical Tickets (3.35, 3.36, 3.51, 3.25-3.31, 3.74, Fact 8, 3.68-3.69)
+        # 6 Obelisk Mathematical Tickets (3.37 def_semi_singleton, 3.38 def_semi_singleton_subclass, 3.53 def_class_lists, 3.27 def_value_at_arg-3.33 def_family, 3.76 stm_negation_completeness_of_full_theory, Fact 8, 3.70 def_class_universe-3.71 thm_universal_class_is_class_universe)
         self.assertIn("ClassListDunaev", content)
         self.assertIn("FamilyValueAtArg", content)
         self.assertIn("RelationalImage", content)
@@ -1128,7 +1128,7 @@ class TestMKTDML(unittest.TestCase):
         for tex_name, entry_id in found_ids:
             self.assertIn(entry_id, entries_by_id, f"\\kernelstmt{{{entry_id}}} in {tex_name} not found in theory_db.json")
             entry = entries_by_id[entry_id]
-            # [WHY] the book also cites axioms, rules and metatheorems (3.72-3.75); only a cited
+            # [WHY] the book also cites axioms, rules and metatheorems (3.74 rul_soundness_of_full_theory-3.77 stm_base_subtheory_of_full); only a cited
             # theorem must be Verified, and none may be without a kernel statement.
             if entry.get("kind") == "Theorem":
                 for field in ("status", "verification"):

@@ -95,9 +95,9 @@ class TestApproachDocumentation(unittest.TestCase):
         content = read("MECHANIZED_EXPERIMENTS.md")
         self.assertIn("110_family_evaluation.tex", content)
         self.assertIn("130_classes_as_types.tex", content)
-        self.assertIn("3.67", content)
-        self.assertIn("3.71", content)
-        self.assertIn("3.74", content)
+        self.assertIn("thm_universal_class_not_cardinal", content)
+        self.assertIn("thm_transitive_class_induction", content)
+        self.assertIn("stm_negation_completeness_of_full_theory", content)
         self.assertIn("100/100", content)
         self.assertIn("35/35", content)
 

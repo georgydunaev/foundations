@@ -640,7 +640,7 @@ class DerivationStep:
 @dataclass
 class ProofCertificate:
     """Illustrative certificate metadata, without executable kernel proof terms."""
-    item_id: str                      # e.g. "5.01" or "5.02"
+    item_id: str                      # e.g. "thm_loeb" or "thm_second_incompleteness"
     title: str                        # e.g. "Lob's theorem", "Second incompleteness theorem"
     target_formula: str
     ambient_metatheory: str           # e.g. "E" (PA, ISigma1, MKTD)
@@ -712,7 +712,7 @@ def build_loeb_certificate(valid: bool = True, as_wip_only: bool = False) -> Pro
     target = "E |- Box_T(Box_T phi -> phi) -> Box_T phi"
     if as_wip_only:
         return ProofCertificate(
-            item_id="5.01",
+            item_id="thm_loeb",
             title="Lob's theorem (WIP)",
             target_formula=target,
             ambient_metatheory="E",
@@ -736,7 +736,7 @@ def build_loeb_certificate(valid: bool = True, as_wip_only: bool = False) -> Pro
     ]
 
     return ProofCertificate(
-        item_id="5.01",
+        item_id="thm_loeb",
         title="Lob's theorem",
         target_formula=target,
         ambient_metatheory="E",
@@ -754,7 +754,7 @@ def build_second_incompleteness_certificate(valid: bool = True, as_wip_only: boo
     target = "E |- Con(T) -> ~Box_T(Con(T))"
     if as_wip_only:
         return ProofCertificate(
-            item_id="5.02",
+            item_id="thm_second_incompleteness",
             title="Godel's second incompleteness theorem (WIP)",
             target_formula=target,
             ambient_metatheory="E",
@@ -776,7 +776,7 @@ def build_second_incompleteness_certificate(valid: bool = True, as_wip_only: boo
     ]
 
     return ProofCertificate(
-        item_id="5.02",
+        item_id="thm_second_incompleteness",
         title="Godel's second incompleteness theorem",
         target_formula=target,
         ambient_metatheory="E",
@@ -826,7 +826,7 @@ def validate_soundness_axiom_scope(
     theory_containing_axiom: str,
     target_theory: str,
 ) -> tuple[bool, str]:
-    """Validate the scope of a soundness axiom (AxmSoundnessOfBaseTheory 3.72).
+    """Validate the scope of a soundness axiom (AxmSoundnessOfBaseTheory 3.74 rul_soundness_of_full_theory).
 
     Rule: AxmSoundnessOfBaseTheory asserts forall phi, (T, [] |- phi) -> eval(phi).
     This axiom MUST reside in an ambient metatheory M or foundational theory F (level > 0),
@@ -852,7 +852,7 @@ def apply_meta_conecessitation(
     inner_context: list[str],
     formula_str: str,
 ) -> tuple[str, list[str], str]:
-    """Execute axm_meta_conecessitation (Item 4.03).
+    """Execute item 4.03 axm_meta_conecessitation.
 
     Rule:
     forall Gamma, phi. ((F, [] |- <F, Gamma |- phi>) -> (F, Gamma |- phi))
@@ -925,7 +925,7 @@ def check_reflection_soundness(
 
 # ==============================================================================
 # Part 4: Context-Freshness Side Condition Ctx.IFV(x, Gamma) (Fact 8)
-# and Semantic Completeness vs Syntactic Negation-Completeness (Item 3.74)
+# and Semantic Completeness vs Syntactic Negation-Completeness (Item 3.76 stm_negation_completeness_of_full_theory)
 # ==============================================================================
 
 def eval_fm_ifv(var_name: str, formula: Formula) -> bool:
@@ -943,7 +943,7 @@ def check_forall_right_rule(
     context: Sequence[Formula],
     conclusion_body: Formula,
 ) -> tuple[bool, str]:
-    """Fact 8 (Items 2.04, 2.05, 4.02): Verifies ForaR rule side condition not (Ctx.IFV(x, Gamma)).
+    """Fact 8 (Items 2.04 rul_forall_abstraction, 2.05 rul_exists_abstraction, 4.02 axm_meta_generalisation): Verifies ForaR rule side condition not (Ctx.IFV(x, Gamma)).
 
     Rule ForaR:
       From (W, Gamma |- phi(x)) and not (Ctx.IFV(x, Gamma)),
@@ -965,7 +965,7 @@ def check_exists_left_rule(
     context: Sequence[Formula],
     target_conclusion: Formula,
 ) -> tuple[bool, str]:
-    """Fact 8 (Item 2.06): Verifies ExisL rule side condition not (Ctx.IFV(x, Gamma)) and not (Fm.IFV(x, psi)).
+    """Fact 8 (Item 2.06 rul_generalisation): Verifies ExisL rule side condition not (Ctx.IFV(x, Gamma)) and not (Fm.IFV(x, psi)).
 
     Rule ExisL:
       From (W, phi(x) :: Gamma |- psi) with not (Ctx.IFV(x, Gamma)) and not (Fm.IFV(x, psi)),
@@ -1080,23 +1080,23 @@ def eval_ctx_ifv_quantifier_hygiene() -> dict[str, Any]:
         "exis_l_rejected_when_fm_ifv_in_psi": not exis_l_psi_captured_ok,
         "exis_l_counterexample_premise_valid": exis_l_premise_valid,
         "exis_l_counterexample_conclusion_invalid": not exis_l_conclusion_at_a,
-        "aligned_index_items": ["2.04", "2.05", "2.06", "4.02"],
+        "aligned_index_items": ["rul_forall_abstraction", "rul_exists_abstraction", "rul_generalisation", "axm_meta_generalisation"],
     }
 
 
 def eval_semantic_vs_negation_completeness() -> dict[str, Any]:
-    """Evaluates decoupled Items 3.73 and 3.74 (obelisk_logic_completeness.md):
-    Decouples semantic completeness (omniscience) in a model (Item 3.73,
-    stm_semantic_completeness_of_full_theory, POmnisSem_prf) from syntactic
-    negation-completeness (Item 3.74, stm_negation_completeness_of_full_theory,
+    """Evaluates decoupled Items 3.75 stm_semantic_completeness_of_full_theory and 3.76 stm_negation_completeness_of_full_theory (obelisk_logic_completeness.md):
+    Decouples semantic completeness (omniscience) in a model (Item 3.75 stm_semantic_completeness_of_full_theory,
+    POmnisSem_prf) from syntactic
+    negation-completeness (Item 3.76 stm_negation_completeness_of_full_theory,
     POmnisNeg_prf) across the recursively enumerable base theory Tau versus
     the non-r.e. theory Fau of the intended model.
 
     Decoupled Index Entries:
-    - Entry 3.73 (stm_semantic_completeness_of_full_theory, POmnisSem_prf):
+    - Entry 3.75 (stm_semantic_completeness_of_full_theory, POmnisSem_prf):
       Semantic Adequacy / Omniscience (Truth-to-Provability in Model M):
       forall (phi : Fm). eval_M(phi) implies (W, [] |- phi)
-    - Entry 3.74 (stm_negation_completeness_of_full_theory, POmnisNeg_prf):
+    - Entry 3.76 (stm_negation_completeness_of_full_theory, POmnisNeg_prf):
       Syntactic Negation-Completeness (Maximal Consistency):
       forall closed (phi : Fm). ~(W, [] |- ~phi) implies (W, [] |- phi),
       classically equivalent to (W, [] |- phi) or (W, [] |- ~phi).
@@ -1109,7 +1109,7 @@ def eval_semantic_vs_negation_completeness() -> dict[str, Any]:
     2. The full foundational theory Fau is the theory of the intended model M, a fixed
        admissible structure (set_theory_prover/FACTBOOK.md section 2): the set of sentences
        true in M. It is not recursively enumerable, and by this definition it satisfies both
-       syntactic negation-completeness (3.74) on closed sentences and semantic adequacy (3.73):
+       syntactic negation-completeness (3.76 stm_negation_completeness_of_full_theory) on closed sentences and semantic adequacy (3.75 stm_semantic_completeness_of_full_theory):
        eval_M(phi) iff (Fau, [] |- phi).
     """
     theories = get_standard_theories()
@@ -1162,14 +1162,14 @@ def eval_semantic_vs_negation_completeness() -> dict[str, Any]:
 
     return {
         "status": "RESOLVED",
-        "item_id": "3.74",
-        "semantic_completeness_item_id": "3.73",
+        "item_id": "stm_negation_completeness_of_full_theory",
+        "semantic_completeness_item_id": "stm_semantic_completeness_of_full_theory",
         "semantic_completeness_entry": "stm_semantic_completeness_of_full_theory",
         "semantic_completeness_constructor": "POmnisSem_prf",
-        "negation_completeness_item_id": "3.74",
+        "negation_completeness_item_id": "stm_negation_completeness_of_full_theory",
         "negation_completeness_entry": "stm_negation_completeness_of_full_theory",
         "negation_completeness_constructor": "POmnisNeg_prf",
-        "aligned_index_items": ["3.73", "3.74"],
+        "aligned_index_items": ["stm_semantic_completeness_of_full_theory", "stm_negation_completeness_of_full_theory"],
         "decoupled": True,
         "tau_is_recursively_enumerable": True,
         "fau_is_recursively_enumerable": False,
@@ -1508,7 +1508,7 @@ def proves_foundations_logic_and_binder_hygiene() -> dict[str, Any]:
     results["ticket_logic_context_freshness"] = eval_ctx_ifv_quantifier_hygiene()
 
     # --------------------------------------------------------------------------
-    # 5. Semantic Completeness vs Negation-Completeness Audit (Items 3.73 & 3.74)
+    # 5. Semantic Completeness vs Negation-Completeness Audit (Items 3.75 stm_semantic_completeness_of_full_theory & 3.76 stm_negation_completeness_of_full_theory)
     # --------------------------------------------------------------------------
     results["ticket_logic_completeness"] = eval_semantic_vs_negation_completeness()
 

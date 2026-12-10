@@ -56,24 +56,24 @@ ordinal of disagreement; the same earlier-restriction argument excludes
 that disagreement. Thus the solution is unique.
 \end{proof}
 \paragraph{Kernel coverage.}
-MKTD1 entry 3.124 proves that two set approximations for the same generator agree
-on their common ordinal domain. Entry 3.125 proves that two class functions
+MKTD1 entry 3.128~\texttt{thm\_approx\_coherence\_on\_overlap} proves that two set approximations for the same generator agree
+on their common ordinal domain. Entry 3.129~\texttt{thm\_recursion\_graph\_unique} proves that two class functions
 with domain $\On$ satisfying the displayed recursion equation are equal.
 Graph membership agreement follows from the definition of a class
 function, including the convention that evaluation outside the domain
-returns the proper class $\V$. Entry 3.132 provides the empty approximation.
-Entry 3.140 extends a set approximation $g$ on $A$ to an approximation
+returns the proper class $\V$. Entry 3.136~\texttt{thm\_empty\_recursion\_approximation} provides the empty approximation.
+Entry 3.144~\texttt{thm\_successor\_recursion\_approximation} extends a set approximation $g$ on $A$ to an approximation
 $h$ on $A\cup\{A\}$, with $h\restriction A=g$ and $h(A)=G(g)$.
-Entry 3.141 constructs an approximation on a nonzero set limit ordinal
+Entry 3.145~\texttt{thm\_limit\_recursion\_approximation} constructs an approximation on a nonzero set limit ordinal
 $L$, assuming approximations exist on every smaller ordinal. For each
 $x\in L$, choose an approximation on $x\cup\{x\}$ and use its value at
 $x$. Coherence makes the resulting set graph agree with every earlier
 approximation on its entire domain. At $L=\omega$ the premise ranges
-over all finite ordinals. Entry 3.142 discharges this premise by induction on $\On$ for a total
+over all finite ordinals. Entry 3.146~\texttt{thm\_ordinal\_recursion\_approximation} discharges this premise by induction on $\On$ for a total
 class function $G$ on $\V$. Fix a set ordinal $A$. For each $x\in A$,
 extend the induction witness on $x$ to an approximation on $x\cup\{x\}$
-using 3.140. These witnesses supply a value at every index of $A$;
-the same gluing construction as in 3.141 produces a set approximation
+using 3.144~\texttt{thm\_successor\_recursion\_approximation}. These witnesses supply a value at every index of $A$;
+the same gluing construction as in 3.145~\texttt{thm\_limit\_recursion\_approximation} produces a set approximation
 on $A$. In particular, existence at $\omega$ now follows from the
 generator assumptions alone. Construction of a single class graph on
 all of $\On$ remains open.
@@ -96,18 +96,18 @@ under this recoding already give the same values.
 % no-kernelstmt: thm_approx_coherence_on_overlap -- the quantified sequent exceeds the print width.
 % no-kernelstmt: thm_recursion_graph_unique -- the quantified sequent exceeds the print width.
 
-The set-image theorem used at limits is entry 3.127.
+The set-image theorem used at limits is entry 3.131~\texttt{thm\_set\_image}.
 \[
 \kernelstmt{thm_set_image}
 \]
 Here is the size argument. If $I$ is a set and every set ordinal admitting
-an injection from $I$ also admits one from $X$, then $X$ is a set (3.126).
+an injection from $I$ also admits one from $X$, then $X$ is a set (3.130~\texttt{thm\_set\_by\_ordinal\_injection\_bounds}).
 The intersection defining $|X|$ is contained in the one defining $|I|$.
 An injection from $|\V|$ into $|X|$ would therefore also inject into $|I|$,
 contradicting limitation of size for $I$. For $X=F[I]$, choose one preimage
 in $I$ for each value and send it through the given ordinal injection.
 Different values have different preimages. This constructs the required
-injection. Entries 3.128 and 3.129 establish sethood of a restriction to a
+injection. Entries 3.132~\texttt{thm\_set\_restriction} and 3.133~\texttt{thm\_set\_domain} establish sethood of a restriction to a
 set and of the domain of a set graph.
 \paragraph{Syntax and interpretation.}
 A variable is a syntactic symbol, while its assigned value belongs to the
