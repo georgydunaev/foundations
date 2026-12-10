@@ -1825,20 +1825,19 @@ is $x\subseteq U$. Indexed-union closure therefore gives $\bigcup x\in U$:
 \begin{definition}[Von Neumann stage and rank laws]
 Write $V(A)$ and $R(x)$ for the kernel's value operation
 \texttt{CHValOf}, not for a union of a singleton relational image.
-The predicate $\operatorname{VStageLaws}(V)$ is the conjunction
-\begin{align*}
-V(\emptyset)&=\emptyset,\\
-\forall A,\quad\Ord(A)&\implies
- V(\operatorname{Succ}(A))=\power(V(A)),\\
-\forall A,\quad\operatorname{NonemptyLimitOrd}(A)&\implies
- V(A)=\bigcup\{y\mid\exists b\in A,\ y=V(b)\},\\
-\forall A,\quad\Ord(A)&\implies
- \bigl(A=\emptyset\lor
- (\exists b\in A,\ A=\operatorname{Succ}(b))\\
- &\qquad\lor\operatorname{NonemptyLimitOrd}(A)\bigr).
-\end{align*}
-The last clause distinguishes zero, successors and nonzero limits;
-it does not assert continuity at successors.
+The predicate $\operatorname{VStageLaws}(V)$ is the single law
+\[
+\forall A,\quad\Ord(A)\implies
+ V(A)=\bigcup\{y\mid\exists b\in A,\ y=\power(V(b))\}.
+\]
+The recursion equations are theorems. \texttt{thm\_von\_neumann\_stage\_zero} gives
+$V(\emptyset)=\emptyset$. \texttt{thm\_von\_neumann\_stage\_successor} gives
+$V(\operatorname{Succ}(A))=\power(V(A))$ for $A\in\On$ with $V(A)$ a set.
+\texttt{thm\_von\_neumann\_stage\_limit} gives
+$V(A)=\bigcup\{y\mid\exists b\in A,\ y=V(b)\}$ for a nonzero limit $A$ whose
+earlier stages are sets. None of them needs induction. For ordinals $B\subseteq C$,
+every $\power(V(b))$ with $b\in B$ also occurs for $C$, so $V(B)\subseteq V(C)$.
+The sethood assumptions are needed because a class comprehension collects only sets.
 The corrected membership expression for the named graph is
 \[
 \operatorname{VStageGraph}\eqdef
@@ -1988,11 +1987,8 @@ transitivity place all its members below $\alpha$; it is a subset of
 that set and therefore a set. Thus the only additional stage-law
 instance to check for $H$ is $\On$. Its total value is $\V$, since
 its graph has no pair with proper-class first component. Also
-$\operatorname{Succ}(\On)=\On$, $\power(\V)=\V$, and
-$\bigcup_{\alpha\in\On}V_\alpha=\V$ by the preceding rank argument.
-These facts verify the successor and limit laws at $\On$;
-the ordinal case distinction is the usual one, with $\On$ a nonzero
-limit ordinal class. Hence $H$ is a class function satisfying all of
+$\bigcup_{\alpha\in\On}\power(V_\alpha)=\V$ by the preceding rank argument,
+which is the law at $\On$. Hence $H$ is a class function satisfying all of
 $\operatorname{VStageLaws}$, not merely its set-indexed instances.
 
 Let $F$ be any class function satisfying these laws. Transfinite
