@@ -270,6 +270,7 @@
       "def_graph_agreement",
       "def_recursion_solution",
       "def_family_equality",
+      "def_family_equality_over",
       "def_is_singleton"
     ],
     "ticket": "#8159"

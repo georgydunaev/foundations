@@ -2178,10 +2178,15 @@ and extensionality ($\eta$) \texttt{thm\_dependent\_product\_extensionality}
 For abstraction, let $t$ be a single-valued set graph. If $t\cap\Sigma B$
 is total on $\Dom(B)$, then it belongs to $\Pi B$ and agrees with $t$ at
 every index in $\Dom(B)$.
-For a class function $F$ defined on the set $D=\operatorname{Dom}(G)$,
-$\operatorname{FamIn}(F,G,D)$ says that $F(x)\in G(x)$ for every $x\in D$.
-Under this hypothesis, \texttt{thm\_dependent\_product\_abstraction}
-gives a unique $f\in\Pi G$ with $\operatorname{FamEq}(f,F,D)$.
+For a specified class $A$, $\operatorname{FamEqOver}(F,G,A)$ means
+$F(x)=G(x)$ for every $x\in A$, and $\operatorname{FamInOver}(F,G,A)$
+means $F(x)\in G(x)$ at those indices. The binary forms
+$\operatorname{FamEq}(F,G)$ and $\operatorname{FamIn}(F,G)$ use
+$A=\Dom(G)$, the domain of the second family.
+Suppose $D=\Dom(G)$ is a set, $F$ is a class function with
+$D\subseteq\Dom(F)$, and $\operatorname{FamIn}(F,G)$ holds.
+Then \texttt{thm\_dependent\_product\_abstraction} gives a unique
+$f\in\Pi G$ with $\operatorname{FamEqOver}(f,F,D)$.
 The proofs of the size and abstraction theorems are in
 \texttt{set\_theory\_prover/program/types/set\_images.ML}.
 % no-kernelstmt: thm_dependent_product_abstraction -- the quantified sequent exceeds the print width.

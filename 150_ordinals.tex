@@ -2153,12 +2153,12 @@ conjunction (quantified over $F,V,A$)
 \begin{split}
 (\forall b,\ b\notin\operatorname{Dom}(F))&\implies\mathsf{Step}(F)=\emptyset,\\
 \bigl(V(A)=\mathsf{Step}(F)\land\operatorname{Dom}(F)=A
- &\land\operatorname{FamEq}(F,V,A)\bigr)\\
+ &\land\operatorname{FamEqOver}(F,V,A)\bigr)\\
 &\implies
  \mathsf{Step}(F)=P(V,A)\land V(A)=P(V,A).
 \end{split}
 \]
-Here $\operatorname{FamEq}(F,V,A)$ says that $F$ and $V$ agree at every index in $A$.
+Here $\operatorname{FamEqOver}(F,V,A)$ says that $F$ and $V$ agree at every index in $A$.
 The exported step equation is
 \begin{sloppypar}\small\noindent
 \kernelstmt{thm_von_neumann_hierarchy_by_transfinite_recursion}.
