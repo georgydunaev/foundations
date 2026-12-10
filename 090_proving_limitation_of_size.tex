@@ -198,10 +198,10 @@ describes the least fixed point selected by the closure condition; it
 does not assert that every fixed point is least.
 
 \begin{theorem}[Intersection of candidate universes]
-Let $I$ be a nonempty class of set indices, and let a predicate $U(i,x)$
-specify a class $U_i$ for each $i\in I$. Put
+Let $D$ be a nonempty class of set indices, and let a predicate $U(i,x)$
+specify a class $U_i$ for each $i\in D$. Put
 \[
-U=\cc{x}{\forall i\in I,\ U(i,x)}.
+U=\cc{x}{\forall i\in D,\ U(i,x)}.
 \]
 Each of the following properties of all the $U_i$ is inherited by $U$:
 \begin{enumerate}
@@ -228,7 +228,7 @@ Exactly the same argument works for the uniquely specified sets
 $\bigcup a$ and $\power a$.
 
 For indexed unions, let $A\in U$ and $f[A]\subseteq U$. For each
-$i\in I$, the same set $A$ belongs to $U_i$, and the same function
+$i\in D$, the same set $A$ belongs to $U_i$, and the same function
 $f$ has all its values in $U_i$. Its union belongs to each $U_i$ by
 the assumed closure, hence to $U$. Finally, $U\subseteq U_i$ for every
 index, so any set among these classes bounds $U$ and heredity applies.

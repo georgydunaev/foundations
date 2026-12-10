@@ -242,28 +242,28 @@ its scope with that of the ordinary topological setting.
 \begin{theorem}[Recovering a topology from the pointwise axioms]
 Suppose every $\mathrm{tni}(x)$, $x\in E$, is a nonempty filter on
 $E$, every member contains $x$, and (N$_2^{\mathrm{pt}}$) holds.
-Put $I(S)=\{x\in E\mid S\in\mathrm{tni}(x)\}$ for $S\subseteq E$.
+Put $\operatorname{Int}(S)=\{x\in E\mid S\in\mathrm{tni}(x)\}$ for $S\subseteq E$.
 Then
 \[
-\mathcal{T}=\{U\subseteq E\mid I(U)=U\}
+\mathcal{T}=\{U\subseteq E\mid \operatorname{Int}(U)=U\}
 \]
 is a topology on $E$, and its neighbourhood relation is the given one.
 \end{theorem}
 \Proof
-The filter axioms give $I(E)=E$, $I(\emptyclass)=\emptyclass$, and
-$I(S\cap T)=I(S)\cap I(T)$. They also give monotonicity:
-$S\subseteq T$ implies $I(S)\subseteq I(T)$. The point condition
-gives $I(S)\subseteq S$; (N$_2^{\mathrm{pt}}$) gives
-$I(S)\subseteq I(I(S))$. Applying the first inclusion to $I(S)$
-proves equality, so $I$ is idempotent. Its range is therefore exactly
+The filter axioms give $\operatorname{Int}(E)=E$, $\operatorname{Int}(\emptyclass)=\emptyclass$, and
+$\operatorname{Int}(S\cap T)=\operatorname{Int}(S)\cap \operatorname{Int}(T)$. They also give monotonicity:
+$S\subseteq T$ implies $\operatorname{Int}(S)\subseteq \operatorname{Int}(T)$. The point condition
+gives $\operatorname{Int}(S)\subseteq S$; (N$_2^{\mathrm{pt}}$) gives
+$\operatorname{Int}(S)\subseteq \operatorname{Int}(\operatorname{Int}(S))$. Applying the first inclusion to $\operatorname{Int}(S)$
+proves equality, so $\operatorname{Int}$ is idempotent. Its range is therefore exactly
 its family of fixed points, agreeing with the earlier notation
-$\mathcal{T}=\ran(I)$.
+$\mathcal{T}=\ran(\operatorname{Int})$.
 
 Its fixed points contain $\emptyclass,E$ and are closed under binary
 intersections. If each $U_j$ is fixed, monotonicity gives
-$U_j\subseteq I(\bigcup_j U_j)$, so their union is fixed too.
+$U_j\subseteq \operatorname{Int}(\bigcup_j U_j)$, so their union is fixed too.
 Thus the fixed points form a topology. Finally, if
-$S\in\mathrm{tni}(x)$, then $x\in I(S)\subseteq S$ and $I(S)$ is
+$S\in\mathrm{tni}(x)$, then $x\in \operatorname{Int}(S)\subseteq S$ and $\operatorname{Int}(S)$ is
 open. Conversely, an open $U$ with $x\in U\subseteq S$ gives
 $U\in\mathrm{tni}(x)$ and hence $S\in\mathrm{tni}(x)$ by upward
 closure. This proves equality of the neighbourhood relations.
@@ -321,12 +321,12 @@ neighbourhood and this neighbourhood family is nonempty.
 \item (N$_1$) Each member $S$ of the neighbourhood family contains a
 basic set containing $x$, hence contains $x$. Therefore $x$ belongs
 to the intersection of the family.
-\item (N$_2$) Let $I=\interior_\mathcal{B}(S)$. If $I=\emptyclass$,
-the axiom holds. Otherwise take $x\in I$ and choose
+\item (N$_2$) Let $O=\interior_\mathcal{B}(S)$. If $O=\emptyclass$,
+the axiom holds. Otherwise take $x\in O$ and choose
 $B\in\mathcal{B}$ with $x\in B\subseteq S\subseteq E$.
 For every $y\in B$, the same $B$ witnesses $y\mathcal{R}_\mathcal{B}S$,
-so $B\subseteq I\subseteq E$. Thus $I$ is a neighbourhood of $x$,
-and consequently $I\in N_\mathcal{B}$.
+so $B\subseteq O\subseteq E$. Thus $O$ is a neighbourhood of $x$,
+and consequently $O\in N_\mathcal{B}$.
 \end{itemize}
 \DoneNoPar
 \end{theorem}
@@ -732,18 +732,18 @@ Put $E=\union\topology$ and restrict the set arguments to $\power E$.
 Define the incidence relations
 \[
 \begin{aligned}
-I&=\{(x,V)\in E\times\power E:x\in\interior(V)\},\\
+R&=\{(x,V)\in E\times\power E:x\in\interior(V)\},\\
 N&=\{(V,x)\in\power E\times E:V\in\nghbset(x)\}.
 \end{aligned}
 \]
-Then $I=N^{-1}$ and $N=I^{-1}$. This is the precise relational
+Then $R=N^{-1}$ and $N=R^{-1}$. This is the precise relational
 meaning of the shorthand that interior and neighbourhood incidence
 are converse; it does not assert inverse functions.
 \end{theorem}
 \Proof
 For $x\in E$ and $V\subseteq E$, membership in the union defining
 $\interior(V)$ means that some open $U$ satisfies $x\in U\subseteq V$.
-This is exactly $V\in\nghbset(x)$. Thus $(x,V)\in I$ if and only if
+This is exactly $V\in\nghbset(x)$. Thus $(x,V)\in R$ if and only if
 $(V,x)\in N$, proving both identities.
 The restriction is essential: for $E=\{0\}$ with topology
 $\{\emptyclass,E\}$, the set $V=\{0,1\}$ has $0\in\interior(V)$
@@ -1001,19 +1001,19 @@ $\{0\}$, which is not open. Thus arbitrary intersections of open
 sets remain a substantive additional hypothesis.
 \pagebreak
 \subsection{The product topology}
-Let $(X_i,\Tau_{X_i})_{i\in I}$ be a set-indexed family of topological
+Let $(X_i,\Tau_{X_i})_{i\in D}$ be a set-indexed family of topological
 spaces. The product topology on
 \[
-X\ceq \prod_{i\in I}X_i
+X\ceq \prod_{i\in D}X_i
 \]
 is the coarsest topology for which the projections
 \[
 \pi_i:X\to X_i
 \]
-are continuous for all $i\in I$.
+are continuous for all $i\in D$.
 ("initial topology")
 \[
-\mathcal{A}\eqdef\union \cc{\cc{\pi^{-1}_i[U]}{U\in\Tau_{X_i}}}{i\in I}
+\mathcal{A}\eqdef\union \cc{\cc{\pi^{-1}_i[U]}{U\in\Tau_{X_i}}}{i\in D}
 \]
 In fact $\mathcal{A}$ is a subbasis.
 \[
@@ -1025,7 +1025,7 @@ In fact $\mathcal{A}$ is a subbasis.
 Let $\mathcal B$ consist of the sets
 \[
 \bigcap_{i\in J}\pi_i^{-1}[U_i],
-\qquad J\subseteq I\text{ finite},\quad U_i\in\Tau_{X_i}.
+\qquad J\subseteq D\text{ finite},\quad U_i\in\Tau_{X_i}.
 \]
 The intersection for $J=\emptyclass$ is $X$. Then the product topology
 is exactly the family of unions of members of $\mathcal B$. For any
@@ -1065,7 +1065,7 @@ It is open, including when the intersection is empty and its inverse
 image is $Y$. Since inverse images commute with unions, $f$ is
 continuous on every product-open set.
 
-When $I=\emptyclass$, $X$ is the singleton containing the empty
+When $D=\emptyclass$, $X$ is the singleton containing the empty
 function, $\mathcal B=\{X\}$, and every map into it is continuous.
 When $X=\emptyclass$, the only topology on it is $\{\emptyclass\}$;
 a function $Y\to X$ exists only for $Y=\emptyclass$, and both
@@ -1511,7 +1511,7 @@ it is compact and carries no proper ultrafilter.
 
 \begin{theorem}[Compactness of set-indexed products]
 \label{thm:tychonoff}
-Let $(X_i)_{i\in I}$ be a set-indexed family of compact spaces. Their
+Let $(X_i)_{i\in D}$ be a set-indexed family of compact spaces. Their
 product, with the product topology, is compact. Separation axioms on the
 factors are not required.
 \end{theorem}
@@ -1525,7 +1525,7 @@ Its coordinate neighbourhoods belong to the respective image ultrafilters,
 so their inverse images belong to $\mathcal U$. Their finite intersection
 therefore belongs to $\mathcal U$, and upward closure handles every
 neighbourhood of $x$. Thus $\mathcal U$ converges to $x$. The preceding
-theorem proves compactness. For $I=\emptyclass$, the product is the
+theorem proves compactness. For $D=\emptyclass$, the product is the
 singleton consisting of the empty function, and the same finite-coordinate
 argument has no conditions to impose.
 \Done

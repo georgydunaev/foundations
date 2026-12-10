@@ -259,17 +259,17 @@ representative, so the projection property applies.
 \label{cor:conditional_expectation_uniform_UI}
 On the fixed finite positive measure space, let
 $K\subseteq L^1(\mu;\mathbb R)$ be uniformly integrable and let
-$(\mathcal G_i)_{i\in I}$ be any set-indexed family of
+$(\mathcal G_i)_{i\in D}$ be any set-indexed family of
 sub-sigma-algebras of $\mathcal A$, each containing $\Omega$.
 Then
 \[
-\{P_{\mathcal G_i}f:f\in K,\ i\in I\}
+\{P_{\mathcal G_i}f:f\in K,\ i\in D\}
 \]
 is uniformly integrable. In particular this holds for a fixed
 sub-sigma-algebra.
 \end{corollary}
 \Proof
-The conclusion is immediate if $K$ or $I$ is empty. Otherwise finite
+The conclusion is immediate if $K$ or $D$ is empty. Otherwise finite
 measure and uniform integrability give $C=\sup_{f\in K}\|f\|_1<\infty$.
 Positivity and linearity, applied to $-|f|\leq f\leq|f|$, give
 \[
@@ -402,13 +402,13 @@ $L^1$; domination supplies the uniform approximation used in the proof.
 \begin{theorem}[Attainment under domination and moment constraints]
 \label{thm:attained_density_expectations}
 Let $h\in L^1(\mu;\mathbb R)$ be nonnegative almost everywhere.
-Let $(\phi_i)_{i\in I}$ be a set-indexed family of measurable real
+Let $(\phi_i)_{i\in D}$ be a set-indexed family of measurable real
 functions with $\int|\phi_i|h\,d\mu<\infty$ for every $i$, and let
-$(c_i)_{i\in I}$ be a family of real numbers. Suppose the family
+$(c_i)_{i\in D}$ be a family of real numbers. Suppose the family
 \[
 C=\left\{f\in\mathcal D_\mu:
  f\leq h\text{ a.e.},\quad
- \int\phi_i f\,d\mu=c_i\text{ for every }i\in I\right\}
+ \int\phi_i f\,d\mu=c_i\text{ for every }i\in D\right\}
 \]
 is nonempty. Then $C$ is weakly compact. For every measurable real
 observable $\psi$ with $\int|\psi|h\,d\mu<\infty$, there are
@@ -418,7 +418,7 @@ $f_-,f_+\in C$ such that
  \leq\int\psi f\,d\mu
  \leq\int\psi f_+\,d\mu\qquad(f\in C).
 \]
-No countability or finiteness condition on $I$ is required.
+No countability or finiteness condition on $D$ is required.
 \end{theorem}
 \Proof
 The condition $f\leq h$ almost everywhere is equivalent to

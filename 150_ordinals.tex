@@ -895,10 +895,10 @@ The universal class cannot inject into an ordinal set under the size assumptions
 \]
 \end{lemma}
 \begin{proof}
-Suppose $g:\V\to a$ is injective for an ordinal set $a$. The range
-$D=g[\V]\subseteq a$ is a set by heredity. The inverse graph gives a
-class function $g^\top:D\to\V$, and its image on its actual domain is
-$g^\top[D]=\V$. The set-image principle would make $\V$ a set,
+Suppose $G:\V\to a$ is injective for an ordinal set $a$. The range
+$D=G[\V]\subseteq a$ is a set by heredity. The inverse graph gives a
+class function $G^\top:D\to\V$, and its image on its actual domain is
+$G^\top[D]=\V$. The set-image principle would make $\V$ a set,
 contradicting its properness. Thus no such $a$ exists. Using the actual
 domain $D$ makes the argument independent of off-domain default values.
 \end{proof}
@@ -1104,7 +1104,7 @@ $\omega$ and is a subclass of $\omega$, because both $a\subseteq\omega$
 and $a\in\omega$ hold. Thus $T$ is successor-inductive. Minimality
 gives $\omega\subseteq T$, proving transitivity of $\omega$.
 
-If $I$ is a successor-inductive set, minimality gives $\omega\subseteq I$,
+If $D$ is a successor-inductive set, minimality gives $\omega\subseteq D$,
 and heredity makes $\omega$ a set. Its transitivity and containment
 in $\On$ make it an ordinal set. It is nonempty because it contains
 zero. For each $a\in\omega$, its successor belongs to $\omega$ and
@@ -1789,20 +1789,20 @@ The nonempty limit predicate adds $\kappa\ne\emptyset$:
 In MKTD1, \emph{indexed union closure} on $U$ using Dunaev tagged pairs $(i, y)_D$ is defined by
 \[
 \begin{split}
-\operatorname{IndexedUnionClosed}(U) \iffdef \forall I\,\forall F,\quad
-\bigl(&I \in U \land \operatorname{ClassFunc}(F)
-\land I\subseteq\operatorname{Dom}(F)\\
-&\land\operatorname{Im}(F,I)\subseteq U\bigr)
-\implies \bigcup\operatorname{Im}(F,I)\in U.
+\operatorname{IndexedUnionClosed}(U) \iffdef \forall D\,\forall F,\quad
+\bigl(&D \in U \land \operatorname{ClassFunc}(F)
+\land D\subseteq\operatorname{Dom}(F)\\
+&\land\operatorname{Im}(F,D)\subseteq U\bigr)
+\implies \bigcup\operatorname{Im}(F,D)\in U.
 \end{split}
 \]
 Here $\operatorname{ClassFunc}(F)$ means that $F$ is a class function,
 using the Dunaev pair encoding; its graph need not itself be a set.
 Functionality and the domain condition are part of the current SML definition.
-They ensure that the image is the range of a specified family on $I$.
+They ensure that the image is the range of a specified family on $D$.
 Without functionality the condition would be too strong: for a nonempty
 transitive set universe $U$ containing $0=\emptyset$ and $1=\{0\}$, take
-$I=1$ and $F=\{(0,y)_D:y\in U\}$. Then the image is all of $U$.
+$D=1$ and $F=\{(0,y)_D:y\in U\}$. Then the image is all of $U$.
 Pairing and transitivity give $\bigcup U=U$, so the unguarded condition
 would force $U\in U$, contrary to Foundation.
 \end{definition}
@@ -2148,17 +2148,17 @@ Exported statement: {\small \kernelstmt{thm_transfinite_recursion_uniqueness}}.
 \item \texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion}:
 put $P(V,A)=\bigcup\{y\mid\exists b\in A,\ y=\power(V(b))\}$ and
 $\mathsf{Step}=\operatorname{VonNeumannStepG}$. The statement is the
-conjunction (quantified over $f,V,A$)
+conjunction (quantified over $F,V,A$)
 \[
 \begin{split}
-(\forall b,\ b\notin\operatorname{Dom}(f))&\implies\mathsf{Step}(f)=\emptyset,\\
-\bigl(V(A)=\mathsf{Step}(f)\land\operatorname{Dom}(f)=A
- &\land\operatorname{FamEq}(f,V,A)\bigr)\\
+(\forall b,\ b\notin\operatorname{Dom}(F))&\implies\mathsf{Step}(F)=\emptyset,\\
+\bigl(V(A)=\mathsf{Step}(F)\land\operatorname{Dom}(F)=A
+ &\land\operatorname{FamEq}(F,V,A)\bigr)\\
 &\implies
- \mathsf{Step}(f)=P(V,A)\land V(A)=P(V,A).
+ \mathsf{Step}(F)=P(V,A)\land V(A)=P(V,A).
 \end{split}
 \]
-Here $\operatorname{FamEq}(f,V,A)$ says that $f$ and $V$ agree at every index in $A$.
+Here $\operatorname{FamEq}(F,V,A)$ says that $F$ and $V$ agree at every index in $A$.
 The exported step equation is
 \begin{sloppypar}\small\noindent
 \kernelstmt{thm_von_neumann_hierarchy_by_transfinite_recursion}.

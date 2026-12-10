@@ -146,9 +146,9 @@ set outputs define class maps by elementary comprehension.
 \begin{theorem}[Finality for class coalgebras with set arities]
 \label{thm:class_M_final}
 For every class $X$ and class function $\gamma:X\to P_B(X)$, there
-is exactly one class function $h:X\to\mathcal M_B$ satisfying
+is exactly one class function $H:X\to\mathcal M_B$ satisfying
 \[
-\delta\circ h=P_B(h)\circ\gamma.
+\delta\circ H=P_B(H)\circ\gamma.
 \]
 \end{theorem}
 \Proof
@@ -171,10 +171,10 @@ Lemma~\ref{lem:class_tree_is_set}. The coalgebra equation and the
 uniqueness argument by induction on address length are unchanged.
 
 The one genuine difference is the last step: for a set $X$, Replacement
-makes $h$ a set function, while here $X$ may be proper. The graph
+makes $H$ a set function, while here $X$ may be proper. The graph
 $t_x$ is uniquely specified from $x$ by a formula with set quantifiers
 and the fixed parameters, so elementary class comprehension gives the
-class function $h(x)=t_x$.
+class function $H(x)=t_x$.
 \Done
 
 \begin{corollary}[Class bisimulation]
@@ -319,12 +319,12 @@ In particular this holds for a wellorderable set universe of
 \begin{proof}
 We use the subset, product and unary-union closure already proved in
 Proposition~\ref{prop:WM_universe_closure}. We also need image closure:
-if $I\in U$ and $f$ is a specified function with $f(i)\in U$, then
+if $D\in U$ and $f$ is a specified function with $f(i)\in U$, then
 \[
-f[I]=\bigcup_{i\in I}\{f(i)\}\in U.
+f[D]=\bigcup_{i\in D}\{f(i)\}\in U.
 \]
 Pairing supplies the singleton fibres, and indexed-union closure
-supplies the conclusion, including for $I=\emptyset$.
+supplies the conclusion, including for $D=\emptyset$.
 
 If $X,n\in U$, each
 $\{\{\{\{x\}\}\},n\}$ for $x\in X$ belongs to $U$ by transitivity
@@ -599,17 +599,17 @@ $\mathcal M_B$ with $M_B$.
 
 Coinduction by bisimulation is also an MKTD1 theorem,
 \texttt{thm\_m\_bisimulation} (\texttt{set\_theory\_prover/program/types/m\_type\_coinduction.ML}): if a class
-$R$ relates only trees of $\mathrm M(B)$ with equal roots, and relates the
-two $\mathrm{MTail}$ subtrees at every branch $b\in B(t(\emptyclass))$ of
+$R$ relates only trees of $\mathrm M(F)$ with equal roots, and relates the
+two $\mathrm{MTail}$ subtrees at every branch $b\in F(t(\emptyclass))$ of
 related trees $t,u$, then $t\mathrel R u$ implies $t=u$. Its proof is the
 induction over $\mathrm{MPaths}$ used in the \emph{Onto} step above.
 \par\smallskip\noindent{\small \kernelstmt{thm_m_bisimulation}\par}\smallskip
 Uniqueness of corecursion is the MKTD1 theorem
-\texttt{thm\_m\_corecursion\_unique}. If $h$ and $k$ are coalgebra
-morphisms for the same data $(B,X,a,s)$, then
-$\operatorname{FamEq}(h,k,X)$: for every state $x\in X$, the two maps
+\texttt{thm\_m\_corecursion\_unique}. If $H$ and $G$ are coalgebra
+morphisms for the same data $(F,X,a,s)$, then
+$\operatorname{FamEq}(H,G,X)$: for every state $x\in X$, the two maps
 produce the same tree. Its proof applies \texttt{thm\_m\_bisimulation} to
-$R=\{(h(x),k(x)) : x\in X\}$.
+$R=\{(H(x),G(x)) : x\in X\}$.
 \par\smallskip\noindent{\small \kernelstmt{thm_m_corecursion_unique}\par}\smallskip
 Existence of corecursion and finality are proved in this book only.
 

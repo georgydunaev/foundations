@@ -737,7 +737,7 @@ e(a)=\{\{\{a\}\}\},\qquad
 \operatorname{mark}(H,k)
  =\{\{0,k\}\}\cup\{\{e(a),k\}:a\in H\}.
 \]
-The payload $\{e(a),k\}$ is an unordered pair. The class list represented by a family
+The payload $\operatorname{TaggedElement}(a,k)=\{e(a),k\}$ is an unordered pair. The class list represented by a family
 $F$ of finite ordinal domain contains exactly the members of the markers
 of $F(i)$ at positions $i+1$. Thus an empty value still occupies its
 position, and a family of empty domain gives the empty list.
@@ -2178,10 +2178,10 @@ and extensionality ($\eta$) \texttt{thm\_dependent\_product\_extensionality}
 For abstraction, let $t$ be a single-valued set graph. If $t\cap\Sigma B$
 is total on $\Dom(B)$, then it belongs to $\Pi B$ and agrees with $t$ at
 every index in $\Dom(B)$.
-For a class function $F$ defined on the set $D=\operatorname{Dom}(B)$,
-$\operatorname{FamIn}(F,B,D)$ says that $F(x)\in B(x)$ for every $x\in D$.
+For a class function $F$ defined on the set $D=\operatorname{Dom}(G)$,
+$\operatorname{FamIn}(F,G,D)$ says that $F(x)\in G(x)$ for every $x\in D$.
 Under this hypothesis, \texttt{thm\_dependent\_product\_abstraction}
-gives a unique $f\in\Pi B$ with $\operatorname{FamEq}(f,F,D)$.
+gives a unique $f\in\Pi G$ with $\operatorname{FamEq}(f,F,D)$.
 The proofs of the size and abstraction theorems are in
 \texttt{set\_theory\_prover/program/types/set\_images.ML}.
 % no-kernelstmt: thm_dependent_product_abstraction -- the quantified sequent exceeds the print width.

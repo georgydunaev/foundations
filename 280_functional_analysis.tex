@@ -254,15 +254,15 @@ set-theoretic setting of this chapter.
 \Done
 
 \begin{theorem}[Uniform boundedness principle]
-Let $E$ be Banach, $F$ a normed space, and $(T_i)_{i\in I}$ a set-indexed
+Let $E$ be Banach, $F$ a normed space, and $(T_i)_{i\in D}$ a set-indexed
 family of bounded linear maps $E\to F$. If
-$\sup_{i\in I}\|T_i x\|<\infty$ for every $x\in E$, then
-$\sup_{i\in I}\|T_i\|<\infty$.
+$\sup_{i\in D}\|T_i x\|<\infty$ for every $x\in E$, then
+$\sup_{i\in D}\|T_i\|<\infty$.
 \end{theorem}
 \Proof
 The empty family is immediate. Put
 \[
-A_n=\{x\in E:\|T_i x\|\leq n\text{ for every }i\in I\},
+A_n=\{x\in E:\|T_i x\|\leq n\text{ for every }i\in D\},
 \qquad n=1,2,\ldots.
 \]
 Continuity makes each $A_n$ closed, and pointwise boundedness gives
@@ -301,7 +301,7 @@ weakly to zero such that every tail is unbounded in norm. No simultaneous
 choice of vectors and no Hahn--Banach theorem is needed.
 \end{proposition}
 \Proof
-Let $I$ consist of triples $(F,n,u)$ where $F$ is a finite subset of
+Let $D$ consist of triples $(F,n,u)$ where $F$ is a finite subset of
 $E'$, $n$ is a positive integer, and $u$ is a unit vector in the common
 kernel of $F$. Such a vector exists for each finite $F$ by the finite
 linear-dependence argument used for weak neighbourhoods. Include all
