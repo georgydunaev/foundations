@@ -1843,51 +1843,51 @@ $(A:\text{Set})$%
 (A:\text{Class})
 $}
 \end{prooftree}
-In the contextual rules below, $x$ is fresh for $\Gamma$, all displayed
+In the contextual rules below, $x$ is fresh for $C$, all displayed
 contexts and types are well formed, and substitutions avoid capture.
 The bound name in the eta rule is chosen fresh for $f$ as well as for
-$\Gamma$. These conventions permit alpha-renaming of local binders.
+$C$. These conventions permit alpha-renaming of local binders.
 \underline{Introduction of terms of $\Pi$--type:}
 \begin{prooftree}
 \AxiomC{%
-$\Gamma, x:A\vdash b:B$%
+$C, x:A\vdash b:B$%
 }
 \RightLabel{$\Pi$-intro}
 \UnaryInfC{%
-$\Gamma \vdash (\lambda ((x:A)\mapsto b)):\Pi_{(x:A)}B$%
+$C \vdash (\lambda ((x:A)\mapsto b)):\Pi_{(x:A)}B$%
 %$\vdash \Pi_{(x:A)}B(x):\Type$
 }
 \end{prooftree}
 \underline{Elimination of terms of $\Pi$--type:}
 \begin{prooftree}
 \AxiomC{%
-$\Gamma \vdash(f:\Pi_{(x:A)}B)$\quad\quad$\Gamma\vdash(a:A)$%
+$C \vdash(f:\Pi_{(x:A)}B)$\quad\quad$C\vdash(a:A)$%
 }
 \RightLabel{$\Pi$-elim}
 \UnaryInfC{%
-$\Gamma \vdash f(a):B[a/x]$%
+$C \vdash f(a):B[a/x]$%
 }
 \end{prooftree}
 \underline{Computation of terms of $\Pi$--type:}
 \begin{prooftree}
 \AxiomC{%
-$\Gamma, x:A\vdash b:B$
+$C, x:A\vdash b:B$
 \quad\quad
-$\Gamma\vdash(a:A)$%
+$C\vdash(a:A)$%
 }
 \RightLabel{$\Pi$-comp}
 \UnaryInfC{%
-$\Gamma \vdash (\lambda ((x:A)\mapsto b))(a) \equiv b[a/x] : B[a/x]$%
+$C \vdash (\lambda ((x:A)\mapsto b))(a) \equiv b[a/x] : B[a/x]$%
 }
 \end{prooftree}
 \underline{Uniqueness of terms of $\Pi$--type:}
 \begin{prooftree}
 \AxiomC{%
-$\Gamma \vdash f:\Pi_{(x:A)}B$%
+$C \vdash f:\Pi_{(x:A)}B$%
 }
 \RightLabel{$\Pi$-uniq}
 \UnaryInfC{%
-$\Gamma \vdash f\equiv (\lambda ((x:A)\mapsto f(x))):\Pi_{(x:A)}B$%
+$C \vdash f\equiv (\lambda ((x:A)\mapsto f(x))):\Pi_{(x:A)}B$%
 }
 \end{prooftree}
 

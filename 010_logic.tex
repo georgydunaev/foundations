@@ -443,11 +443,11 @@ Bold function and predicate notation denotes constructors acting on codes.
 Encoding is therefore described inductively, one syntactic constructor at a time:
 
 \begin{definition}[computation of the encoding of statements]
-For a theory term $\Wau$, a context term $\Gamma$, and a formula term $\phi$,
+For a theory term $\Wau$, a context term $C$, and a formula term $\phi$,
 \[
-\EncStmt(\Wau,\,\Gamma\vdash \phi)
+\EncStmt(\Wau,\,C\vdash \phi)
 \equiv
-\pmb{(} \EncTheory(\Wau) \pmb{,}\, \EncCtx(\Gamma)\pmb{\pmb{\vdash}} \EncFm(\phi)\pmb{)}
+\pmb{(} \EncTheory(\Wau) \pmb{,}\, \EncCtx(C)\pmb{\pmb{\vdash}} \EncFm(\phi)\pmb{)}
 \]
 \end{definition}
 The right-hand side applies a first-order function symbol to the codes of the
@@ -917,15 +917,15 @@ E.g.: the following expression has double meaning depending on the choice of met
 \]
 For theory $\Tau$, it roughly means a constructive existence of computable transformation of a pair of proofs into the third:
 \[
-``\exists^{\text{constructively}}(p\text{ computable function}),\text{ such that }p:(\Tau,\Gamma\vdash\phi_1)\times(\Tau,\Gamma\vdash\phi_2)\to(\Tau,\Gamma\vdash\phi_3)",
+``\exists^{\text{constructively}}(p\text{ computable function}),\text{ such that }p:(\Tau,C\vdash\phi_1)\times(\Tau,C\vdash\phi_2)\to(\Tau,C\vdash\phi_3)",
 \]
 meanwhile for the theory $\Fau$, it simply means a proposition
 \[
-(\Fau,\Gamma\vdash\phi_1)
+(\Fau,C\vdash\phi_1)
 \land
-(\Fau,\Gamma\vdash\phi_2)
+(\Fau,C\vdash\phi_2)
 \implies
-(\Fau,\Gamma\vdash\phi_3).
+(\Fau,C\vdash\phi_3).
 \]
 In order to avoid the complications of the computation-- and constructivism--related topics, the author tries to stick to the second meaning till the end of the book. Long story short, both the theory and the metatheory are $\Fau$.
 \end{metanotation}
@@ -1416,10 +1416,10 @@ The function, which returns the free variables of a syntactic object, e.g. of th
  %\Pow_{\text{fin}}%\Finite\Set\List
 \subsubsection{Theory and context}
 \begin{definition}[context]%\ \\meta
-Context is a finite list of arbitrary formulas. It is usually denoted by the uppercase Greek alphabet letters like $\Gamma$ or $\Delta$.
+A context is a finite list of formulas. We use $C$ and $D$ for context variables.
 \end{definition}
 \begin{definition}[theory]%\ \\meta
-Theory is an ordered (usually infinite) set of closed formulas. It is denoted by italic uppercase Latin alphabet letters like $\Tau$, $\Wau$ or $\Fau$.
+A theory is an ordered (usually infinite) set of closed formulas. We use script letters such as $\Tau$, $\Wau$ and $\Fau$ for theories.
 \end{definition}
 
 
@@ -1465,9 +1465,9 @@ Let $\Wau$ be a theory, and $\phi$ be a formula, then it is convenient to write
 \end{notation}
 
 \begin{example}
-Assume $\Tau$ is a \textbf{finite} theory, and $\Gamma$ is a context, then
+Assume $\Tau$ is a \textbf{finite} theory, and $C$ is a context, then
 \[
-\left(\Tau,\Gamma\vdash \phi\middle) \iff \middle(\middle(\bigwedge \Tau\middle)\land \middle(\bigwedge \Gamma\middle)\implies \phi\right)
+\left(\Tau,C\vdash \phi\middle) \iff \middle(\middle(\bigwedge \Tau\middle)\land \middle(\bigwedge C\middle)\implies \phi\right)
 \]
 Note, that theory normally \underline{may not be finite}, so this equivalence holds extremely rarely. %does not always work
 \end{example}
@@ -1798,28 +1798,28 @@ derivations with arbitrary contexts behave.
 
 \[
 \forall (A,B : \Fm),\ %
-\forall (\Gamma : \Ctx),\ %
+\forall (C : \Ctx),\ %
 (
 (
-(\Tau,\Gamma \vdash (A \implies B))
+(\Tau,C \vdash (A \implies B))
 \land 
-(\Tau,\Gamma \vdash A )
+(\Tau,C \vdash A )
 )
 \implies
-(\Tau,\Gamma \vdash B)
+(\Tau,C \vdash B)
 )
 \]
 \[
 \forall (A,B : \Fm),\ %
-\forall (\Gamma : \Ctx),\ %
+\forall (C : \Ctx),\ %
 (
 (
-(\Fau,\Gamma \vdash (A \implies B))
+(\Fau,C \vdash (A \implies B))
 \land 
-(\Fau,\Gamma \vdash A)
+(\Fau,C \vdash A)
 )
 \implies
-(\Fau,\Gamma \vdash B)
+(\Fau,C \vdash B)
 )
 \]
 
@@ -1835,7 +1835,7 @@ derivations with arbitrary contexts behave.
 %_{(1)}
 \subsubsection{Quantifier rules}
 The variable and the substituting term in each rule have the same type.
-Contexts are denoted by $\Gamma$. Freshness conditions apply to all undischarged
+Contexts are denoted by $C$. Freshness conditions apply to all undischarged
 assumptions, not merely to the displayed conclusion.
 %% maybe use $.\sqdot\sqcdot$
 
@@ -2102,7 +2102,7 @@ different, explicitly stronger setting.
 %\underline{Bernays' rules:}%if $x$ is not free in formula $\psi$ then
 \underline{Abstraction rules:}\\%if $x$ is not free in formula $\psi$ then
 For a variable $x$ of type $X$ and formulas $\psi,\varphi$, assume that
-$x$ is free in neither $\psi$ nor the context $\Gamma$. The first rule moves
+$x$ is free in neither $\psi$ nor the context $C$. The first rule moves
 a universal quantifier into the consequent; the second moves an existential
 quantifier into the antecedent. Notice the different order of $\psi$ and
 $\varphi$ in their premises.
@@ -2113,7 +2113,7 @@ $\varphi$ in their premises.
 }{
 \psi \implies (\forall (x:X),\varphi)
 }
-\quad\quad(\mbox{where }x\notin\FV(\psi::\Gamma))
+\quad\quad(\mbox{where }x\notin\FV(\psi::C))
 \labeltagd{axm}{B1}
 \]
 \[
@@ -2122,7 +2122,7 @@ $\varphi$ in their premises.
 }{
 (\exists (x:X),\varphi)\implies \psi
 }
-\quad\quad(\mbox{where }x\notin\FV(\psi::\Gamma))
+\quad\quad(\mbox{where }x\notin\FV(\psi::C))
 \labeltagd{axm}{B2}
 \]
 %_{\text{meta}}
@@ -2173,7 +2173,7 @@ the derivability of $\varphi$  implies the derivability of $(\forall (x:X),\varp
 }{
 (\forall (x:X),\varphi)
 }
-\quad\quad(\mbox{where }x\notin\FV(\Gamma))
+\quad\quad(\mbox{where }x\notin\FV(C))
 \labeltag{Gen}
 \]
 \end{definition}
@@ -2184,7 +2184,7 @@ the quantifier inference rules---\texttt{rul\_forall\_abstraction}
 (\texttt{FA\_rul}, rule B1), \texttt{rul\_exists\_abstraction} (\texttt{EA\_rul},
 rule B2), and \texttt{rul\_generalisation} (\texttt{Generalisation\_rul})---are
 presented as theorem-level displays specialized to the empty undischarged
-assumption context $\Gamma = []$:
+assumption context $C = []$:
 \[
 \kernelstmt{rul_forall_abstraction}\qquad
 \kernelstmt{rul_exists_abstraction}\qquad
@@ -2200,15 +2200,15 @@ context-indexed metatheoretic generalisation rule \texttt{axm\_meta\_generalisat
 {\small \kernelstmt{axm_meta_generalisation}}
 and the primitive sequent kernel
 constructors \texttt{PForaR\_prf} and \texttt{PExisL\_prf} explicitly enforce the
-context freshness restriction $\neg\operatorname{Ctx.IFV}(v, \Gamma)$ ($v \notin \FV(\Gamma)$).
+context freshness restriction $\neg\operatorname{Ctx.IFV}(v, C)$ ($v \notin \FV(C)$).
 These presentations agree when the Section~2 rules act on theorems with empty
 undischarged context $[]$ and closed background axioms. They do not justify an
 unrestricted rule from an arbitrary open assumption $\varphi$ to $\forall x\,\varphi$.
 For example, on $\{0,1\}$ with $P=\{0\}$, the context $P(x)$ is true
 at $x=0$, but $\forall x\,P(x)$ is false. The abstraction rules B1 (\texttt{rul\_forall\_abstraction}) and
 B2 (\texttt{rul\_exists\_abstraction}) likewise require the context freshness restriction
-$\neg\operatorname{Ctx.IFV}(x, \Gamma)$ whenever applied under a non-empty
-assumption context $\Gamma$, in addition to formula freshness $\operatorname{NFV}(X, x, \beta)$
+$\neg\operatorname{Ctx.IFV}(x, C)$ whenever applied under a non-empty
+assumption context $C$, in addition to formula freshness $\operatorname{NFV}(X, x, \beta)$
 for the unchanged formula $\beta$. The proof of
 Proposition~\ref{prop:local_deduction} retains these restrictions explicitly.
 \end{note}
@@ -2217,14 +2217,14 @@ Proposition~\ref{prop:local_deduction} retains these restrictions explicitly.
 \forall (X::\Type),\ %
 \forall (v:\Var),\ %
 \forall (\phi:\Fm),\ %
-\forall (\Gamma : \Ctx),\ %
+\forall (C : \Ctx),\ %
 \]\[
-(v\notin\FV(\Gamma))
+(v\notin\FV(C))
 \implies
 (
-(\Fau,\Gamma\vdash \phi)
+(\Fau,C\vdash \phi)
 \implies
-(\Fau,\Gamma\vdash
+(\Fau,C\vdash
 \mquote{
 (\forall (
 \antiquote{
@@ -2250,7 +2250,7 @@ In metalevel rules such as \eqref{MetaGen}, symbols $v, v_x, v_y, v_C, v_s : \Va
 
 Inside a quoted formula $\mquote{(\forall (\antiquote{v}:X),\,\mantiquote{\phi})}$, the antiquotation $\antiquote{v}$ splices the variable identifier denoted by $v$ into the binder position. Decidable Boolean checks on the syntax trees enforce the following freshness and capture-avoidance conditions:
 \begin{enumerate}
-\item In \eqref{MetaGen}, the side condition $(v \notin \FV(\Gamma))$ (checked by $\mathrm{NFV}(v, \gamma) = \True$ for every $\gamma \in \Gamma$) guarantees that the generalized variable identifier $v$ does not occur free in any assumption of $\Gamma$.
+\item In \eqref{MetaGen}, the side condition $(v \notin \FV(C))$ (checked by $\mathrm{NFV}(v, \gamma) = \True$ for every $\gamma \in C$) guarantees that the generalized variable identifier $v$ does not occur free in any assumption of $C$.
 \item In universal instantiation and existential elimination, the decidable predicate
 \[
 \mathrm{FFI}(t, v_x, \phi) = \True
@@ -2424,11 +2424,11 @@ coding of raw named trees need not assign them the same code.
 \[
 (\phi_1 \sim \phi_2)
 \implies
-\bigl((\Fau, \Gamma\vdash\phi_1) \iff (\Fau, \Gamma\vdash\phi_2)\bigr)
+\bigl((\Fau, C\vdash\phi_1) \iff (\Fau, C\vdash\phi_2)\bigr)
 \]
 This last implication is a metatheorem, with both turnstiles read
 externally. Indeed, a theorem $\phi_1\iff\phi_2$ supplies both
-implications; weaken either into $\Gamma$ and apply modus ponens to a
+implications; weaken either into $C$ and apply modus ponens to a
 derivation of its antecedent. This transforms derivations in both
 directions. It does not by itself prove inside $\Fau$ a formula about
 the equivalence of two quoted sequents. That internal version requires
@@ -4921,7 +4921,7 @@ Here $\operatorname{eval}$ is $\operatorname{eval}_M$ for the intended model $M$
 is the soundness axiom of $\Fau$ (\texttt{rul\_soundness\_of\_full\_theory}); the other three
 hold by the definition of $\Fau$. The last is the subtheory inclusion
 (\texttt{stm\_base\_subtheory\_of\_full}), which preserves an assumption context
-$\Gamma$ when passing from $\Tau$ to $\Fau$. None of these displays asserts that
+$C$ when passing from $\Tau$ to $\Fau$. None of these displays asserts that
 $\Tau$ proves its own soundness; an internal version must name its ambient theory
 and the language interpreted by $\operatorname{eval}_M$.
 
@@ -5453,9 +5453,9 @@ separate check that this transformation remains valid.
 %\Tau_n,
 \[
 \frac{
-\Wau,\Gamma,\psi \vdash \phi
+\Wau,C,\psi \vdash \phi
 }{
-\Wau,\Gamma \vdash (\psi\implies \phi)}
+\Wau,C \vdash (\psi\implies \phi)}
 \labeltagd{rule}{Deduction}
 \]
 \end{inferencerule}
@@ -5466,8 +5466,8 @@ Consider derivations using assumptions, logical and nonlogical axioms,
 modus ponens, generalisation, and the abstraction rules B1 and B2 above.
 Suppose every generalisation or abstraction step has its stated freshness
 conditions, including freshness for the assumption $\psi$ to be discharged.
-Then a derivation of $\phi$ from $\Gamma\cup\{\psi\}$ can be transformed
-into a derivation of $\psi\implies\phi$ from $\Gamma$. Adding witness
+Then a derivation of $\phi$ from $C\cup\{\psi\}$ can be transformed
+into a derivation of $\psi\implies\phi$ from $C$. Adding witness
 axioms of the preceding total extension does not change this conclusion;
 adding arbitrary new inference rules is not covered.
 \end{proposition}
@@ -5477,7 +5477,7 @@ and modus ponens (implication composition and permutation, and conjunction
 introduction and elimination); they do not use the deduction theorem
 being proved. Induct on the given derivation, transforming a line $\chi$ into
 $\psi\implies\chi$. If $\chi$ is an axiom or an assumption in
-$\Gamma$, retain it and apply A1, namely
+$C$, retain it and apply A1, namely
 $\chi\implies(\psi\implies\chi)$. If the line is $\psi$ itself,
 derive $\psi\implies\psi$ from A1 and A2: A1 gives
 $\psi\implies((\psi\implies\psi)\implies\psi)$ and
@@ -5488,14 +5488,14 @@ induction hypotheses and A2 give $\psi\implies\eta$.
 For generalisation from $\chi$ to $\forall x\,\chi$, the induction
 hypothesis gives $\psi\implies\chi$. Rule B1 gives
 $\psi\implies\forall x\,\chi$ because $x$ is free in neither
-$\psi$ nor $\Gamma$.
+$\psi$ nor $C$.
 
 For a B1 step from $\chi\implies\eta$ to
 $\chi\implies\forall x\,\eta$, the transformed premise is
 $\psi\implies(\chi\implies\eta)$. Propositional logic, using
 conjunction introduction and elimination, rewrites this as
 $(\psi\land\chi)\implies\eta$. The original side conditions make
-$x$ fresh for $\chi,\psi,\Gamma$, so B1 gives
+$x$ fresh for $\chi,\psi,C$, so B1 gives
 $(\psi\land\chi)\implies\forall x\,\eta$. Propositional logic
 rewrites this as $\psi\implies(\chi\implies\forall x\,\eta)$.
 
@@ -5503,7 +5503,7 @@ For a B2 step from $\chi\implies\eta$ to
 $(\exists x\,\chi)\implies\eta$, the transformed premise
 $\psi\implies(\chi\implies\eta)$ propositionally implies
 $\chi\implies(\psi\implies\eta)$. The B2 side conditions make $x$
-fresh for $\eta,\psi,\Gamma$, so B2 yields
+fresh for $\eta,\psi,C$, so B2 yields
 $(\exists x\,\chi)\implies(\psi\implies\eta)$. Reordering the two
 antecedents gives $\psi\implies((\exists x\,\chi)\implies\eta)$.
 These are all allowed inference steps. Witness axioms use the same
@@ -5512,12 +5512,12 @@ another induction case, which is why no assertion about reflection or
 serial rules follows from this proof.
 \Done
 
-For a finite context $\Gamma$, and subject to the same restrictions,
+For a finite context $C$, and subject to the same restrictions,
 \[
 \frac{
-\Wau,\Gamma \vdash \phi
+\Wau,C \vdash \phi
 }{
-\Wau \vdash\bigwedge\Gamma\implies\phi
+\Wau \vdash\bigwedge C\implies\phi
 }
 \labeltagd{rule}{Full Deduction}
 \]
@@ -5804,18 +5804,18 @@ semantics validates their equivalence. %This is done for clarity in implementati
 \label{rule:conecessitation}
 \[
 \frac{
-\Tau_0 \vdash \square_n(\bigwedge\Gamma\implies\phi)
+\Tau_0 \vdash \square_n(\bigwedge C\implies\phi)
 }{
-\Tau_{\max(n+1,1)},\Gamma\vdash \phi
+\Tau_{\max(n+1,1)},C\vdash \phi
 }
 \labeltagd{rule}{CoNec}
 \]
 %,\Con(\Tau)
 \[
 \frac{
-\Tau_m \vdash \square_n(\bigwedge\Gamma\implies\phi)
+\Tau_m \vdash \square_n(\bigwedge C\implies\phi)
 }{
-\Tau_{1+\max(n,m)},\Gamma\vdash \phi
+\Tau_{1+\max(n,m)},C\vdash \phi
 }
 \labeltagd{rule}{CoNec}
 \]
@@ -5907,22 +5907,22 @@ it does not apply a rule reserved for $\Fau$ to an arbitrary theory.
 The companion rule \texttt{axm\_meta\_conecessitation} retains a context inside the quoted sequent:
 \[
 \frac{
-\Fau,[]\vdash\langle\Fau,\Gamma\vdash\phi\rangle
+\Fau,[]\vdash\langle\Fau,C\vdash\phi\rangle
 }{
-\Fau,\Gamma\vdash\phi
+\Fau,C\vdash\phi
 }.
 \]
-Here $\langle\Fau,\Gamma\vdash\phi\rangle$ denotes the formula representing
+Here $\langle\Fau,C\vdash\phi\rangle$ denotes the formula representing
 that particular sequent. The \emph{outer} derivation has empty context;
-$\Gamma$ is the \emph{inner} context being represented. Consequently this
+$C$ is the \emph{inner} context being represented. Consequently this
 rule does not remove the empty-context restriction on creed and does not
-assert $\phi$ independently of $\Gamma$.
+assert $\phi$ independently of $C$.
 
 Its intended justification is to instantiate soundness of $\Fau$ at the
 quoted sequent, then use the specified evaluation law
 \[
-\operatorname{eval}_M(\langle\Fau,\Gamma\vdash\phi\rangle)
-\iff (\Fau,\Gamma\vdash\phi).
+\operatorname{eval}_M(\langle\Fau,C\vdash\phi\rangle)
+\iff (\Fau,C\vdash\phi).
 \]
 This argument is conditional on the quotation being in the domain of the
 chosen valuation, with all parameters interpreted. In a stratified language,
@@ -6047,40 +6047,40 @@ property. The disjunction property, combined with classical excluded middle,
 gives completeness.
 \end{proof}
 
-\subsection{Explicit Context-Freshness Side Condition \texorpdfstring{$\mathrm{Ctx.IFV}(x,\Gamma)$}{Ctx.IFV(x,Gamma)} on Quantifier Rules}
+\subsection{Explicit Context-Freshness Side Condition \texorpdfstring{$\mathrm{Ctx.IFV}(x,C)$}{Ctx.IFV(x,C)} on Quantifier Rules}
 \label{subsec:ctx_ifv_quantifier_hygiene}
 
 In the internalized sequent and Hilbert-style calculus of \textsf{MKTD1-system}
 (Index Items \texttt{rul\_forall\_abstraction}, \texttt{rul\_exists\_abstraction}, \texttt{rul\_generalisation}, and \texttt{axm\_meta\_generalisation}),
-derivations are parameterized by a finite hypothesis context $\Gamma$.
+derivations are parameterized by a finite hypothesis context $C$.
 The kernel compares these contexts as sets; list notation below is a
 presentation of those assumptions. MKTD3 instead checks terms in typed
 variable/signature telescopes. Its binder hygiene serves a related purpose,
-but the sequent rules displayed here are not its primitive typing rules. When a quantifier rule generalizes an eigen-variable on the right or eliminates an existential witness on the left, the variable $x$ must be fresh with respect to all active assumptions in $\Gamma$. We define the formula and context free-variable predicates:
+but the sequent rules displayed here are not its primitive typing rules. When a quantifier rule generalizes an eigen-variable on the right or eliminates an existential witness on the left, the variable $x$ must be fresh with respect to all active assumptions in $C$. We define the formula and context free-variable predicates:
 \[
 \mathrm{Fm.IFV}(x, \phi) \iff x \in \mathrm{FV}(\phi),
 \qquad
-\mathrm{Ctx.IFV}(x, \Gamma) \iff \exists \psi \in \Gamma,\ \mathrm{Fm.IFV}(x, \psi).
+\mathrm{Ctx.IFV}(x, C) \iff \exists \psi \in C,\ \mathrm{Fm.IFV}(x, \psi).
 \]
 
 \begin{proposition}[Context-Freshness Hygiene for $\mathrm{ForaR}$ and $\mathrm{ExisL}$]
 \label{prop:ctx_ifv_quantifier_hygiene}
-Let $\Wau$ be a theory, $\Gamma$ a context of formulas, $\phi(x)$ and $\psi$ formulas, and $x:\mathsf{Class}$ a variable.
+Let $\Wau$ be a theory, $C$ a context of formulas, $\phi(x)$ and $\psi$ formulas, and $x:\mathsf{Class}$ a variable.
 \begin{enumerate}
   \item \textbf{Right Universal Rule ($\mathrm{ForaR}$, Items \texttt{rul\_forall\_abstraction}, \texttt{rul\_exists\_abstraction}, \texttt{axm\_meta\_generalisation})}:
   \[
-  \big((\Wau, \Gamma \vdash \phi(x)) \land \neg \mathrm{Ctx.IFV}(x, \Gamma)\big)
+  \big((\Wau, C \vdash \phi(x)) \land \neg \mathrm{Ctx.IFV}(x, C)\big)
   \implies
-  (\Wau, \Gamma \vdash \forall x,\ \phi(x)).
+  (\Wau, C \vdash \forall x,\ \phi(x)).
   \]
-  Omitting $\neg \mathrm{Ctx.IFV}(x, \Gamma)$ is unsound: for $\Gamma = [x = a]$ and $\phi(x) \equiv (x = a)$, the identity sequent $(\Wau, [x = a] \vdash x = a)$ is valid in every structure, whereas $(\Wau, [x = a] \vdash \forall x,\ x = a)$ fails in any two-element domain $\{a, b\}$ with $a \neq b$ under the valuation assigning $a$ to $x$.
+  Omitting $\neg \mathrm{Ctx.IFV}(x, C)$ is unsound: for $C = [x = a]$ and $\phi(x) \equiv (x = a)$, the identity sequent $(\Wau, [x = a] \vdash x = a)$ is valid in every structure, whereas $(\Wau, [x = a] \vdash \forall x,\ x = a)$ fails in any two-element domain $\{a, b\}$ with $a \neq b$ under the valuation assigning $a$ to $x$.
   \item \textbf{Left Existential Rule ($\mathrm{ExisL}$, Item \texttt{rul\_generalisation})}:
   \[
-  \big((\Wau, \phi(x) :: \Gamma \vdash \psi) \land \neg \mathrm{Ctx.IFV}(x, \Gamma) \land \neg \mathrm{Fm.IFV}(x, \psi)\big)
+  \big((\Wau, \phi(x) :: C \vdash \psi) \land \neg \mathrm{Ctx.IFV}(x, C) \land \neg \mathrm{Fm.IFV}(x, \psi)\big)
   \implies
-  (\Wau, (\exists x,\ \phi(x)) :: \Gamma \vdash \psi).
+  (\Wau, (\exists x,\ \phi(x)) :: C \vdash \psi).
   \]
-  Omitting $\neg \mathrm{Ctx.IFV}(x, \Gamma)$ is unsound even when $\neg \mathrm{Fm.IFV}(x, \psi)$ holds: taking $\Gamma = [x = a]$, $\phi(x) \equiv (x = b)$ with $a \neq b$, and $\psi \equiv \bot$, the premise $(\Wau, [x = b, x = a] \vdash \bot)$ holds, whereas $(\Wau, [\exists x,\ x = b,\ x = a] \vdash \bot)$ refutes $x = a$ whenever $b$ exists.
+  Omitting $\neg \mathrm{Ctx.IFV}(x, C)$ is unsound even when $\neg \mathrm{Fm.IFV}(x, \psi)$ holds: taking $C = [x = a]$, $\phi(x) \equiv (x = b)$ with $a \neq b$, and $\psi \equiv \bot$, the premise $(\Wau, [x = b, x = a] \vdash \bot)$ holds, whereas $(\Wau, [\exists x,\ x = b,\ x = a] \vdash \bot)$ refutes $x = a$ whenever $b$ exists.
 \end{enumerate}
 \end{proposition}
 

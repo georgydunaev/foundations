@@ -277,7 +277,7 @@ type library mentioned at the start of the section.
 
 Take atomic types, arrow types, and product types as freely generated
 finite syntax trees, with syntactic equality of types and decidable equality
-of atomic type symbols (for example, finite identifier strings). A context $\Gamma$
+of atomic type symbols (for example, finite identifier strings). A context $C$
 is a finite assignment of types to distinct variable names. Expressions
 are variables, annotated abstractions $\lambda x:\alpha.e$, applications
 $g(t)$, pairs $(a,b)$, and projection operations $\pi_1(e),\pi_2(e)$.
@@ -286,29 +286,29 @@ projection operation abbreviates application of the relevant typed
 projection once the operand type has been recovered. Bound names are
 renamed fresh when necessary.
 
-Typing uses the variable rule $\Gamma\vdash x:\Gamma(x)$ for
-$x\in\dom(\Gamma)$, the usual abstraction and application rules,
+Typing uses the variable rule $C\vdash x:C(x)$ for
+$x\in\dom(C)$, the usual abstraction and application rules,
 and the product introduction and projection rules displayed above,
 now carrying their contexts. In particular, application requires
-\emph{both} $\Gamma\vdash g:\alpha\to\beta$ and
-$\Gamma\vdash t:\alpha$. There is no implicit subtyping or conversion
+\emph{both} $C\vdash g:\alpha\to\beta$ and
+$C\vdash t:\alpha$. There is no implicit subtyping or conversion
 between different type trees in this fragment.
 
 \begin{definition}[Context-indexed type recovery]
-Define $T_\Gamma(e)$ recursively, returning either a type or failure.
+Define $T_C(e)$ recursively, returning either a type or failure.
 \begin{enumerate}
-\item For $x$, return $\Gamma(x)$ if present, and failure otherwise.
-\item For $\lambda x:\alpha.e$, compute $T_{\Gamma,x:\alpha}(e)$
-with $x$ fresh for $\Gamma$. Return $\alpha\to\beta$ if that result
+\item For $x$, return $C(x)$ if present, and failure otherwise.
+\item For $\lambda x:\alpha.e$, compute $T_{C,x:\alpha}(e)$
+with $x$ fresh for $C$. Return $\alpha\to\beta$ if that result
 is $\beta$, and failure otherwise.
-\item For $g(t)$, compute $T_\Gamma(g)$ and $T_\Gamma(t)$.
+\item For $g(t)$, compute $T_C(g)$ and $T_C(t)$.
 Return $\beta$ exactly when the results are respectively
 $\alpha\to\beta$ and $\alpha$ for the same type $\alpha$.
 Otherwise return failure.
 \item For $(a,b)$, return $\alpha\times\beta$ exactly when the two
 recursive results are $\alpha$ and $\beta$; otherwise fail.
 \item For $\pi_i(e)$, return the $i$th component type exactly when
-$T_\Gamma(e)$ is a product type; otherwise fail.
+$T_C(e)$ is a product type; otherwise fail.
 \end{enumerate}
 The option-valued version wraps a returned type in $\Some$ and represents
 failure by $\None$.
@@ -317,7 +317,7 @@ failure by $\None$.
 \begin{theorem}[Termination, correctness, and uniqueness]
 The procedure terminates on every expression in this grammar, and
 \[
-T_\Gamma(e)=\alpha\iff\Gamma\vdash e:\alpha.
+T_C(e)=\alpha\iff C\vdash e:\alpha.
 \]
 Consequently the fragment has unique types in a fixed context and
 decidable typability.
@@ -339,18 +339,18 @@ decides typability.
 \Done
 
 \begin{lemma}[Typed substitution in the simple fragment]
-If $\Gamma,x:\alpha\vdash e:\beta$ and $\Gamma\vdash t:\alpha$,
-where $x$ is not declared in $\Gamma$, then
-$\Gamma\vdash e[t/x]:\beta$ for capture-avoiding substitution.
+If $C,x:\alpha\vdash e:\beta$ and $C\vdash t:\alpha$,
+where $x$ is not declared in $C$, then
+$C\vdash e[t/x]:\beta$ for capture-avoiding substitution.
 \end{lemma}
 \Proof
 First, adding fresh declarations preserves typing, by induction on a
 typing derivation: existing variable lookups are unchanged and all other
 rules retain their premises. Now induct on the derivation for $e$.
 If its last rule is a variable rule, the variable is either $x$, in which
-case use the derivation for $t$, or a variable from $\Gamma$, whose rule
+case use the derivation for $t$, or a variable from $C$, whose rule
 is unchanged. For abstraction, rename the binder $y$ fresh for $t,x$
-and $\Gamma$. Weakening types $t$ under $\Gamma,y:\gamma$; the induction
+and $C$. Weakening types $t$ under $C,y:\gamma$; the induction
 hypothesis substitutes in the body under that context. Abstraction then
 restores the same arrow type. Application, pairing, and projections
 follow by applying the induction hypotheses to their immediate premises
@@ -363,7 +363,7 @@ fragment, including reduction inside an expression.
 \end{theorem}
 \Proof
 A typed redex $(\lambda x:\alpha.e)(t)$ has premises
-$\Gamma,x:\alpha\vdash e:\beta$ and $\Gamma\vdash t:\alpha$ by
+$C,x:\alpha\vdash e:\beta$ and $C\vdash t:\alpha$ by
 inverting its application and abstraction rules. The substitution lemma
 types its reduct $e[t/x]$ at $\beta$. Inverting the pair and projection
 rules similarly gives $\pi_1(a,b)\rightsquigarrow a$ and
@@ -424,7 +424,7 @@ D_{\alpha\times\beta}=D_\alpha\times D_\beta,
 D_{\alpha\to\beta}=\{f:f\text{ is a function }D_\alpha\to D_\beta\}.
 \]
 These are sets by the usual powerset and separation axioms. An environment
-$\rho$ for $\Gamma$ assigns $\rho(x)\in D_{\Gamma(x)}$ to each declared
+$\rho$ for $C$ assigns $\rho(x)\in D_{C(x)}$ to each declared
 variable. Atomic sets may be empty; a context with no such environment
 then has no semantic instance, rather than an arbitrarily chosen value.
 
@@ -441,15 +441,15 @@ valuation in sets; it is distinct from a syntactic translation into
 class expressions such as the earlier $\mu_A$.
 
 \begin{theorem}[Typing soundness and semantic substitution]
-If $\Gamma\vdash e:\alpha$ and $\rho$ is an environment for $\Gamma$,
+If $C\vdash e:\alpha$ and $\rho$ is an environment for $C$,
 then $\llbracket e\rrbracket_\rho$ is defined and belongs to $D_\alpha$.
-For the substitution assertion, suppose $\Gamma,x:\alpha\vdash e:\beta$ and
-$\Gamma\vdash t:\alpha$, then
+For the substitution assertion, suppose $C,x:\alpha\vdash e:\beta$ and
+$C\vdash t:\alpha$, then
 \[
 \llbracket e[t/x]\rrbracket_\rho
 =\llbracket e\rrbracket_{\rho[x\mapsto\llbracket t\rrbracket_\rho]}.
 \]
-Here $x$ is fresh for $\Gamma$ and substitution is capture-avoiding.
+Here $x$ is fresh for $C$ and substitution is capture-avoiding.
 \end{theorem}
 \Proof
 For typing soundness, induct on the typing derivation. Variables have
@@ -465,7 +465,7 @@ For substitution, induct on the expression $e$. At $x$, the equation
 is the definition of the updated environment; other variables are
 unchanged. Application, pairing, and projection follow by applying the
 same semantic operation to the inductively equal values. For an
-abstraction, rename its binder $y$ fresh for $t,x,\Gamma$. At every
+abstraction, rename its binder $y$ fresh for $t,x,C$. At every
 $a\in D_{\operatorname{type}(y)}$, the updates at $x$ and $y$ commute,
 and evaluating $t$ is unaffected by the update at $y$. The latter
 coincidence property follows by the same structural induction since $y$
@@ -491,9 +491,9 @@ contexts apply this argument at every argument value and use extensionality.
 \Done
 
 \begin{proposition}[Semantic eta laws]
-If $\Gamma\vdash f:\alpha\to\beta$ and $x$ is fresh for $\Gamma,f$,
+If $C\vdash f:\alpha\to\beta$ and $x$ is fresh for $C,f$,
 then $\lambda x:\alpha.f(x)$ and $f$ have equal denotations in every
-environment for $\Gamma$. If $\Gamma\vdash p:\alpha\times\beta$,
+environment for $C$. If $C\vdash p:\alpha\times\beta$,
 then $(\pi_1(p),\pi_2(p))$ and $p$ likewise have equal denotations.
 \end{proposition}
 \Proof
@@ -505,25 +505,25 @@ equation is reconstruction of a Cartesian pair from its two coordinates.
 \Done
 
 \begin{proposition}[Simultaneous substitution and environments]
-Let $\theta$ assign to each variable $x:\alpha$ of $\Gamma$ a term
-$\theta(x)$ with $\Delta\vdash\theta(x):\alpha$. For an environment
-$\rho$ for $\Delta$, define the environment $\theta^*\rho$ for $\Gamma$
+Let $\theta$ assign to each variable $x:\alpha$ of $C$ a term
+$\theta(x)$ with $D\vdash\theta(x):\alpha$. For an environment
+$\rho$ for $D$, define the environment $\theta^*\rho$ for $C$
 by $(\theta^*\rho)(x)=\llbracket\theta(x)\rrbracket_\rho$. Then
 \[
 \llbracket e\theta\rrbracket_\rho
  =\llbracket e\rrbracket_{\theta^*\rho}
- \qquad(\Gamma\vdash e:\beta).
+ \qquad(C\vdash e:\beta).
 \]
-If $\sigma$ similarly assigns $\Xi$-terms to the variables of $\Delta$,
+If $\sigma$ similarly assigns $E$-terms to the variables of $D$,
 and $(\theta\sigma)(x)=\theta(x)\sigma$, then
 \[
 (\theta\sigma)^*\rho=\theta^*(\sigma^*\rho)
 \]
-for every environment $\rho$ for $\Xi$. Identity substitution induces
+for every environment $\rho$ for $E$. Identity substitution induces
 the identity on environments.
 \end{proposition}
 \Proof
-The same induction first gives $\Delta\vdash e\theta:\beta$, so its
+The same induction first gives $D\vdash e\theta:\beta$, so its
 interpretation is defined. The first formula then follows by structural
 induction exactly as for single substitution: variables use the definition of $\theta^*\rho$, the
 nonbinding constructors act componentwise, and fresh abstraction binders
@@ -853,13 +853,13 @@ The last expression has a guard and two branches; it introduces no
 binder. Type annotations and all pre-existing constructors retain their
 previous meanings. The added typing rules, in a common context, are
 \[
-\Gamma\vdash\mathsf{false}:\mathsf{Bool},\qquad
-\Gamma\vdash\mathsf{true}:\mathsf{Bool},
+C\vdash\mathsf{false}:\mathsf{Bool},\qquad
+C\vdash\mathsf{true}:\mathsf{Bool},
 \]
 \[
-\frac{\Gamma\vdash b:\mathsf{Bool}\qquad
-      \Gamma\vdash s:\alpha\qquad\Gamma\vdash t:\alpha}
-     {\Gamma\vdash\mathsf{if}(b;s;t):\alpha}.
+\frac{C\vdash b:\mathsf{Bool}\qquad
+      C\vdash s:\alpha\qquad C\vdash t:\alpha}
+     {C\vdash\mathsf{if}(b;s;t):\alpha}.
 \]
 Both branches must have the same type, including when the guard is a
 literal. Thus $\mathsf{if}(\mathsf{true};s;t)$ is not admitted merely
@@ -868,12 +868,12 @@ This is a simply typed conditional, not the dependent Boolean eliminator
 of the set-model chapter.
 
 \begin{proposition}[The extended checker and substitution]
-Extend $T_\Gamma$ by returning $\mathsf{Bool}$ for either Boolean
+Extend $T_C$ by returning $\mathsf{Bool}$ for either Boolean
 constant. For a conditional, compute the three recursive results;
 return $\alpha$ precisely when they are
 $\mathsf{Bool},\alpha,\alpha$, and return failure otherwise.
 The extended checker terminates and returns $\alpha$ exactly when
-$\Gamma\vdash e:\alpha$. Types remain unique and typability decidable.
+$C\vdash e:\alpha$. Types remain unique and typability decidable.
 Weakening and capture-avoiding typed substitution remain valid.
 \end{proposition}
 \Proof
@@ -1176,12 +1176,12 @@ conversion by reversing one normalization path.
 \Done
 
 \begin{proposition}[Conservativity over the original simple calculus]
-Let $\Gamma$, $\alpha$, and the terms in question use only the original
+Let $C$, $\alpha$, and the terms in question use only the original
 simple signature: no $\mathsf{Bool}$ in types or annotations, and no
 Boolean constants or conditional constructors. Such a judgement
-$\Gamma\vdash e:\alpha$ is derivable in the extended calculus if and
+$C\vdash e:\alpha$ is derivable in the extended calculus if and
 only if it is derivable in the original calculus. For two such terms
-typed at $\alpha$ in $\Gamma$, conversion in the extended calculus
+typed at $\alpha$ in $C$, conversion in the extended calculus
 holds if and only if original beta--projection conversion holds,
 even when an extended conversion path passes through new syntax.
 \end{proposition}

@@ -193,20 +193,20 @@ presence propagation. Neither convention changes what happens at
 assignments where all values are present.
 \end{note}
 \begin{proposition}[Deduction under strict absence propagation]
-For this propositional fragment and any set $\Gamma$ of formulas, write
-$\Gamma\models_T\theta$ when
-every assignment on which all formulas in $\Gamma$ are true belongs
-to $T_\theta$. Put $G=\bigcap_{\gamma\in\Gamma}T_\gamma$, with
+For this propositional fragment and any set $C$ of formulas, write
+$C\models_T\theta$ when
+every assignment on which all formulas in $C$ are true belongs
+to $T_\theta$. Put $G=\bigcap_{\gamma\in C}T_\gamma$, with
 $G=\Omega$ for the empty context. If implication abbreviates
 $\neg\varphi\lor\psi$, then
 \[
-\Gamma\models_T(\varphi\implies\psi)
+C\models_T(\varphi\implies\psi)
 \]
 holds exactly when both of the following conditions hold:
 \[
 G\subseteq H_\varphi\cap H_\psi,
 \qquad
-\Gamma\cup\{\varphi\}\models_T\psi.
+C\cup\{\varphi\}\models_T\psi.
 \]
 \end{proposition}
 \Proof

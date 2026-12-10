@@ -281,27 +281,27 @@ existence yields definedness of the descriptor, and definedness yields
 its witness formula. The second additionally requires a choice descriptor
 with its own witness axiom. In both rules, substitution must be free for
 $y$, with bound variables renamed where necessary. No generalization is
-performed, so $y\notin\mathrm{FV}(\Gamma)$ is not needed for these
+performed, so $y\notin\mathrm{FV}(C)$ is not needed for these
 witness rules. Freshness conditions for a newly introduced symbol or an
 eigenvariable belong to different rules.
 \begin{prooftree}
-\AxiomC{$\Gamma \vdash \exists! y,\ \varphi$}
+\AxiomC{$\Wau,C \vdash \exists! y,\ \varphi$}
 %\RightLabel{Assume/Ident}
 %\UnaryInfC{$
 %P_3,P_2,P_1 \vdash R
 %$}
 \RightLabel{Unique witness}
 \UnaryInfC{$
-\Gamma \vdash \varphi[(\iota y,\ \varphi)/y]
+\Wau,C \vdash \varphi[(\iota y,\ \varphi)/y]
 $}
 %\RightLabel{by }
 \end{prooftree}
 and
 \begin{prooftree}
-\AxiomC{$\Gamma \vdash \exists y,\ \varphi$}
+\AxiomC{$\Wau,C \vdash \exists y,\ \varphi$}
 \RightLabel{Choice witness}
 \UnaryInfC{$
-\Gamma \vdash \varphi[(\epsilon y,\ \varphi)/y]
+\Wau,C \vdash \varphi[(\epsilon y,\ \varphi)/y]
 $}
 \end{prooftree}
 \begin{theorem}[A guarded partial definition]

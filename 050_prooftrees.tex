@@ -2,8 +2,8 @@
 \input{BEGIN.tex}
 \section{[OUTDATED] Proof assistant based on the developed theory}
 This section preserves an earlier presentation of the proof assistant and
-illustrates its intended use of contexts. A sequent $\Gamma\vdash\phi$
-means that $\phi$ is derivable from the assumptions listed in $\Gamma$.
+illustrates its intended use of contexts. A sequent $\Wau,C\vdash\phi$
+means that in theory $\Wau$, $\phi$ is derivable from the assumptions listed in $C$.
 The proof trees below explain ordinary structural and logical steps; they
 do not assert that the displayed source listing verifies every theorem in
 the book.
@@ -19,57 +19,57 @@ of that implementation.
 \subsection{Proof trees}
 The first example unfolds the definition of inclusion and then uses the
 membership assumption to instantiate the restricted universal statement.
-For readability, write $\Gamma=(x\in A,\ A\subseteq B)$ for the common context.
+For readability, write $C=(x\in A,\ A\subseteq B)$ for the common context.
 \begin{prooftree}
-\AxiomC{$x\in A\vdash x\in A$}
+\AxiomC{$\Wau,x\in A\vdash x\in A$}
 \RightLabel{weakening}
-\UnaryInfC{$\Gamma\vdash x\in A$}
-\AxiomC{$A\subseteq B\vdash A\subseteq B$}
+\UnaryInfC{$\Wau,C\vdash x\in A$}
+\AxiomC{$\Wau,A\subseteq B\vdash A\subseteq B$}
 \RightLabel{\shortstack[l]{definition of\\inclusion}}
-\UnaryInfC{$A\subseteq B\vdash\forall u\in A,\ u\in B$}
+\UnaryInfC{$\Wau,A\subseteq B\vdash\forall u\in A,\ u\in B$}
 \RightLabel{weakening}
-\UnaryInfC{$\Gamma\vdash\forall u\in A,\ u\in B$}
+\UnaryInfC{$\Wau,C\vdash\forall u\in A,\ u\in B$}
 \RightLabel{\shortstack[l]{restricted universal\\elimination}}
-\BinaryInfC{$\Gamma\vdash x\in B$}
+\BinaryInfC{$\Wau,C\vdash x\in B$}
 \RightLabel{\shortstack[l]{discharge and conjunction\\of assumptions}}
-\UnaryInfC{$\vdash ((x\in A)\land(A\subseteq B))\to(x\in B)$}
+\UnaryInfC{$\Wau,[]\vdash ((x\in A)\land(A\subseteq B))\to(x\in B)$}
 \end{prooftree}
 
 The next tree starts from an already established derivation of $R$ under
 three assumptions. Its top sequent is a premise of the transformation,
 not an identity axiom asserting an arbitrary conclusion.
 \begin{prooftree}
-\AxiomC{$P_3,P_2,P_1\vdash R$}
+\AxiomC{$\Wau,P_3,P_2,P_1\vdash R$}
 \RightLabel{implication introduction}
-\UnaryInfC{$P_3,P_2\vdash P_1\to R$}
+\UnaryInfC{$\Wau,P_3,P_2\vdash P_1\to R$}
 \RightLabel{discharge and propositional equivalence}
-\UnaryInfC{$P_3\vdash(P_2\land P_1)\to R$}
+\UnaryInfC{$\Wau,P_3\vdash(P_2\land P_1)\to R$}
 \RightLabel{discharge and propositional equivalence}
-\UnaryInfC{$\vdash(P_3\land P_2\land P_1)\to R$}
+\UnaryInfC{$\Wau,[]\vdash(P_3\land P_2\land P_1)\to R$}
 \end{prooftree}
 
 Finally, sethood follows directly from membership in a class. The variable
 $Y$ in the existential statement is chosen fresh.
 \begin{prooftree}
-\AxiomC{$B\in A\vdash B\in A$}
+\AxiomC{$\Wau,B\in A\vdash B\in A$}
 \RightLabel{existential introduction, witness $A$}
-\UnaryInfC{$B\in A\vdash\exists Y,\ B\in Y$}
+\UnaryInfC{$\Wau,B\in A\vdash\exists Y,\ B\in Y$}
 \RightLabel{definition of sethood}
-\UnaryInfC{$B\in A\vdash B\set$}
+\UnaryInfC{$\Wau,B\in A\vdash B\set$}
 \RightLabel{implication introduction}
-\UnaryInfC{$\vdash(B\in A)\to(B\set)$}
+\UnaryInfC{$\Wau,[]\vdash(B\in A)\to(B\set)$}
 \end{prooftree}
 
 \subsection{Why the context matters for generalisation}
 \begin{lemma}[Sound generalisation under assumptions]
 In ordinary classical first-order semantics, suppose every assignment
-satisfying all formulas in $\Gamma$ satisfies $\phi$. If $x$ is not free
-in any formula of $\Gamma$, then every such assignment also satisfies
+satisfying all formulas in $C$ satisfies $\phi$. If $x$ is not free
+in any formula of $C$, then every such assignment also satisfies
 $\forall x\,\phi$.
 \end{lemma}
 \Proof
-Let $v$ satisfy $\Gamma$. For every value $a$ of the sort of $x$,
-the assignment $v[x\mapsto a]$ still satisfies $\Gamma$, by coincidence
+Let $v$ satisfy $C$. For every value $a$ of the sort of $x$,
+the assignment $v[x\mapsto a]$ still satisfies $C$, by coincidence
 of assignments and the freshness hypothesis. The premise therefore gives
 $\phi$ under each $v[x\mapsto a]$. This is exactly the truth condition
 for $\forall x\,\phi$ under $v$.
@@ -78,7 +78,7 @@ for $\forall x\,\phi$ under $v$.
 The freshness hypothesis cannot be dropped. In a two-element domain,
 interpret $P$ as a singleton and assign its member to $x$. Then $P(x)$
 is true but $\forall x\,P(x)$ is false. Hence the otherwise tempting
-step from $P(x)\vdash P(x)$ to $P(x)\vdash\forall x\,P(x)$ is unsound.
+step from $\Wau,P(x)\vdash P(x)$ to $\Wau,P(x)\vdash\forall x\,P(x)$ is unsound.
 Discharging that assumption would give the false formula
 $P(x)\to\forall x\,P(x)$. This counterexample explains why the discharge
 steps in the preceding trees are purely propositional, and why the
@@ -138,8 +138,8 @@ are precisely the unselected open leaves of $\mathcal D$, together
 with the open leaves of the supplied derivations, with multiplicity.
 In particular, for finite contexts,
 \[
-\Gamma,A\vdash B,\qquad\Delta\vdash A
-\quad\Longrightarrow\quad\Gamma,\Delta\vdash B.
+\Wau,C,A\vdash B,\qquad\Wau,D\vdash A
+\quad\Longrightarrow\quad\Wau,C,D\vdash B.
 \]
 Here the context notation permits repeated use of assumptions; it does
 not require the resulting proof to use each permitted assumption.
@@ -171,18 +171,18 @@ rule of the chosen calculus, and the stated description of open leaves
 follows from the preserved discharge labels.
 
 For the displayed contextual instance, select all open leaves licensed
-by the extra assumption $A$ and insert a copy of the proof from $\Delta$
+by the extra assumption $A$ and insert a copy of the proof from $D$
 at each. If there are no such leaves, nothing is inserted. If several
-are present, the proof from $\Delta$ is copied finitely many times;
+are present, the proof from $D$ is copied finitely many times;
 ordinary natural deduction permits this reuse. Any other open leaves
-are licensed by $\Gamma$. Hence all resulting open leaves are licensed
-by $\Gamma,\Delta$.
+are licensed by $C$. Hence all resulting open leaves are licensed
+by $C,D$.
 \Done
 
 \begin{corollary}[Weakening and finite support]
 A finite derivation can be used in any larger context of permitted
-assumptions. If $\Gamma\vdash B$ has a finite derivation, then
-$\Gamma_0\vdash B$ for some finite $\Gamma_0\subseteq\Gamma$.
+assumptions. If $\Wau,C\vdash B$ has a finite derivation, then
+$\Wau,C_0\vdash B$ for some finite $C_0\subseteq C$.
 \end{corollary}
 \Proof
 For weakening, keep the same tree: every open leaf licensed by the old
@@ -193,12 +193,12 @@ that writes a finite permitted context at every node, freshen the local
 parameters away from the additional context first; this gives the usual
 explicit weakening rule with its freshness conditions.
 For finite support, a finite tree has finitely many open leaves. Take
-$\Gamma_0$ to be the set of their formulas. All leaves are still licensed
+$C_0$ to be the set of their formulas. All leaves are still licensed
 and all discharge and eigenparameter conditions remain the same.
 \Done
 
-For an infinite $\Gamma$, the notation $\Gamma\vdash B$ in this paragraph
-means that a finite tree has its open leaves in $\Gamma$; it does not
+For an infinite $C$, the notation $\Wau,C\vdash B$ in this paragraph
+means that a finite tree has its open leaves in $C$; it does not
 require infinitely many unused assumptions to be written at every node.
 Finite support is a syntactic fact about finitary proofs. It does not,
 without a completeness theorem, establish semantic compactness.
@@ -206,15 +206,15 @@ without a completeness theorem, establish semantic compactness.
 \begin{example}[Reusing the inclusion proof]
 The first displayed tree gives a derivation of $x\in B$ with open
 assumptions $x\in A$ and $A\subseteq B$. Suppose separate derivations
-establish $\Delta\vdash x\in A$ and $\Theta\vdash A\subseteq B$.
+establish $\Wau,D\vdash x\in A$ and $\Wau,E\vdash A\subseteq B$.
 Grafting them at the corresponding leaves gives
 \[
-\Delta,\Theta\vdash x\in B.
+\Wau,D,E\vdash x\in B.
 \]
 No new membership axiom is involved: the established derivations supply
 the inputs of the existing proof. Likewise, grafting this result into
 an inclusion proof with $B\subseteq C$ gives
-$\Delta,\Theta,B\subseteq C\vdash x\in C$. This is composition of
+$\Wau,D,E,B\subseteq C\vdash x\in C$. This is composition of
 proofs through their open assumptions, rather than substitution of
 terms for free variables.
 \end{example}

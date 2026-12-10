@@ -46,17 +46,17 @@ so that variables bound inside the term are protected as well.
 \label{lem:debruijn_shift_scope}
 If $\operatorname{sc}_{n+c}(t)$, then
 $\operatorname{sc}_{n+c+a}(\uparrow^a_c t)$.
-More precisely, let $\Delta$ be a list of $c$ distinct context names
-and $\Gamma$ a list of $n$ further names. Inserting $a$ fresh names
-between $\Delta$ and $\Gamma$ while shifting by $\uparrow^a_c$
+More precisely, let $D$ be a list of $c$ distinct context names
+and $C$ a list of $n$ further names. Inserting $a$ fresh names
+between $D$ and $C$ while shifting by $\uparrow^a_c$
 preserves the named term represented by $t$, up to renaming its bound
 variables.
 \end{lemma}
 \Proof
-Induct on $t$. A variable $k<c$ remains in the same slot of $\Delta$.
+Induct on $t$. A variable $k<c$ remains in the same slot of $D$.
 For $k\geq c$, its new index $k+a$ refers to the same slot of
-$\Gamma$ and is less than $n+c+a$. An abstraction puts one new name
-at the front of $\Delta$; apply the induction hypothesis with $c+1$
+$C$ and is less than $n+c+a$. An abstraction puts one new name
+at the front of $D$; apply the induction hypothesis with $c+1$
 to its body and retain the abstraction node. For an application apply
 the hypothesis to both children. Named binders may be chosen fresh
 from an infinite set of names; all terms and context lists involved
@@ -90,9 +90,9 @@ cannot produce a negative index since $k>d\geq0$.
 \label{thm:debruijn_replacement}
 If $\operatorname{sc}_n(s)$ and $\operatorname{sc}_{n+d+1}(t)$, then
 $\operatorname{sc}_{n+d}(R_d(s,t))$.
-Read $t$ in the named context $\Delta,x,\Gamma$, where
-$|\Delta|=d$, $|\Gamma|=n$, and all names are distinct, and read $s$
-in $\Gamma$. Then reading $R_d(s,t)$ in $\Delta,\Gamma$ gives the
+Read $t$ in the named context $D,x,C$, where
+$|D|=d$, $|C|=n$, and all names are distinct, and read $s$
+in $C$. Then reading $R_d(s,t)$ in $D,C$ gives the
 capture-avoiding substitution of the reading of $s$ for $x$ in the
 reading of $t$, up to bound-variable renaming.
 \end{theorem}
@@ -103,10 +103,10 @@ than $n+d$ and names the same local variable. If $k=d$, the shift
 lemma with cutoff zero gives
 $\operatorname{sc}_{n+d}(\uparrow^d_0s)$; its named reading is precisely
 that of $s$, with the $d$ local names inserted before its context.
-Those names are distinct from $\Gamma$, so this insertion captures no
+Those names are distinct from $C$, so this insertion captures no
 free variable of $s$. If $k>d$, the bound $k<n+d+1$ gives
 $k-1<n+d$, and decrementing the index refers to the same name in
-$\Gamma$ after $x$ has been removed.
+$C$ after $x$ has been removed.
 
 For an abstraction, the body has scope $n+d+2$. Apply the induction
 hypothesis with depth $d+1$, obtaining a body of scope $n+d+1$,
@@ -217,8 +217,8 @@ R_j(v,R_i(u,t))=R_i\bigl(R_{j-i}(v,u),\,R_{j+1}(v,t)\bigr).
 \]
 \end{lemma}
 In the named reading of Theorem~\ref{thm:debruijn_replacement}, $t$ is
-read in a context $\Delta,x,\Delta',y,\Gamma$ with $|\Delta|=i$ and
-$|\Delta'|=j-i$; $u$ is read in $\Delta',y,\Gamma$ and $v$ in $\Gamma$.
+read in a context $D,x,D',y,C$ with $|D|=i$ and
+$|D'|=j-i$; $u$ is read in $D',y,C$ and $v$ in $C$.
 After $x$ is removed, $y$ is slot $j$; in the context of $u$ it is slot
 $j-i$. The identity is the familiar
 $t[u/x][v/y]=t[v/y][u[v/y]/x]$.
