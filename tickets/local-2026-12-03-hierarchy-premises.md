@@ -3,10 +3,10 @@
 **State:** mathematical proof complete; kernel premise discharge open; GitLab #8173 (open)
 **Date:** 2026-12-03
 
-The corrected 3.90 statement has VStageLaws(S), SetRankLaws(T,S), Universe(U),
+The corrected `thm_universe_eq_von_neumann_stage_inter_on` statement has VStageLaws(S), SetRankLaws(T,S), Universe(U),
 unary-union closure, S(B) in U for B in U intersect On, and T(x) in U for x in U.
 Source: fm_concl_hyp in set_theory_prover/program/types/universe_definitions.ML;
-report: obeliskproofassistant.github.io/generated/theory_db.json, entry 3.90.
+report: obeliskproofassistant.github.io/generated/theory_db.json, entry `thm_universe_eq_von_neumann_stage_inter_on`.
 The manuscript gives the ordinary set-theoretic induction but the canonical
 specialization does not discharge these premises. After resolving the separate
 canonical-graph scope issue, prove the laws and closure premises for the intended
@@ -29,7 +29,7 @@ diagonal indexed-union theorem. The new class-witness containment lemmas do
 not discharge these requirements. No unconditional export is claimed, and
 this ticket remains open rather than being closed on prose evidence alone.
 
-The set-image theorem is now checked in MKTD1 entry 3.127. Entry 3.128
+The set-image theorem is now checked in MKTD1 entry `thm_set_image`. Entry `thm_set_restriction`
 shows that restriction of a class function to a set gives a set graph.
 The hierarchy proof must still construct the stage and rank functions,
 bound their values in the universe, and prove the indexed-union bound.

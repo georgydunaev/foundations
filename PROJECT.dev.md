@@ -55,12 +55,16 @@ dependencies once a proof exists. Keep the corresponding ticket reference.
 This check consumes the exporter's proof classifications. Independent proof
 replay and external mathematical review have separate acceptance criteria.
 
+## Recursion result on 2026-12-10
+
+The MKTD1 export contains `thm_transfinite_recursion`. For each class function with domain V, it gives a unique recursion solution. The definition `def_recursion_solution` specifies a class function with domain On satisfying the recursion law at every ordinal. The transfinite-recursion target now pins this statement and its dependency lists. The certified-release check still requires a matching kernel receipt and report.
+
 ## Recursion progress on 2026-12-07
 
-MKTD1 entry 3.149 `thm_successor_recursion_approximation` extends a set approximation on an ordinal to its successor.
-The kernel checks the zero-to-one instance by applying it to entry 3.141 `thm_empty_recursion_approximation`.
-Entry 3.150 `thm_limit_recursion_approximation` constructs an approximation on a nonzero set limit ordinal from
-earlier witnesses. Entry 3.151 `thm_ordinal_recursion_approximation` in prover commit `f9aa748` applies induction
+MKTD1 entry `thm_successor_recursion_approximation` extends a set approximation on an ordinal to its successor.
+The kernel checks the zero-to-one instance by applying it to entry `thm_empty_recursion_approximation`.
+Entry `thm_limit_recursion_approximation` constructs an approximation on a nonzero set limit ordinal from
+earlier witnesses. Entry `thm_ordinal_recursion_approximation` in prover commit `f9aa748` applies induction
 on On to the class of stages carrying an approximation. Its omega instance
 requires a total class function on V. Chapter 120 describes the encoding of
 the generator's argument. The remaining obligation is to
@@ -77,13 +81,13 @@ satisfied, with #8114, #8159 and #8168 open.
 The full prover gate passed at `20c85541a43367b606d2045dc144542bb921cf68`.
 With the corresponding `generated/KERNEL_PASS.json` and report fingerprint,
 `python3 check_core_library.py` found 7 of 10 targets satisfied and exited
-with status 1. The unordered-set-pair target now passes with entry 3.131 `thm_unordered_set_pair`.
+with status 1. The unordered-set-pair target now passes with entry `thm_unordered_set_pair`.
 The three open targets have distinct proof obligations.
 
 | Target | Evidence still needed | Ticket |
 | --- | --- | --- |
-| The universal class is a universe | A proof of 3.72 `thm_universal_class_is_class_universe` within the core profile. The current proof uses `CardLessOrderAx`. | #8114 |
-| Transfinite recursion | Existence of the graph on all ordinals for a total set-valued generator. Entry 3.134 `thm_recursion_graph_unique` proves uniqueness and 3.141 `thm_empty_recursion_approximation` constructs the empty approximation. | #8159 |
+| The universal class is a universe | A proof of `thm_universal_class_is_class_universe` within the core profile. The current proof uses `CardLessOrderAx`. | #8114 |
+| Transfinite recursion | Existence of the graph on all ordinals for a total set-valued generator. Entry `thm_recursion_graph_unique` proves uniqueness and `thm_empty_recursion_approximation` constructs the empty approximation. | #8159 |
 | Set universes | Derivations of the stage and rank premises that yield the characterization for a wellorderable set universe. | #8168 |
 
 On this two-CPU x86-64 checkout with Poly/ML 5.7.1, the full gate used

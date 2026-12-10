@@ -1057,12 +1057,16 @@ ordinal-valued cardinality convention.
 \section{Various induction and recursion principles}
 \subsection{Induction principles}
 \begin{note}[successor--inductive (Peano--inductive) classes and $\omega$ as the $\subseteq$--minimal successor--inductive class]
-Because several distinct induction principles appear in class theory (countable Peano successor--induction, transfinite $\in$--induction on ordinals, and $\power$--induction on well--founded sets), the predicate $\mathrm{Ind}(X)$ (Entry 3.58~\texttt{def\_inductive\_class} in the Obelisk index) uses ``inductive'' in its narrowest possible sense, namely \textbf{successor--inductive} (or \textbf{Peano--inductive} / $0$--successor--closed):
+% no-kernelstmt: def_inductive_class -- Expanded in the display for the successor-inductive predicate.
+% no-kernelstmt: def_successor -- Expanded in the display for successor and induction.
+Because several distinct induction principles appear in class theory (countable Peano successor--induction, transfinite $\in$--induction on ordinals, and $\power$--induction on well--founded sets), the predicate $\mathrm{Ind}(X)$ (Entry \texttt{def\_inductive\_class} in the Obelisk index) uses ``inductive'' in its narrowest possible sense, namely \textbf{successor--inductive} (or \textbf{Peano--inductive} / $0$--successor--closed). With the successor of \texttt{def\_successor}, this reads
 \[
-\mathrm{Succ}(a) \eqdef a \cup \{a\} \quad\text{(Entry 3.55~\texttt{def\_successor})},\qquad
+\mathrm{Succ}(a) \eqdef a \cup \{a\},\qquad
 \mathrm{Ind}(X) \iffdef (\emptyclass \in X) \land (\forall (a:\Class),\ (a \in X) \implies (\mathrm{Succ}(a) \in X)).
 \]
-By its definition $\forall (x:\Class),\ (x \in \omega) \iff (\forall (Q:\Class),\ \mathrm{Ind}(Q) \implies (x \in Q))$ (Entry 3.59~\texttt{def\_omega}) together with $\mathrm{Ind}(\omega)$ (Entry 3.62~\texttt{thm\_omega\_inductive}), $\omega$ is not only the smallest successor--inductive ordinal, but also the \textbf{$\subseteq$--minimal (least) element among all successor--inductive classes in the subclass ($\subseteq$) order}:
+% no-kernelstmt: def_omega -- The text gives the membership biconditional in the notation of this chapter.
+% no-kernelstmt: thm_omega_inductive -- The assertion is written inline as Ind(omega).
+By its definition $\forall (x:\Class),\ (x \in \omega) \iff (\forall (Q:\Class),\ \mathrm{Ind}(Q) \implies (x \in Q))$ (Entry \texttt{def\_omega}) together with $\mathrm{Ind}(\omega)$ (Entry \texttt{thm\_omega\_inductive}), $\omega$ is not only the smallest successor--inductive ordinal, but also the \textbf{$\subseteq$--minimal (least) element among all successor--inductive classes in the subclass ($\subseteq$) order}:
 \[
 \mathrm{Ind}(\omega) \land \forall (Q:\Class),\ \mathrm{Ind}(Q) \implies (\omega \subseteq Q),
 \]
@@ -1664,16 +1668,16 @@ characterization is justified by \myref{thm:ordViaReg}; the earlier
 definition by transitivity and membership well-ordering remains available
 without global regularity.
 
-The newer Obelisk export \texttt{def\_ordinal\_class} (3.16),
+The newer Obelisk export \texttt{def\_ordinal\_class},
 \[
 \kernelstmt{def_ordinal_class}
 \]
 uses precisely this shorter condition, in an index that also assumes
-\texttt{axm\_regularity} (3.14),
+\texttt{axm\_regularity},
 \[
 \kernelstmt{axm_regularity}
 \]
-Its \texttt{thm\_transitive\_class\_induction} (3.74),
+Its \texttt{thm\_transitive\_class\_induction},
 \[
 \kernelstmt{thm_transitive_class_induction}
 \]
@@ -1719,10 +1723,9 @@ characterization is justified by \myref{thm:ordViaReg}; the earlier
 definition by transitivity and membership well-ordering remains available
 without global regularity.
 
-The newer Obelisk export \texttt{def\_ordinal\_class} (3.16) uses precisely
+The newer Obelisk export \texttt{def\_ordinal\_class} uses precisely
 this shorter condition, in an index that also assumes
-\texttt{axm\_regularity} (3.14). Its \texttt{thm\_transitive\_class\_induction}
-(3.74~\texttt{thm\_transitive\_class\_induction}) consequently need not repeat foundedness in each statement.
+\texttt{axm\_regularity}. Its \texttt{thm\_transitive\_class\_induction} consequently need not repeat foundedness in each statement.
 The extra hypothesis in this chapter's general induction theorem records
 a different local setting, rather than a contradiction between the results.
 The site's prose dossier \texttt{docs/axioms/ordinals.md} additionally
@@ -1752,10 +1755,11 @@ etc ...
 \subsection{Grothendieck--Tarski Universes and the Canonical Cumulative Hierarchy \texorpdfstring{$U = V_{U \cap \On}$}{U = V at the ordinal height of U}}
 
 This subsection separates the definitions and conditional kernel result
-in \path{program/types/universe_definitions.ML} (\texttt{3.82}~\texttt{def\_limit\_ordinal}--\texttt{3.94}~\texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on})
+in \path{program/types/universe_definitions.ML}
 from the ordinary mathematical characterization.
 Here $\operatorname{Universe}(U)$ always means all six conditions of
-\texttt{3.71}~\texttt{def\_class\_universe}, stated in Subsection~\ref{subsec:tight_universe_indexed_union}.
+% no-kernelstmt: def_class_universe -- The class-theory chapter displays the six conditions.
+\texttt{def\_class\_universe}, stated in Subsection~\ref{subsec:tight_universe_indexed_union}.
 Indexed-union closure is a separate predicate; for wellorderable set
 universes it follows from Lemma~\ref{lem:tight_universe_indexed_union}.
 
@@ -1763,7 +1767,7 @@ The kernel convention is
 \[
 \Ord(A)\iffdef\Tr(A)\land\forall B\in A,\ \Tr(B).
 \]
-This is \emph{ordinal class} (\texttt{def\_ordinal\_class}, \texttt{3.16}),
+This is \emph{ordinal class} (\texttt{def\_ordinal\_class}),
 with no sethood conjunct. Thus $\Ord(\On)$ is compatible with $\On$
 being a proper class. Ordinary hierarchy notation $V_\alpha$ below
 uses set ordinal indices unless a class-indexed expression is explicitly
@@ -1771,7 +1775,9 @@ identified as a kernel value. In particular $U=\V$ gives
 $U\cap\On=\On$, not a set ordinal.
 
 \begin{definition}[Nonzero limit ordinal and indexed union closure]
-In \texttt{MKTD1-system} (Entries \texttt{3.82}~\texttt{def\_limit\_ordinal} and \texttt{3.83}~\texttt{def\_indexed\_union\_closed}), a \emph{nonzero limit ordinal} satisfies
+% no-kernelstmt: def_indexed_union_closed -- The local definition below writes the closure predicate in conventional notation.
+% no-kernelstmt: def_limit_ordinal -- The local definition below writes the limit predicate in conventional notation.
+In \texttt{MKTD1-system} (Entries \texttt{def\_limit\_ordinal} and \texttt{def\_indexed\_union\_closed}), a \emph{nonzero limit ordinal} satisfies
 \[
 \operatorname{LimitOrd}(\kappa) \iffdef \Ord(\kappa) \land (\emptyset \in \kappa) \land (\forall \alpha \in \kappa,\ \operatorname{Succ}(\alpha) \in \kappa),
 \]
@@ -1796,7 +1802,7 @@ Pairing and transitivity give $\bigcup U=U$, so the unguarded condition
 would force $U\in U$, contrary to Foundation.
 \end{definition}
 
-\begin{definition}[Von Neumann stage and rank laws (\texttt{3.85}~\texttt{def\_von\_neumann\_stage\_laws}--\texttt{3.88}~\texttt{def\_set\_rank\_graph})]
+\begin{definition}[Von Neumann stage and rank laws]
 Write $V(A)$ and $R(x)$ for the kernel's value operation
 \texttt{CHValOf}, not for a union of a singleton relational image.
 The predicate $\operatorname{VStageLaws}(V)$ is the conjunction
@@ -1845,7 +1851,7 @@ $\bigcap\{R\mid\cdots\}$ instead collected only set graphs and have
 been corrected in the library source.
 \end{definition}
 
-\begin{theorem}[Conditional kernel-checked characterization (\texttt{3.94}~\texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on})]
+\begin{theorem}[Conditional kernel-checked characterization (\texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on})]
 Abbreviate $S=\operatorname{VStageGraph}$, $T=\operatorname{SetRankGraph}$
 and $\kappa=U\cap\On$. For every class $U$, assume every one of
 \begin{align*}
@@ -1864,11 +1870,15 @@ Then \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} concludes
 \paragraph{Kernel evidence.}
 This is the canonical specialization of \texttt{fm\_concl\_hyp} in the
 SML source, with the same six premises and both conclusions as the
-local generated \texttt{theory\_db.json} report for \texttt{3.94}~\texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on}
+local generated \texttt{theory\_db.json} report for \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on}
 (status \texttt{Verified}). The exported statement is
 {\small \kernelstmt{thm_universe_eq_von_neumann_stage_inter_on}}.
-Entries \texttt{3.89}~\texttt{thm\_universe\_inter\_on\_is\_ordinal}--\texttt{3.93}~\texttt{thm\_universe\_sub\_von\_neumann\_stage}
-supply intermediate conditional results. Substituting graph names does
+% no-kernelstmt: thm_universe_inter_on_is_ordinal -- Cited as an intermediate lemma in the displayed height theorem.
+The ordinal-height lemmas include \texttt{thm\_universe\_inter\_on\_is\_ordinal}.
+% no-kernelstmt: thm_von_neumann_stage_sub_universe -- The displayed equality uses this inclusion.
+The inclusions used for equality are \texttt{thm\_von\_neumann\_stage\_sub\_universe}
+% no-kernelstmt: thm_universe_sub_von_neumann_stage -- The displayed equality uses this inclusion.
+and \texttt{thm\_universe\_sub\_von\_neumann\_stage}. Substituting graph names does
 not discharge any premise. In particular the exported universe predicate
 requires $\omega\in U$; it does not include an empty-universe case.
 
@@ -1892,7 +1902,7 @@ Membership induction, the rank recursion, and indexed-union closure give
 $\operatorname{rank}(x)\in U$ for every $x\in U$.
 Its successor belongs to $\kappa$, and
 $x\in V_{\operatorname{rank}(x)+1}\subseteq V_\kappa$.
-Thus $U\subseteq V_\kappa$. A wellorderable set satisfying \texttt{3.71}~\texttt{def\_class\_universe}
+Thus $U\subseteq V_\kappa$. A wellorderable set satisfying \texttt{def\_class\_universe}
 meets these assumptions by the tightness lemma. If one separately allows
 $U=\emptyset$ under weaker closure axioms, $U=V_0$ holds, but the
 nonzero-limit conclusion does not.
@@ -1927,8 +1937,8 @@ $H=\{(\alpha,V_\alpha)_D:\alpha\in\On\}$ be the ordinary hierarchy
 graph on set ordinals, and let
 $Q=\{(x,\operatorname{rank}(x))_D:x\in\V\}$.
 The corrected membership comprehensions above denote $H$ and $Q$.
-Consequently, for a wellorderable set universe of \texttt{3.71}~\texttt{def\_class\_universe}, all
-premises of the ordinary interpretation of \texttt{3.94}~\texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} hold.
+Consequently, for a wellorderable set universe of \texttt{def\_class\_universe}, all
+premises of the ordinary interpretation of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} hold.
 This proposition is a mathematical proof, not an exported kernel proof.
 \end{proposition}
 \begin{proof}
@@ -1976,7 +1986,7 @@ Since $Q$ itself satisfies the laws, the second comprehension is exactly
 $Q$. The ordinary universe proof above now supplies unary-union closure,
 $H(B)\in U$ for $B\in U\cap\On$, and $Q(x)\in U$ for $x\in U$.
 Together with the two laws and the six universe conditions these are
-precisely the hypotheses of \texttt{3.94}~\texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on}.
+precisely the hypotheses of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on}.
 \end{proof}
 
 \paragraph{Why the previous set-graph intersections failed.}
@@ -1989,50 +1999,56 @@ ordinary interpretation. Unary intersection of the empty class is
 $\V$, not the intended graph. In particular its value at $0$ is $\V$
 (all set second components occur), violating the stage base law.
 The repair changes the quantifier placement, not the conditional
-statement of \texttt{3.94}~\texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} or any kernel inference rule.
+statement of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} or any kernel inference rule.
 
 \subsection{NBG Transfinite Recursion on \texorpdfstring{$\On$}{On} and Construction of the Von Neumann Hierarchy \texorpdfstring{$V_\alpha$}{V(alpha)}}
 
 The following is an ordinary NBG mathematical construction of the
-hierarchy on set ordinals. The related kernel entries \texttt{3.95}~\texttt{def\_domain\_restriction}--\texttt{3.104}~\texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion}
-in \path{program/types/universe_definitions.ML} provide definitions and
-conditional lemmas, not an exported unconditional existence theorem.
-In particular \texttt{3.102}~\texttt{thm\_transfinite\_recursion\_equation} assumes coherent approximations at every ordinal,
-\texttt{3.101}~\texttt{thm\_transfinite\_approx\_coherence} and \texttt{3.103}~\texttt{thm\_transfinite\_recursion\_uniqueness} retain graph-agreement premises, and
-\texttt{3.104}~\texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion} gives a conditional step equation. The proof below describes
-the mathematical construction; its references to those helpers do not
-claim that their hypotheses have been discharged in the kernel.
-The exact export audit is displayed below; the remaining kernel
-formalization is recorded in the local recursion ticket.
+hierarchy on set ordinals. For a total class function $G$ on $\V$,
+\texttt{thm\_transfinite\_recursion} gives a unique solution with domain $\On$.
+The induction and recursion chapter displays its kernel statement.
+% no-kernelstmt: thm_transfinite_recursion -- The induction and recursion chapter displays the existence and uniqueness theorem.
+The lemmas in \path{program/types/universe_definitions.ML} isolate individual steps.
+In particular \texttt{thm\_transfinite\_recursion\_equation} uses coverage by approximations,
+\texttt{thm\_transfinite\_approx\_coherence} and \texttt{thm\_transfinite\_recursion\_uniqueness}
+use graph agreement, and \texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion}
+gives the conditional hierarchy step equation.
 This construction also does not identify its graph with the membership-comprehension
-constant \texttt{VStageGraph} of \texttt{3.86}~\texttt{def\_von\_neumann\_stage\_graph}.
+% no-kernelstmt: def_von_neumann_stage_graph -- The earlier stage-and-rank definition displays its membership expression.
+constant \texttt{VStageGraph} of \texttt{def\_von\_neumann\_stage\_graph}.
 
 \begin{definition}[Domain restriction, transfinite approximations, and the recursion graph]
-Let $F, G, A, g$ be classes. In \texttt{MKTD1-system} (Entries \texttt{3.95}~\texttt{def\_domain\_restriction}--\texttt{3.100}~\texttt{def\_von\_neumann\_step\_generator}):
+Let $F,G,A,g$ be classes. MKTD1 uses the following definitions.
 \begin{enumerate}
-\item The \emph{domain restriction} (\texttt{def\_domain\_restriction}, Entry \texttt{3.95}~\texttt{def\_domain\_restriction}) of $F$ to $A$ is
+\item The \emph{domain restriction} (\texttt{def\_domain\_restriction}) of $F$ to $A$ is
 \[
 \operatorname{Restrict}(F, A) \equiv F \upharpoonright A \eqdef \{z \mid (z \in F) \land (\operatorname{pr}_1(z) \in A)\}.
 \]
-\item A class $g$ is a \emph{$G$-approximation} (\texttt{def\_transfinite\_approximation}, Entry \texttt{3.96}~\texttt{def\_transfinite\_approximation}), written $\operatorname{TransfiniteApprox}(G, g)$, if $g$ is a set-sized function ($\operatorname{function}(g)$), its domain is an ordinal set ($\operatorname{Dom}(g) \in \On$), and
+\item Write $\operatorname{TransfiniteApprox}(G,g)$ as in \texttt{def\_transfinite\_approximation}. This says that $g$ is a \emph{$G$-approximation}: $g$ is a set-sized function, its domain is an ordinal set ($\operatorname{Dom}(g)\in\On$), and
 \[
 \forall \beta,\ \forall X,\ \bigl(((\beta \in \operatorname{Dom}(g)) \land (X = \operatorname{Restrict}(g, \beta))) \implies (g(\beta) = G(X))\bigr).
 \]
-Because $\operatorname{function}(g) \implies (g\ \set)$ by \texttt{def\_set\_function} (\texttt{3.36}), predicative comprehension in NBG forms the class $\mathcal{A}(G) \eqdef \{g \mid \operatorname{TransfiniteApprox}(G, g)\}$ of all $G$-approximations (\texttt{thm\_approx\_is\_set} and \texttt{thm\_in\_approx\_class\_iff}).
-\item The \emph{canonical transfinite recursion graph} (\texttt{def\_transfinite\_recursion\_graph}, Entry \texttt{3.99}~\texttt{def\_transfinite\_recursion\_graph}) is the unary union of all $G$-approximations:
+Because $\operatorname{function}(g) \implies (g\ \set)$ by \texttt{def\_set\_function}, predicative comprehension in NBG forms the class $\mathcal{A}(G) \eqdef \{g \mid \operatorname{TransfiniteApprox}(G, g)\}$ of all $G$-approximations (\texttt{thm\_approx\_is\_set} and \texttt{thm\_in\_approx\_class\_iff}).
+\item The \emph{canonical transfinite recursion graph} (\texttt{def\_transfinite\_recursion\_graph}) is the unary union of all $G$-approximations:
 \[
 \operatorname{TransfiniteRec}(G) \eqdef \bigcup \{g \mid \operatorname{TransfiniteApprox}(G, g)\} = \bigcup \mathcal{A}(G).
 \]
-\item The \emph{von Neumann cumulative hierarchy step generator} (\texttt{def\_von\_neumann\_step\_generator}, Entry \texttt{3.100}~\texttt{def\_von\_neumann\_step\_generator}) is
+\item The \emph{von Neumann cumulative hierarchy step generator} (\texttt{def\_von\_neumann\_step\_generator}) is
 \[
 \operatorname{VonNeumannStepG}(f) \eqdef \bigcup \{Y \mid \exists \beta,\ ((\beta \in \operatorname{Dom}(f)) \land (Y = \power(f(\beta))))\}.
 \]
 \end{enumerate}
-The exported statements of \texttt{3.95}~\texttt{def\_domain\_restriction}--\texttt{3.100}~\texttt{def\_von\_neumann\_step\_generator} and \texttt{3.36}~\texttt{def\_set\_function} are
-{\small \kernelstmt{def_domain_restriction}}; {\small \kernelstmt{def_transfinite_approximation}}; {\small \kernelstmt{def_transfinite_recursion_graph}}; {\small \kernelstmt{def_von_neumann_step_generator}}; {\small \kernelstmt{def_set_function}}.
+The four exported definitions above and the definition of a set function are
+\begin{sloppypar}\small
+\noindent\kernelstmt{def_domain_restriction},\par
+\noindent\kernelstmt{def_transfinite_approximation},\par
+\noindent\kernelstmt{def_transfinite_recursion_graph},\par
+\noindent\kernelstmt{def_von_neumann_step_generator},\par
+\noindent\kernelstmt{def_set_function}.
+\end{sloppypar}
 \end{definition}
 
-\paragraph{What entries \texttt{3.101}~\texttt{thm\_transfinite\_approx\_coherence}--\texttt{3.104}~\texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion} state exactly.}
+\paragraph{Kernel statements for coherence, the recursion equation, uniqueness, and hierarchy steps.}
 Use the following abbreviations solely to display their exported premises:
 \begin{align*}
 \mathsf{A}(G,g)&\iffdef\operatorname{TransfiniteApprox}(G,g),\\
@@ -2050,7 +2066,7 @@ All variables in the next four statements range over classes; all free
 variables displayed are universally quantified. The local generated
 report gives these conditional statements as \texttt{Verified}.
 \begin{enumerate}
-\item \texttt{3.101}, \texttt{thm\_transfinite\_approx\_coherence}:
+\item \texttt{thm\_transfinite\_approx\_coherence}:
 \[
 \begin{split}
 &\mathsf{A}(G,g)\land\mathsf{A}(G,h)\land\mathsf{Agr}(g,h)
@@ -2061,7 +2077,7 @@ report gives these conditional statements as \texttt{Verified}.
 \end{split}
 \]
 Exported statement: {\small \kernelstmt{thm_transfinite_approx_coherence}}.
-\item \texttt{3.102}, \texttt{thm\_transfinite\_recursion\_equation}, is the
+\item \texttt{thm\_transfinite\_recursion\_equation} is the
 conjunction of these two implications (quantified over $G,g,F,A$):
 \[
 \begin{split}
@@ -2077,7 +2093,7 @@ Exported statement:
 \begin{center}
 \small\kernelstmt{thm_transfinite_recursion_equation}.
 \end{center}
-\item \texttt{3.103}, \texttt{thm\_transfinite\_recursion\_uniqueness}:
+\item \texttt{thm\_transfinite\_recursion\_uniqueness}:
 \[
 \begin{split}
 &\mathsf{Eqn}(G,F)\land\mathsf{Eqn}(G,H)\land\mathsf{Agr}(F,H)
@@ -2089,7 +2105,7 @@ Exported statement:
 This is pointwise equality on $\On$, not an unguarded equality of arbitrary
 graphs that might contain irrelevant elements.
 Exported statement: {\small \kernelstmt{thm_transfinite_recursion_uniqueness}}.
-\item \texttt{3.104}, \texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion}:
+\item \texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion}:
 put $P(V,A)=\bigcup\{Y\mid\exists B\in A,\ Y=\power(V(B))\}$ and
 $\mathsf{Step}=\operatorname{VonNeumannStepG}$. The statement is the
 conjunction (quantified over $f,V,A$)
@@ -2103,7 +2119,10 @@ conjunction (quantified over $f,V,A$)
 \end{split}
 \]
 This is a step identity, with no global existence conclusion.
-Exported statement: {\small \kernelstmt{thm_von_neumann_hierarchy_by_transfinite_recursion}}.
+The exported step equation is
+\begin{sloppypar}\small\noindent
+\kernelstmt{thm_von_neumann_hierarchy_by_transfinite_recursion}.
+\end{sloppypar}
 \end{enumerate}
 
 \begin{theorem}[Ordinary transfinite recursion on $\On$]
@@ -2150,7 +2169,7 @@ $F(\alpha)=g_\alpha(\alpha)$ and
 $F\upharpoonright\alpha=g_\alpha\upharpoonright\alpha$.
 The latter restriction is a set. Hence the recursion equation follows.
 This proves the ordinary interpretation of $\mathsf{Cover}(G,F)$;
-it is a separate mathematical argument, not a consequence of \texttt{3.102}~\texttt{thm\_transfinite\_recursion\_equation}.
+it is a separate mathematical argument, not a consequence of \texttt{thm\_transfinite\_recursion\_equation}.
 
 \emph{Uniqueness.} For two pure graphs with domain $\On$, a least
 ordinal of disagreement would again have equal earlier restrictions,
@@ -2162,7 +2181,10 @@ defined argument equality of values determines pair membership; if
 exactly one graph is defined its set value differs from the other's
 default $\V$; if neither is defined neither contains a pair there.
 Non-pair objects belong to neither graph. MKTD1 now derives this
-agreement law in entry 3.132~\texttt{thm\_class\_function\_agreement}. Entries 3.133~\texttt{thm\_approx\_coherence\_on\_overlap} and 3.134~\texttt{thm\_recursion\_graph\_unique} apply it to
+% no-kernelstmt: thm_approx_coherence_on_overlap -- Cited to identify the agreement theorem used in the ordinary construction.
+% no-kernelstmt: thm_class_function_agreement -- Cited for the agreement law used by the recursion results.
+% no-kernelstmt: thm_recursion_graph_unique -- Cited to distinguish the uniqueness result from existence of the graph.
+agreement law in entry \texttt{thm\_class\_function\_agreement}. Entries \texttt{thm\_approx\_coherence\_on\_overlap} and \texttt{thm\_recursion\_graph\_unique} apply it to
 approximation coherence and uniqueness of a solution graph, respectively.
 \end{proof}
 
@@ -2187,8 +2209,7 @@ At a nonzero limit, the indices $\beta+1$ are cofinal, giving
 $V_\lambda=\bigcup_{\beta<\lambda}V_\beta$. In particular
 $V_0=\emptyset$, $V_1=\{\emptyset\}$ and
 $V_2=\{\emptyset,\{\emptyset\}\}$.
-Entry 3.141~\texttt{thm\_empty\_recursion\_approximation} supplies the empty approximation. The remaining existence
-proof must extend approximations at successors, assemble the compatible
-earlier stages at limits, and establish coverage for the global graph.
+% no-kernelstmt: thm_empty_recursion_approximation -- Cited for the base case of the recursion construction.
+Entry \texttt{thm\_empty\_recursion\_approximation} supplies the empty approximation. The existence proof extends approximations at successors and assembles compatible earlier stages at limits. The global theorem \texttt{thm\_transfinite\_recursion} then supplies the solution once the chosen step generator is a total class function on $\V$.
 
 \input{END.tex}

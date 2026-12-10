@@ -328,7 +328,7 @@ class TestLogicReflectionScope(unittest.TestCase):
         self.assertIn("Lob obstruction", msg_int)
 
     def test_meta_conecessitation_preserves_gamma_and_requires_empty_outer_context(self):
-        """Acceptance check: axm_meta_conecessitation (4.03).
+        """Acceptance check: axm_meta_conecessitation.
 
         F, [] |- <F, Gamma |- phi>  ==>  F, Gamma |- phi.
         """

@@ -2,13 +2,13 @@
 
 Covers:
 1. Semi-Singletons and Semi-Singleton Subclasses with explicit predicate heads
-   (Items 3.37 def_semi_singleton, 3.38 def_semi_singleton_subclass).
+   (Items def_semi_singleton, def_semi_singleton_subclass).
 2. Finite Class-Lists and Structural Induction/Transport over Dunaev Tagged Ordered Pairs
-   (Item 3.52 def_class_lists).
+   (Item def_class_lists).
 3. Local unique-witness evaluation, raw relational images and strict pair-record families.
-   The active kernel uses guarded fibre union at 3.27 def_value_at_arg and evaluated images at 3.28 def_relational_image.
+   The active kernel uses guarded fibre union at def_value_at_arg and evaluated images at def_relational_image.
 4. Indexed-Union Closure of Tight Grothendieck Universes and the Universal Class V
-   (Items 3.71 def_class_universe, 3.72 thm_universal_class_is_class_universe).
+   (Items def_class_universe, thm_universal_class_is_class_universe).
 """
 
 from __future__ import annotations
@@ -39,11 +39,11 @@ from foundations.type_semantics import (
 
 
 # ==============================================================================
-# 1. Semi-Singletons and Semi-Singleton Subclasses (Items 3.37 def_semi_singleton and 3.38 def_semi_singleton_subclass)
+# 1. Semi-Singletons and Semi-Singleton Subclasses (Items def_semi_singleton and def_semi_singleton_subclass)
 # ==============================================================================
 
 def eval_semi_singleton(s: Iterable[Any]) -> bool:
-    """Item 3.37 (def_semi_singleton):
+    """Item def_semi_singleton:
     SemiSingleton(s) iff for all x, y in V, (x in s and y in s) implies x = y.
     Equivalently, s contains at most one element.
     """
@@ -56,7 +56,7 @@ def eval_semi_singleton(s: Iterable[Any]) -> bool:
 
 
 def eval_semi_singleton_subclass(s: Iterable[Any], a: Iterable[Any]) -> bool:
-    """Item 3.38 (def_semi_singleton_subclass):
+    """Item def_semi_singleton_subclass:
     Sss(s, A) iff (s subseteq A) and SemiSingleton(s).
     """
     s_set = set(s)
@@ -68,7 +68,7 @@ def verify_semi_singleton_export_heads(
     def_335_formula: str = "forall s. SemiSingleton(s) iff (forall x y. (x in s and y in s) implies x = y)",
     def_336_formula: str = "forall s A. Sss(s, A) iff (s subseteq A and SemiSingleton(s))",
 ) -> Dict[str, Any]:
-    """Verifies that Items 3.37 def_semi_singleton and 3.38 def_semi_singleton_subclass export explicit defined predicate heads
+    """Verifies that Items def_semi_singleton and def_semi_singleton_subclass export explicit defined predicate heads
     SemiSingleton(s) and Sss(s, A) connected by a top-level biconditional iff,
     rather than exporting bare body-only formulas.
     """
@@ -123,7 +123,7 @@ def verify_semi_singleton_export_heads(
 
 
 # ==============================================================================
-# 2. Finite Class-Lists over Dunaev Tagged Ordered Pairs (Item 3.52 def_class_lists)
+# 2. Finite Class-Lists over Dunaev Tagged Ordered Pairs (Item def_class_lists)
 # ==============================================================================
 
 EMPTY_LIST_SENTINEL: FrozenSet[Any] = frozenset()
@@ -133,7 +133,7 @@ def encode_class_list_dunaev(
     items: Sequence[Any],
     empty_sentinel: Any = EMPTY_LIST_SENTINEL,
 ) -> Any:
-    """Item 3.52 (def_class_lists):
+    """Item def_class_lists:
     Encodes a finite sequence [x_0, ..., x_{n-1}] as right-nested Dunaev Tagged
     Ordered Pairs:
       Nil = empty_sentinel
@@ -175,7 +175,7 @@ def is_valid_class_list_dunaev(
     element_pred: Optional[Callable[[Any], bool]] = None,
     empty_sentinel: Any = EMPTY_LIST_SENTINEL,
 ) -> bool:
-    """Checks whether encoded belongs to Lists(A) (Item 3.52 def_class_lists):
+    """Checks whether encoded belongs to Lists(A) (Item def_class_lists):
     The intersection of all classes C containing empty_sentinel and closed under
     mapping (h, t) to dunaev_pair(h, t) for h satisfying element_pred and t in C.
     """
@@ -197,7 +197,7 @@ def class_list_induction_transport(
     step_fn: Callable[[Any, Any, Any], Any],
     empty_sentinel: Any = EMPTY_LIST_SENTINEL,
 ) -> Any:
-    """Structural recursion / induction transport principle over Lists(A) (Item 3.52 def_class_lists):
+    """Structural recursion / induction transport principle over Lists(A) (Item def_class_lists):
     Given base_value for Nil and step_fn(head, tail, rec_value) for Cons(head, tail),
     transports the property or computation across any finite class-list in Lists(A).
     """
@@ -212,7 +212,7 @@ def class_list_induction_transport(
 
 
 def eval_class_lists_dunaev() -> Dict[str, Any]:
-    """Evaluates Item 3.52 def_class_lists (obelisk_class_lists_transport.md):
+    """Evaluates Item def_class_lists (obelisk_class_lists_transport.md):
     Verifies finite class-list encoding, head/tail injectivity, structural induction
     transport, and strict rejection of Kuratowski pairs.
     """
@@ -287,7 +287,7 @@ def eval_family_value_at_arg(
 ) -> Any:
     """Return the unique recorded value, or default_val for an empty or ambiguous fibre.
 
-    Chapter 110 also gives the active kernel definition 3.27 def_value_at_arg. For its finite
+    Chapter 110 also gives the active kernel definition def_value_at_arg. For its finite
     guarded fibre-union operation see type_semantics.guarded_evaluation.
     """
     witnesses: List[Any] = []
@@ -309,7 +309,7 @@ def eval_relational_image(
 ) -> FrozenSet[Any]:
     """Collect raw set-valued outputs of rows whose input belongs to subclass_a.
 
-    The kernel image in 3.28 def_relational_image collects the evaluated values of its arguments.
+    The kernel image in def_relational_image collects the evaluated values of its arguments.
     """
     a_set = set(subclass_a)
     result: List[Any] = []
@@ -476,7 +476,7 @@ def eval_canonical_family() -> Dict[str, Any]:
 
 
 # ==============================================================================
-# 4. Tight Grothendieck Universe Indexed-Union Closure (Items 3.71 def_class_universe and 3.72 thm_universal_class_is_class_universe)
+# 4. Tight Grothendieck Universe Indexed-Union Closure (Items def_class_universe and thm_universal_class_is_class_universe)
 # ==============================================================================
 
 def is_subset_tight_universe(
@@ -500,12 +500,12 @@ def is_subset_tight_universe(
 
 
 def eval_tight_universe_indexed_union_closure() -> Dict[str, Any]:
-    """Finite illustration of Items 3.71 def_class_universe and 3.72 thm_universal_class_is_class_universe (obelisk_universe_indexed_union_closure.md).
+    """Finite illustration of Items def_class_universe and thm_universal_class_is_class_universe (obelisk_universe_indexed_union_closure.md).
 
     Checks, on the single finite stage V_3, that it is transitive and subset-tight and that one
     indexed family inside V_3 has its indexed union in V_3.  This is an executable sanity check
-    on one finite example, NOT a proof of 3.71 def_class_universe or 3.72 thm_universal_class_is_class_universe (GitLab #8087).  The universal class V
-    is not a finite object and is not checked here: 3.72 thm_universal_class_is_class_universe is proved
+    on one finite example, NOT a proof of def_class_universe or thm_universal_class_is_class_universe (GitLab #8087).  The universal class V
+    is not a finite object and is not checked here: thm_universal_class_is_class_universe is proved
     in the set_theory_prover MKTD1 kernel (v_universe_thm_proof, program/types/universe_definitions.ML).
     """
     # Finite stage V_3 inside ambient V_4
@@ -534,14 +534,14 @@ def eval_tight_universe_indexed_union_closure() -> Dict[str, Any]:
     # Counterexample: A transitive class closed under single-set union and powerset of elements
     # is NOT automatically closed under indexed union unless Replacement / SubsetTightness
     # bridges the range A[I] into U.
-    # For universal class V (3.72 thm_universal_class_is_class_universe):
+    # For universal class V (thm_universal_class_is_class_universe):
     # - Transitive(V): every element of a set in V is a set in V.
     # - PowersetClosed(V): for every set x in V, P(x) in V by Powerset Axiom.
     # - SubsetTight(V): for every set x in V and subclass C subseteq V injecting into x,
     #   C in V by Limitation of Size / Replacement.
     # - IndexedUnionClosed(V): for every set I in V and family A from I to V,
     #   A[I] in V by Replacement and Union(A[I]) in V by Union Axiom.
-    # [WHY] #8087: 3.72 thm_universal_class_is_class_universe used to be reported as `v_is_universe_369 = True`, a literal that
+    # [WHY] #8087: thm_universal_class_is_class_universe used to be reported as `v_is_universe_369 = True`, a literal that
     # verified nothing.  It is now a pointer to the kernel proof and is excluded from all_ok.
     kernel_proof_369 = (
         "not checked by this finite illustration; proved in set_theory_prover MKTD1 kernel: "
@@ -4039,13 +4039,13 @@ def proves_bicategories_interchange_law_and_benabou_coherence() -> Dict[str, Any
 
 
 # ==============================================================================
-# 24. Universe Cumulative Hierarchy U = V_{U cap On} (Entries 3.82 def_limit_ordinal-3.94 thm_universe_eq_von_neumann_stage_inter_on)
+# 24. Universe Cumulative Hierarchy U = V_{U cap On} (Entries def_limit_ordinal-thm_universe_eq_von_neumann_stage_inter_on)
 #     and Dunaev Kleene Star Disjointness + Decoupled Class Equality
 # ==============================================================================
 
 def set_rank_hereditary(x: Any) -> int:
     """Computes the von Neumann ordinal rank(x) = sup_{y in x} (rank(y) + 1)
-    for hereditarily finite sets (Entry 3.87 def_set_rank_laws & Entry 3.88 def_set_rank_graph).
+    for hereditarily finite sets (Entry def_set_rank_laws & Entry def_set_rank_graph).
     """
     if not isinstance(x, (set, frozenset)) or len(x) == 0:
         return 0
@@ -4054,7 +4054,7 @@ def set_rank_hereditary(x: Any) -> int:
 
 def eval_universe_equals_v_kappa(max_stage: int = 3) -> Dict[str, Any]:
     """Evaluates the 4-step proof that if U is a universe and kappa = U cap On,
-    then U = V_kappa = V_{U cap On} (Entries 3.82 def_limit_ordinal-3.94 thm_universe_eq_von_neumann_stage_inter_on in MKTD1-system and
+    then U = V_kappa = V_{U cap On} (Entries def_limit_ordinal-thm_universe_eq_von_neumann_stage_inter_on in MKTD1-system and
     Theorem thm:universeEqVKappa in foundations/150_ordinals.tex):
     - Step 0: Trivial case U = empty -> kappa = 0 -> U = V_0; otherwise empty in U
       by Foundation and kappa = U cap On is a transitive set of ordinals.
@@ -4187,7 +4187,7 @@ def eval_dunaev_kleene_star_and_decoupled_equality() -> Dict[str, Any]:
 
 
 def eval_nbg_transfinite_recursion_and_von_neumann_hierarchy(max_ord: int = 4) -> Dict[str, Any]:
-    """Evaluates Section 12 of universe_definitions.ML (Entries 3.95 def_domain_restriction-3.104 thm_von_neumann_hierarchy_by_transfinite_recursion):
+    """Evaluates Section 12 of universe_definitions.ML (Entries def_domain_restriction-thm_von_neumann_hierarchy_by_transfinite_recursion):
     NBG Transfinite Recursion Theorem on On and its specialization to the
     von Neumann cumulative hierarchy V_alpha = Union_{beta < alpha} P(V_beta).
     """
@@ -4215,7 +4215,7 @@ def eval_nbg_transfinite_recursion_and_von_neumann_hierarchy(max_ord: int = 4) -
             g_alpha[beta] = von_neumann_step_g(restrict_graph(g_alpha, beta))
         approximations.append(g_alpha)
 
-    # Step 1 (Coherence, Entry 3.101 thm_transfinite_approx_coherence): Any two approximations g, h agree on dom(g) cap dom(h)
+    # Step 1 (Coherence, Entry thm_transfinite_approx_coherence): Any two approximations g, h agree on dom(g) cap dom(h)
     coherence_ok = True
     for g in approximations:
         for h in approximations:
@@ -4224,7 +4224,7 @@ def eval_nbg_transfinite_recursion_and_von_neumann_hierarchy(max_ord: int = 4) -
                 if g[b] != h[b]:
                     coherence_ok = False
 
-    # Step 2 & 3 (Union F = U A(G) and global recursion equation F(a) = G(F | a), Entry 3.102 thm_transfinite_recursion_equation)
+    # Step 2 & 3 (Union F = U A(G) and global recursion equation F(a) = G(F | a), Entry thm_transfinite_recursion_equation)
     f_union: Dict[int, FrozenSet[Any]] = {}
     for g in approximations:
         for b, val in g.items():
@@ -4235,13 +4235,13 @@ def eval_nbg_transfinite_recursion_and_von_neumann_hierarchy(max_ord: int = 4) -
         for a in range(max_ord + 1)
     )
 
-    # Step 4 (Uniqueness, Entry 3.103 thm_transfinite_recursion_uniqueness): Any H satisfying H(a) = G(H | a) agrees with F
+    # Step 4 (Uniqueness, Entry thm_transfinite_recursion_uniqueness): Any H satisfying H(a) = G(H | a) agrees with F
     h_other: Dict[int, FrozenSet[Any]] = {}
     for a in range(max_ord + 1):
         h_other[a] = von_neumann_step_g(restrict_graph(h_other, a))
     uniqueness_ok = (f_union == h_other)
 
-    # Application to V_alpha (Entry 3.104 thm_von_neumann_hierarchy_by_transfinite_recursion): V_0 = empty, V_{a+1} = P(V_a), |V_0|=0, |V_1|=1, |V_2|=2, |V_3|=4, |V_4|=16
+    # Application to V_alpha (Entry thm_von_neumann_hierarchy_by_transfinite_recursion): V_0 = empty, V_{a+1} = P(V_a), |V_0|=0, |V_1|=1, |V_2|=2, |V_3|=4, |V_4|=16
     v0_empty = (f_union[0] == frozenset())
     succ_eq_ok = all(
         f_union[a + 1] == power_set(f_union[a])
@@ -4272,10 +4272,10 @@ def eval_nbg_transfinite_recursion_and_von_neumann_hierarchy(max_ord: int = 4) -
 
 def proves_foundations_classes_and_families() -> Dict[str, Any]:
     """Master auditor for the class/family/list/universe/Boolean-valued/club-Veblen/determinacy/Schroedinger/Yoneda-Kan/Topos/Monad/CCC-Lambek/Fibration/Abelian-Snake/Chain-Ext-Tor/Triangulated-Derived/Quillen-Model/Simplicial-QCat/Grothendieck-Site-Sheaf/Spectral-Sequences/SMCC-Enriched-Day/Ends-Coends-Fubini-WeightedLimits/Bicategories-Benabou tickets:
-    1. obelisk_applications_semisingleton_export.md (3.37 def_semi_singleton, 3.38 def_semi_singleton_subclass)
-    2. obelisk_class_lists_transport.md (3.52 def_class_lists)
-    3. obelisk_family_records_and_image_conventions.md (3.27 def_value_at_arg, 3.28 def_relational_image, 3.31 def_has_concentrated_values, 3.32 def_flat_values, 3.33 def_family)
-    4. obelisk_universe_indexed_union_closure.md (3.71 def_class_universe, 3.72 thm_universal_class_is_class_universe)
+    1. obelisk_applications_semisingleton_export.md (def_semi_singleton, def_semi_singleton_subclass)
+    2. obelisk_class_lists_transport.md (def_class_lists)
+    3. obelisk_family_records_and_image_conventions.md (def_value_at_arg, def_relational_image, def_has_concentrated_values, def_flat_values, def_family)
+    4. obelisk_universe_indexed_union_closure.md (def_class_universe, thm_universal_class_is_class_universe)
     5. ticket_gl064_foundations_boolean_valued_models_and_ro_completion.md
     6. ticket_gl065_foundations_ordinal_veblen_hierarchy_and_club_stationary_filters.md
     7. ticket_gl066_foundations_borel_projective_determinacy_and_gale_stewart_games.md

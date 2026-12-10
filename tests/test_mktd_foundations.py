@@ -548,7 +548,7 @@ class TestMKTDML(unittest.TestCase):
         self.assertIn("axiom_generic_extension_inner_model", content)
         self.assertIn("prove_generic_extension_inner_model", content)
 
-        # 6 Obelisk Mathematical Tickets (3.37 def_semi_singleton, 3.38 def_semi_singleton_subclass, 3.52 def_class_lists, 3.27 def_value_at_arg-3.33 def_family, 3.77 stm_negation_completeness_of_full_theory, Fact 8, 3.71 def_class_universe-3.72 thm_universal_class_is_class_universe)
+        # 6 Obelisk Mathematical Tickets (def_semi_singleton, def_semi_singleton_subclass, def_class_lists, def_value_at_arg-def_family, stm_negation_completeness_of_full_theory, Fact 8, def_class_universe-thm_universal_class_is_class_universe)
         self.assertIn("ClassListDunaev", content)
         self.assertIn("FamilyValueAtArg", content)
         self.assertIn("RelationalImage", content)
@@ -1112,7 +1112,7 @@ class TestMKTDML(unittest.TestCase):
         db_path = ROOT.parent / "obeliskproofassistant.github.io" / "generated" / "theory_db.json"
         self.assertTrue(db_path.is_file(), f"Missing {db_path}")
         db = json.loads(db_path.read_text(encoding="utf-8"))
-        entries_by_id = {e["id"]: e for e in db.get("entries", [])}
+        entries_by_id = {e["name"]: e for e in db.get("entries", [])}
 
         displayed = re.compile(r"\\kernelstmt\{([A-Za-z0-9_]+)\}")
         omitted = re.compile(r"^\s*%\s*no-kernelstmt:\s*([A-Za-z0-9_]+)", re.MULTILINE)
@@ -1126,22 +1126,36 @@ class TestMKTDML(unittest.TestCase):
 
         self.assertGreaterEqual(len(found_ids), 3, "Expected at least 3 \\kernelstmt{...} invocations in foundations")
         for tex_name, entry_id in found_ids:
-            self.assertIn(entry_id, entries_by_id, f"\\kernelstmt{{{entry_id}}} in {tex_name} not found in theory_db.json")
+            self.assertTrue(entry_id in entries_by_id, f"{entry_id} in {tex_name} not found in theory_db.json")
             entry = entries_by_id[entry_id]
-            # [WHY] the book also cites axioms, rules and metatheorems (3.75 rul_soundness_of_full_theory-3.78 stm_base_subtheory_of_full); only a cited
-            # theorem must be Verified, and none may be without a kernel statement.
+            # The book also cites rules, axioms and metatheorems with their own proof statuses.
             if entry.get("kind") == "Theorem":
                 for field in ("status", "verification"):
                     self.assertEqual(entry[field], "Verified", f"{entry_id} has {field} {entry[field]}")
             self.assertNotIn("No Kernel Proof Linked", entry.get("verification", ""), f"Entry {entry_id}: {entry.get('verification')}")
             ltx_file = ROOT / "generated" / "latex" / f"{entry_id}.tex"
             self.assertTrue(ltx_file.is_file(), f"Missing generated LaTeX statement file {ltx_file}")
-            exported = db_path.parent / "latex" / ltx_file.name
-            self.assertTrue(exported.is_file(), f"Missing export snippet {exported}")
-            self.assertTrue(ltx_file.read_bytes() == exported.read_bytes(),
-                            f"{tex_name} cites {entry_id}, but its local snippet differs from the export")
             ltx_text = ltx_file.read_text(encoding="utf-8")
-            self.assertIn("\\ensuremath{", ltx_text)
+            self.assertIn(f"% Entry: {entry_id} ", ltx_text)
+            self.assertIn(f"% Kind: {entry['kind']} | Verification: {entry['verification']}", ltx_text)
+            plain = re.search(r"^\\ensuremath\{(.*)\}%$", ltx_text, re.MULTILINE)
+            self.assertIsNotNone(plain, f"Missing formula in {ltx_file}")
+            # The book owns the plain TeX. Compare it to the linked rendering
+            # of the same AST in theory_db.json, ignoring link markup and spacing.
+            linked = entry["formula_latex_linked"]
+            link = re.compile(r"\\(?:href|cssId)\{[^{}]*\}\{")
+            while match := link.search(linked):
+                depth = 1
+                end = match.end()
+                while depth and end < len(linked):
+                    if linked[end - 1] != "\\":
+                        depth += (linked[end] == "{") - (linked[end] == "}")
+                    end += 1
+                self.assertEqual(depth, 0, f"Unbalanced link in {entry_id}")
+                linked = linked[:match.start()] + linked[match.end():end - 1] + linked[end:]
+            def tokens(tex):
+                return re.sub(r"[\s~]+", "", tex.replace("≤1", r"_{\leq 1}"))
+            self.assertEqual(tokens(plain.group(1)), tokens(linked), entry_id)
             self.assertNotIn("\\href{", ltx_text)
 
 

@@ -86,15 +86,15 @@ contains `../set_theory_prover` and Poly/ML; fresh runs of its full kernel gate
 are recorded in the local implementation tickets. Historical counts still
 must not be presented as certification of current statements.
 
-| Book discussion | Generated semantic ID / item | Separate index mapping | Reading decision |
+| Book discussion | Name in the 2026-11-07 export | Different entry cited in the historical comparison | Reading decision |
 | :--- | :--- | :--- | :--- |
-| `110_family_evaluation.tex`: at-most-one classes | `def_semi_singleton`, 3.37 | 3.70 `thm_universal_class_not_cardinal` | Distinguish a predicate's defining body from its universal assertion. |
-| Semi-singleton subsets | `def_semi_singleton_subclass`, 3.38 | 3.71 `def_class_universe` | The extra subclass condition matters; this is not the family predicate. |
-| Guarded evaluation in `060_axioms.tex` | `def_value_at_arg`, 3.27 | Source ID is more reliable than an index number | Uses `V` on an absent fibre. |
-| Family evaluation | `thm_family_evaluation`, 3.39 | 3.72 `thm_universal_class_is_class_universe` | The displayed theorem needs a domain hypothesis with that guarded default. |
-| `130_classes_as_types.tex`: dependent sums | `thm_sigma_model`, 3.40 | 3.73 `axm_tarski_universes` | Interpret under its stated family encoding and size assumptions. |
-| Dependent products | `thm_pi_predicate_model`, 3.41 | 3.74 `thm_transitive_class_induction` | Matching domains alone do not imply membership in the dependent product; pointwise membership is an additional condition. |
-| Metatheoretic principles | Use semantic IDs and hypotheses | 3.75 `rul_soundness_of_full_theory`–3.77 `stm_negation_completeness_of_full_theory` have changed meanings across indexes | Do not carry over the old table's subclass/sethood descriptions solely by number. |
+| `110_family_evaluation.tex`: at-most-one classes | `def_semi_singleton` | `thm_universal_class_not_cardinal` | Distinguish a predicate's defining body from its universal assertion. |
+| Semi-singleton subsets | `def_semi_singleton_subclass` | `def_class_universe` | The extra subclass condition matters; this is not the family predicate. |
+| Guarded evaluation in `060_axioms.tex` | `def_value_at_arg` | No counterpart recorded | Uses `V` on an absent fibre. |
+| Family evaluation | `thm_family_evaluation` | `thm_universal_class_is_class_universe` | The displayed theorem needs a domain hypothesis with that guarded default. |
+| `130_classes_as_types.tex`: dependent sums | `thm_sigma_model` | `axm_tarski_universes` | Interpret under its stated family encoding and size assumptions. |
+| Dependent products | `thm_pi_predicate_model` | `thm_transitive_class_induction` | Matching domains alone do not imply membership in the dependent product; pointwise membership is an additional condition. |
+| Metatheoretic principles | Use semantic IDs and hypotheses | `rul_soundness_of_full_theory`–`stm_negation_completeness_of_full_theory` have changed meanings across indexes | Do not carry over the old table's subclass/sethood descriptions solely by number. |
 
 The historical family-evaluation discrepancy had an empty-family
 counterexample. The current source and generated theorem include the domain

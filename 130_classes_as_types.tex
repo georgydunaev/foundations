@@ -58,7 +58,7 @@ obligation of the model, not a consequence of the map's displayed type.
 % no-kernelstmt: axm_meta_generalisation -- about its index comment; the statement is shown in 010_logic.tex
 % no-kernelstmt: def_class_universe -- shown in 100_class_theory.tex (subsec:tight_universe_indexed_union)
 % no-kernelstmt: def_tight_class -- shown in 100_class_theory.tex (subsec:tight_universe_indexed_union)
-The companion index's comment on \texttt{axm\_meta\_generalisation} (4.02)
+The companion index's comment on \texttt{axm\_meta\_generalisation}
 likewise describes a typed expression translation. Its symbol page for
 $\mu_A$ instead uses $A$ for an assignment and describes semantic
 valuation. These are different local signatures; the notation here is
@@ -726,7 +726,7 @@ and equality laws, not an initial-algebra property for a collection of
 all proper-class-valued lists. The set-valued model below uses these
 same canonical fibres and admits a separate set-level recursion theorem.
 
-The newer Obelisk export's entry 3.52, \texttt{def\_class\_lists}, records
+The newer Obelisk export's entry \texttt{def\_class\_lists}, records
 another construction using explicit markers and one-based positions.
 The present model uses zero-based positions and ordinary set-pair
 records. These are different representations of the intended entries;
@@ -737,7 +737,7 @@ preserve length and decoded entries explicitly.
 %\subsection{Self--contained presentation of dependent types}
 %\subsection{Families of definable classes, abstraction and evaluation.}
 \subsubsection{Transport to the index's finite marker lists}
-The Obelisk index entry \texttt{def\_class\_lists} (3.52) uses a different
+The Obelisk index entry \texttt{def\_class\_lists} uses a different
 representation; its kernel statement is \kernelstmt{def_class_lists}.
 Its payload $\{\{\{\{a\}\}\},k\}$ is an \emph{unordered} pair: one member is
 $\{\{\{a\}\}\}$ and the other is the tag $k$. To keep the brace depth
@@ -749,11 +749,11 @@ e(a)=\{\{\{a\}\}\},\qquad
 \]
 Here $a$ ranges over set members of $H$, while $k$ is a positive finite
 ordinal. The subscript $2$ only names this marker function.
-This is the convention of entry 3.52~\texttt{def\_class\_lists}; the tagged-pair entry
-\texttt{def\_dunaev\_ordered\_pair} (3.79),
+This is the convention of entry \texttt{def\_class\_lists}; the tagged-pair entry
+\texttt{def\_dunaev\_ordered\_pair},
 {\small \kernelstmt{def_dunaev_ordered_pair}}
 uses the same payload.
-We prove the finite-list interpretation of 3.52~\texttt{def\_class\_lists}, rather than inferring
+We prove the finite-list interpretation of \texttt{def\_class\_lists}, rather than inferring
 its correctness from the generated entry's label.
 
 \begin{lemma}[Separation of markers and payloads]
@@ -1621,7 +1621,7 @@ has been selected in this argument, so no choice axiom is used.
 \Done
 
 The newer index records the dependent-sum membership interface as
-\texttt{thm\_sigma\_model} (3.40):
+\texttt{thm\_sigma\_model}:
 {\small \kernelstmt{thm_sigma_model}}
 Projection and computation additionally
 use the selected pairing model, as the proof shows. This carrier model
@@ -1644,7 +1644,7 @@ and \texttt{def\_second\_projection}: \kernelstmt{def_second_projection}.
 These are theorems of
 MKTD1 (core: MK and Tarski's axiom; no added axiom). Their proof terms are in
 \texttt{set\_theory\_prover/program/types/type\_former\_models.ML} and are checked by
-the MKTD1 kernel (\texttt{DefGen.verify}) during the full kernel load. Entry 3.139~\texttt{thm\_dependent\_type\_sizes} proves the size assertion of
+the MKTD1 kernel (\texttt{DefGen.verify}) during the full kernel load. Entry \texttt{thm\_dependent\_type\_sizes} proves the size assertion of
 Theorem~\ref{thm:sigma_carrier_model}. If the domain and each fibre are sets,
 the dependent sum and product are both sets. The proof collects the sets of
 pairs in each fibre, takes their union, and bounds the product by the power
@@ -1906,8 +1906,10 @@ Two families with the same domain need not form a section. For example,
 take $B=f=\{(0,\emptyclass)\}$. Both domains are $\{0\}$, but
 $f(0)=B(0)=\emptyclass$, and $\emptyclass\notin\emptyclass$. The pointwise
 membership condition must therefore be part of the section predicate. The
-Obelisk index entry \texttt{thm\_pi\_predicate\_model} (3.41) includes it
-among the hypotheses: \kernelstmt{thm_pi_predicate_model}.
+MKTD1 theorem \texttt{thm\_dependent\_product\_characterization} says that
+membership in $\Pi B$ is equivalent to being a set function with domain
+$\Dom(B)$ and values in the corresponding fibres:
+\kernelstmt{thm_dependent_product_characterization}.
 The predicate defined below retains the same condition.
 \end{remark}
 
@@ -2120,7 +2122,7 @@ is a functional subclass of $\Sigma B$ with domain $\Dom(B)$, hence $((\lambda (
 \item \textbf{Elimination (Dependent Application):} If $(f \in \Pi B)$ and $(a \in \Dom(B))$, then the singleton fiber $\cc{y}{(a, y) \in f} = \{f(a)\}$ has unique element $f(a) = \mathrm{Value}(\cc{y}{(a, y) \in f}) = \bigcap\cc{y}{(a, y) \in f}$ satisfying $(f(a) \in B(a))$.
 \item \textbf{$\beta$- and $\eta$-Computation:} For all $(a \in \Dom(B))$, $(((\lambda (x \in \Dom(B)),\, t(x)))(a) = t(a))$, and for every $(f \in \Pi B)$, $((\lambda (x \in \Dom(B)),\, f(x)) = f)$ by functional extensionality.
 \end{enumerate}
-These rules use the explicitly restricted product defined in this theorem. They do not follow from the unrestricted same-domain implication in the generated \texttt{thm\_pi\_predicate\_model} record discussed above.
+For this carrier, the functionality, domain, and fibre conditions above are the ones in \texttt{thm\_dependent\_product\_characterization}.
 \end{theorem}
 \Proof
 For a specified operation $t$, replacement on $A$ forms the set
@@ -2183,12 +2185,10 @@ abstraction with $\beta$ \texttt{thm\_dependent\_product\_lambda}
 and extensionality ($\eta$) \texttt{thm\_dependent\_product\_extensionality}
 \kernelstmt{thm_dependent_product_extensionality}
 The preceding rule takes a set graph $t$ and uses $t\cap\Sigma B$.
-Entry 3.140~\texttt{thm\_operation\_lambda} starts with an operation on a set domain whose value at each
-index belongs to the corresponding fibre. It constructs a member of $\Pi B$
-and proves that its value equals the operation at each index.
+Given a class function defined on the set $\operatorname{Dom}(B)$ whose value at each index belongs to the corresponding fibre, \texttt{thm\_dependent\_product\_abstraction} gives a unique member of $\Pi B$ that agrees with the function at every index.
 The proofs of the size and abstraction theorems are in
 \texttt{set\_theory\_prover/program/types/set\_images.ML}.
-% no-kernelstmt: thm_operation_lambda -- the quantified sequent exceeds the print width.
+% no-kernelstmt: thm_dependent_product_abstraction -- the quantified sequent exceeds the print width.
 \pagebreak
 \subsection{Polynomial functors, W--types and M--types}
 \label{sec:polynomial_WM}
@@ -2204,7 +2204,7 @@ a proper class of labels.
 The signature determines the \emph{polynomial functor} on sets
 \[
 P_B(X)=\sum_{a\in A}X^{B(a)}=\{(a,s):a\in A,\ s:B(a)\to X\},
-\qquad
+\quad
 P_B(u)(a,s)=(a,u\circ s)\quad(u:X\to Y).
 \]
 Postcomposition preserves identities and composites, so
@@ -2815,7 +2815,7 @@ The formation rules conclude $\W:\Un$ and $\mathrm{M}:\Un$. In a set
 model this needs more than sethood of the carriers: they must be
 members of the chosen universe. The following proposition gives a
 sufficient condition. For a wellorderable set universe in the sense of
-\texttt{def\_class\_universe} (\texttt{3.71}) its indexed-union hypothesis
+\texttt{def\_class\_universe} its indexed-union hypothesis
 is Proposition~\ref{prop:tight_universe_indexed_union}, and the
 \texttt{Pairful} and \texttt{Powerful} clauses together with
 $\omega\in U$ supply the others.

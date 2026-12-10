@@ -290,15 +290,17 @@ claim about that different interface, or about an encoding with
 proper-class term values. Those versions still require their own
 representation and recursion principles.
 
-\subsection{Transport of Finite Class-Lists and Address Words via Dunaev Tagged Pairs (\texttt{3.52}~\texttt{def\_class\_lists})}
+% no-kernelstmt: def_class_lists -- The classes-as-types chapter displays the marker definition.
+\subsection{Transport of Finite Class-Lists and Address Words via Dunaev Tagged Pairs (\texttt{def\_class\_lists})}
 \label{subsec:polynomial_tree_class_lists_transport}
 
 The finite address words over $C=\sum_{a\in A}B(a)$ admit the
 finite-list encoding of Subsection~\ref{subsec:class_lists_dunaev}.
 The empty word is coded by $\emptyset$ and prepending $c$ to a word
 with code $w$ gives $\pair{c}{w}$. This is a mathematical construction
-using the marking operation of \texttt{3.52}~\texttt{def\_class\_lists} and the pair of
-\texttt{3.79}~\texttt{def\_dunaev\_ordered\_pair}; \texttt{3.52}~\texttt{def\_class\_lists} does not itself define finite lists.
+using the marking operation of \texttt{def\_class\_lists} and the pair of
+% no-kernelstmt: def_dunaev_ordered_pair -- The ordered-pair chapter displays the tagged-pair definition.
+\texttt{def\_dunaev\_ordered\_pair}; \texttt{def\_class\_lists} does not itself define finite lists.
 The injective word encoding transports subtree extraction and grafting.
 The following proof establishes the additional size assertion.
 
@@ -311,7 +313,8 @@ $B(a)\in U$ for $a\in A$. Both the ordinary finite-address W- and
 M-carriers and their tagged encodings belong to $U$. The encoding and
 decoding graphs also belong to $U$.
 In particular this holds for a wellorderable set universe of
-\texttt{3.71}~\texttt{def\_class\_universe}, by Lemma~\ref{lem:tight_universe_indexed_union}.
+% no-kernelstmt: def_class_universe -- The class-theory chapter displays the six conditions.
+\texttt{def\_class\_universe}, by Lemma~\ref{lem:tight_universe_indexed_union}.
 \end{proposition}
 \begin{proof}
 We use the subset, product and unary-union closure already proved in
@@ -381,7 +384,7 @@ explicit set-label and universe hypotheses.
 \subsection{Formal counterparts in MKTD1}
 \label{sec:WM_MKTD1}
 The kernel definitions use the kernel's ordered pair, the Dunaev pair
-(\texttt{3.79}~\texttt{def\_dunaev\_ordered\_pair}), written $\langle x,y\rangle$ in this subsection (the generated kernel
+(\texttt{def\_dunaev\_ordered\_pair}), written $\langle x,y\rangle$ in this subsection (the generated kernel
 statements display it as $(x,y)$), and set
 function graphs made of such pairs. The constructions above use ordinary
 Kuratowski pairs $(x,y)$. The two codings are different and are never
@@ -595,15 +598,14 @@ $\mathcal M_B$ with $M_B$.
 \Done
 
 Coinduction by bisimulation is also an MKTD1 theorem,
-\texttt{thm\_m\_bisimulation} (\texttt{3.152},
-\texttt{set\_theory\_prover/program/types/m\_type\_coinduction.ML}): if a class
+\texttt{thm\_m\_bisimulation} (\texttt{set\_theory\_prover/program/types/m\_type\_coinduction.ML}): if a class
 $R$ relates only trees of $\mathrm M(B)$ with equal roots, and relates the
 two $\mathrm{MTail}$ subtrees at every branch $b\in B(t(\emptyclass))$ of
 related trees $t,u$, then $t\mathrel R u$ implies $t=u$. Its proof is the
 induction over $\mathrm{MPaths}$ used in the \emph{Onto} step above.
 \par\smallskip\noindent{\small \kernelstmt{thm_m_bisimulation}\par}\smallskip
 Uniqueness of corecursion is the MKTD1 theorem
-\texttt{thm\_m\_corecursion\_unique} (\texttt{3.153}, same file): if
+\texttt{thm\_m\_corecursion\_unique} (same file): if
 $h,k$ send every state $x\in X$ to a tree of $\mathrm M(B)$ with root $a(x)$,
 and for each $b\in B(a(x))$ the state $s(x)(b)$ lies in $X$ and
 $\mathrm{MTail}(h(x),(a(x),b))=h(s(x)(b))$ (likewise for $k$), then $h(x)=k(x)$

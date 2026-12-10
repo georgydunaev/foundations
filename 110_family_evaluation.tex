@@ -417,7 +417,7 @@ $x=\V$ and insert $\langle\V,\emptyclass\rangle=\emptyclass$ into
 the graph. The empty class is not a Kuratowski pair of sets. The sethood
 condition on $t$ likewise excludes records for proper-class values.
 
-\subsection{Guarded Argument Evaluation \texorpdfstring{$F(a)$}{F(a)} vs.\ Relational Image \texorpdfstring{$F[A]$}{F[A]} and Canonical Family Records (\texttt{3.27}~\texttt{def\_value\_at\_arg}--\texttt{3.33}~\texttt{def\_family})}
+\subsection{Guarded Argument Evaluation \texorpdfstring{$F(a)$}{F(a)} vs.\ Relational Image \texorpdfstring{$F[A]$}{F[A]} and Canonical Family Records}
 \label{subsec:family_records_and_image_conventions}
 
 The following paragraphs describe the active MKTD1 index definitions,
@@ -426,7 +426,7 @@ The MKTD3 library's guarded value operator follows the same union convention;
 this agreement does not identify the two proof judgements or prove a general
 bridge between their carriers.
 \begin{enumerate}
-  \item \textbf{Guarded union evaluation (\texttt{3.27 def\_value\_at\_arg}).}
+  \item \textbf{Guarded union evaluation (\texttt{def\_value\_at\_arg}).}
   The exact exported statement is
   \begin{center}
   \kernelstmt{def_value_at_arg}
@@ -438,7 +438,7 @@ bridge between their carriers.
   evaluates to $y$. Class comprehension still ranges over sets, so a
   proper-class witness is not automatically a member of the fibre class.
 
-  \item \textbf{Evaluated image (\texttt{3.28 def\_relational\_image}).}
+  \item \textbf{Evaluated image (\texttt{def\_relational\_image}).}
   Despite the historical index name, the exact definition collects
   evaluated values:
   \[
@@ -455,8 +455,8 @@ bridge between their carriers.
   absent fibres contribute no evaluated member because $\V\notin\V$.
 
   \item \textbf{Concentrated set values and flat proper values
-  (\texttt{3.31 def\_has\_concentrated\_values}, \texttt{3.32 def\_flat\_values},
-  \texttt{3.33 def\_family}).}
+  (\texttt{def\_has\_concentrated\_values}, \texttt{def\_flat\_values},
+  \texttt{def\_family}).}
   The index statements are
   \begin{center}
   \kernelstmt{def_has_concentrated_values}
@@ -491,10 +491,11 @@ value $\V$, and the flat family $\cc{\pair{\emptyclass}{\{c\}}}{c\in\V}$
 has the value $\V$ at $\emptyclass$, like the empty family. Function and
 class-function extensionality are special cases.
 
-\subsection{Explicit Predicate-Head Biconditionals for Semi-Singletons (\texttt{3.37}~\texttt{def\_semi\_singleton}, \texttt{3.38}~\texttt{def\_semi\_singleton\_subclass})}
+\subsection{Explicit Predicate-Head Biconditionals for Semi-Singletons (\texttt{def\_semi\_singleton}, \texttt{def\_semi\_singleton\_subclass})}
 \label{subsec:semisingleton_export_heads}
 
-To ensure that Index Items \texttt{3.37} (\texttt{def\_semi\_singleton}) and \texttt{3.38} (\texttt{def\_semi\_singleton\_subclass}) can be referenced compositionally in downstream definitions (such as the family and $\Lambda$-operator constructions in \texttt{3.39}~\texttt{thm\_family\_evaluation}), their exported statements must include explicit defined predicate heads connected by a top-level biconditional rather than bare body-only formulas:
+% no-kernelstmt: thm_family_evaluation -- Cited as an application of the semi-singleton definitions.
+To ensure that Index Items \texttt{def\_semi\_singleton} and \texttt{def\_semi\_singleton\_subclass} can be referenced compositionally in downstream definitions (such as the family and $\Lambda$-operator constructions in \texttt{thm\_family\_evaluation}), their exported statements must include explicit defined predicate heads connected by a top-level biconditional rather than bare body-only formulas:
 \begin{align}
   \forall s,\ \Big(\mathrm{SemiSingleton}(s) &\iff \forall x\,\forall y,\ \big((x \in s \land y \in s) \implies x = y\big)\Big), \label{eq:semisingleton-head} \\
   \forall s\,\forall A,\ \Big(\mathrm{Sss}(s, A) &\iff \big(s \subseteq A \land \mathrm{SemiSingleton}(s)\big)\Big). \label{eq:sss-head}

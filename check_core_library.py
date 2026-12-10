@@ -28,8 +28,8 @@ def check_target(target, entries):
     for field in ("kernel_ast_unicode", "judgements_unicode", "side_condition_unicode"):
         if entry[field] != target[field]:
             problems.append(f"changed {field}")
-    if entry["num"] != target["number"] or entry["kind"] != "Theorem":
-        problems.append("index identity changed")
+    if entry["kind"] != "Theorem":
+        problems.append("entry kind is not Theorem")
     if entry["status"] != "Verified" or entry["verification"] != "Verified":
         problems.append(f"proof status {entry['status']} / {entry['verification']}")
     if entry["core_only"] is not True or entry["extensions_used"] != []:
@@ -68,7 +68,7 @@ def main():
                 blocked += 1
                 print(f"OPEN {topic} ({target['ticket']}): {'; '.join(issues)}")
             else:
-                print(f"PASS {topic} ({target['number']} {target['entry']})")
+                print(f"PASS {topic} ({target['entry']})")
         print(f"{len(targets) - blocked}/{len(targets)} targets pass")
         return int(bool(blocked))
     except (OSError, KeyError, TypeError, ValueError, subprocess.CalledProcessError) as error:

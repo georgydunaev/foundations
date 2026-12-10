@@ -3,8 +3,8 @@
 **State:** implemented; GitLab #8172 (closed)
 **Date:** 2026-12-03
 
-The appended summary of entries 3.25–3.31 in 110_family_evaluation.tex contradicted
-their kernel definitions: evaluation is guarded union, 3.26 collects evaluated
+The appended summary of entries `def_value_at_arg`–`def_family` in 110_family_evaluation.tex contradicted
+their kernel definitions: evaluation is guarded union, `def_relational_image` collects evaluated
 values, and Family is concentrated-set-values plus flat-proper-values, without
 an added graph-purity condition. Replace duplicated formulas with generated
 kernel statements; distinguish raw relational image and stronger canonical graph
@@ -21,7 +21,7 @@ pdflatex, which is not installed in this workspace.
 
 
 Implementation: corrected the three documents, embedded the exact exported
-kernel statements for entries 3.25, 3.26 and 3.29–3.31, and added a concrete
+kernel statements for entries `def_value_at_arg`, `def_relational_image` and `def_has_concentrated_values`–`def_family`, and added a concrete
 two-value fibre counterexample distinguishing union evaluation and raw image.
 Organization and LaTeX validation unit suites pass (20 tests). Full document
 compilation remains unavailable without pdflatex; no PDF was published.

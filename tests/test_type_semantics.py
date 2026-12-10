@@ -1943,7 +1943,7 @@ class TestTypeSemantics(unittest.TestCase):
         self.assertEqual(res["pairing_device"], "dunaev_pair")
 
     def test_obelisk_classes_families_lists_and_universe_tickets(self):
-        """Test 3.37 def_semi_singleton, 3.38 def_semi_singleton_subclass, 3.52 def_class_lists, 3.27 def_value_at_arg-3.33 def_family, and 3.71 def_class_universe-3.72 thm_universal_class_is_class_universe in foundations.type_semantics / classes."""
+        """Test def_semi_singleton, def_semi_singleton_subclass, def_class_lists, def_value_at_arg-def_family, and def_class_universe-thm_universal_class_is_class_universe in foundations.type_semantics / classes."""
         from foundations.type_semantics import (
             EMPTY_LIST_SENTINEL,
             UNIVERSAL_CLASS,
@@ -1966,7 +1966,7 @@ class TestTypeSemantics(unittest.TestCase):
             verify_semi_singleton_export_heads,
         )
 
-        # 1. Semi-singletons (3.37 def_semi_singleton, 3.38 def_semi_singleton_subclass)
+        # 1. Semi-singletons (def_semi_singleton, def_semi_singleton_subclass)
         self.assertTrue(eval_semi_singleton([]))
         self.assertTrue(eval_semi_singleton(["a"]))
         self.assertFalse(eval_semi_singleton(["a", "b"]))
@@ -1979,7 +1979,7 @@ class TestTypeSemantics(unittest.TestCase):
         self.assertTrue(semi_res["item_336_explicit_head"])
         self.assertTrue(semi_res["body_only_export_rejected"])
 
-        # 2. Finite class-lists over Dunaev Tagged Ordered Pairs (3.52 def_class_lists)
+        # 2. Finite class-lists over Dunaev Tagged Ordered Pairs (def_class_lists)
         enc = encode_class_list_dunaev(["u", "v", "w"])
         self.assertEqual(decode_class_list_dunaev(enc), ["u", "v", "w"])
         self.assertTrue(is_valid_class_list_dunaev(enc, lambda x: x in {"u", "v", "w"}))
@@ -1991,7 +1991,7 @@ class TestTypeSemantics(unittest.TestCase):
         list_res = eval_class_lists_dunaev()
         self.assertEqual(list_res["status"], "RESOLVED")
 
-        # 3. Family evaluation F(a) vs F[A] and canonical pair-records (3.27 def_value_at_arg-3.33 def_family)
+        # 3. Family evaluation F(a) vs F[A] and canonical pair-records (def_value_at_arg-def_family)
         fam = [dunaev_pair("x0", "y0"), dunaev_pair("x1", "y1")]
         self.assertEqual(eval_family_value_at_arg(fam, "x0"), "y0")
         self.assertIs(eval_family_value_at_arg(fam, "x_absent"), UNIVERSAL_CLASS)
@@ -2020,11 +2020,11 @@ class TestTypeSemantics(unittest.TestCase):
         fam_res = eval_canonical_family()
         self.assertEqual(fam_res["status"], "RESOLVED")
 
-        # 4. Tight Grothendieck universe indexed-union closure (3.71 def_class_universe, 3.72 thm_universal_class_is_class_universe)
+        # 4. Tight Grothendieck universe indexed-union closure (def_class_universe, thm_universal_class_is_class_universe)
         univ_res = eval_tight_universe_indexed_union_closure()
         self.assertEqual(univ_res["status"], "RESOLVED")
         self.assertTrue(univ_res["indexed_union_in_universe"])
-        # 3.72 thm_universal_class_is_class_universe is not checked by the finite illustration; it must point to the kernel proof (#8087)
+        # thm_universal_class_is_class_universe is not checked by the finite illustration; it must point to the kernel proof (#8087)
         self.assertIn("thm_universal_class_is_class_universe", univ_res["universal_class_is_universe_369"])
 
         master = proves_foundations_classes_and_families()
@@ -2877,7 +2877,7 @@ class TestTypeSemantics(unittest.TestCase):
         self.assertEqual(master["status"], "RESOLVED")
 
     def test_universe_equals_v_kappa_and_dunaev_kleene_star_disjointness(self):
-        """Test U = V_{U cap On} (Entries 3.82 def_limit_ordinal-3.94 thm_universe_eq_von_neumann_stage_inter_on) and Dunaev Kleene star X* disjointness + decoupled equality."""
+        """Test U = V_{U cap On} (Entries def_limit_ordinal-thm_universe_eq_von_neumann_stage_inter_on) and Dunaev Kleene star X* disjointness + decoupled equality."""
         from foundations.type_semantics import (
             set_rank_hereditary,
             eval_universe_equals_v_kappa,

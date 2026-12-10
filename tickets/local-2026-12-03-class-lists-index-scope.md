@@ -1,4 +1,4 @@
-# Correct the 3.51 finite-list attribution
+# Correct the `def_class_lists` finite-list attribution
 
 **State:** resolved locally; GitLab #8171 (closed)
 **Date:** 2026-12-03
@@ -17,4 +17,4 @@ comprehension as an equivalent characterization. The downstream polynomial
 tree passage uses that mathematical construction and references the new
 encoding closure proof. Existing labels and index identifiers are retained.
 
-**Done when:** The book distinguishes the marker definition from finite-word classes and no longer attributes the latter to index entry 3.51.
+**Done when:** The book distinguishes the marker definition from finite-word classes and no longer attributes the latter to index entry `def_class_lists`.

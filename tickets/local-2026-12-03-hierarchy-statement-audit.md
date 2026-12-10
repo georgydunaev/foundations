@@ -16,7 +16,7 @@ In 150_ordinals.tex, the subsection beginning â€œGrothendieck--Tarski Universesâ
    intersects class functions satisfying the stage laws. The rank laws also
    have two parameters R,V in SML, whereas the manuscript shows one.
 3. The text calls the unqualified universe characterization mechanically
-   verified. The exported 3.90 statement and source require stage laws, rank
+   verified. The exported `thm_universe_eq_von_neumann_stage_inter_on` statement and source require stage laws, rank
    laws, unary-union closure, V(B) in U for B in U intersect On, and R(x) in U
    for x in U. Specializing the graph names does not discharge those premises.
 4. The text allows arbitrary proper-class universes but calls U intersect On
@@ -28,7 +28,7 @@ In 150_ordinals.tex, the subsection beginning â€œGrothendieck--Tarski Universesâ
 
 Compare def_v_stage_laws_cert, def_v_stage_graph_cert, def_rank_laws_cert, and
 fm_concl_hyp in program/types/universe_definitions.ML with the local generated
-theory_db.json entry thm_universe_eq_von_neumann_stage_inter_on (3.90). The generated
+theory_db.json entry `thm_universe_eq_von_neumann_stage_inter_on`. The generated
 comment already lists the extra hypotheses. Correct the manuscript first;
 do not remove those hypotheses from the kernel theorem to match the prose.
 
@@ -52,9 +52,9 @@ in local-2026-12-03-indexed-union-function-guard.md.
 
 The manuscript repair is complete. Definitions were compared directly with
 `def_v_stage_laws_cert`, `def_v_stage_graph_cert`, `def_rank_laws_cert`, and
-`def_rank_graph_cert`. The six premises and both conclusions of 3.90 match
+`def_rank_graph_cert`. The six premises and both conclusions of `thm_universe_eq_von_neumann_stage_inter_on` match
 `fm_concl_hyp` and the local generated report's `formula_unicode` (Verified).
-The original ordinal concern (item 4) is resolved: def_ordinal_class (3.16) is
+The original ordinal concern (item 4) is resolved: `def_ordinal_class` is
 transitivity plus transitivity of members, without sethood. Thus Ord(On) is
 not a contradiction. Ordinary set-indexed stages and kernel values at ordinal
 classes are now distinguished. V0, V1 and V2 were checked explicitly; the

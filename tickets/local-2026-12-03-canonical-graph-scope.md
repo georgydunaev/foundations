@@ -13,7 +13,7 @@ over ordinal classes, including On, while ordinary hierarchy recursion is
 indexed by set ordinals. Audit existence, functionality, domains, empty
 intersection behavior and total evaluation at proper-class arguments before
 proposing any definition change. Acceptance: a sound construction or explicit
-scope restrictions and proofs connecting it to the conditional theorem 3.90.
+scope restrictions and proofs connecting it to the conditional theorem `thm_universe_eq_von_neumann_stage_inter_on`.
 No kernel/API change was made in this manuscript batch.
 
 ## Implementation

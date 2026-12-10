@@ -28,7 +28,7 @@ arities, with no inference of smallness from class-valued initiality alone.
 - the empty word, empty label class, empty branch class and nullary fibres.
 
 The proof uses the precise set-universe assumptions of prop:WM_universe_closure.
-It does not infer smallness for class label carriers. The related false 3.51
+It does not infer smallness for class label carriers. The related false `def_class_lists`
 citation has been corrected: that item defines mark(A,n), not finite words.
 This ticket requests a mathematical closure proof; no kernel certification of
 that new proof is claimed.
