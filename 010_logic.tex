@@ -4909,13 +4909,13 @@ chosen interpretation $M$. For an open formula, evaluation also needs an
 assignment, written $\operatorname{eval}_{M,s}(\phi)$. This makes explicit the
 semantic operation that some of the earlier displays leave implicit. In the
 \texttt{MKTD1-system} (\texttt{MKTD1-theory}) database exported by
-\texttt{program/export\_theory\_db.ML}, the companion metatheoretic entries 3.74~\texttt{rul\_soundness\_of\_full\_theory}--3.77~\texttt{stm\_base\_subtheory\_of\_full}
+\texttt{program/export\_theory\_db.ML}, the companion metatheoretic entries 3.75~\texttt{rul\_soundness\_of\_full\_theory}--3.78~\texttt{stm\_base\_subtheory\_of\_full}
 are
 \begin{itemize}
-  \item 3.74~\texttt{rul\_soundness\_of\_full\_theory}: \kernelstmt{rul_soundness_of_full_theory},
-  \item 3.75~\texttt{stm\_semantic\_completeness\_of\_full\_theory}: \kernelstmt{stm_semantic_completeness_of_full_theory},
-  \item 3.76~\texttt{stm\_negation\_completeness\_of\_full\_theory}: \kernelstmt{stm_negation_completeness_of_full_theory},
-  \item 3.77~\texttt{stm\_base\_subtheory\_of\_full}: \kernelstmt{stm_base_subtheory_of_full}.
+  \item 3.75~\texttt{rul\_soundness\_of\_full\_theory}: \kernelstmt{rul_soundness_of_full_theory},
+  \item 3.76~\texttt{stm\_semantic\_completeness\_of\_full\_theory}: \kernelstmt{stm_semantic_completeness_of_full_theory},
+  \item 3.77~\texttt{stm\_negation\_completeness\_of\_full\_theory}: \kernelstmt{stm_negation_completeness_of_full_theory},
+  \item 3.78~\texttt{stm\_base\_subtheory\_of\_full}: \kernelstmt{stm_base_subtheory_of_full}.
 \end{itemize}
 Here $\operatorname{eval}$ is $\operatorname{eval}_M$ for the intended model $M$. The first
 is the soundness axiom of $\Fau$ (\texttt{rul\_soundness\_of\_full\_theory}); the other three
@@ -4931,7 +4931,7 @@ theory $\Fau$ into two separate entries with distinct formulas, constructors,
 and specification comments:
 \begin{enumerate}
   \item \textbf{Semantic Completeness / Omniscience} (\texttt{stm\_semantic\_completeness\_of\_full\_theory},
-  Entry~3.75~\texttt{stm\_semantic\_completeness\_of\_full\_theory}, a metatheorem (not a kernel rule), formula defined in
+  Entry~3.76~\texttt{stm\_semantic\_completeness\_of\_full\_theory}, a metatheorem (not a kernel rule), formula defined in
   \path{program/types/foundations.ML} by \texttt{semantic\_completeness\_of\_F\_axm\_entry\_fm}):
   \[
   \kernelstmt{stm_semantic_completeness_of_full_theory}
@@ -4940,7 +4940,7 @@ and specification comments:
   $\operatorname{eval}_M$ (\texttt{EEval}) to derivability in $\Fau$ with empty
   undischarged context $[]$.
   \item \textbf{Syntactic Negation-Completeness} (\texttt{stm\_negation\_completeness\_of\_full\_theory},
-  Entry~3.76~\texttt{stm\_negation\_completeness\_of\_full\_theory}, a metatheorem (not a kernel rule), formula defined in
+  Entry~3.77~\texttt{stm\_negation\_completeness\_of\_full\_theory}, a metatheorem (not a kernel rule), formula defined in
   \path{program/types/foundations.ML} by \texttt{negation\_completeness\_of\_F\_axm\_entry\_fm}):
   \[
   \kernelstmt{stm_negation_completeness_of_full_theory}
@@ -4951,21 +4951,21 @@ and specification comments:
   $(\Fau, [] \vdash \phi) \lor (\Fau, [] \vdash \neg\phi)$ of Definition~complete theory below).
 \end{enumerate}
 In a fixed classical interpretation $M$, soundness of $\Fau$
-($(\Fau, [] \vdash \psi) \implies \operatorname{eval}_M(\psi)$, Entry~3.74 \texttt{rul\_soundness\_of\_full\_theory}) together with
-syntactic negation-completeness (Entry~3.76~\texttt{stm\_negation\_completeness\_of\_full\_theory}) implies semantic completeness (omniscience, Entry~3.75~\texttt{stm\_semantic\_completeness\_of\_full\_theory}): if
+($(\Fau, [] \vdash \psi) \implies \operatorname{eval}_M(\psi)$, Entry~3.75 \texttt{rul\_soundness\_of\_full\_theory}) together with
+syntactic negation-completeness (Entry~3.77~\texttt{stm\_negation\_completeness\_of\_full\_theory}) implies semantic completeness (omniscience, Entry~3.76~\texttt{stm\_semantic\_completeness\_of\_full\_theory}): if
 $\operatorname{eval}_M(\phi)$ holds, soundness rules out a derivation
 $(\Fau, [] \vdash \neg\phi)$, so syntactic negation-completeness supplies a
-derivation $(\Fau, [] \vdash \phi)$. Conversely, semantic completeness (Entry~3.75~\texttt{stm\_semantic\_completeness\_of\_full\_theory}) together
+derivation $(\Fau, [] \vdash \phi)$. Conversely, semantic completeness (Entry~3.76~\texttt{stm\_semantic\_completeness\_of\_full\_theory}) together
 with classical semantic bivalence ($\operatorname{eval}_M(\phi) \lor \operatorname{eval}_M(\neg\phi)$)
-implies syntactic negation-completeness (Entry~3.76~\texttt{stm\_negation\_completeness\_of\_full\_theory}). Decoupling Entry~3.75 (\texttt{stm\_semantic\_completeness\_of\_full\_theory}) from
-Entry~3.76 (\texttt{stm\_negation\_completeness\_of\_full\_theory})
+implies syntactic negation-completeness (Entry~3.77~\texttt{stm\_negation\_completeness\_of\_full\_theory}). Decoupling Entry~3.76 (\texttt{stm\_semantic\_completeness\_of\_full\_theory}) from
+Entry~3.77 (\texttt{stm\_negation\_completeness\_of\_full\_theory})
 keeps these two notions strictly separate and records the exact hypotheses linking them.
 Both hold for $\Fau$ by its definition as the theory of the intended model; the kernel has no
 rule for either.
 
 % Companion evidence: generated/metatheory.html and generated/theory_db.json,
-% AxmSoundnessOfBaseTheory, rul_soundness_of_full_theory (3.74),
-% stm_semantic_completeness_of_full_theory (3.75), stm_negation_completeness_of_full_theory (3.76), stm_base_subtheory_of_full (3.77);
+% AxmSoundnessOfBaseTheory, rul_soundness_of_full_theory (3.75),
+% stm_semantic_completeness_of_full_theory (3.76), stm_negation_completeness_of_full_theory (3.77), stm_base_subtheory_of_full (3.78);
 % generated/symbols/theory-wau.html and theory-eau.html.
 
 \section{Formal statements}
@@ -6083,17 +6083,17 @@ Let $\Wau$ be a theory, $\Gamma$ a context of formulas, $\phi(x)$ and $\psi$ for
 \end{enumerate}
 \end{proposition}
 
-\subsection{Semantic Adequacy (3.75~\texttt{stm\_semantic\_completeness\_of\_full\_theory}) and Syntactic Negation-Completeness (3.76~\texttt{stm\_negation\_completeness\_of\_full\_theory})}
+\subsection{Semantic Adequacy (3.76~\texttt{stm\_semantic\_completeness\_of\_full\_theory}) and Syntactic Negation-Completeness (3.77~\texttt{stm\_negation\_completeness\_of\_full\_theory})}
 \label{subsec:semantic_vs_negation_completeness}
 
 To avoid conflating distinct notions of completeness across the theory hierarchy $\Tau \subset \Fau$, the index decouples two distinct properties of the full foundational theory $\Fau$ (and, more generally, of any theory $\Wau$):
 \begin{enumerate}
-  \item \textbf{Semantic Adequacy / Omniscience in the Canonical Model $\mathcal{M}_{\Wau}$ (Index Item \texttt{3.75}, \texttt{stm\_semantic\_completeness\_of\_full\_theory})}:
+  \item \textbf{Semantic Adequacy / Omniscience in the Canonical Model $\mathcal{M}_{\Wau}$ (Index Item \texttt{3.76}, \texttt{stm\_semantic\_completeness\_of\_full\_theory})}:
   \[
   \mathrm{SemComplete}(\Wau, \mathcal{M}_{\Wau}) \iff \forall (\phi:\Fm),\ \big(\mathrm{eval}_{\mathcal{M}_{\Wau}}(\phi) \implies (\Wau, [] \vdash \phi)\big),
   \]
   which for $\Wau = \Fau$ states the truth-to-provability implication $\forall (\phi:\Fm),\ \mathrm{eval}_M(\phi) \implies (\Fau, [] \vdash \phi)$.
-  \item \textbf{Syntactic Negation-Completeness on Closed Sentences (Index Item \texttt{3.76}, \texttt{stm\_negation\_completeness\_of\_full\_theory})}:
+  \item \textbf{Syntactic Negation-Completeness on Closed Sentences (Index Item \texttt{3.77}, \texttt{stm\_negation\_completeness\_of\_full\_theory})}:
   \[
   \mathrm{NegComplete}(\Wau) \iff \forall (\phi:\Fm)\text{ closed},\ \big(\neg(\Wau, [] \vdash \neg \phi) \implies (\Wau, [] \vdash \phi)\big),
   \]

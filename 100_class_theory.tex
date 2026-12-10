@@ -244,19 +244,19 @@ partial and uncertain semantics supply their own interpretation rules.
   not automatically identified with a term denoting the empty class.
 \end{enumerate}
 
-\subsection{Finite Class-Lists over Dunaev Tagged Ordered Pairs (\texttt{3.53}~\texttt{def\_class\_lists})}
+\subsection{Finite Class-Lists over Dunaev Tagged Ordered Pairs (\texttt{3.52}~\texttt{def\_class\_lists})}
 \label{subsec:class_lists_dunaev}
 
 \paragraph{Kernel definition and mathematical list construction.}
 Despite its historical name \texttt{def\_class\_lists}, index item
-\texttt{3.53}~\texttt{def\_class\_lists} defines the \emph{marking operation}, not the class of finite
+\texttt{3.52}~\texttt{def\_class\_lists} defines the \emph{marking operation}, not the class of finite
 words. Its defining expression is
 \[
 \operatorname{mark}(A,n)=\{\{\emptyset,n\}\}\cup
  \{\{\{\{\{a\}\}\},n\}:a\in A\},
 \]
 exported as {\small \kernelstmt{def_class_lists}}.
-For $1=\{\emptyset\}$ and $2=\{\emptyset,1\}$, item \texttt{3.78}~\texttt{def\_dunaev\_ordered\_pair}
+For $1=\{\emptyset\}$ and $2=\{\emptyset,1\}$, item \texttt{3.79}~\texttt{def\_dunaev\_ordered\_pair}
 defines $\pair{A}{B}=\operatorname{mark}(A,1)\cup
 \operatorname{mark}(B,2)$. The headers make this pair nonempty,
 including when both components are empty.
@@ -284,13 +284,13 @@ use the membership comprehension
 The quantifier ranges over classes; writing an intersection of a class
 whose members are such $C$ would wrongly restrict the witnesses to sets.
 These are mathematical list constructions, not the exported definition
-\texttt{3.53}~\texttt{def\_class\_lists}. Universe membership for the encoding is proved in
+\texttt{3.52}~\texttt{def\_class\_lists}. Universe membership for the encoding is proved in
 Proposition~\ref{prop:tagged_tree_universe_closure}.
 
-\subsection{Indexed unions in set universes and the universal class (\texttt{3.70}~\texttt{def\_class\_universe}, \texttt{3.71}~\texttt{thm\_universal\_class\_is\_class\_universe})}
+\subsection{Indexed unions in set universes and the universal class (\texttt{3.71}~\texttt{def\_class\_universe}, \texttt{3.72}~\texttt{thm\_universal\_class\_is\_class\_universe})}
 \label{subsec:tight_universe_indexed_union}
 
-\begin{definition}[Class-universe (\texttt{3.70}~\texttt{def\_class\_universe})]
+\begin{definition}[Class-universe (\texttt{3.71}~\texttt{def\_class\_universe})]
 The predicate \texttt{def\_class\_universe} has six conditions on a
 class $U$:
 \begin{enumerate}
@@ -303,7 +303,7 @@ class $U$:
       $B\prec U\iff B\in U$;
 \item $\operatorname{Pairful}(U)$: $A,B\in U\implies\{A,B\}\in U$.
 \end{enumerate}
-The exported index statements of \texttt{3.70}~\texttt{def\_class\_universe} and of tightness are
+The exported index statements of \texttt{3.71}~\texttt{def\_class\_universe} and of tightness are
 {\small \kernelstmt{def_class_universe}}
 \[
 \kernelstmt{def_tight_class}
@@ -363,13 +363,13 @@ choice suffices to provide one, and Global Choice is not needed.
 Its displayed condition is the tightness clause of the definition above
 (\texttt{def\_tight\_class}, \texttt{3.49}), with the injection comparison
 of \texttt{3.42}~\texttt{def\_card\_less\_eq} and \texttt{3.44}~\texttt{def\_card\_less}. The following proposition applies it
-to a wellorderable set satisfying \texttt{3.70}~\texttt{def\_class\_universe}. This is a proved bridge
+to a wellorderable set satisfying \texttt{3.71}~\texttt{def\_class\_universe}. This is a proved bridge
 for set universes, not an assertion of cardinal comparability for
 arbitrary proper classes.
 
 \begin{proposition}[Indexed unions for wellorderable universes]
 \label{prop:tight_universe_indexed_union}
-If $U$ is a wellorderable set satisfying \texttt{3.70}~\texttt{def\_class\_universe}, $I\in U$,
+If $U$ is a wellorderable set satisfying \texttt{3.71}~\texttt{def\_class\_universe}, $I\in U$,
 and $F$ is a specified class function with $I\subseteq\operatorname{Dom}(F)$
 and $F(i)\in U$ for every $i\in I$, then
 $\bigcup_{i\in I}F(i)\in U$.
@@ -385,7 +385,7 @@ $\omega\in U$ already give this membership.
 \end{proof}
 
 \paragraph{Universal-class case and kernel-checked statement.}
-Item \texttt{3.71} (\texttt{thm\_universal\_class\_is\_class\_universe}) states
+Item \texttt{3.72} (\texttt{thm\_universal\_class\_is\_class\_universe}) states
 $\kernelstmt{thm_universal_class_is_class_universe}$ in the kernel's class-theory setting.
 Its checked derivation uses the additional cardinal comparison axiom
 \texttt{CardLessOrderAx}. A derivation from the listed core axioms alone

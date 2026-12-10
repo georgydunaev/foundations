@@ -134,7 +134,7 @@ The following proposal instead seeks a uniform recursive definition for sets and
 \subsection{Recursive Dunaev tagged pairs}
 \label{sec:dunaev_tagged_ordered_pair}
 \begin{remark}[comparison with the newer marker construction]
-The Obelisk index's entry \texttt{def\_dunaev\_ordered\_pair} (3.78) uses a
+The Obelisk index's entry \texttt{def\_dunaev\_ordered\_pair} (3.79) uses a
 separate marker-based encoding. Writing it as $D$ to avoid ambiguity,
 \[
 S_3(a)=\{\{\{a\}\}\},\qquad M(A,n)=\{\{0,n\}\}\cup\cc{\{S_3(a),n\}}{a\in A},
@@ -145,7 +145,7 @@ The exported index statement is
 In contrast, this subsection develops the recursive pair $P$ given below.
 Already $P(0,0)=\emptyclass$, whereas
 $D(0,0)=\{\{0,1\},\{0,2\}\}$. The newer index's projection entries
-3.79~\texttt{thm\_dunaev\_first\_projection}--3.80~\texttt{thm\_dunaev\_second\_projection} concern $D$ (mechanically verified statement-exactly in \texttt{MKTD1-system} as \texttt{thm\_3\_77\_dunaev\_pr1\_sub}: $\kernelstmt{thm_dunaev_first_projection}$, \texttt{thm\_3\_78\_dunaev\_pr2\_sub}: $\kernelstmt{thm_dunaev_second_projection}$, and \texttt{thm\_dunaev\_opair\_injective} in \texttt{program/types/universe\_definitions.ML}), so they should not be read as proofs of the
+3.80~\texttt{thm\_dunaev\_first\_projection}--3.81~\texttt{thm\_dunaev\_second\_projection} concern $D$ (mechanically verified statement-exactly in \texttt{MKTD1-system} as \texttt{thm\_3\_77\_dunaev\_pr1\_sub}: $\kernelstmt{thm_dunaev_first_projection}$, \texttt{thm\_3\_78\_dunaev\_pr2\_sub}: $\kernelstmt{thm_dunaev_second_projection}$, and \texttt{thm\_dunaev\_opair\_injective} in \texttt{program/types/universe\_definitions.ML}), so they should not be read as proofs of the
 recursive construction. Both approaches are retained in their own setting.
 \end{remark}
 

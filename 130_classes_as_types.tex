@@ -726,7 +726,7 @@ and equality laws, not an initial-algebra property for a collection of
 all proper-class-valued lists. The set-valued model below uses these
 same canonical fibres and admits a separate set-level recursion theorem.
 
-The newer Obelisk export's entry 3.53, \texttt{def\_class\_lists}, records
+The newer Obelisk export's entry 3.52, \texttt{def\_class\_lists}, records
 another construction using explicit markers and one-based positions.
 The present model uses zero-based positions and ordinary set-pair
 records. These are different representations of the intended entries;
@@ -737,7 +737,7 @@ preserve length and decoded entries explicitly.
 %\subsection{Self--contained presentation of dependent types}
 %\subsection{Families of definable classes, abstraction and evaluation.}
 \subsubsection{Transport to the index's finite marker lists}
-The Obelisk index entry \texttt{def\_class\_lists} (3.53) uses a different
+The Obelisk index entry \texttt{def\_class\_lists} (3.52) uses a different
 representation; its kernel statement is \kernelstmt{def_class_lists}.
 Its payload $\{\{\{\{a\}\}\},k\}$ is an \emph{unordered} pair: one member is
 $\{\{\{a\}\}\}$ and the other is the tag $k$. To keep the brace depth
@@ -749,11 +749,11 @@ e(a)=\{\{\{a\}\}\},\qquad
 \]
 Here $a$ ranges over set members of $H$, while $k$ is a positive finite
 ordinal. The subscript $2$ only names this marker function.
-This is the convention of entry 3.53~\texttt{def\_class\_lists}; the tagged-pair entry
-\texttt{def\_dunaev\_ordered\_pair} (3.78),
+This is the convention of entry 3.52~\texttt{def\_class\_lists}; the tagged-pair entry
+\texttt{def\_dunaev\_ordered\_pair} (3.79),
 {\small \kernelstmt{def_dunaev_ordered_pair}}
 uses the same payload.
-We prove the finite-list interpretation of 3.53~\texttt{def\_class\_lists}, rather than inferring
+We prove the finite-list interpretation of 3.52~\texttt{def\_class\_lists}, rather than inferring
 its correctness from the generated entry's label.
 
 \begin{lemma}[Separation of markers and payloads]
@@ -1644,7 +1644,7 @@ and \texttt{def\_second\_projection}: \kernelstmt{def_second_projection}.
 These are theorems of
 MKTD1 (core: MK and Tarski's axiom; no added axiom). Their proof terms are in
 \texttt{set\_theory\_prover/program/types/type\_former\_models.ML} and are checked by
-the MKTD1 kernel (\texttt{DefGen.verify}) during the full kernel load. Entry 3.134~\texttt{thm\_dependent\_type\_sizes} proves the size assertion of
+the MKTD1 kernel (\texttt{DefGen.verify}) during the full kernel load. Entry 3.139~\texttt{thm\_dependent\_type\_sizes} proves the size assertion of
 Theorem~\ref{thm:sigma_carrier_model}. If the domain and each fibre are sets,
 the dependent sum and product are both sets. The proof collects the sets of
 pairs in each fibre, takes their union, and bounds the product by the power
@@ -2183,7 +2183,7 @@ abstraction with $\beta$ \texttt{thm\_dependent\_product\_lambda}
 and extensionality ($\eta$) \texttt{thm\_dependent\_product\_extensionality}
 \kernelstmt{thm_dependent_product_extensionality}
 The preceding rule takes a set graph $t$ and uses $t\cap\Sigma B$.
-Entry 3.135~\texttt{thm\_operation\_lambda} starts with an operation on a set domain whose value at each
+Entry 3.140~\texttt{thm\_operation\_lambda} starts with an operation on a set domain whose value at each
 index belongs to the corresponding fibre. It constructs a member of $\Pi B$
 and proves that its value equals the operation at each index.
 The proofs of the size and abstraction theorems are in
@@ -2815,7 +2815,7 @@ The formation rules conclude $\W:\Un$ and $\mathrm{M}:\Un$. In a set
 model this needs more than sethood of the carriers: they must be
 members of the chosen universe. The following proposition gives a
 sufficient condition. For a wellorderable set universe in the sense of
-\texttt{def\_class\_universe} (\texttt{3.70}) its indexed-union hypothesis
+\texttt{def\_class\_universe} (\texttt{3.71}) its indexed-union hypothesis
 is Proposition~\ref{prop:tight_universe_indexed_union}, and the
 \texttt{Pairful} and \texttt{Powerful} clauses together with
 $\omega\in U$ supply the others.

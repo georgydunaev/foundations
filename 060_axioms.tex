@@ -57,7 +57,7 @@ families, quotation, explicit substitution and so on) is an extension of
 the core and is experimental (the list of extensions is
 \texttt{docs/extensions.txt} in the prover's repository). The union axiom is
 not part of the list: it follows from the others. The prover derives it
-from Tarski's axiom and heredity (entry 3.104~\texttt{thm\_union}). Levy's proof, in the
+from Tarski's axiom and heredity (entry 3.106~\texttt{thm\_union}). Levy's proof, in the
 section ``Azriel Levy's Union Theorem'' (\myref{thm:unionisset}), does
 not use Tarski's axiom.
 
@@ -169,7 +169,7 @@ Let $0 \eqdef \emptyclass$, $1 \eqdef \{0\}$, $2 \eqdef \{0,1\}$, and let
 $\omega$ be the class of von Neumann natural numbers. For any set $a \in \V$,
 write $S_3(a) \eqdef \{\{\{a\}\}\}$.
 \begin{enumerate}
-  \item \textbf{Coordinate marker operator (\texttt{def\_class\_lists}, 3.53):}
+  \item \textbf{Coordinate marker operator (\texttt{def\_class\_lists}, 3.52):}
   For any class $A$ and positive natural number $i \in \omega \setminus \{0\}$,
   define
   \[
@@ -177,7 +177,7 @@ write $S_3(a) \eqdef \{\{\{a\}\}\}$.
   \]
   This is the index definition {\small \kernelstmt{def_class_lists}}
   (with $S_3(a)=\{\{\{a\}\}\}$ and $0=\emptyset$).
-  \item \textbf{Dunaev $n$-tuple and projections (3.78~\texttt{def\_dunaev\_ordered\_pair} to 3.80~\texttt{thm\_dunaev\_second\_projection}):}
+  \item \textbf{Dunaev $n$-tuple and projections (3.79~\texttt{def\_dunaev\_ordered\_pair} to 3.81~\texttt{thm\_dunaev\_second\_projection}):}
   For any $n \in \omega$ and classes $A_1, \dots, A_n$, the Dunaev $n$-tuple is
   \[
   (A_1, \dots, A_n)_D \equiv [A_1, \dots, A_n]_D \eqdef \bigcup_{i=1}^{n} \operatorname{mark}(A_i, i),
