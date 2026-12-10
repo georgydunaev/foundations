@@ -726,35 +726,26 @@ and equality laws, not an initial-algebra property for a collection of
 all proper-class-valued lists. The set-valued model below uses these
 same canonical fibres and admits a separate set-level recursion theorem.
 
-The newer Obelisk export's entry \texttt{def\_class\_lists}, records
-another construction using explicit markers and one-based positions.
-The present model uses zero-based positions and ordinary set-pair
-records. These are different representations of the intended entries;
-neither literal equality of their codes nor interchangeability of their
-projection formulas follows. The ordered-pair chapter explains the
-separate marker convention. Transport between the encodings must
-preserve length and decoded entries explicitly.
-%\subsection{Self--contained presentation of dependent types}
-%\subsection{Families of definable classes, abstraction and evaluation.}
-\subsubsection{Transport to the index's finite marker lists}
-The Obelisk index entry \texttt{def\_class\_lists} uses a different
-representation; its kernel statement is \kernelstmt{def_class_lists}.
-Its payload $\{\{\{\{a\}\}\},k\}$ is an \emph{unordered} pair: one member is
-$\{\{\{a\}\}\}$ and the other is the tag $k$. To keep the brace depth
-explicit, put
+MKTD1 also has a one-based marker encoding. The following construction
+relates its positions to the zero-based family model above.
+
+\subsubsection{Transport to finite marker lists}
+The coordinate marker has kernel definition \kernelstmt{def_mark}.
+For a class $H$, its set members $a$, and a positive finite ordinal $k$, write
 \[
 e(a)=\{\{\{a\}\}\},\qquad
-\operatorname{mark}_2(H,k)
+\operatorname{mark}(H,k)
  =\{\{0,k\}\}\cup\{\{e(a),k\}:a\in H\}.
 \]
-Here $a$ ranges over set members of $H$, while $k$ is a positive finite
-ordinal. The subscript $2$ only names this marker function.
-This is the convention of entry \texttt{def\_class\_lists}; the tagged-pair entry
-\texttt{def\_dunaev\_ordered\_pair},
+The payload $\{e(a),k\}$ is an unordered pair. The class list represented by a family
+$F$ of finite ordinal domain contains exactly the members of the markers
+of $F(i)$ at positions $i+1$. Thus an empty value still occupies its
+position, and a family of empty domain gives the empty list.
+\[
+\resizebox{\linewidth}{!}{\kernelstmt{def_class_lists}}
+\]
+The tagged pair uses this construction at two positions:
 {\small \kernelstmt{def_dunaev_ordered_pair}}
-uses the same payload.
-We prove the finite-list interpretation of \texttt{def\_class\_lists}, rather than inferring
-its correctness from the generated entry's label.
 
 \begin{lemma}[Separation of markers and payloads]
 For sets $a,b$ and positive natural ordinals $k,l$, the following hold:
@@ -773,7 +764,7 @@ so its sole member must be zero. Equality $e(a)=1$ would force
 $\{\{a\}\}=0$, contrary to $\{a\}\in\{\{a\}\}$. Thus a payload
 $\{e(a),k\}$ has exactly one natural-ordinal member, namely $k$,
 and exactly one nonordinal member, namely $e(a)$. Equality of two
-payloads identifies these members separately. Two applications of
+payloads identifies these members separately. Three applications of
 singleton injectivity then give $a=b$. A marker $\{0,k\}$ has
 only ordinal members, so cannot equal a payload; its unique nonzero
 member is $k$, proving marker injectivity. The reverse implications
@@ -810,9 +801,9 @@ For arbitrary classes $H,K$ it also satisfies
 \begin{aligned}
 \mathcal M(\emptyclass)&=\emptyclass,\\
 \mathcal M(\operatorname{Cons}(H,\emptyclass))
- &=\operatorname{mark}_2(H,1),\\
+ &=\operatorname{mark}(H,1),\\
 \mathcal M(\operatorname{Cons}(H,\operatorname{Cons}(K,\emptyclass)))
- &=\operatorname{mark}_2(H,1)\cup\operatorname{mark}_2(K,2).
+ &=\operatorname{mark}(H,1)\cup\operatorname{mark}(K,2).
 \end{aligned}
 \]
 \end{theorem}

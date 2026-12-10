@@ -4,7 +4,7 @@ Covers:
 1. Semi-Singletons and Semi-Singleton Subclasses with explicit predicate heads
    (Items def_semi_singleton, def_semi_singleton_subclass).
 2. Finite Class-Lists and Structural Induction/Transport over Dunaev Tagged Ordered Pairs
-   (Item def_class_lists).
+   (executable cons-list model).
 3. Local unique-witness evaluation, raw relational images and strict pair-record families.
    The active kernel uses guarded fibre union at def_value_at_arg and evaluated images at def_relational_image.
 4. Indexed-Union Closure of Tight Grothendieck Universes and the Universal Class V
@@ -123,7 +123,7 @@ def verify_semi_singleton_export_heads(
 
 
 # ==============================================================================
-# 2. Finite Class-Lists over Dunaev Tagged Ordered Pairs (Item def_class_lists)
+# 2. Finite Class-Lists over Dunaev Tagged Ordered Pairs (cons-list model)
 # ==============================================================================
 
 EMPTY_LIST_SENTINEL: FrozenSet[Any] = frozenset()
@@ -133,8 +133,7 @@ def encode_class_list_dunaev(
     items: Sequence[Any],
     empty_sentinel: Any = EMPTY_LIST_SENTINEL,
 ) -> Any:
-    """Item def_class_lists:
-    Encodes a finite sequence [x_0, ..., x_{n-1}] as right-nested Dunaev Tagged
+    """Encodes a finite sequence [x_0, ..., x_{n-1}] as right-nested Dunaev Tagged
     Ordered Pairs:
       Nil = empty_sentinel
       Cons(h, t) = dunaev_pair(h, t)
@@ -175,7 +174,7 @@ def is_valid_class_list_dunaev(
     element_pred: Optional[Callable[[Any], bool]] = None,
     empty_sentinel: Any = EMPTY_LIST_SENTINEL,
 ) -> bool:
-    """Checks whether encoded belongs to Lists(A) (Item def_class_lists):
+    """Checks whether encoded belongs to the cons-list model Lists(A):
     The intersection of all classes C containing empty_sentinel and closed under
     mapping (h, t) to dunaev_pair(h, t) for h satisfying element_pred and t in C.
     """
@@ -197,7 +196,7 @@ def class_list_induction_transport(
     step_fn: Callable[[Any, Any, Any], Any],
     empty_sentinel: Any = EMPTY_LIST_SENTINEL,
 ) -> Any:
-    """Structural recursion / induction transport principle over Lists(A) (Item def_class_lists):
+    """Structural recursion / induction transport principle over the cons-list model Lists(A):
     Given base_value for Nil and step_fn(head, tail, rec_value) for Cons(head, tail),
     transports the property or computation across any finite class-list in Lists(A).
     """
@@ -212,7 +211,7 @@ def class_list_induction_transport(
 
 
 def eval_class_lists_dunaev() -> Dict[str, Any]:
-    """Evaluates Item def_class_lists (obelisk_class_lists_transport.md):
+    """Exercises the cons-list model (obelisk_class_lists_transport.md):
     Verifies finite class-list encoding, head/tail injectivity, structural induction
     transport, and strict rejection of Kuratowski pairs.
     """
@@ -262,7 +261,7 @@ def eval_class_lists_dunaev() -> Dict[str, Any]:
 
     return {
         "status": "RESOLVED" if all_ok else "FAILED",
-        "item_id": "def_class_lists",
+        "model": "nested_dunaev_pairs",
         "roundtrip_decoded_equals_input": decoded == seq,
         "valid_in_lists_a": in_lists_a,
         "invalid_element_rejected": not out_of_lists_a,
@@ -4273,7 +4272,7 @@ def eval_nbg_transfinite_recursion_and_von_neumann_hierarchy(max_ord: int = 4) -
 def proves_foundations_classes_and_families() -> Dict[str, Any]:
     """Master auditor for the class/family/list/universe/Boolean-valued/club-Veblen/determinacy/Schroedinger/Yoneda-Kan/Topos/Monad/CCC-Lambek/Fibration/Abelian-Snake/Chain-Ext-Tor/Triangulated-Derived/Quillen-Model/Simplicial-QCat/Grothendieck-Site-Sheaf/Spectral-Sequences/SMCC-Enriched-Day/Ends-Coends-Fubini-WeightedLimits/Bicategories-Benabou tickets:
     1. obelisk_applications_semisingleton_export.md (def_semi_singleton, def_semi_singleton_subclass)
-    2. obelisk_class_lists_transport.md (def_class_lists)
+    2. obelisk_class_lists_transport.md (cons-list model)
     3. obelisk_family_records_and_image_conventions.md (def_value_at_arg, def_relational_image, def_has_concentrated_values, def_flat_values, def_family)
     4. obelisk_universe_indexed_union_closure.md (def_class_universe, thm_universal_class_is_class_universe)
     5. ticket_gl064_foundations_boolean_valued_models_and_ro_completion.md

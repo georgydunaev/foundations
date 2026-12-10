@@ -248,14 +248,15 @@ partial and uncertain semantics supply their own interpretation rules.
 \label{subsec:class_lists_dunaev}
 
 \paragraph{Kernel definition and mathematical list construction.}
-Despite its historical name \texttt{def\_class\_lists}, index item
-\texttt{def\_class\_lists} defines the \emph{marking operation}, not the class of finite
-words. Its defining expression is
+The coordinate marker has defining expression
 \[
 \operatorname{mark}(A,n)=\{\{\emptyset,n\}\}\cup
  \{\{\{\{\{a\}\}\},n\}:a\in A\},
 \]
-exported as {\small \kernelstmt{def_class_lists}}.
+exported as {\small \kernelstmt{def_mark}}.
+A finite marker list combines these coordinates at the positive positions
+of a finite sequence.
+% no-kernelstmt: def_class_lists -- The classes-as-types chapter displays the finite marker-list definition.
 % no-kernelstmt: def_dunaev_ordered_pair -- The ordered-pair chapter displays the tagged-pair definition.
 For $1=\{\emptyset\}$ and $2=\{\emptyset,1\}$, item \texttt{def\_dunaev\_ordered\_pair}
 defines $\pair{A}{B}=\operatorname{mark}(A,1)\cup
@@ -309,11 +310,24 @@ The exported index statements of \texttt{def\_class\_universe} and of tightness 
 \[
 \kernelstmt{def_tight_class}
 \]
-Here $\prec$ is the kernel's strict injection comparison
-% no-kernelstmt: def_card_less -- The limitation-of-size chapter displays the cardinal comparison.
-% no-kernelstmt: def_card_less_eq -- Cited to specify the convention for strict cardinal comparison.
-(\texttt{def\_card\_less\_eq}, \texttt{def\_card\_less}); on wellorderable sets it is strict
-cardinal inequality. Tightness is the equivalence in
+For classes $A,B$, MKTD1 writes $g:A\to B$ when $g$ is a class
+function with domain $A$ and $g[A]\subseteq B$.
+\[
+\resizebox{\linewidth}{!}{\kernelstmt{def_class_map}}
+\]
+The cardinal comparison asks for an injective map of this form.
+\[
+\kernelstmt{def_card_less_eq}
+\]
+A witness $f$ on a larger domain yields the graph of $x\mapsto f(x)$
+on $A$. This graph has domain exactly $A$, including when $A$ is empty,
+and it inherits injectivity. Conversely, an exact-domain witness is
+already defined throughout $A$. MKTD1 checks both directions in
+\texttt{thm\_card\_less\_eq\_iff\_injection\_on\_superdomain}.
+% no-kernelstmt: thm_card_less_eq_iff_injection_on_superdomain -- Both directions are given above.
+% no-kernelstmt: def_card_less -- The limitation-of-size chapter displays the strict comparison.
+The strict comparison $A\prec B$ means $\neg(B\preccurlyeq A)$.
+On wellorderable sets this is strict cardinal inequality. Tightness is the equivalence in
 \texttt{def\_tight\_class}, not merely downward cardinal closure.
 A universe is a class-universe that is a set:
 \[

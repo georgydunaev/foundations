@@ -1892,7 +1892,11 @@ This is the canonical specialization of \texttt{fm\_concl\_hyp} in the
 SML source, with the same six premises and both conclusions as the
 local generated \texttt{theory\_db.json} report for \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on}
 (status \texttt{Verified}). The exported statement is
-{\small \kernelstmt{thm_universe_eq_von_neumann_stage_inter_on}}.
+\par\begingroup\raggedright\small
+\let\originaland\land
+\def\land{\originaland\allowbreak}
+\kernelstmt{thm_universe_eq_von_neumann_stage_inter_on}.\par
+\endgroup
 % no-kernelstmt: thm_universe_inter_on_is_ordinal -- Cited as an intermediate lemma in the displayed height theorem.
 The ordinal-height lemmas include \texttt{thm\_universe\_inter\_on\_is\_ordinal}.
 % no-kernelstmt: thm_von_neumann_stage_sub_universe -- The displayed equality uses this inclusion.
