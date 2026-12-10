@@ -1831,10 +1831,10 @@ V(\emptyset)&=\emptyset,\\
 \forall A,\quad\Ord(A)&\implies
  V(\operatorname{Succ}(A))=\power(V(A)),\\
 \forall A,\quad\operatorname{NonemptyLimitOrd}(A)&\implies
- V(A)=\bigcup\{Y\mid\exists B\in A,\ Y=V(B)\},\\
+ V(A)=\bigcup\{y\mid\exists b\in A,\ y=V(b)\},\\
 \forall A,\quad\Ord(A)&\implies
  \bigl(A=\emptyset\lor
- (\exists B\in A,\ A=\operatorname{Succ}(B))\\
+ (\exists b\in A,\ A=\operatorname{Succ}(b))\\
  &\qquad\lor\operatorname{NonemptyLimitOrd}(A)\bigr).
 \end{align*}
 The last clause distinguishes zero, successors and nonzero limits;
@@ -2055,7 +2055,7 @@ Because $\operatorname{function}(g) \implies (g\ \set)$ by \texttt{def\_set\_fun
 \]
 \item The \emph{von Neumann cumulative hierarchy step generator} (\texttt{def\_von\_neumann\_step\_generator}) is
 \[
-\operatorname{VonNeumannStepG}(f) \eqdef \bigcup \{Y \mid \exists \beta,\ ((\beta \in \operatorname{Dom}(f)) \land (Y = \power(f(\beta))))\}.
+\operatorname{VonNeumannStepG}(f) \eqdef \bigcup \{y \mid \exists b,\ ((b \in \operatorname{Dom}(f)) \land (y = \power(f(b))))\}.
 \]
 \end{enumerate}
 The four exported definitions above and the definition of a set function are
@@ -2142,12 +2142,12 @@ This is pointwise equality on $\On$, not an unguarded equality of arbitrary
 graphs that might contain irrelevant elements.
 Exported statement: {\small \kernelstmt{thm_transfinite_recursion_uniqueness}}.
 \item \texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion}:
-put $P(V,A)=\bigcup\{Y\mid\exists B\in A,\ Y=\power(V(B))\}$ and
+put $P(V,A)=\bigcup\{y\mid\exists b\in A,\ y=\power(V(b))\}$ and
 $\mathsf{Step}=\operatorname{VonNeumannStepG}$. The statement is the
 conjunction (quantified over $f,V,A$)
 \[
 \begin{split}
-(\forall B,\ B\notin\operatorname{Dom}(f))&\implies\mathsf{Step}(f)=\emptyset,\\
+(\forall b,\ b\notin\operatorname{Dom}(f))&\implies\mathsf{Step}(f)=\emptyset,\\
 \bigl(V(A)=\mathsf{Step}(f)\land\operatorname{Dom}(f)=A
  &\land\operatorname{FamEq}(f,V,A)\bigr)\\
 &\implies
