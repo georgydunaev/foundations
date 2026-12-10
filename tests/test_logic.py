@@ -330,7 +330,7 @@ class TestLogicReflectionScope(unittest.TestCase):
     def test_meta_conecessitation_preserves_gamma_and_requires_empty_outer_context(self):
         """Acceptance check: axm_meta_conecessitation.
 
-        F, [] |- <F, Gamma |- phi>  ==>  F, Gamma |- phi.
+        F, [] |- <F, C |- phi>  ==>  F, C |- phi.
         """
         inner_gamma = ["Hyp1", "Hyp2"]
         theory, ctx, fm = apply_meta_conecessitation(
