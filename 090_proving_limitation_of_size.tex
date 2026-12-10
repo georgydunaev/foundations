@@ -11,7 +11,20 @@
 The goal is to derive a cardinal form of limitation of size from a smaller
 collection of assumptions. Here $V$ is the class of all sets, and $|K|$ is
 the ordinal-valued cardinality convention developed in the cardinal section,
-with $|V|=\On$. (In MKTD1, the proof of \texttt{thm\_ordinals\_cardinal} establishes $\kernelstmt{thm_ordinals_cardinal}$ with exact statement equality by proving $|V| = \On \cap \bigcap\{a \in \On \mid V \preccurlyeq a\} = \On$ from \texttt{def\_cardinality}, \texttt{def\_card\_less}, \texttt{axm\_size\_limitation}, \texttt{CardLessOrderAx}, and \texttt{def\_unary\_intersection}, and witnessing $K := V$ in \texttt{def\_is\_cardinal}.) The index statements used there are
+with $|V|=\On$. MKTD1 proves that every set is strictly smaller than $V$:
+\[
+\kernelstmt{thm_set_less_than_universal_class}
+\]
+Indeed, if $f:V\to B$ were injective for a set $B$, form
+\[
+D=\{y\in B\mid \forall x\in V\,(f(x)=y\implies y\notin x)\}.
+\]
+Heredity makes $D$ a set. Injectivity makes $D$ the unique preimage of
+$f(D)$, so $f(D)\in D$ if and only if $f(D)\notin D$.
+In particular, no ordinal set admits an injection from $V$. The family
+intersected in \texttt{def\_cardinality} is therefore empty at $V$, so
+$|V|=\On\cap V=\On$. This gives the witness $K=V$ in
+\texttt{def\_is\_cardinal}, proving $\kernelstmt{thm_ordinals_cardinal}$. The index statements used there are
 \[
 \kernelstmt{def_cardinality}
 \]

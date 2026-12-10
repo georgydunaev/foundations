@@ -425,13 +425,34 @@ $\omega\in U$ already give this membership.
 \paragraph{Universal-class case and kernel-checked statement.}
 Item \texttt{thm\_universal\_class\_is\_class\_universe} states
 $\kernelstmt{thm_universal_class_is_class_universe}$ in the kernel's class-theory setting.
-Its checked derivation uses the additional cardinal comparison axiom
-\texttt{CardLessOrderAx}. A derivation from the listed core axioms alone
-remains open.
-Infinity, transitivity, separation, powersets and pairing supply the
-corresponding five conditions. The tightness condition uses the
-class limitation-of-size principle: a subclass of $\V$ is strictly
-smaller than $\V$ exactly when it is a set. Independently, for a
+Infinity, transitivity, separation, powersets and pairing supply five of the
+class-universe conditions. For tightness, MKTD1 proves
+\[
+\kernelstmt{thm_universal_tightness_iff_proper_class_injections}
+\]
+The forward direction applies tightness to a proper class $B\subseteq\V$:
+$B\notin\V$, so $B\prec\V$ fails, which classically yields $\V\preccurlyeq B$.
+For the reverse direction, the diagonal argument of the limitation-of-size
+chapter gives $B\prec\V$ for every set $B$. The assumed injections give
+the other half of tightness.
+
+Taking $B=\On$ in the forward direction gives
+\[
+\kernelstmt{thm_universal_tightness_implies_ordinal_injection}
+\]
+An injection $j:\V\to\On$ supplies global choice: select from each
+nonempty set its unique member of least $j$-value. The release target
+permits the cardinal-valued size-limitation axiom. With choice for sets,
+that axiom holds even when global choice fails: each set has a set ordinal
+as its cardinal, and each proper class has the default cardinal $\On$.
+Thus it cannot supply the required class injection. The full MKTD1 system
+also has global choice. Its current checked proof of tightness obtains the
+proper-class direction through the additional comparison rule
+\texttt{CardLessOrderAx}. For the relative consistency of set choice
+with failure of global choice in Kelley--Morse class theory, see
+\href{https://mathoverflow.net/questions/301017/tarskis-axiom-a-mk-set-theory-and-the-global-choice-axiom}{Hamkins's model construction}.
+
+Independently, for a
 specified class function on a set $D$, Replacement makes its image a
 set and Union makes its union a set; hence indexed-union closure holds
 for $\V$. Replacement and Limitation of Size are distinct principles.
