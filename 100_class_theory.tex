@@ -321,6 +321,24 @@ A universe is a class-universe that is a set:
 \]
 \end{definition}
 
+A \emph{class-preuniverse} satisfies transitivity, heredity, power closure,
+tightness and pair closure. Adding $\omega\in U$ recovers a class-universe.
+\[
+\resizebox{\linewidth}{!}{\kernelstmt{def_class_preuniverse}}
+\]
+\[
+\kernelstmt{thm_class_universe_iff_preuniverse}
+\]
+The empty class gives an example without $\omega$. Transitivity, heredity,
+power closure and pair closure are vacuous there. Its only subclass is
+$\emptyset$, and tightness holds because both $\emptyset\in\emptyset$ and
+$\emptyset\prec\emptyset$ are false: the empty function is an injection
+from $\emptyset$ to itself.
+
+Although $1\in\omega$, its singleton $\{1\}$ is not transitive:
+$0\in 1\in\{1\}$ and $0\notin\{1\}$. Thus $\{1,1\}\notin\omega$,
+which violates pair closure. MKTD1 proves \kernelstmt{thm_omega_not_class_preuniverse}.
+
 \begin{lemma}[Indexed unions from the tight set-universe condition]
 \label{lem:tight_universe_indexed_union}
 Let $U$ be a wellorderable transitive set containing $\omega$ as an

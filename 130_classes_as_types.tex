@@ -2187,7 +2187,10 @@ and extensionality ($\eta$) \texttt{thm\_dependent\_product\_extensionality}
 For abstraction, let $t$ be a single-valued set graph. If $t\cap\Sigma B$
 is total on $\Dom(B)$, then it belongs to $\Pi B$ and agrees with $t$ at
 every index in $\Dom(B)$.
-Given a class function defined on the set $\operatorname{Dom}(B)$ whose value at each index belongs to the corresponding fibre, \texttt{thm\_dependent\_product\_abstraction} gives a unique member of $\Pi B$ that agrees with the function at every index.
+For a class function $F$ defined on the set $D=\operatorname{Dom}(B)$,
+$\operatorname{FamIn}(F,B,D)$ says that $F(x)\in B(x)$ for every $x\in D$.
+Under this hypothesis, \texttt{thm\_dependent\_product\_abstraction}
+gives a unique $f\in\Pi B$ with $\operatorname{FamEq}(f,F,D)$.
 The proofs of the size and abstraction theorems are in
 \texttt{set\_theory\_prover/program/types/set\_images.ML}.
 % no-kernelstmt: thm_dependent_product_abstraction -- the quantified sequent exceeds the print width.

@@ -357,7 +357,7 @@ This convention includes the empty class; the usual limit convention also requir
 \]
 \end{definition}
 \begin{definition}[limit ordinal]
-This convention includes zero; the usual definition of a limit ordinal also requires nonemptiness.
+The empty ordinal is a limit ordinal since $\emptyset\subclass\bigcup\emptyset$.
 \[
 \LimOrd(X)
 \iffdef
@@ -1774,14 +1774,19 @@ uses set ordinal indices unless a class-indexed expression is explicitly
 identified as a kernel value. In particular $U=\V$ gives
 $U\cap\On=\On$, not a set ordinal.
 
-\begin{definition}[Nonzero limit ordinal and indexed union closure]
-% no-kernelstmt: def_indexed_union_closed -- The local definition below writes the closure predicate in conventional notation.
-% no-kernelstmt: def_limit_ordinal -- The local definition below writes the limit predicate in conventional notation.
-In \texttt{MKTD1-system} (Entries \texttt{def\_limit\_ordinal} and \texttt{def\_indexed\_union\_closed}), a \emph{nonzero limit ordinal} satisfies
+\begin{definition}[Limit ordinal classes and indexed union closure]
+MKTD1 calls an ordinal class a limit ordinal class when it contains the
+successor of each of its elements:
 \[
-\operatorname{LimitOrd}(\kappa) \iffdef \Ord(\kappa) \land (\emptyset \in \kappa) \land (\forall \alpha \in \kappa,\ \operatorname{Succ}(\alpha) \in \kappa),
+\kernelstmt{def_limit_ordinal}
 \]
-and \emph{indexed union closure} on $U$ using Dunaev tagged pairs $(i, y)_D$ is defined by
+This condition holds vacuously at zero: \kernelstmt{thm_empty_limit_ordinal}.
+The nonempty limit predicate adds $\kappa\ne\emptyset$:
+\[
+\kernelstmt{def_nonempty_limit_ordinal_class}
+\]
+% no-kernelstmt: def_indexed_union_closed -- The local definition below writes the closure predicate in conventional notation.
+In MKTD1, \emph{indexed union closure} on $U$ using Dunaev tagged pairs $(i, y)_D$ is defined by
 \[
 \begin{split}
 \operatorname{IndexedUnionClosed}(U) \iffdef \forall I\,\forall F,\quad
@@ -1802,6 +1807,21 @@ Pairing and transitivity give $\bigcup U=U$, so the unguarded condition
 would force $U\in U$, contrary to Foundation.
 \end{definition}
 
+For unary union, take the indexing function to be the identity on all sets.
+Its graph contains precisely the pairs $(x,x)_D$ for $x\in\V$:
+\[
+\kernelstmt{def_identity_class_function}
+\]
+It has domain $\V$ and fixes each set:
+\[
+\resizebox{\linewidth}{!}{\kernelstmt{thm_identity_class_function}}
+\]
+If $x\in U$ and $U$ is transitive, the image of $x$ under this function
+is $x\subseteq U$. Indexed-union closure therefore gives $\bigcup x\in U$:
+\[
+\resizebox{\linewidth}{!}{\kernelstmt{thm_universe_union_closed_from_indexed_union}}
+\]
+
 \begin{definition}[Von Neumann stage and rank laws]
 Write $V(A)$ and $R(x)$ for the kernel's value operation
 \texttt{CHValOf}, not for a union of a singleton relational image.
@@ -1810,12 +1830,12 @@ The predicate $\operatorname{VStageLaws}(V)$ is the conjunction
 V(\emptyset)&=\emptyset,\\
 \forall A,\quad\Ord(A)&\implies
  V(\operatorname{Succ}(A))=\power(V(A)),\\
-\forall A,\quad\operatorname{LimitOrd}(A)&\implies
+\forall A,\quad\operatorname{NonemptyLimitOrd}(A)&\implies
  V(A)=\bigcup\{Y\mid\exists B\in A,\ Y=V(B)\},\\
 \forall A,\quad\Ord(A)&\implies
  \bigl(A=\emptyset\lor
- (\exists B\in A,\ A=\operatorname{Succ}(B))\lor
- \operatorname{LimitOrd}(A)\bigr).
+ (\exists B\in A,\ A=\operatorname{Succ}(B))\\
+ &\qquad\lor\operatorname{NonemptyLimitOrd}(A)\bigr).
 \end{align*}
 The last clause distinguishes zero, successors and nonzero limits;
 it does not assert continuity at successors.
@@ -1863,7 +1883,7 @@ and $\kappa=U\cap\On$. For every class $U$, assume every one of
 \end{align*}
 Then \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} concludes
 \[
-\operatorname{LimitOrd}(\kappa)\land U=S(\kappa).
+\operatorname{NonemptyLimitOrd}(\kappa)\land U=S(\kappa).
 \labeltagd{thm}{universeEqVKappa}
 \]
 \end{theorem}
@@ -2129,12 +2149,12 @@ conjunction (quantified over $f,V,A$)
 \begin{split}
 (\forall B,\ B\notin\operatorname{Dom}(f))&\implies\mathsf{Step}(f)=\emptyset,\\
 \bigl(V(A)=\mathsf{Step}(f)\land\operatorname{Dom}(f)=A
- &\land\forall B\in A,\ f(B)=V(B)\bigr)\\
+ &\land\operatorname{FamEq}(f,V,A)\bigr)\\
 &\implies
  \mathsf{Step}(f)=P(V,A)\land V(A)=P(V,A).
 \end{split}
 \]
-This is a step identity, with no global existence conclusion.
+Here $\operatorname{FamEq}(f,V,A)$ says that $f$ and $V$ agree at every index in $A$.
 The exported step equation is
 \begin{sloppypar}\small\noindent
 \kernelstmt{thm_von_neumann_hierarchy_by_transfinite_recursion}.

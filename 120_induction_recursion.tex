@@ -65,8 +65,8 @@ function, including the convention that evaluation outside the domain
 returns the proper class $\V$. Entry \texttt{thm\_empty\_recursion\_approximation} provides the empty approximation.
 Entry \texttt{thm\_successor\_recursion\_approximation} extends a set approximation $g$ on $A$ to an approximation
 $h$ on $A\cup\{A\}$, with $h\restriction A=g$ and $h(A)=G(g)$.
-Entry \texttt{thm\_limit\_recursion\_approximation} constructs an approximation on a nonzero set limit ordinal
-$L$, assuming approximations exist on every smaller ordinal. For each
+Entry \texttt{thm\_limit\_recursion\_approximation} constructs an approximation on a set limit ordinal
+$L$, assuming approximations exist on every smaller ordinal. At $L=0$ the premise is vacuous and the graph is empty. For each
 $x\in L$, choose an approximation on $x\cup\{x\}$ and use its value at
 $x$. Coherence makes the resulting set graph agree with every earlier
 approximation on its entire domain. At $L=\omega$ the premise ranges
