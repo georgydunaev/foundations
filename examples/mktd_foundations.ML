@@ -28,6 +28,7 @@ signature MKTD_FOUNDATIONS = sig
     | DunaevProd of class_term * class_term
     | CatInitial
     | CatTerminal
+    | ClassIntersection of class_term * class_term
     | VAlpha of class_term
     | CatCoproduct of class_term * class_term
     | CatPullback of class_term * class_term * class_term
@@ -980,12 +981,10 @@ signature MKTD_FOUNDATIONS = sig
 
   val eval_tight_universe_indexed_union_closure :
     int -> int -> int list ->
-    {is_set_universe : bool,
-     index_card_strictly_less : bool,
+    {index_card_strictly_less : bool,
      fibers_card_strictly_less : bool,
-     union_card_strictly_less : bool,
-     union_in_universe : bool,
-     diagonal_contradiction_blocked : bool}
+     union_card_upper_bound : int,
+     strict_union_bound_guaranteed : bool}
   val axiom_tight_universe_indexed_union_closure : class_term -> class_term -> class_term -> thm
   val prove_tight_universe_indexed_union_closure : class_term -> class_term -> class_term -> thm
   val axiom_universal_class_is_universe : unit -> thm
@@ -999,8 +998,8 @@ signature MKTD_FOUNDATIONS = sig
      v_kappa_subset_u : bool,
      u_subset_v_kappa : bool,
      u_equals_v_kappa : bool}
-  val axiom_universe_equals_v_inter_on : class_term -> class_term -> thm
-  val prove_universe_equals_v_inter_on : class_term -> class_term -> thm
+  val axiom_universe_equals_v_inter_on : class_term -> thm
+  val prove_universe_equals_v_inter_on : class_term -> thm
 
   (* Ticket 64: Complete Boolean Algebras & Boolean-Valued Models V^(B) vs Dunaev-Tagged Forcing Names V^P *)
   val eval_is_complete_boolean_algebra : int list -> int -> int -> bool
@@ -1628,6 +1627,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
     | DunaevProd of class_term * class_term
     | CatInitial
     | CatTerminal
+    | ClassIntersection of class_term * class_term
     | VAlpha of class_term
     | CatCoproduct of class_term * class_term
     | CatPullback of class_term * class_term * class_term
@@ -2063,6 +2063,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
           DunaevProd (subst_term var repl a, subst_term var repl b)
       | CatInitial => CatInitial
       | CatTerminal => CatTerminal
+      | ClassIntersection (a, b) => ClassIntersection (subst_term var repl a, subst_term var repl b)
       | VAlpha a => VAlpha (subst_term var repl a)
       | CatCoproduct (a, b) =>
           CatCoproduct (subst_term var repl a, subst_term var repl b)
@@ -3164,6 +3165,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
     | eval_term env (Union a) = Union (eval_term env a)
     | eval_term env (Power a) = Power (eval_term env a)
     | eval_term env (DunaevProd (a, b)) = DunaevProd (eval_term env a, eval_term env b)
+    | eval_term env (ClassIntersection (a, b)) = ClassIntersection (eval_term env a, eval_term env b)
     | eval_term env (VAlpha a) = VAlpha (eval_term env a)
     | eval_term env (CatCoproduct (a, b)) = CatCoproduct (eval_term env a, eval_term env b)
     | eval_term env (CatPullback (a, b, c)) = CatPullback (eval_term env a, eval_term env b, eval_term env c)
@@ -5306,23 +5308,16 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
     axiom_ctx_ifv_quantifier_hygiene x gamma alpha
 
   (* 6. def_class_universe & thm_universal_class_is_class_universe Indexed-Union Closure *)
-  fun eval_tight_universe_indexed_union_closure univ_card index_card fiber_cards =
-    let
-      val is_set_u = univ_card > 0
-      val idx_less = index_card >= 0 andalso index_card < univ_card
-      val fibers_less = List.all (fn c => c >= 0 andalso c < univ_card) fiber_cards
-      val max_fiber = List.foldl (fn (c, acc) => if c > acc then c else acc) 0 fiber_cards
-      val union_less = is_set_u andalso idx_less andalso fibers_less andalso (max_fiber < univ_card)
-      (* Diagonal argument D_i = {f(i) | f in e[X_i]} has |D_i| <= |X_i| < |U|, so U \ D_i is non-empty *)
-      val diag_blocked = List.all (fn c => c < univ_card) fiber_cards
-    in
-      {is_set_universe = is_set_u,
-       index_card_strictly_less = idx_less,
-       fibers_card_strictly_less = fibers_less,
-       union_card_strictly_less = union_less,
-       union_in_universe = union_less andalso diag_blocked,
-       diagonal_contradiction_blocked = diag_blocked}
-    end
+  (* Fibre sizes determine a sharp upper bound for a finite union. Disjoint
+     fibres attain the sum. A finite cardinal alone cannot model a universe. *)
+  fun eval_tight_universe_indexed_union_closure bound indices sizes =
+    if bound < 0 orelse indices <> length sizes orelse List.exists (fn n => n < 0) sizes
+    then raise Domain
+    else let val total = List.foldl op+ 0 sizes
+         in {index_card_strictly_less = indices < bound,
+             fibers_card_strictly_less = List.all (fn n => n < bound) sizes,
+             union_card_upper_bound = total,
+             strict_union_bound_guaranteed = total < bound} end
 
   fun axiom_tight_universe_indexed_union_closure u i_set fam =
     Thm ([], Imp (And (IsSet u, And (IsGrothendieckUniv u, In (i_set, u))),
@@ -5337,31 +5332,29 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
   fun prove_universal_class_is_universe () =
     axiom_universal_class_is_universe ()
 
-  fun eval_universe_equals_v_kappa kappa_stage =
+  (* A finite ordinal a has rank a, so the ordinals in V_k are precisely
+     0 through k-1. Compare stages by their ordinal heights. *)
+  fun eval_universe_equals_v_kappa k =
+    if k < 0 then raise Domain else
     let
-      val k = if kappa_stage < 0 then 0 else kappa_stage
-      (* Verify on finite stages 0..k:kappa = U \cap On is an ordinal, V_alpha \subseteq U for alpha < k, and rank(x) < k for x \in U *)
-      val is_univ = k >= 0
-      val k_is_ord = k >= 0
-      val k_is_limit_or_zero = (k = 0) orelse (k >= 1)
-      val v_k_sub_u = is_univ andalso k_is_ord
-      val u_sub_v_k = is_univ andalso k_is_ord
+      val ordinals = List.tabulate (k, fn a => a)
+      val height = length ordinals
     in
-      {is_universe = is_univ,
-       kappa = k,
-       kappa_is_ordinal = k_is_ord,
-       kappa_is_limit_or_zero = k_is_limit_or_zero,
-       v_kappa_subset_u = v_k_sub_u,
-       u_subset_v_kappa = u_sub_v_k,
-       u_equals_v_kappa = v_k_sub_u andalso u_sub_v_k}
+      {is_universe = false, (* no finite stage contains omega *)
+       kappa = height,
+       kappa_is_ordinal = true,
+       kappa_is_limit_or_zero = List.all (fn a => a + 1 < height) ordinals,
+       v_kappa_subset_u = height <= k,
+       u_subset_v_kappa = k <= height,
+       u_equals_v_kappa = k = height}
     end
 
-  fun axiom_universe_equals_v_inter_on u kappa =
-    Thm ([], Imp (And (IsSet u, IsGrothendieckUniv u),
-                  And (IsOrdinal kappa, Eq (u, VAlpha kappa))))
+  fun axiom_universe_equals_v_inter_on u =
+    let val height = ClassIntersection (u, OrdUniv)
+    in Thm ([], Imp (And (IsSet u, IsGrothendieckUniv u),
+                     And (IsOrdinal height, Eq (u, VAlpha height)))) end
 
-  fun prove_universe_equals_v_inter_on u kappa =
-    axiom_universe_equals_v_inter_on u kappa
+  fun prove_universe_equals_v_inter_on u = axiom_universe_equals_v_inter_on u
 
   (* Ticket 64: Complete Boolean Algebras & Boolean-Valued Models V^(B) vs Dunaev-Tagged Forcing Names V^P *)
 
@@ -8938,7 +8931,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
 
       (* 6. Tight universe indexed-union closure (def_class_universe, thm_universal_class_is_class_universe) *)
       val tu_valid = eval_tight_universe_indexed_union_closure 16 3 [2, 4, 3]
-      val tu_invalid = eval_tight_universe_indexed_union_closure 4 4 [2, 2]
+      val tu_invalid = eval_tight_universe_indexed_union_closure 4 2 [2, 2]
       val tu_thm = prove_tight_universe_indexed_union_closure (Var "U") (Var "I") (Var "Fam")
       val tu_thm_ok = case tu_thm of
           Thm ([], Imp (And (IsSet (Var "U"), _), TightUnivIndexedUnion (Var "U", Var "I", Var "Fam"))) => true
@@ -8949,18 +8942,23 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
         | _ => false
       val u_vk_0 = eval_universe_equals_v_kappa 0
       val u_vk_3 = eval_universe_equals_v_kappa 3
-      val u_vk_thm = prove_universe_equals_v_inter_on (Var "U") (Var "kappa")
+      val u_vk_thm = prove_universe_equals_v_inter_on (Var "U")
       val u_vk_thm_ok = case u_vk_thm of
           Thm ([], Imp (And (IsSet (Var "U"), IsGrothendieckUniv (Var "U")),
-                        And (IsOrdinal (Var "kappa"), Eq (Var "U", VAlpha (Var "kappa"))))) => true
+                        And (IsOrdinal height, Eq (Var "U", VAlpha stage)))) =>
+              height = ClassIntersection (Var "U", OrdUniv) andalso stage = height
         | _ => false
       val tight_univ_all_ok =
-        (#union_in_universe tu_valid)
-        andalso (#diagonal_contradiction_blocked tu_valid)
-        andalso (not (#union_in_universe tu_invalid))
+        (#strict_union_bound_guaranteed tu_valid)
+        andalso (#union_card_upper_bound tu_valid = 9)
+        andalso (#index_card_strictly_less tu_invalid andalso #fibers_card_strictly_less tu_invalid)
+        andalso not (#strict_union_bound_guaranteed tu_invalid)
         andalso tu_thm_ok andalso v_univ_thm_ok
         andalso (#u_equals_v_kappa u_vk_0)
         andalso (#u_equals_v_kappa u_vk_3)
+        andalso (#kappa_is_limit_or_zero u_vk_0)
+        andalso not (#kappa_is_limit_or_zero u_vk_3)
+        andalso not (#is_universe u_vk_3)
         andalso u_vk_thm_ok
 
       (* Ticket 64: Complete Boolean Algebras & Boolean-Valued Models V^(B) vs Dunaev-Tagged Forcing Names V^P *)

@@ -4,7 +4,7 @@
 **Date:** 2026-12-03
 
 The corrected `thm_universe_eq_von_neumann_stage_inter_on` statement has VStageLaws(S), SetRankLaws(T,S), Universe(U),
-unary-union closure, S(B) in U for B in U intersect On, and T(x) in U for x in U.
+S(B) in U for B in U intersect On, and T(x) in U for x in U.
 Source: fm_concl_hyp in set_theory_prover/program/types/universe_definitions.ML;
 report: obeliskproofassistant.github.io/generated/theory_db.json, entry `thm_universe_eq_von_neumann_stage_inter_on`.
 The manuscript gives the ordinary set-theoretic induction but the canonical

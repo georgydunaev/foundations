@@ -482,101 +482,43 @@ def is_subset_tight_universe(
     universe_domain: Iterable[Any],
     ambient_sets: Iterable[Any],
 ) -> bool:
-    """Checks Subset-Tightness (Cardinally Downward Closed / Injection-Closed in U):
-    For every x in U and every set y in ambient_sets, if |y| <= |x| (or y injects into x)
-    and y subseteq U, then y in U.
-    """
-    u_set = set(universe_domain)
-    for x in u_set:
-        if not isinstance(x, (set, frozenset)):
-            continue
-        card_x = len(x)
-        for y in ambient_sets:
-            if isinstance(y, (set, frozenset)) and y.issubset(u_set):
-                if len(y) <= card_x and y not in u_set:
-                    return False
+    """Check the tightness equivalence on every supplied subset of the finite domain."""
+    domain = frozenset(universe_domain)
+    for candidate in ambient_sets:
+        if isinstance(candidate, (set, frozenset)) and candidate.issubset(domain):
+            if (len(candidate) < len(domain)) != (frozenset(candidate) in domain):
+                return False
     return True
 
 
 def eval_tight_universe_indexed_union_closure() -> Dict[str, Any]:
-    """Finite illustration of Items def_class_universe and thm_universal_class_is_class_universe (obelisk_universe_indexed_union_closure.md).
-
-    Checks, on the single finite stage V_3, that it is transitive and subset-tight and that one
-    indexed family inside V_3 has its indexed union in V_3.  This is an executable sanity check
-    on one finite example, NOT a proof of def_class_universe or thm_universal_class_is_class_universe (GitLab #8087).  The universal class V
-    is not a finite object and is not checked here: thm_universal_class_is_class_universe is proved
-    in the set_theory_prover MKTD1 kernel (v_universe_thm_proof, program/types/universe_definitions.ML).
-    """
-    # Finite stage V_3 inside ambient V_4
-    v2 = cumulative_hierarchy_v(2)
-    v3 = cumulative_hierarchy_v(3)
-
-    trans_v3 = is_transitive_set(v3)
-    tight_v3 = is_subset_tight_universe(v3, v3)
-
-    # Indexed family inside V_3:
-    # Let I = {0, 1} in V_3, with A_0 = {0} in V_3 and A_1 = {0, {0}} in V_3.
-    vn_0: FrozenSet[Any] = frozenset()
-    vn_1: FrozenSet[Any] = frozenset([vn_0])
-    vn_2: FrozenSet[Any] = frozenset([vn_0, vn_1])
-
-    index_i = vn_2
-    family_map = {
-        vn_0: vn_1,
-        vn_1: vn_2,
-    }
-    index_in_v3 = index_i in v3
-    fibers_in_v3 = all(family_map[i] in v3 for i in index_i)
-    indexed_union = frozenset().union(*(family_map[i] for i in index_i))
-    indexed_union_in_v3 = indexed_union in v3
-
-    # Counterexample: A transitive class closed under single-set union and powerset of elements
-    # is NOT automatically closed under indexed union unless Replacement / SubsetTightness
-    # bridges the range A[I] into U.
-    # For universal class V (thm_universal_class_is_class_universe):
-    # - Transitive(V): every element of a set in V is a set in V.
-    # - PowersetClosed(V): for every set x in V, P(x) in V by Powerset Axiom.
-    # - SubsetTight(V): for every set x in V and subclass C subseteq V injecting into x,
-    #   C in V by Limitation of Size / Replacement.
-    # - IndexedUnionClosed(V): for every set I in V and family A from I to V,
-    #   A[I] in V by Replacement and Union(A[I]) in V by Union Axiom.
-    # [WHY] #8087: thm_universal_class_is_class_universe used to be reported as `v_is_universe_369 = True`, a literal that
-    # verified nothing.  It is now a pointer to the kernel proof and is excluded from all_ok.
-    kernel_proof_369 = (
-        "not checked by this finite illustration; proved in set_theory_prover MKTD1 kernel: "
-        "thm_universal_class_is_class_universe (v_universe_thm_proof)"
-    )
-
-    all_ok = (
-        trans_v3
-        and tight_v3
-        and index_in_v3
-        and fibers_in_v3
-        and indexed_union_in_v3
-    )
-
+    """Compare the defining tightness clause and an indexed union at the finite stage V_3."""
+    stage = cumulative_hierarchy_v(3)
+    subsets = cumulative_hierarchy_v(4)
+    tight = is_subset_tight_universe(stage, subsets)
+    empty = frozenset()
+    one = frozenset([empty])
+    two = frozenset([empty, one])
+    # The singleton of two witnesses failure of tightness in V_3.
+    witness = frozenset([two])
+    witness_fails = witness < stage and witness not in stage
+    family = {empty: one, one: two}
+    index_in = two in stage
+    fibres_in = all(family[i] in stage for i in two)
+    union_in = frozenset().union(*(family[i] for i in two)) in stage
+    transitive = is_transitive_set(stage)
+    ok = transitive and not tight and witness_fails and index_in and fibres_in and union_in
     return {
-        "status": "RESOLVED" if all_ok else "FAILED",
-        "items": [
-            "def_class_universe", "thm_universal_class_is_class_universe",
-        ],
-        "transitive_verified": trans_v3,
-        "subset_tight_verified": tight_v3,
-        "index_set_in_universe": index_in_v3,
-        "all_fibers_in_universe": fibers_in_v3,
-        "indexed_union_in_universe": indexed_union_in_v3,
-        "universal_class_is_universe_369": kernel_proof_369,
-        "derivation_bridge": [
-            "Transitivity: A_i in U implies A_i subseteq U, hence Union_{i in I} A_i subseteq U",
-            "Cardinal Comparability + Tightness: range A[I] and Union_{i in I} A_i inject into power/product bounds inside U",
-            "Single-Set Union Closure: Union(A[I]) = Union_{i in I} A_i in U",
-        ],
+        "status": "CHECKED_FINITE_EXAMPLE" if ok else "FAILED",
+        "transitive_verified": transitive,
+        "subset_tight": tight,
+        "tightness_counterexample": witness,
+        "index_set_in_universe": index_in,
+        "all_fibers_in_universe": fibres_in,
+        "indexed_union_in_universe": union_in,
+        "universal_class_theorem": "thm_universal_class_is_class_universe",
     }
 
-
-# ==============================================================================
-# 5. Complete Boolean Algebras, Regular-Open Completion ro(P), and V^(B) vs V^P
-# ==============================================================================
 
 def eval_is_complete_boolean_algebra(
     elements: Iterable[int],
@@ -4052,69 +3994,29 @@ def set_rank_hereditary(x: Any) -> int:
 
 
 def eval_universe_equals_v_kappa(max_stage: int = 3) -> Dict[str, Any]:
-    """Evaluates the 4-step proof that if U is a universe and kappa = U cap On,
-    then U = V_kappa = V_{U cap On} (Entries def_limit_ordinal-thm_universe_eq_von_neumann_stage_inter_on in MKTD1-system and
-    Theorem thm:universeEqVKappa in foundations/150_ordinals.tex):
-    - Step 0: Trivial case U = empty -> kappa = 0 -> U = V_0; otherwise empty in U
-      by Foundation and kappa = U cap On is a transitive set of ordinals.
-    - Step 1: Closure under Union x (from indexed union over id_x : x -> U),
-      closure under ordinal successor alpha + 1 = Union {alpha, {alpha}}, and
-      kappa is a limit ordinal (by irreflexivity kappa notin kappa).
-    - Step 2: By transfinite induction, V_alpha in U for all alpha < kappa,
-      so V_kappa = Union_{alpha < kappa} V_alpha subseteq U.
-    - Step 3: By epsilon-induction, rank(x) = sup_{y in x} (rank(y) + 1) in U cap On = kappa
-      for all x in U, so rank(x) + 1 < kappa and x in V_{rank(x)+1} subseteq V_kappa.
-    - Conclusion: U = V_kappa = V_{U cap On}.
-    """
-    # Trivial case U = empty
-    u_empty: FrozenSet[Any] = frozenset()
-    v0 = cumulative_hierarchy_v(0)
-    trivial_case_ok = (u_empty == v0 == frozenset())
-
-    # Finite hereditary universe stage U = V_{max_stage}
-    u_stage = cumulative_hierarchy_v(max_stage)
-    trans_ok = is_transitive_set(u_stage)
-    empty_in_u = frozenset() in u_stage
-
-    # Verify Step 2 & Step 3 on every element x in U = V_{max_stage}:
-    # rank(x) < max_stage, x subset V_{rank(x)}, and x in V_{rank(x)+1} subseteq V_{max_stage}
-    ranks_bounded = True
-    rank_stage_membership = True
-    for x in u_stage:
-        rk = set_rank_hereditary(x)
-        if rk >= max_stage:
-            ranks_bounded = False
-        v_rk = cumulative_hierarchy_v(rk)
-        v_rk_succ = cumulative_hierarchy_v(rk + 1)
-        if not (isinstance(x, (set, frozenset)) and x.issubset(v_rk) and x in v_rk_succ):
-            rank_stage_membership = False
-
-    # Reconstruct V_{kappa} = Union_{alpha < max_stage} V_{alpha+1} and check U == V_{kappa}
-    v_kappa_union = frozenset().union(*(cumulative_hierarchy_v(a + 1) for a in range(max_stage)))
-    u_equals_v_kappa = (u_stage == v_kappa_union)
-
-    all_ok = (
-        trivial_case_ok
-        and trans_ok
-        and empty_in_u
-        and ranks_bounded
-        and rank_stage_membership
-        and u_equals_v_kappa
-    )
+    """Compute the ordinal trace and rank bounds of the finite stage V_max_stage."""
+    if max_stage < 0:
+        raise ValueError("the stage must be a nonnegative integer")
+    stage = cumulative_hierarchy_v(max_stage)
+    # A hereditarily finite set is an ordinal iff it and its elements are transitive.
+    trace = frozenset(x for x in stage if is_transitive_set(x) and all(is_transitive_set(y) for y in x))
+    height = len(trace)
+    reconstructed = cumulative_hierarchy_v(height)
+    ranks = {x: set_rank_hereditary(x) for x in stage}
+    ranks_bounded = all(rank < height for rank in ranks.values())
+    rank_membership = all(x.issubset(cumulative_hierarchy_v(rank))
+                          and x in cumulative_hierarchy_v(rank + 1) for x, rank in ranks.items())
+    trace_is_limit = all(x | {x} in trace for x in trace)
+    ok = (is_transitive_set(stage) and height == max_stage and stage == reconstructed
+          and ranks_bounded and rank_membership and trace_is_limit == (height == 0))
     return {
-        "status": "RESOLVED" if all_ok else "FAILED",
-        "items": [
-            "def_limit_ordinal", "def_indexed_union_closed", "def_von_neumann_stage_laws",
-            "def_von_neumann_stage_graph", "def_set_rank_laws", "def_set_rank_graph",
-            "thm_universe_inter_on_is_ordinal", "thm_universe_union_closed_from_indexed_union",
-            "thm_universe_inter_on_is_limit_ordinal", "thm_von_neumann_stage_sub_universe",
-            "thm_universe_sub_von_neumann_stage", "thm_universe_eq_von_neumann_stage_inter_on",
-        ],
-        "trivial_empty_universe_verified": trivial_case_ok,
-        "transitive_and_nonempty_verified": trans_ok and empty_in_u,
+        "status": "CHECKED_FINITE_EXAMPLE" if ok else "FAILED",
+        "stage": max_stage,
+        "ordinal_trace": trace,
+        "trace_is_limit": trace_is_limit,
         "ranks_strictly_below_kappa": ranks_bounded,
-        "rank_stage_inclusion_verified": rank_stage_membership,
-        "u_equals_v_u_inter_on": u_equals_v_kappa,
+        "rank_stage_inclusion_verified": rank_membership,
+        "u_equals_v_u_inter_on": stage == reconstructed,
     }
 
 

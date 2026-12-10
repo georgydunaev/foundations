@@ -1876,10 +1876,9 @@ Abbreviate $S=\operatorname{VStageGraph}$, $T=\operatorname{SetRankGraph}$
 and $\kappa=U\cap\On$. For every class $U$, assume every one of
 \begin{align*}
 &\operatorname{VStageLaws}(S),\qquad\operatorname{SetRankLaws}(T,S),\\
-&\operatorname{Universe}(U),\qquad
- \forall x\in U,\ \bigcup x\in U,\\
-&\forall B\in U\cap\On,\ S(B)\in U,\qquad
- \forall x\in U,\ T(x)\in U.
+&U\text{ is a class-universe},\\
+&\operatorname{MapsInto}(S,\kappa,U),\qquad
+ \operatorname{MapsInto}(T,U,U).
 \end{align*}
 Then \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} concludes
 \[
@@ -1888,23 +1887,29 @@ Then \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} concludes
 \]
 \end{theorem}
 \paragraph{Kernel evidence.}
-This is the canonical specialization of \texttt{fm\_concl\_hyp} in the
-SML source, with the same six premises and both conclusions as the
-local generated \texttt{theory\_db.json} report for \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on}
-(status \texttt{Verified}). The exported statement is
+The two mapping conditions say that $S(b)\in U$ for $b\in\kappa$ and
+$T(x)\in U$ for $x\in U$. The kernel statement is
 \par\begingroup\raggedright\small
 \let\originaland\land
 \def\land{\originaland\allowbreak}
 \kernelstmt{thm_universe_eq_von_neumann_stage_inter_on}.\par
 \endgroup
-% no-kernelstmt: thm_universe_inter_on_is_ordinal -- Cited as an intermediate lemma in the displayed height theorem.
-The ordinal-height lemmas include \texttt{thm\_universe\_inter\_on\_is\_ordinal}.
-% no-kernelstmt: thm_von_neumann_stage_sub_universe -- The displayed equality uses this inclusion.
-The inclusions used for equality are \texttt{thm\_von\_neumann\_stage\_sub\_universe}
-% no-kernelstmt: thm_universe_sub_von_neumann_stage -- The displayed equality uses this inclusion.
-and \texttt{thm\_universe\_sub\_von\_neumann\_stage}. Substituting graph names does
-not discharge any premise. In particular the exported universe predicate
-requires $\omega\in U$; it does not include an empty-universe case.
+The ordinal trace contains $0$. If $a\in\kappa$, transitivity of $a$
+gives $b\subseteq a$ for each $b\in a$. Also $a\subseteq a$, so
+$\operatorname{Succ}(a)\subseteq\power(a)$. Power closure puts
+$\power(a)$ in $U$, and heredity puts $\operatorname{Succ}(a)$ in $U$.
+This proves successor closure of the trace for every class-universe.
+\[
+\resizebox{.80\linewidth}{!}{\kernelstmt{thm_transitive_successor_sub_power}}
+\]
+\[
+\resizebox{.80\linewidth}{!}{\kernelstmt{thm_universe_inter_on_is_limit_ordinal}}
+\]
+% no-kernelstmt: thm_von_neumann_stage_sub_universe -- One inclusion in the equality displayed above.
+% no-kernelstmt: thm_universe_sub_von_neumann_stage -- The reverse inclusion in the same equality.
+The two inclusions in the equality are
+\texttt{thm\_von\_neumann\_stage\_sub\_universe} and
+\texttt{thm\_universe\_sub\_von\_neumann\_stage}.
 
 \paragraph{Ordinary mathematical characterization and proof.}
 In ordinary set theory with Foundation and Replacement, let $U$ be a
@@ -2007,7 +2012,7 @@ Consequently $x\in\operatorname{Dom}(R)$ and $R(x)$ is a set ordinal.
 Membership induction and the rank recursion give
 $R(x)=\operatorname{rank}(x)$. Concentration gives $Q\subseteq R$.
 Since $Q$ itself satisfies the laws, the second comprehension is exactly
-$Q$. The ordinary universe proof above now supplies unary-union closure,
+$Q$. The ordinary universe proof above gives
 $H(B)\in U$ for $B\in U\cap\On$, and $Q(x)\in U$ for $x\in U$.
 Together with the two laws and the six universe conditions these are
 precisely the hypotheses of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on}.

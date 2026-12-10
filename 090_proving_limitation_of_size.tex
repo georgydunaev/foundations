@@ -23,7 +23,11 @@ Heredity makes $D$ a set. Injectivity makes $D$ the unique preimage of
 $f(D)$, so $f(D)\in D$ if and only if $f(D)\notin D$.
 In particular, no ordinal set admits an injection from $V$. The family
 intersected in \texttt{def\_cardinality} is therefore empty at $V$, so
-$|V|=\On\cap V=\On$. This gives the witness $K=V$ in
+the kernel obtains
+\[
+\kernelstmt{thm_cardinality_of_universal_class}
+\]
+This gives the witness $K=V$ in
 \texttt{def\_is\_cardinal}, proving $\kernelstmt{thm_ordinals_cardinal}$. The index statements used there are
 \[
 \kernelstmt{def_cardinality}
@@ -131,8 +135,18 @@ The proved equivalence uses the primary cardinal convention. Under the
 ordinary set-formation assumptions in the cardinal chapter, its set-size
 premise is equivalent to the axiom of choice for sets. It does not by
 itself construct a class injection $\V\to K$ for every proper class $K$.
-Assigning the common default $\On$ to proper classes is not a proof that
-they are equinumerous.
+MKTD1 checks the exact default-cardinal criterion:
+\[
+\kernelstmt{thm_proper_class_iff_cardinality_ordinals}
+\]
+The proof uses the bound
+\[
+\kernelstmt{thm_set_from_injection_into_set}
+\]
+Indeed, all ordinal injection targets for a set $D$ are also targets
+for any class $X$ that injects into $D$, by composition. This transfers
+sethood from $D$ to $X$. Consequently a proper class has no ordinal
+injection target, and the empty intersection in its cardinal gives $\On$.
 
 \begin{proposition}[The extra class-size assertion]
 Assume $\V$ is proper, heredity, set-image, and class

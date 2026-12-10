@@ -16,7 +16,7 @@ In 150_ordinals.tex, the subsection beginning â€œGrothendieck--Tarski Universesâ
    intersects class functions satisfying the stage laws. The rank laws also
    have two parameters R,V in SML, whereas the manuscript shows one.
 3. The text calls the unqualified universe characterization mechanically
-   verified. The exported `thm_universe_eq_von_neumann_stage_inter_on` statement and source require stage laws, rank
+   verified. The exported `thm_universe_eq_von_neumann_stage_inter_on` statement and source then required stage laws, rank
    laws, unary-union closure, V(B) in U for B in U intersect On, and R(x) in U
    for x in U. Specializing the graph names does not discharge those premises.
 4. The text allows arbitrary proper-class universes but calls U intersect On
@@ -52,7 +52,7 @@ in local-2026-12-03-indexed-union-function-guard.md.
 
 The manuscript repair is complete. Definitions were compared directly with
 `def_v_stage_laws_cert`, `def_v_stage_graph_cert`, `def_rank_laws_cert`, and
-`def_rank_graph_cert`. The six premises and both conclusions of `thm_universe_eq_von_neumann_stage_inter_on` match
+`def_rank_graph_cert`. In the December 3 version the six premises and both conclusions of `thm_universe_eq_von_neumann_stage_inter_on` match
 `fm_concl_hyp` and the local generated report's `formula_unicode` (Verified).
 The original ordinal concern (item 4) is resolved: `def_ordinal_class` is
 transitivity plus transitivity of members, without sethood. Thus Ord(On) is

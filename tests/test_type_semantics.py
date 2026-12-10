@@ -2022,16 +2022,17 @@ class TestTypeSemantics(unittest.TestCase):
 
         # 4. Tight Grothendieck universe indexed-union closure (def_class_universe, thm_universal_class_is_class_universe)
         univ_res = eval_tight_universe_indexed_union_closure()
-        self.assertEqual(univ_res["status"], "RESOLVED")
+        self.assertEqual(univ_res["status"], "CHECKED_FINITE_EXAMPLE")
         self.assertTrue(univ_res["indexed_union_in_universe"])
         # thm_universal_class_is_class_universe is not checked by the finite illustration; it must point to the kernel proof (#8087)
-        self.assertIn("thm_universal_class_is_class_universe", univ_res["universal_class_is_universe_369"])
+        self.assertFalse(univ_res["subset_tight"])
+        self.assertEqual(univ_res["universal_class_theorem"], "thm_universal_class_is_class_universe")
 
         master = proves_foundations_classes_and_families()
         self.assertEqual(master["ticket_applications_semisingleton_export"]["status"], "RESOLVED")
         self.assertEqual(master["ticket_class_lists_transport"]["status"], "RESOLVED")
         self.assertEqual(master["ticket_family_records_and_image_conventions"]["status"], "RESOLVED")
-        self.assertEqual(master["ticket_universe_indexed_union_closure"]["status"], "RESOLVED")
+        self.assertEqual(master["ticket_universe_indexed_union_closure"]["status"], "CHECKED_FINITE_EXAMPLE")
         self.assertEqual(master["ticket_boolean_valued_models_and_ro_completion"]["status"], "RESOLVED")
 
     def test_ticket_gl064_boolean_valued_models_and_ro_completion(self):
@@ -2888,10 +2889,15 @@ class TestTypeSemantics(unittest.TestCase):
         self.assertEqual(set_rank_hereditary(frozenset()), 0)
         self.assertEqual(set_rank_hereditary(frozenset([frozenset()])), 1)
 
-        res_u = eval_universe_equals_v_kappa(max_stage=3)
-        self.assertEqual(res_u["status"], "RESOLVED")
-        self.assertTrue(res_u["u_equals_v_u_inter_on"])
-        self.assertTrue(res_u["ranks_strictly_below_kappa"])
+        for height in range(5):
+            res_u = eval_universe_equals_v_kappa(height)
+            self.assertEqual(res_u["status"], "CHECKED_FINITE_EXAMPLE")
+            self.assertEqual(len(res_u["ordinal_trace"]), height)
+            self.assertEqual(res_u["trace_is_limit"], height == 0)
+            self.assertTrue(res_u["u_equals_v_u_inter_on"])
+            self.assertTrue(res_u["ranks_strictly_below_kappa"])
+        with self.assertRaises(ValueError):
+            eval_universe_equals_v_kappa(-1)
 
         res_k = eval_dunaev_kleene_star_and_decoupled_equality()
         self.assertEqual(res_k["status"], "RESOLVED")
@@ -2899,7 +2905,7 @@ class TestTypeSemantics(unittest.TestCase):
         self.assertTrue(res_k["kleene_star_unique_decoding_verified"])
 
         master = proves_foundations_classes_and_families()
-        self.assertEqual(master["ticket_universe_equals_v_kappa"]["status"], "RESOLVED")
+        self.assertEqual(master["ticket_universe_equals_v_kappa"]["status"], "CHECKED_FINITE_EXAMPLE")
         self.assertEqual(master["ticket_dunaev_kleene_star_and_decoupled_equality"]["status"], "RESOLVED")
 
 
