@@ -193,11 +193,13 @@ with its coordinate:
   (there $\{\emptyset,\{\emptyset\}\}=\{0,1\}$, $\{\{\{a\}\}\}=S_3(a)$ and
 % no-kernelstmt: thm_dunaev_first_projection -- The ordered-pair chapter displays this projection law.
 % no-kernelstmt: thm_dunaev_second_projection -- The ordered-pair chapter displays this projection law.
-  $\{\emptyset\}=1$). For pairs, MKTD1 verifies \texttt{thm\_dunaev\_first\_projection} and \texttt{thm\_dunaev\_second\_projection}. The index has no entry for general $n$. For any class $T$ and index $i \in \omega \setminus \{0\}$, define
-  the $i$-th coordinate projection and the index-set and length functionals by
+  $\{\emptyset\}=1$). For pairs, MKTD1 verifies \texttt{thm\_dunaev\_first\_projection} and \texttt{thm\_dunaev\_second\_projection}. The index has no entry for general $n$. For a class $T$, the coordinate projection at tag $i$ is
+  \[
+  \kernelstmt{def_tagged_projection}
+  \]
+  We write $\pr_i(T)$ for $\pr(i)(T)$. The index set and length of a tuple are
   \[
   \begin{aligned}
-  \pr_i(T) &\eqdef \cc{a}{\operatorname{TaggedElement}(a,i) \in T},\\
   \operatorname{Idx}_D(T) &\eqdef \cc{i \in \omega \setminus \{0\}}{\{0, i\} \in T},\\
   \operatorname{len}_D(T) &\eqdef \bigcup\cc{i \in \omega \setminus \{0\}}{\{0, i\} \in T}.
   \end{aligned}

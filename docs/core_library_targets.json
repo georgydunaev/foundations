@@ -36,6 +36,7 @@
       "axm_prop_disj_elim"
     ],
     "allowed_definitions": [
+      "def_tagged_projection",
       "def_first_projection",
       "def_dunaev_ordered_pair",
       "def_binary_union",
@@ -265,6 +266,7 @@
       "def_cardinality",
       "def_unary_intersection",
       "def_card_less",
+      "def_tagged_projection",
       "def_first_projection",
       "def_second_projection",
       "def_graph_agreement",
