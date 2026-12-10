@@ -46,10 +46,8 @@ Run `python3 check_core_library.py` from this repository to compare the
 book's proposed MKTD1 core library with the sibling prover's certified
 `theory_db.json` export. Exit 0 means every target passes, 1 means a target
 is open, and 2 means the required evidence or configuration is unavailable.
-The proposed inputs live in `docs/core_library_targets.json`. Its statement
-strings and allowed dependencies are a proposed baseline taken from the
-2026-12-05 export. Review changes in the manifest alongside the formal
-statement. To discharge an open obligation, replace its prose with the exact
+The proposed inputs live in `docs/core_library_targets.json`. It pins each theorem by name, typed statement and permitted proof dependencies.
+Review changes to the manifest alongside the formal statement. To discharge an open obligation, replace its prose with the exact
 index identity, printed typed AST, judgements, side conditions and approved
 dependencies once a proof exists. Keep the corresponding ticket reference.
 This check consumes the exporter's proof classifications. Independent proof
@@ -58,6 +56,14 @@ replay and external mathematical review have separate acceptance criteria.
 ## Recursion result on 2026-12-10
 
 The MKTD1 export contains `thm_transfinite_recursion`. For each class function with domain V, it gives a unique recursion solution. The definition `def_recursion_solution` specifies a class function with domain On satisfying the recursion law at every ordinal. The transfinite-recursion target now pins this statement and its dependency lists. The certified-release check still requires a matching kernel receipt and report.
+
+The dependency lists record the biconditional introduction and elimination
+rules used by each proof. The pair-projection proof also uses disjunction
+elimination and the definitions of tagged classes, numerals and successor.
+The omega proof unfolds successor. Two mathematical obligations remain.
+The universal-class proof uses the cardinal-order extension to establish
+tightness. The set-universe characterization still assumes stage and rank
+laws and closure properties that must follow from its universe hypotheses.
 
 ## Recursion progress on 2026-12-07
 

@@ -494,11 +494,17 @@ class-function extensionality are special cases.
 \subsection{Explicit Predicate-Head Biconditionals for Semi-Singletons (\texttt{def\_semi\_singleton}, \texttt{def\_semi\_singleton\_subclass})}
 \label{subsec:semisingleton_export_heads}
 
-% no-kernelstmt: thm_family_evaluation -- Cited as an application of the semi-singleton definitions.
-To ensure that Index Items \texttt{def\_semi\_singleton} and \texttt{def\_semi\_singleton\_subclass} can be referenced compositionally in downstream definitions (such as the family and $\Lambda$-operator constructions in \texttt{thm\_family\_evaluation}), their exported statements must include explicit defined predicate heads connected by a top-level biconditional rather than bare body-only formulas:
+For any class $F$ and any $x\in\dom(F)$, evaluation takes the union of
+the second components paired with $x$. MKTD1 proves this directly for
+$F$, without a family hypothesis:
+\[
+\kernelstmt{thm_family_evaluation}
+\]
+The semi-singleton predicates describe the possible second components
+in the family encoding:
 \begin{align}
   \forall s,\ \Big(\mathrm{SemiSingleton}(s) &\iff \forall x\,\forall y,\ \big((x \in s \land y \in s) \implies x = y\big)\Big), \label{eq:semisingleton-head} \\
-  \forall s\,\forall A,\ \Big(\mathrm{Sss}(s, A) &\iff \big(s \subseteq A \land \mathrm{SemiSingleton}(s)\big)\Big). \label{eq:sss-head}
+  \forall s\,\forall A,\ \Big(\mathrm{Sss}(s, A) &\iff \big(\mathrm{SemiSingleton}(s) \land s \subseteq A\big)\Big). \label{eq:sss-head}
 \end{align}
 The exported index statements are
 \[
@@ -507,7 +513,6 @@ The exported index statements are
 \[
 \kernelstmt{def_semi_singleton_subclass}
 \]
-They are the two biconditionals above, with the conjuncts of the second in the other order.
 In particular, $\emptyclass$ and every singleton $\{q\}$ with $q \in A$ satisfy $\mathrm{Sss}(s, A)$, whereas any class $s$ containing two distinct sets $q_1 \neq q_2$ fails $\mathrm{SemiSingleton}(s)$ and hence fails $\mathrm{Sss}(s, A)$.
 
 \input{END.tex}

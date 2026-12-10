@@ -2049,19 +2049,34 @@ The four exported definitions above and the definition of a set function are
 \end{definition}
 
 \paragraph{Kernel statements for coherence, the recursion equation, uniqueness, and hierarchy steps.}
-Use the following abbreviations solely to display their exported premises:
-\begin{align*}
-\mathsf{A}(G,g)&\iffdef\operatorname{TransfiniteApprox}(G,g),\\
-\mathsf{Agr}(g,h)&\iffdef\forall z,\quad
- g(\operatorname{pr}_1(z))=h(\operatorname{pr}_1(z))
- \implies(z\in g\iff z\in h),\\
-\mathsf{Eqn}(G,F)&\iffdef\forall B\,\forall X,\quad
- (B\in\On\land X=\operatorname{Restrict}(F,B))\implies F(B)=G(X),\\
-\mathsf{Cover}(G,F)&\iffdef\forall B\in\On,\ \exists h,\quad
- \mathsf{A}(G,h)\land B\in\operatorname{Dom}(h)\\
- &\hspace{35mm}\land F(B)=h(B)\land
- \operatorname{Restrict}(F,B)=\operatorname{Restrict}(h,B).
-\end{align*}
+The kernel uses \texttt{def\_graph\_agreement} to express when equality of
+two graph values implies agreement on membership:
+% no-kernelstmt: def_graph_agreement -- The displayed biconditional gives the defining clause in the chapter's notation.
+\[
+\operatorname{GraphAgree}(g,h)\iffdef
+ \forall z,\ \bigl(g(\operatorname{pr}_1(z))=h(\operatorname{pr}_1(z))
+ \implies (z\in g\iff z\in h)\bigr).
+\]
+In \texttt{def\_recursion\_law}, $F$ is the candidate solution, $G$ is the
+generator, and $D$ specifies the indices where the equation must hold:
+% no-kernelstmt: def_recursion_law -- The displayed biconditional gives the defining clause for arbitrary D.
+\[
+\begin{aligned}
+\operatorname{RecursionLaw}(F,G,D)\iffdef
+ \forall B\,\forall X,\quad
+ &\bigl((B\in D\land X=\operatorname{Restrict}(F,B))\\
+ &\hspace{18mm}\implies F(B)=G(X)\bigr).
+\end{aligned}
+\]
+Uniqueness uses this law on $D=\On$. For the recursion-equation theorem,
+write $\mathsf{Cover}(G,F)$ for its coverage premise:
+\[
+\begin{aligned}
+\forall B\in\On,\ \exists h,\quad
+ &\operatorname{TransfiniteApprox}(G,h)\land B\in\operatorname{Dom}(h)\\
+ &\land F(B)=h(B)\land\operatorname{Restrict}(F,B)=\operatorname{Restrict}(h,B).
+\end{aligned}
+\]
 All variables in the next four statements range over classes; all free
 variables displayed are universally quantified. The local generated
 report gives these conditional statements as \texttt{Verified}.
@@ -2069,7 +2084,8 @@ report gives these conditional statements as \texttt{Verified}.
 \item \texttt{thm\_transfinite\_approx\_coherence}:
 \[
 \begin{split}
-&\mathsf{A}(G,g)\land\mathsf{A}(G,h)\land\mathsf{Agr}(g,h)
+&\operatorname{TransfiniteApprox}(G,g)\land\operatorname{TransfiniteApprox}(G,h)\\
+&\quad\land\operatorname{GraphAgree}(g,h)
  \land A\in\operatorname{Dom}(g)\cap\operatorname{Dom}(h)\\
 &\quad\implies
  \operatorname{Restrict}(g,A)=\operatorname{Restrict}(h,A)\land
@@ -2081,7 +2097,7 @@ Exported statement: {\small \kernelstmt{thm_transfinite_approx_coherence}}.
 conjunction of these two implications (quantified over $G,g,F,A$):
 \[
 \begin{split}
-\mathsf{A}(G,g)&\implies
+\operatorname{TransfiniteApprox}(G,g)&\implies
  (g\ \set)\land g\subseteq\operatorname{TransfiniteRec}(G),\\
 \mathsf{Cover}(G,F)\land A\in\On&\implies
  F(A)=G(\operatorname{Restrict}(F,A)).
@@ -2096,8 +2112,8 @@ Exported statement:
 \item \texttt{thm\_transfinite\_recursion\_uniqueness}:
 \[
 \begin{split}
-&\mathsf{Eqn}(G,F)\land\mathsf{Eqn}(G,H)\land\mathsf{Agr}(F,H)
- \land A\in\On\\
+&\operatorname{RecursionLaw}(F,G,\On)\land\operatorname{RecursionLaw}(H,G,\On)\\
+&\quad\land\operatorname{GraphAgree}(F,H)\land A\in\On\\
 &\quad\implies
  \operatorname{Restrict}(F,A)=\operatorname{Restrict}(H,A)\land F(A)=H(A).
 \end{split}
@@ -2176,7 +2192,7 @@ ordinal of disagreement would again have equal earlier restrictions,
 forcing equal current values. They agree pointwise, and pure-graph
 extensionality makes the graphs equal. The graph and domain conditions
 matter: equality on $\On$ alone does not identify arbitrary classes.
-For such pure set-valued graphs, $\mathsf{Agr}$ also follows: at a common
+For such pure set-valued graphs $F,H$, $\operatorname{GraphAgree}(F,H)$ follows. At a common
 defined argument equality of values determines pair membership; if
 exactly one graph is defined its set value differs from the other's
 default $\V$; if neither is defined neither contains a pair there.

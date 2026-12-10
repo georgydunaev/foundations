@@ -2183,8 +2183,10 @@ application \texttt{thm\_dependent\_product\_application} \kernelstmt{thm_depend
 abstraction with $\beta$ \texttt{thm\_dependent\_product\_lambda}
 \kernelstmt{thm_dependent_product_lambda}
 and extensionality ($\eta$) \texttt{thm\_dependent\_product\_extensionality}
-\kernelstmt{thm_dependent_product_extensionality}
-The preceding rule takes a set graph $t$ and uses $t\cap\Sigma B$.
+\kernelstmt{thm_dependent_product_extensionality}.
+For abstraction, let $t$ be a single-valued set graph. If $t\cap\Sigma B$
+is total on $\Dom(B)$, then it belongs to $\Pi B$ and agrees with $t$ at
+every index in $\Dom(B)$.
 Given a class function defined on the set $\operatorname{Dom}(B)$ whose value at each index belongs to the corresponding fibre, \texttt{thm\_dependent\_product\_abstraction} gives a unique member of $\Pi B$ that agrees with the function at every index.
 The proofs of the size and abstraction theorems are in
 \texttt{set\_theory\_prover/program/types/set\_images.ML}.

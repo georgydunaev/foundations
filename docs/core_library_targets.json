@@ -1,12 +1,14 @@
 {
   "extensionality": {
     "entry": "thm_extensionality",
-    "kernel_ast_unicode": "(∀([X@Variable]:[Class@Type])∀([Y@Variable]:[Class@Type])((∀([z@Variable]:[Class@Type])(([z@Class.Expression]∈[X@Class.Expression])←→([z@Class.Expression]∈[Y@Class.Expression])))—→([X@Class.Expression]=[Y@Class.Expression])))",
+    "kernel_ast_unicode": "(∀([X@Variable]:[Class@Type])∀([Y@Variable]:[Class@Type])((∀([z@Variable]:[Class@Type])(([z@Class.Expression]∈[X@Class.Expression])⟷([z@Class.Expression]∈[Y@Class.Expression])))⟶([X@Class.Expression]=[Y@Class.Expression])))",
     "judgements_unicode": "",
     "side_condition_unicode": "",
-    "allowed_axioms": [],
+    "allowed_axioms": [
+      "axm_prop_iff_forward",
+      "axm_prop_iff_backward"
+    ],
     "allowed_definitions": [
-      "def_iff",
       "def_subclass",
       "def_class_eq"
     ],
@@ -23,15 +25,18 @@
       "axm_prop_ex_falso",
       "axm_omega_is_set",
       "axm_heredity",
-      "PairSetAx",
+      "axm_pair_set",
       "axm_prop_verum",
       "axm_right_in_sound",
       "axm_prop_neg_elim",
-      "axm_regularity"
+      "axm_regularity",
+      "axm_prop_iff_forward",
+      "axm_prop_iff_backward",
+      "axm_prop_iff_intro",
+      "axm_prop_disj_elim"
     ],
     "allowed_definitions": [
       "def_first_projection",
-      "def_iff",
       "def_dunaev_ordered_pair",
       "def_binary_union",
       "def_empty_set",
@@ -43,13 +48,18 @@
       "def_pairful_class",
       "def_is_set",
       "def_power_class",
-      "def_second_projection"
+      "def_second_projection",
+      "def_class_lists",
+      "def_set0",
+      "def_set1",
+      "def_set2",
+      "def_successor"
     ],
     "ticket": "local-2026-12-05-release-acceptance-manifest"
   },
   "functions": {
     "entry": "thm_evaluation_at_unique_pair",
-    "kernel_ast_unicode": "(∀([f@Variable]:[Class@Type])∀([x@Variable]:[Class@Type])∀([y@Variable]:[Class@Type])(((([x@Class.Expression],[y@Class.Expression])∈[f@Class.Expression])∧(([y@Class.Expression] set)∧∀([z@Variable]:[Class@Type])((([x@Class.Expression],[z@Class.Expression])∈[f@Class.Expression])—→([z@Class.Expression]=[y@Class.Expression]))))—→([f@Class.Expression]([x@Class.Expression])=[y@Class.Expression])))",
+    "kernel_ast_unicode": "(∀([f@Variable]:[Class@Type])∀([x@Variable]:[Class@Type])∀([y@Variable]:[Class@Type])(((([x@Class.Expression],[y@Class.Expression])∈[f@Class.Expression])∧(([y@Class.Expression] set)∧∀([z@Variable]:[Class@Type])((([x@Class.Expression],[z@Class.Expression])∈[f@Class.Expression])⟶([z@Class.Expression]=[y@Class.Expression]))))⟶([f@Class.Expression]([x@Class.Expression])=[y@Class.Expression])))",
     "judgements_unicode": "",
     "side_condition_unicode": "",
     "allowed_axioms": [
@@ -57,12 +67,14 @@
       "axm_prop_neg_elim",
       "axm_prop_ex_falso",
       "axm_prop_disj_elim",
-      "axm_left_in_sound"
+      "axm_left_in_sound",
+      "axm_prop_iff_forward",
+      "axm_prop_iff_backward",
+      "axm_prop_iff_intro"
     ],
     "allowed_definitions": [
       "def_value_at_arg",
       "def_class_eq",
-      "def_iff",
       "def_subclass",
       "def_is_set",
       "def_unary_union"
@@ -76,11 +88,12 @@
     "side_condition_unicode": "",
     "allowed_axioms": [
       "axm_left_in_sound",
-      "axm_class_comprehension"
+      "axm_class_comprehension",
+      "axm_prop_iff_forward",
+      "axm_prop_iff_backward"
     ],
     "allowed_definitions": [
       "def_is_set",
-      "def_iff",
       "def_class_of_ordinals",
       "def_ordinal_class",
       "def_transitive_class",
@@ -99,11 +112,13 @@
       "axm_prop_ex_falso",
       "axm_omega_is_set",
       "axm_heredity",
-      "axm_right_in_sound"
+      "axm_right_in_sound",
+      "axm_prop_iff_forward",
+      "axm_prop_iff_backward",
+      "axm_prop_iff_intro"
     ],
     "allowed_definitions": [
       "def_empty_set",
-      "def_iff",
       "def_subclass",
       "def_inductive_class",
       "def_omega",
@@ -112,24 +127,27 @@
       "def_is_set",
       "def_binary_union",
       "def_singleton_set",
-      "def_class_eq"
+      "def_class_eq",
+      "def_successor"
     ],
     "ticket": "local-2026-12-05-release-acceptance-manifest"
   },
   "union": {
     "entry": "thm_union",
-    "kernel_ast_unicode": "(∀([x@Variable]:[Class@Type])(([x@Class.Expression] set)—→(⋃[x@Class.Expression] set)))",
+    "kernel_ast_unicode": "(∀([x@Variable]:[Class@Type])(([x@Class.Expression] set)⟶(⋃[x@Class.Expression] set)))",
     "judgements_unicode": "",
     "side_condition_unicode": "",
     "allowed_axioms": [
       "axm_tarski_universes",
       "axm_left_in_sound",
       "axm_class_comprehension",
-      "axm_heredity"
+      "axm_heredity",
+      "axm_prop_iff_forward",
+      "axm_prop_iff_backward",
+      "axm_prop_iff_intro"
     ],
     "allowed_definitions": [
       "def_unary_union",
-      "def_iff",
       "def_universe",
       "def_class_universe",
       "def_transitive_class",
@@ -150,10 +168,12 @@
       "axm_heredity",
       "axm_exponent",
       "axm_size_limitation",
-      "PairSetAx"
+      "axm_pair_set",
+      "axm_prop_iff_forward",
+      "axm_prop_iff_backward",
+      "axm_prop_iff_intro"
     ],
     "allowed_definitions": [
-      "def_iff",
       "def_universal_class",
       "def_is_set",
       "def_subclass",
@@ -257,19 +277,21 @@
   },
   "unordered-set-pair": {
     "entry": "thm_unordered_set_pair",
-    "kernel_ast_unicode": "(∀([a@Variable]:[Class@Type])∀([b@Variable]:[Class@Type])((([a@Class.Expression] set)∧([b@Class.Expression] set))—→(({[a@Class.Expression],[b@Class.Expression]} set)∧∀([z@Variable]:[Class@Type])(([z@Class.Expression]∈{[a@Class.Expression],[b@Class.Expression]})←→(([z@Class.Expression]=[a@Class.Expression])∨([z@Class.Expression]=[b@Class.Expression]))))))",
+    "kernel_ast_unicode": "(∀([a@Variable]:[Class@Type])∀([b@Variable]:[Class@Type])((([a@Class.Expression] set)∧([b@Class.Expression] set))⟶(({[a@Class.Expression],[b@Class.Expression]} set)∧∀([z@Variable]:[Class@Type])(([z@Class.Expression]∈{[a@Class.Expression],[b@Class.Expression]})⟷(([z@Class.Expression]=[a@Class.Expression])∨([z@Class.Expression]=[b@Class.Expression]))))))",
     "judgements_unicode": "",
     "side_condition_unicode": "",
     "allowed_axioms": [
-      "PairSetAx",
+      "axm_pair_set",
       "axm_left_in_sound",
       "axm_class_comprehension",
       "axm_right_in_sound",
-      "axm_prop_disj_elim"
+      "axm_prop_disj_elim",
+      "axm_prop_iff_forward",
+      "axm_prop_iff_backward",
+      "axm_prop_iff_intro"
     ],
     "allowed_definitions": [
       "def_unordered_pair",
-      "def_iff",
       "def_is_set",
       "def_class_eq"
     ],
