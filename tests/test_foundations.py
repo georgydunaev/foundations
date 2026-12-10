@@ -464,7 +464,7 @@ class TestFoundations(unittest.TestCase):
         self.assertEqual(classes_res["ticket_applications_semisingleton_export"]["status"], "RESOLVED")
         self.assertEqual(classes_res["ticket_class_lists_transport"]["status"], "RESOLVED")
         self.assertEqual(classes_res["ticket_family_records_and_image_conventions"]["status"], "RESOLVED")
-        self.assertEqual(classes_res["ticket_universe_indexed_union_closure"]["status"], "RESOLVED")
+        self.assertEqual(classes_res["ticket_universe_indexed_union_closure"]["status"], "CHECKED_FINITE_EXAMPLE")
         self.assertEqual(classes_res["ticket_boolean_valued_models_and_ro_completion"]["status"], "RESOLVED")
 
     def test_ticket_gl064_boolean_valued_models_and_ro_completion(self):

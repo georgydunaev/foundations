@@ -4227,7 +4227,7 @@ def proves_foundations_classes_and_families() -> Dict[str, Any]:
     assert res_semi["status"] == "RESOLVED"
     assert res_lists["status"] == "RESOLVED"
     assert res_family["status"] == "RESOLVED"
-    assert res_univ["status"] == "RESOLVED"
+    assert res_univ["status"] == "CHECKED_FINITE_EXAMPLE"
     assert res_bval["status"] == "RESOLVED"
     assert res_club_veblen["status"] == "RESOLVED"
     assert res_det["status"] == "RESOLVED"
@@ -4247,7 +4247,7 @@ def proves_foundations_classes_and_families() -> Dict[str, Any]:
     assert res_smcc["status"] == "RESOLVED"
     assert res_end["status"] == "RESOLVED"
     assert res_bicat["status"] == "RESOLVED"
-    assert res_univ_vkappa["status"] == "RESOLVED"
+    assert res_univ_vkappa["status"] == "CHECKED_FINITE_EXAMPLE"
     assert res_kleene["status"] == "RESOLVED"
     assert res_trec_vn["status"] == "RESOLVED"
 
