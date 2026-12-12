@@ -1760,8 +1760,10 @@ from the ordinary mathematical characterization.
 Here $\operatorname{Universe}(U)$ always means all six conditions of
 % no-kernelstmt: def_class_universe -- The class-theory chapter displays def_class_preuniverse and def_class_universe.
 \texttt{def\_class\_universe}, stated in Subsection~\ref{subsec:tight_universe_indexed_union}.
-Indexed-union closure is a separate predicate; for wellorderable set
-universes it follows from Lemma~\ref{lem:tight_universe_indexed_union}.
+Indexed-union closure is a separate predicate. It follows from the six
+conditions by the diagonal argument of
+Lemma~\ref{lem:tight_universe_indexed_union}; the statement for every
+class-universe is \texttt{thm\_class\_universe\_indexed\_union\_closed}.
 
 The kernel convention is
 \[
@@ -1864,7 +1866,9 @@ Finally the defining expression is
 The quantified graph variables range over classes, including proper
 classes; only the outer member $z$ is implicitly restricted to sets.
 These are MK impredicative comprehensions. Their definition certificates
-do not by themselves prove existence or the laws for the named graphs.
+do not by themselves prove existence or the laws for the named graphs;
+these laws are separate theorems, listed below in the paragraph on the
+laws of the canonical graphs.
 The former expressions $\bigcap\{V\mid\cdots\}$ and
 $\bigcap\{R\mid\cdots\}$ instead collected only set graphs and have
 been corrected in the library source.
@@ -1941,22 +1945,45 @@ The element $\emptyset\in V_1$ is absent from $V_0$; likewise
 $\{\emptyset\}\in V_2$ is absent from both earlier stages.
 Neither successor is a continuity stage.
 
-\paragraph{Open obligations and proper-class scope.}
-The mathematical proof uses the ordinary hierarchy and rank; identifying
-them with the two membership-comprehension constants requires a separate proof.
-One must establish their laws, domain and functionality properties,
-and then discharge the stage-membership and rank-membership premises
-for the intended universes. The size issue in the defining expressions
-is now repaired. The following mathematical identification still needs
-a kernel derivation.
-For a proper-class $U$, the conditional kernel statement still uses
-ordinal classes and total values such as $S(\On)$. It does not by itself
-identify that value with an ordinary set-indexed stage.
-The familiar notation $V_{\On}=\bigcup_{\alpha\in\On}V_\alpha=\V$
-is a separate class-union convention. The proposition below identifies
-it with the total value in the ordinary interpretation; an unconditional
-exported kernel identity is still an obligation in the local hierarchy
-premise ticket.
+\paragraph{Laws of the canonical graphs and proper-class scope.}
+The hypotheses of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on}
+are discharged by separate library theorems about the two
+membership-comprehension constants.
+% no-kernelstmt: thm_von_neumann_stage_graph_is_class_function -- Stated in words in the list below.
+% no-kernelstmt: thm_von_neumann_stage_graph_laws -- Stated in the notation of this section in the list below.
+% no-kernelstmt: thm_every_set_in_von_neumann_stage -- Stated in words in the list below.
+% no-kernelstmt: thm_set_rank_graph_is_class_function -- Stated in words in the list below.
+% no-kernelstmt: thm_set_rank_is_least_stage -- Stated in words in the list below.
+% no-kernelstmt: thm_set_rank_graph_laws -- Stated in the notation of this section in the list below.
+% no-kernelstmt: thm_class_universe_indexed_union_closed -- Stated in words in the list below.
+% no-kernelstmt: thm_class_universe_eq_von_neumann_stage -- Stated in the notation of this section in the list below.
+% no-kernelstmt: thm_hf_not_class_universe -- Stated in words in the list below.
+\begin{itemize}
+\item \texttt{thm\_von\_neumann\_stage\_graph\_is\_class\_function}:
+$\operatorname{VStageGraph}$ is a class function with domain $\On$.
+\item \texttt{thm\_von\_neumann\_stage\_graph\_laws}:
+$\operatorname{VStageLaws}(\operatorname{VStageGraph})$.
+\item \texttt{thm\_every\_set\_in\_von\_neumann\_stage}: every set is a
+subclass of $\operatorname{VStageGraph}(\alpha)$ for some $\alpha\in\On$.
+\item \texttt{thm\_set\_rank\_graph\_is\_class\_function}:
+$\operatorname{SetRankGraph}$ is a class function with domain $\V$.
+\item \texttt{thm\_set\_rank\_is\_least\_stage}: the rank of a set $x$ is the
+least ordinal $\rho$ with $x\subseteq\operatorname{VStageGraph}(\rho)$.
+\item \texttt{thm\_set\_rank\_graph\_laws}:
+$\operatorname{SetRankLaws}(\operatorname{SetRankGraph},\operatorname{VStageGraph})$.
+\item \texttt{thm\_class\_universe\_indexed\_union\_closed}: every
+class-universe is closed under indexed unions.
+\item \texttt{thm\_class\_universe\_eq\_von\_neumann\_stage}:
+$U=\operatorname{VStageGraph}(U\cap\On)$ for every class-universe $U$.
+\item \texttt{thm\_hf\_not\_class\_universe}: the stage at $\omega$ is not a
+class-universe, because $\omega$ is not a member of it.
+\end{itemize}
+A class-universe $U$ may be a proper class. Then $U\cap\On=\On$, which is
+not in the domain of the stage graph, so $\operatorname{VStageGraph}(\On)$ is
+the default value $\V$. The stage law at $\On$ holds because
+$\bigcup_{\alpha\in\On}\power(V_\alpha)=\V$: every set is a subclass of some
+stage. The following proposition gives the same identification in ordinary
+mathematical terms.
 
 \begin{proposition}[Mathematical identification of the corrected graphs]
 \label{prop:canonical_hierarchy_graph_scope}
@@ -1967,7 +1994,9 @@ $Q=\{(x,\operatorname{rank}(x))_D:x\in\V\}$.
 The corrected membership comprehensions above denote $H$ and $Q$.
 Consequently, for a wellorderable set universe of \texttt{def\_class\_universe}, all
 premises of the ordinary interpretation of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} hold.
-This proposition is a mathematical proof, not an exported kernel proof.
+The library derives the corresponding laws from \texttt{thm\_transfinite\_recursion}
+in \path{program/types/von_neumann_stages.ML} and
+\path{program/types/set_rank.ML}.
 \end{proposition}
 \begin{proof}
 The ordinary transfinite recursion construction below supplies each
@@ -2038,9 +2067,11 @@ In particular \texttt{thm\_transfinite\_recursion\_equation} uses coverage by ap
 \texttt{thm\_transfinite\_approx\_coherence} and \texttt{thm\_transfinite\_recursion\_uniqueness}
 use graph agreement, and \texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion}
 gives the conditional hierarchy step equation.
-This construction also does not identify its graph with the membership-comprehension
 % no-kernelstmt: def_von_neumann_stage_graph -- The earlier stage-and-rank definition displays its membership expression.
-constant \texttt{VStageGraph} of \texttt{def\_von\_neumann\_stage\_graph}.
+Applied to the step generator, \texttt{thm\_transfinite\_recursion} gives a class
+function $H$ on $\On$. It satisfies the stage laws and is contained in every class
+function that satisfies them, so $H$ is the constant \texttt{VStageGraph} of
+\texttt{def\_von\_neumann\_stage\_graph}.
 
 \begin{definition}[Domain restriction, transfinite approximations, and the recursion graph]
 Let $F,G,A,g$ be classes. MKTD1 uses the following definitions.
@@ -2176,8 +2207,8 @@ F(\alpha)=G(F\upharpoonright\alpha).
 \labeltagd{thm}{nbgTransfiniteRecursionOn}
 \]
 It is the union of the set-sized approximation graphs. This is a
-mathematical theorem; the conditional exports above do not constitute
-a kernel derivation of its existence claim.
+mathematical theorem; the corresponding kernel statement is
+\texttt{thm\_transfinite\_recursion}, not the conditional exports above.
 \end{theorem}
 \begin{proof}
 \emph{Coherence.} For two approximation graphs $g,h$, their ordinal

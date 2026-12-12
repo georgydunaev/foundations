@@ -442,9 +442,10 @@ permits the cardinal-valued size-limitation axiom. With choice for sets,
 that axiom holds even when global choice fails: each set has a set ordinal
 as its cardinal, and each proper class has the default cardinal $\On$.
 Thus it cannot supply the required class injection. The full MKTD1 system
-also has global choice. Its current checked proof of tightness obtains the
-proper-class direction through the additional comparison rule
-\texttt{CardLessOrderAx}. For the relative consistency of set choice
+also has global choice, from which \texttt{thm\_universal\_class\_is\_tight}
+derives tightness.
+% no-kernelstmt: thm_universal_class_is_tight -- The text states it in words.
+For the relative consistency of set choice
 with failure of global choice in Kelley--Morse class theory, see
 \href{https://mathoverflow.net/questions/301017/tarskis-axiom-a-mk-set-theory-and-the-global-choice-axiom}{Hamkins's model construction}.
 
@@ -452,13 +453,21 @@ Independently, for a
 specified class function on a set $D$, Replacement makes its image a
 set and Union makes its union a set; hence indexed-union closure holds
 for $\V$. Replacement and Limitation of Size are distinct principles.
-The wellordering argument above is not extended to arbitrary proper classes.
+The wellordering argument above is not used for arbitrary proper classes; the last paragraph of this section treats them with global choice.
 
-\paragraph{Open obligation.}
-The SML helper \texttt{universe\_tight\_indexed\_union\_closure}
-instantiates tightness at $\bigcup\operatorname{Im}(F,D)$; it does not
-supply the strict cardinal bound needed to conclude membership.
-The diagonal argument is a mathematical proof, not a claim that this
-helper kernel-checks indexed-union closure. Its formalization remains open.
+\paragraph{Indexed unions for every class-universe.}
+% no-kernelstmt: thm_class_universe_indexed_union_closed -- The text states it in words; the ordinal chapter lists it with the stage laws.
+Entry \texttt{thm\_class\_universe\_indexed\_union\_closed} states indexed-union
+closure for every class-universe $U$, set or proper class. Its proof is a variant
+of the diagonal argument above that needs no wellordering of $U$. Suppose
+$e$ is an injection of $U$ into the union $Y$ of the classes $X_i$, $i\in J$.
+Let $D_i$ be the class of those $x\in U$ for which some $g\in U$ satisfies
+$e(g)\in X_i$, $(i,x)\in g$, and $(i,y)\in g$ only for $y=x$. Here $(i,x)$ is the
+Kuratowski pair. Choosing such a $g$ for each $x$ injects $D_i$ into $X_i$, so
+$D_i$ does not contain all of $U$. Global choice selects
+$t(i)\in U\setminus D_i$. The class $T=\{(i,t(i)):i\in J\}$ is a subclass
+of $U$ that injects into $J$, so $T\in U$ by tightness. Now $e(T)\in X_j$ for
+some $j\in J$, and $T$ itself shows $t(j)\in D_j$, a contradiction.
+Hence no such injection exists, and tightness gives $Y\in U$.
 
 \input{END.tex}
