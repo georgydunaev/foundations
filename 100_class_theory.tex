@@ -295,11 +295,10 @@ Proposition~\ref{prop:tagged_tree_universe_closure}.
 \subsection{Indexed unions in set universes and the universal class (\texttt{def\_class\_universe}, \texttt{thm\_universal\_class\_is\_class\_universe})}
 \label{subsec:tight_universe_indexed_union}
 
-\begin{definition}[Class-universe (\texttt{def\_class\_universe})]
-The predicate \texttt{def\_class\_universe} has six conditions on a
+\begin{definition}[Class-preuniverse and class-universe (\texttt{def\_class\_preuniverse}, \texttt{def\_class\_universe})]
+A \emph{class-preuniverse} (\texttt{def\_class\_preuniverse}) satisfies five closure conditions on a
 class $U$:
 \begin{enumerate}
-\item $\omega\in U$;
 \item $\Tr(U)$: $x\in U\implies x\subseteq U$;
 \item $\operatorname{Hereditary}(U)$: $B\in U$ and $X\subseteq B$
       imply $X\in U$;
@@ -308,8 +307,10 @@ class $U$:
       $B\prec U\iff B\in U$;
 \item $\operatorname{Pairful}(U)$: $A,B\in U\implies\{A,B\}\in U$.
 \end{enumerate}
-The exported index statements of \texttt{def\_class\_universe} and of tightness are
-\[\resizebox{\linewidth}{!}{\kernelstmt{def_class_universe}}\]
+A \emph{class-universe} (\texttt{def\_class\_universe}) is a class-preuniverse containing $\omega$, that is, $\omega\in U$ together with $(U\ \text{class-preuniverse})$.
+The exported index statements of \texttt{def\_class\_preuniverse}, \texttt{def\_class\_universe} and tightness are
+\[\resizebox{\linewidth}{!}{\kernelstmt{def_class_preuniverse}}\]
+\[\kernelstmt{def_class_universe}\]
 \[
 \kernelstmt{def_tight_class}
 \]
@@ -338,23 +339,18 @@ A universe is a class-universe that is a set:
 \]
 \end{definition}
 
-A \emph{class-preuniverse} satisfies transitivity, heredity, power closure,
-tightness and pair closure. Adding $\omega\in U$ recovers a class-universe.
-\[
-\resizebox{\linewidth}{!}{\kernelstmt{def_class_preuniverse}}
-\]
-\[
-\kernelstmt{thm_class_universe_iff_preuniverse}
-\]
-The empty class gives an example without $\omega$. Transitivity, heredity,
+The empty class gives an example of a class-preuniverse without $\omega$. Transitivity, heredity,
 power closure and pair closure are vacuous there. Its only subclass is
 $\emptyset$, and tightness holds because both $\emptyset\in\emptyset$ and
 $\emptyset\prec\emptyset$ are false: the empty function is an injection
 from $\emptyset$ to itself.
 
-Although $1\in\omega$, its singleton $\{1\}$ is not transitive:
-$0\in 1\in\{1\}$ and $0\notin\{1\}$. Thus $\{1,1\}\notin\omega$,
-which violates pair closure. MKTD1 proves \kernelstmt{thm_omega_not_class_preuniverse}.
+Unlike the hereditarily finite stage $V_\omega$ (which is a class-preuniverse),
+the ordinal $\omega=\{0,1,2,\dots\}$ is not: although $1=\{\emptyset\}\in\omega$,
+its singleton $\{1\}=\{\{\emptyset\}\}$ is not transitive
+($0\in 1\in\{1\}$ and $0\notin\{1\}$), hence not an ordinal.
+Thus $\{1,1\}\notin\omega$, which violates pair closure.
+MKTD1 proves \kernelstmt{thm_omega_not_class_preuniverse}.
 
 \begin{lemma}[Indexed unions from the tight set-universe condition]
 \label{lem:tight_universe_indexed_union}

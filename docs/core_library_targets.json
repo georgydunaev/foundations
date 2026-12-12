@@ -152,6 +152,7 @@
       "def_unary_union",
       "def_universe",
       "def_class_universe",
+      "def_class_preuniverse",
       "def_transitive_class",
       "def_subclass"
     ],
@@ -186,6 +187,7 @@
       "def_tight_class",
       "def_unordered_pair",
       "def_pairful_class",
+      "def_class_preuniverse",
       "def_class_universe"
     ],
     "ticket": "#8114"
@@ -251,6 +253,7 @@
       "def_omega",
       "def_universe",
       "def_class_universe",
+      "def_class_preuniverse",
       "def_at_most_one",
       "def_exists_unique",
       "def_has_concentrated_values",
