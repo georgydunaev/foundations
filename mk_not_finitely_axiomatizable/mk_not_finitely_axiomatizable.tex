@@ -1,0 +1,519 @@
+% Self-contained note; it does not use 000_preamble.tex.
+% Build: pdflatex mk_not_finitely_axiomatizable.tex (twice).
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MK}{\mathsf{MK}}
+\newcommand{\NBG}{\mathsf{NBG}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\PRA}{\mathsf{PRA}}
+\newcommand{\Q}{\mathsf{Q}}
+\newcommand{\LK}{\mathsf{LK}}
+\newcommand{\Set}{\mathrm{M}}                 % "is a set"
+\newcommand{\Tr}{\mathrm{Tr}_T}
+\newcommand{\Con}{\mathrm{Con}}
+\newcommand{\Pf}{\mathrm{Pr}}
+\newcommand{\sk}{\operatorname{sk}}
+\newcommand{\gn}[1]{\ulcorner #1\urcorner}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\upd}[3]{#1[#2{:=}#3]}
+\newcommand{\sq}{\Rightarrow}
+\newcommand{\om}[1]{#1^{\omega}}              % translation of arithmetic into MK
+\newcommand{\Suc}{\mathrm{S}}
+
+\title{Morse--Kelley set theory is not finitely axiomatizable}
+\author{}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We list the axioms of Morse--Kelley set theory $\MK$ and prove that, if $\MK$ is
+consistent, no finite set of sentences in the language of $\MK$ axiomatizes it. The proof shows
+that $\MK$ proves the consistency of each of its finitely axiomatized subtheories, and then applies
+G\"odel's second incompleteness theorem.
+\end{abstract}
+
+\section{Introduction}
+
+Von Neumann--Bernays--G\"odel set theory $\NBG$ is finitely axiomatizable, and $\MK$ has the same
+language and, apart from class comprehension, essentially the same axioms. One might therefore
+expect $\MK$ to be finitely axiomatizable too. The opposite is true. In $\NBG$ the formula that
+defines a class may quantify only over sets, and finitely many instances of comprehension generate
+all others; in $\MK$ it may also quantify over classes, and then no finite list suffices.
+
+\begin{theorem}\label{thm:main}
+If\/ $\MK$ is consistent, then no finite set of sentences in the language of\/ $\MK$ axiomatizes\/
+$\MK$.
+\end{theorem}
+
+A set $T$ of sentences \emph{axiomatizes} $\MK$ if $T$ and $\MK$ have the same consequences in
+first-order logic with equality. The hypothesis is needed: an inconsistent theory is axiomatized by
+one contradictory sentence.
+
+The plan is the one used for Peano arithmetic. Because comprehension admits all formulas, $\MK$
+proves induction on $\omega$ for all formulas of its language
+(Section~\ref{sec:arith}). For a finite set $T$ of theorems of $\MK$, only finitely many formulas,
+up to the choice of free variables, occur in cut-free derivations from $T$. Truth for these formulas
+is definable in $\MK$, and by induction along a derivation $\MK$ proves $\Con(T)$
+(Section~\ref{sec:con}). G\"odel's theorem finishes the proof (Section~\ref{sec:main}).
+
+\section{The theory \texorpdfstring{$\MK$}{MK}}\label{sec:mk}
+
+\paragraph{Language.} First-order logic with equality, one sort of variables, and one binary
+predicate symbol $\in$. The objects are called \emph{classes}. A class is a \emph{set} if it is a
+member of some class:
+\[
+  \Set x \;:\Longleftrightarrow\; \exists W\,(x\in W).
+\]
+A class that is not a set is a \emph{proper class}. Upper and lower case letters are variables of
+the same sort; the difference is only a reading aid.
+
+\paragraph{Axioms.} We follow the version in \cite{wikiMK}.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \emph{Extensionality.}
+  $\forall X\,\forall Y\,\bigl(\forall z\,(z\in X\leftrightarrow z\in Y)\to X=Y\bigr)$.
+\item \emph{Foundation.}
+  $\forall A\,\bigl(\exists z\,(z\in A)\to\exists b\,(b\in A\wedge\forall c\,(c\in b\to c\notin A))\bigr)$.
+\item \emph{Class comprehension} (schema). Let $\varphi$ be any formula of the language whose free
+  variables are among the distinct variables $x,W_1,\dots,W_n$, and let $Y$ be a variable different
+  from these that does not occur in $\varphi$. Then the following is an axiom:
+  \[
+   \forall W_1\cdots\forall W_n\,\exists Y\,\forall x\,
+   \bigl(x\in Y\leftrightarrow(\Set x\wedge\varphi(x,W_1,\dots,W_n))\bigr).
+  \]
+  The quantifiers in $\varphi$ range over all classes, and the parameters $W_i$ may be proper
+  classes. By extensionality $Y$ is unique; it is denoted by $\{x:\varphi(x,W_1,\dots,W_n)\}$.
+\item \emph{Pairing.}
+  $\forall x\,\forall y\,\bigl(\Set x\wedge\Set y\to\exists z\,(\Set z\wedge
+   \forall s\,(s\in z\leftrightarrow s=x\vee s=y))\bigr)$.
+\item \emph{Limitation of size.} With $\pair xs=\{\{x\},\{x,s\}\}$,
+  \[
+  \begin{aligned}
+   \forall C\,\bigl(\neg\Set C\leftrightarrow\exists F\,\bigl[
+     &\forall x\,(\Set x\to\exists s\,(s\in C\wedge\pair xs\in F))\\
+     &{}\wedge\forall x\,\forall y\,\forall s\,(\pair xs\in F\wedge\pair ys\in F\to x=y)\bigr]\bigr).
+  \end{aligned}
+  \]
+\item \emph{Power set.}
+  $\forall a\,\forall p\,\bigl(\Set a\wedge\forall x\,(x\in p\leftrightarrow
+    \Set x\wedge\forall y\,(y\in x\to y\in a))\to\Set p\bigr)$.
+\item \emph{Union.}
+  $\forall a\,\forall s\,\bigl(\Set a\wedge\forall x\,(x\in s\leftrightarrow
+    \exists y\,(x\in y\wedge y\in a))\to\Set s\bigr)$.
+\item \emph{Infinity.} With $\varnothing=\{x:x\neq x\}$,
+  \[
+   \exists y\,\bigl(\Set y\wedge\varnothing\in y\wedge\forall z\,(z\in y\to
+     \exists x\,(x\in y\wedge\forall w\,(w\in x\leftrightarrow w=z\vee w\in z)))\bigr).
+  \]
+\end{enumerate}
+In (6) we wrote the conjunct $\Set x$ explicitly; in \cite{wikiMK} it is conveyed by the convention
+on lower case letters.
+
+\paragraph{Choice.} This variant has no separate axiom of choice. Limitation of size implies
+replacement and global choice. Other presentations have replacement together with a choice
+principle instead of (5). The difference is irrelevant here: the proof below uses only the axioms
+(1)--(4) and (8), see Corollary~\ref{cor:ext}.
+
+\section{Arithmetic and induction in \texorpdfstring{$\MK$}{MK}}\label{sec:arith}
+
+We work in $\MK$. For sets $x,y$ the pair $\pair xy$ is a set, and
+$\pair xy=\pair{x'}{y'}$ implies $x=x'$ and $y=y'$. Write $0=\varnothing$ and
+$\Suc z=z\cup\{z\}$. Call a class $X$ \emph{inductive} if $0\in X$ and $\Suc z\in X$ for all
+$z\in X$. By (8) there is an inductive set. Define
+\[
+  \omega=\{n:\ n\in X\text{ for every inductive class }X\}.
+\]
+Then $\omega$ is inductive: $0$ is a set and lies in every inductive class, and if $n\in\omega$,
+then $\Suc n$ lies in every inductive class and is therefore a set in $\omega$.
+
+\begin{lemma}[Full induction]\label{lem:ind}
+For every formula $\varphi(n,\vec W)$ of the language of\/ $\MK$, with arbitrary class quantifiers,
+$\MK$ proves
+\[
+ \forall\vec W\,\bigl(\varphi(0,\vec W)\wedge\forall n\in\omega\,(\varphi(n,\vec W)\to
+ \varphi(\Suc n,\vec W))\to\forall n\in\omega\,\varphi(n,\vec W)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+By comprehension $C=\{n:n\in\omega\wedge\varphi(n,\vec W)\}$ exists. Under the hypotheses $C$ is
+inductive, so $\omega\subseteq C$.
+\end{proof}
+
+This lemma is the only place where the complexity of the comprehension instances that we use
+is not bounded in advance; compare Section~\ref{sec:nbg}.
+
+\begin{lemma}\label{lem:pa}
+In $\MK$ one can define operations $+,\cdot$ on $\omega$ such that
+$(\omega,0,\Suc,+,\cdot)$ satisfies every axiom of Peano arithmetic\/ $\PA$.
+\end{lemma}
+\begin{proof}
+Clearly $\Suc n\neq0$. If $\Suc n=\Suc m$ and $n\neq m$, then $n\in m$ and $m\in n$, which
+contradicts Foundation for $\{n,m\}$. So $\Suc$ is injective.
+
+Call a class $G$ \emph{closed} if for all $m,n,k\in\omega$ we have $\pair{\pair m0}{m}\in G$, and
+$\pair{\pair mn}{k}\in G$ implies $\pair{\pair m{\Suc n}}{\Suc k}\in G$. Let $P$ be the class of all
+sets that belong to every closed class. Then $P$ is closed, and it consists of elements
+$\pair{\pair mn}k$ with $m,n,k\in\omega$, since the class of all these is closed. By
+induction on $n$ we show that for each $m\in\omega$ there is exactly one $k$ with
+$\pair{\pair mn}k\in P$. Existence is clear. If $\pair{\pair m0}k\in P$ and $k\neq m$, then
+$P\setminus\{\pair{\pair m0}k\}$ is still closed, because $0$ is not a successor; this contradicts
+the choice of $P$. Let $k$ be the unique value for $(m,n)$ and let
+$\pair{\pair m{\Suc n}}l\in P$ with $l\neq\Suc k$. Then $P\setminus\{\pair{\pair m{\Suc n}}l\}$ is
+still closed: this element is not one of the $\pair{\pair {m'}0}{m'}$, and if it is
+$\pair{\pair{m'}{\Suc n'}}{\Suc k'}$ with $\pair{\pair{m'}{n'}}{k'}\in P$, then $m'=m$, $n'=n$,
+hence $k'=k$ and $l=\Suc k$. This is again a contradiction. So $P$ is the graph of a function $+$
+with $m+0=m$ and $m+\Suc n=\Suc(m+n)$. Multiplication is obtained in the same way from the clauses
+$\pair{\pair m0}0$ and $\pair{\pair mn}k\mapsto\pair{\pair m{\Suc n}}{k+m}$. The induction
+axioms of $\PA$ are instances of Lemma~\ref{lem:ind}.
+\end{proof}
+
+For a formula $\sigma$ of arithmetic let $\om\sigma$ be its translation into the language of $\MK$:
+quantifiers are restricted to $\omega$ and $0,\Suc,+,\cdot$ are interpreted as above. By
+Lemma~\ref{lem:pa}, $\PA\vdash\sigma$ implies $\MK\vdash\om\sigma$ for every sentence $\sigma$. Finite sequences of numbers, formulas
+and derivations are coded by natural numbers in the usual way, and we identify them with their
+codes. Within $\MK$, ``formula'' and ``derivation'' thus refer to elements of $\omega$, and every
+theorem of $\PA$ about them is available.
+
+\paragraph{Sequences of classes.} For a class $S$ and $j\in\omega$ let
+\[
+ S_j=\{u:\pair ju\in S\}.
+\]
+So each class $S$ codes a sequence $(S_j)_{j\in\omega}$ of classes, which may be proper. For
+$k\in\omega$ and a class $Z$ let
+\[
+ \upd SkZ=\{\pair ju:\ j\in\omega\wedge((j\neq k\wedge\pair ju\in S)\vee(j=k\wedge u\in Z))\}.
+\]
+Then $(\upd SkZ)_k=Z$ and $(\upd SkZ)_j=S_j$ for $j\neq k$. No choice principle for classes is
+used here or later: we only modify one given sequence at one index.
+
+\section{\texorpdfstring{$\MK$}{MK} proves the consistency of its finite parts}\label{sec:con}
+
+\subsection{Syntax and derivations}
+
+We fix a convenient syntax for formulas in the language of $\MK$. There are \emph{free variables}
+$a_0,a_1,\dots$ and, disjoint from them, \emph{bound variables} $x_0,x_1,\dots$. Atomic formulas are
+$a_i\in a_j$ and $a_i=a_j$. If $A,B$ are formulas, so are $\neg A$ and $A\wedge B$. If $A$ is a
+formula, $a$ a free variable and $x$ a bound variable that does not occur in $A$, then $\forall x\,A(x)$ is a
+formula, where $A(x)$ is the result of replacing every occurrence of $a$ in $A$ by $x$. For a free
+variable $a_k$ we write $A(a_k)$ for the result of replacing every $x$ in $A(x)$ by $a_k$. Since $x$ is not
+quantified again inside $A(x)$, and free and bound variables are disjoint, no capture can occur. A
+sentence is a formula without free variables. The other connectives and $\exists$ are
+abbreviations. After renaming bound variables, each formula of first-order logic in this language
+has an equivalent of this form. There are no function symbols, so the only terms are
+variables; this will matter.
+
+$\LK$ is Gentzen's sequent calculus for this syntax. Sequents $\Gamma\sq\Delta$ consist of finite
+sequences of formulas. The initial sequents are $A\sq A$. The rules are weakening, contraction and
+exchange on both sides, and
+\[
+\renewcommand{\arraystretch}{2.4}
+\begin{array}{c@{\qquad\quad}c}
+\dfrac{\Gamma\sq\Delta,A}{\neg A,\Gamma\sq\Delta} &
+\dfrac{A,\Gamma\sq\Delta}{\Gamma\sq\Delta,\neg A}\\
+\dfrac{A,\Gamma\sq\Delta}{A\wedge B,\Gamma\sq\Delta}\quad
+\dfrac{B,\Gamma\sq\Delta}{A\wedge B,\Gamma\sq\Delta} &
+\dfrac{\Gamma\sq\Delta,A\qquad\Gamma\sq\Delta,B}{\Gamma\sq\Delta,A\wedge B}\\
+\dfrac{A(a_k),\Gamma\sq\Delta}{\forall x\,A(x),\Gamma\sq\Delta} &
+\dfrac{\Gamma\sq\Delta,A(a_k)}{\Gamma\sq\Delta,\forall x\,A(x)}\;(\ast)\\
+\multicolumn{2}{c}{\dfrac{\Gamma\sq\Delta,A\qquad A,\Gamma\sq\Delta}{\Gamma\sq\Delta}\;(\text{cut})}
+\end{array}
+\]
+where in $(\ast)$ the variable $a_k$ does not occur in the conclusion.
+
+Equality is treated by axioms. Let $E$ consist of the sentences (written with abbreviations)
+\begin{gather*}
+ \forall x\,(x=x),\qquad
+ \forall x\forall y\forall z\forall w\,(x=z\wedge y=w\wedge x=y\to z=w),\\
+ \forall x\forall y\forall z\forall w\,(x=z\wedge y=w\wedge x\in y\to z\in w).
+\end{gather*}
+They imply that $=$ is symmetric and transitive (put $y=w=x$ in the second sentence, respectively
+$z=x$), hence that it is a congruence for $\in$.
+
+For a finite set $T$ of sentences let $\Theta_T$ be a fixed sequence that lists $E\cup T$. A
+sentence $A$ follows from $T$ in first-order logic with equality if and only if
+$\Theta_T\sq A$ is derivable in $\LK$, and $T$ is inconsistent if and only if
+$\Theta_T\sq$ (with empty right-hand side) is. Let $\Con(T)$ be the arithmetical sentence stating
+that there is no $\LK$-derivation of $\Theta_T\sq$.
+
+\begin{theorem}[Formalized cut elimination]\label{thm:cut}
+$\PA$ proves: every sequent derivable in $\LK$ has a derivation without cut.
+\end{theorem}
+This is standard and we use it without proof. Gentzen's procedure is finitary, and the size
+of the resulting derivation is bounded by a primitive recursive (iterated exponential) function of
+the given derivation, so the proof can be carried out in primitive recursive arithmetic
+$\PRA$, hence in $\PA$.
+
+\subsection{Skeletons}
+
+The \emph{immediate subformulas} of $\neg A$ are $A$; of $A\wedge B$, the formulas $A$ and $B$; of
+$\forall x\,A(x)$, all the formulas $A(a_k)$, $k\in\omega$. Because of the last case a sentence may have
+infinitely many subformulas, but they differ only in the choice of free variables. To express this,
+let $a_{j_1},\dots,a_{j_m}$ be the occurrences of free variables in a formula $A$, listed from left
+to right with repetitions. The \emph{skeleton} $\sk(A)$ is obtained from $A$ by replacing these
+occurrences by $a_1,\dots,a_m$ in this order. For a skeleton $\lambda$ with $m$ occurrences and
+numbers $j_1,\dots,j_m$, let $\lambda[j_1,\dots,j_m]$ be the formula obtained from $\lambda$ by replacing each
+$a_i$ by $a_{j_i}$. Every formula $A$ has the form $\lambda[\vec\jmath\,]$ for exactly one
+skeleton $\lambda$ and exactly one tuple $\vec\jmath$.
+For example, $\forall x_0\,(x_0\in a_7\wedge a_7=a_3)$ is
+$\lambda[7,7,3]$ with $\lambda=\forall x_0\,(x_0\in a_1\wedge a_2=a_3)$.
+
+The skeletons of the immediate subformulas of $\lambda[\vec\jmath\,]$ depend only on $\lambda$,
+not on $\vec\jmath$; for $\lambda=\forall x\,B(x)$, the skeleton of $B(a_k)$ does not depend on $k$
+either. So each $\lambda$ gives rise to at most two skeletons of immediate subformulas, and these
+contain fewer logical symbols. Hence the least set $L_T$ of skeletons that contains the
+skeletons of all sentences in $\Theta_T$ (these sentences are their own skeletons) and is closed
+under passing to skeletons of immediate subformulas is finite. It is an explicitly given
+finite set of actual formulas, determined in the metatheory from $T$.
+
+Let $F_T$ be the set of formulas with skeleton in $L_T$, formalized by a formula of arithmetic.
+
+\begin{lemma}\label{lem:sub}
+$\PA$ proves: $F_T$ contains all members of $\Theta_T$ and is closed under immediate subformulas,
+and all formulas in a cut-free derivation of\/ $\Theta_T\sq$ belong to $F_T$.
+\end{lemma}
+\begin{proof}
+The first claim is a finite conjunction, over $\lambda\in L_T$, of elementary facts about
+substitution of variables in $\lambda$. For the second, inspect the rules: in each rule
+other than cut, every formula in a premise occurs in the conclusion or is an immediate
+subformula of a formula in the conclusion. So if all formulas of the conclusion are in $F_T$, so are
+those of the premises. Argue by induction from the end sequent upwards.
+\end{proof}
+
+\subsection{Truth for formulas in \texorpdfstring{$F_T$}{F\_T}}
+
+The elements of $L_T$ are formulas of $\MK$. For $\lambda\in L_T$ with $m$ occurrences of free
+variables, let $\lambda(Z_1,\dots,Z_m)$ be $\lambda$ read as a formula of $\MK$ about the classes
+$Z_1,\dots,Z_m$, where $Z_i$ is the value of $a_i$ and the bound variables range over all classes.
+
+\begin{definition}\label{def:tr}
+Let $\Tr(e,S)$ be the following formula of the language of $\MK$, a disjunction with one member
+for each element of the finite set $L_T$:
+\[
+  \bigvee_{\lambda\in L_T}\exists j_1,\dots,j_m\in\omega\,
+  \bigl(e=\gn\lambda[j_1,\dots,j_m]\wedge\lambda(S_{j_1},\dots,S_{j_m})\bigr).
+\]
+Here $m$ depends on $\lambda$, $\gn\lambda$ is the code of $\lambda$, and $e=\gn\lambda[\vec\jmath\,]$ is the arithmetical formula
+expressing that $e$ is the result of the substitution.
+\end{definition}
+
+$\Tr(e,S)$ is read ``the formula $e$ is true when each $a_j$ has the value $S_j$''. Since the skeleton and
+the tuple are determined by $e$, $\MK$ proves for each $\lambda\in L_T$
+\begin{equation}\label{eq:tr}
+  \forall S\,\forall\vec\jmath\in\omega\;\bigl(\Tr(\gn\lambda[\vec\jmath\,],S)\leftrightarrow
+  \lambda(S_{j_1},\dots,S_{j_m})\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:tarski}
+$\MK$ proves the following for all classes $S,S'$ and all $k\in\omega$, where the formulas mentioned
+are elements of $\omega$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{t:coinc} If $A\in F_T$ and $S_j=S'_j$ for all $j$ such that $a_j$ occurs in $A$, then
+  $\Tr(A,S)\leftrightarrow\Tr(A,S')$.
+\item\label{t:neg} If $\neg A\in F_T$, then $\Tr(\neg A,S)\leftrightarrow\neg\Tr(A,S)$.
+\item\label{t:and} If $A\wedge B\in F_T$, then
+  $\Tr(A\wedge B,S)\leftrightarrow\Tr(A,S)\wedge\Tr(B,S)$.
+\item\label{t:inst} If $\forall x\,A(x)\in F_T$ and $\Tr(\forall x\,A(x),S)$, then $\Tr(A(a_k),S)$.
+\item\label{t:gen} If $\forall x\,A(x)\in F_T$, the variable $a_k$ does not occur in
+  $\forall x\,A(x)$, and $\Tr(A(a_k),\upd SkZ)$ for all classes $Z$, then $\Tr(\forall x\,A(x),S)$.
+\item\label{t:theta} For each member $\theta$ of\/ $\Theta_T$: $\Tr(\gn\theta,S)\leftrightarrow\theta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each claim splits into finitely many cases according to the skeleton $\lambda\in L_T$ of the first
+formula mentioned, and each case follows from \eqref{eq:tr}. For \ref{t:coinc} this is the substitutivity
+of equality. For \ref{t:neg}, $\lambda=\neg\mu$ with $\mu\in L_T$, and $\neg A=\lambda[\vec\jmath\,]$, $A=\mu[\vec\jmath\,]$.
+For \ref{t:and}, $\lambda=\mu\wedge\nu'$, where $\nu'$ is $\nu\in L_T$ with its free variables renumbered; if
+$A=\mu[\vec\imath\,]$ and $B=\nu[\vec\jmath\,]$, then $A\wedge B=\lambda[\vec\imath,\vec\jmath\,]$.
+
+For \ref{t:inst} and \ref{t:gen} let $\lambda=\forall x\,\beta(x,a_1,\dots,a_m)$ and
+$\forall x\,A(x)=\lambda[\vec\jmath\,]$. The formula $A(a_k)$ arises from $\beta$ by putting $a_k$ in all
+places of $x$ and $a_{j_i}$ in the place of $a_i$. Its skeleton $\kappa$ belongs to $L_T$; it
+has a separate variable for each occurrence of $x$ in $\beta$. Applying \eqref{eq:tr} to
+$\kappa$, with the same value $S_k$ at all places that came from $x$, we get
+\begin{equation}\label{eq:inst}
+  \Tr(A(a_k),S)\leftrightarrow\beta(S_k,S_{j_1},\dots,S_{j_m})\qquad\text{for all $S$ and all }k\in\omega,
+\end{equation}
+while $\Tr(\forall x\,A(x),S)\leftrightarrow\forall Z\,\beta(Z,S_{j_1},\dots,S_{j_m})$. This gives
+\ref{t:inst}. In \ref{t:gen} we have $k\neq j_i$ for all $i$, so \eqref{eq:inst} for $\upd SkZ$
+yields $\beta(Z,S_{j_1},\dots,S_{j_m})$ for every $Z$, that is, $\Tr(\forall x\,A(x),S)$.
+
+For \ref{t:theta}, $\theta$ is its own skeleton and $m=0$.
+\end{proof}
+
+\begin{remark}
+Formulas and derivations inside $\MK$ may be nonstandard from the point of view of a given
+model, and satisfaction for all of them cannot be defined in $\MK$ if $\MK$ is consistent. This causes no difficulty here.
+Every formula in $F_T$ has one of finitely many standard skeletons; only the indices of its free
+variables may be nonstandard. Thus no recursion on the structure of formulas is carried out inside
+$\MK$, and no class of evaluations has to be constructed.
+\end{remark}
+
+\subsection{The consistency proof}
+
+\begin{theorem}\label{thm:refl}
+If\/ $T$ is a finite set of theorems of\/ $\MK$, then $\MK\vdash\om{\Con(T)}$.
+\end{theorem}
+\begin{proof}
+Work in $\MK$ and suppose there is an $\LK$-derivation of $\Theta_T\sq$. By
+Theorem~\ref{thm:cut} there is a cut-free one. Let $d$ be such a derivation, written as a finite sequence of
+sequents $\Gamma_i\sq\Delta_i$, $i\leq\ell$, each of which is initial or follows by a rule from
+earlier ones, the last being $\Theta_T\sq$; omit sequents not used for the last one. By
+Lemma~\ref{lem:sub} all formulas in $d$ are in $F_T$. Let
+$\psi(i)$ be the formula
+\begin{quote}
+for every class $S$: if $\Tr(A,S)$ for all $A$ in $\Gamma_i$, then $\Tr(B,S)$ for some $B$ in
+$\Delta_i$.
+\end{quote}
+We prove $\psi(i)$ for all $i\leq\ell$ by course-of-values induction on $i$. This follows from
+Lemma~\ref{lem:ind} applied to the formula $\forall i\leq n\,(i\leq\ell\to\psi(i))$, which contains the class
+quantifier $\forall S$ and the class quantifiers of the formulas in $L_T$.
+
+Initial sequents and structural rules are clear. The rules for $\neg$ and $\wedge$ follow from
+Lemma~\ref{lem:tarski}\ref{t:neg},\ref{t:and}, applied for a fixed $S$. The left rule for $\forall$ follows from
+\ref{t:inst}. Consider the right rule, with premise $\Gamma\sq\Delta,A(a_k)$ and conclusion
+$\Gamma\sq\Delta,\forall x\,A(x)$, where $a_k$ does not occur in the conclusion. Let $S$ make
+all formulas of $\Gamma$ true and all formulas of $\Delta$ false. Let $Z$ be any class. By \ref{t:coinc},
+$\upd SkZ$ also makes all formulas of $\Gamma$ true and all those of $\Delta$ false. The induction
+hypothesis, which holds for all assignments, gives $\Tr(A(a_k),\upd SkZ)$. As $Z$ was arbitrary,
+\ref{t:gen} gives $\Tr(\forall x\,A(x),S)$.
+
+For $i=\ell$ and $S=\varnothing$ we conclude that not all members of $\Theta_T$ are true
+under $S$. But $\Theta_T$ lists finitely many actual sentences, each of which is provable in $\MK$: those in $E$ by
+logic, those in $T$ by assumption. By Lemma~\ref{lem:tarski}\ref{t:theta} they are all true under $S$, a
+contradiction.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:main}
+
+We need G\"odel's second theorem for a finitely axiomatized theory that is not formulated in the language of arithmetic but
+interprets it. We state the version used and derive it from standard facts about $\PA$ and
+Robinson's arithmetic $\Q$.
+
+\begin{theorem}[G\"odel]\label{thm:g2}
+Let $T$ be a finite consistent set of sentences in the language of\/ $\MK$ such that
+$T\vdash\om\sigma$ for every theorem $\sigma$ of\/ $\PA$. Then $T\nvdash\om{\Con(T)}$.
+\end{theorem}
+\begin{proof}
+For an arithmetical sentence $\sigma$ let $\Box\sigma$ be the arithmetical sentence
+``$\Theta_T\sq\om\sigma$ is derivable in $\LK$''. Because $T$ is finite, the set of
+derivations is recursive and $\Box\sigma$ is a $\Sigma_1$ sentence. We use:
+\begin{enumerate}[label=(\roman*)]
+\item If $T\vdash\om\sigma$, then $\PA\vdash\Box\sigma$ (a true $\Sigma_1$ sentence is provable).
+\item $\PA\vdash\Box(\sigma\to\tau)\to(\Box\sigma\to\Box\tau)$ (by cut).
+\item $\PA\vdash\Box\sigma\to\Box\Box\sigma$.
+\end{enumerate}
+For (iii), $\PA$ proves that every true $\Sigma_1$ sentence is provable in $\Q$ (provable $\Sigma_1$-completeness). Since $\Q$ has only finitely many axioms and $T$
+proves their translations, $\PA$ also proves that $T\vdash\om\tau$ whenever $\Q\vdash\tau$. Apply both
+to $\tau=\Box\sigma$.
+
+By the diagonal lemma there is a sentence $\gamma$ with
+$\PA\vdash\gamma\leftrightarrow\neg\Box\gamma$. Then $T\vdash\om{(\Box\gamma\to\neg\gamma)}$, so by (i)
+and (ii) $\PA\vdash\Box\Box\gamma\to\Box\neg\gamma$, and with (iii)
+$\PA\vdash\Box\gamma\to\Box\gamma\wedge\Box\neg\gamma$. From derivations of $\Theta_T\sq\om\gamma$ and
+$\Theta_T\sq\neg\om\gamma$ one obtains one of $\Theta_T\sq$. Hence
+$\PA\vdash\Con(T)\to\neg\Box\gamma$, and so $\PA\vdash\Con(T)\to\gamma$.
+
+Suppose $T\vdash\om{\Con(T)}$. Then $T\vdash\om\gamma$, so $\PA\vdash\Box\gamma$ by (i), hence
+$\PA\vdash\neg\gamma$ and $T\vdash\neg\om\gamma$. So $T$ is inconsistent, contrary to assumption.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\MK$ be consistent and suppose that a finite set $T$ of sentences in its language axiomatizes $\MK$. Then $T$ is
+consistent. The sentences in $T$ are theorems of $\MK$, so $\MK\vdash\om{\Con(T)}$ by
+Theorem~\ref{thm:refl}, and therefore $T\vdash\om{\Con(T)}$. By Lemma~\ref{lem:pa}, $\MK$, and hence $T$,
+proves $\om\sigma$ for every theorem $\sigma$ of $\PA$. So the hypotheses of Theorem~\ref{thm:g2}
+hold, and $T\nvdash\om{\Con(T)}$. This is a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:ext}
+Let $K$ be the theory with the axioms \textup{(1)--(4)} and \textup{(8)} of Section~\ref{sec:mk}.
+No consistent theory in the language of\/ $\MK$ that contains $K$ is finitely axiomatizable.
+\end{corollary}
+\begin{proof}
+Let $U\supseteq K$ be such a theory. Sections \ref{sec:arith} and \ref{sec:con} used only the axioms
+of $K$, apart from the fact that the sentences in $T$ are theorems of $\MK$. So $U\vdash\om{\Con(T)}$ for each
+finite set $T$ of theorems of $U$, and the proof of Theorem~\ref{thm:main} applies to $U$.
+\end{proof}
+
+In particular the result does not depend on the form of choice or replacement, and it
+cannot be avoided by adding further axioms in the same language, as long as the theory stays consistent.
+
+\section{Remarks}
+
+\subsection{Why the argument fails for \texorpdfstring{$\NBG$}{NBG}}\label{sec:nbg}
+
+$\NBG$ is finitely axiomatizable: its comprehension schema, restricted to formulas that quantify
+only over sets, follows from finitely many class existence axioms. This is the class existence theorem, proved in detail in \cite{wikiNBG}.
+
+The step that fails is Lemma~\ref{lem:ind}. The formula $\psi(i)$ in the proof of
+Theorem~\ref{thm:refl} begins with a quantifier over all classes $S$, and $\Tr$ contains the class
+quantifiers of the sentences in $T$. The comprehension schema of $\NBG$ does not apply to $\psi$. The other steps
+go through in $\NBG$: the classes $S_j$ and $\upd SkZ$ are defined without class quantifiers, and
+$\omega,+,\cdot$ can be defined as sets. Two consequences follow.
+\begin{itemize}
+\item Let $\NBG^+$ be $\NBG$ with induction on $\omega$ for all formulas of its language. If $\NBG^+$ is
+  consistent, it is not finitely axiomatizable.
+\item If $\NBG$ is consistent, then some instance of Lemma~\ref{lem:ind} is not provable in
+  $\NBG$. Otherwise the argument above would show that $\NBG$ is not finitely axiomatizable.
+\end{itemize}
+On the other hand, Theorem~\ref{thm:refl} applied to a finite axiomatization $T$ of $\NBG$ gives
+$\MK\vdash\om{\Con(T)}$, the known fact that $\MK$ proves the consistency of $\NBG$.
+
+\subsection{Dependence on the language}
+
+Theorem~\ref{thm:main} concerns axiomatizations in the language $\{\in,=\}$ of $\MK$. With additional predicate
+symbols the situation changes. Consider first-order theories with finitely many non-logical
+symbols. Kleene showed that every recursively axiomatizable theory without identity has a
+finitely axiomatized conservative extension in a language with additional predicate symbols, and that
+the same holds for theories with identity that have only infinite models; Craig and Vaught
+strengthened this \cite{CV,PV}. In the case with identity, one new predicate symbol of arity at least~$2$ suffices, and
+the extension can be chosen such that every model of the original theory expands to a model of it \cite{PV}.
+
+$\MK$ satisfies these hypotheses: it has one non-logical symbol, its axioms form a recursive set, and all its
+models are infinite. So there is a finitely axiomatized theory $T'$, in a larger language, that proves exactly
+the same sentences of the language of $\MK$ as $\MK$ does. This does not contradict
+Theorem~\ref{thm:main}, since $T'$ is not a set of sentences in the language of $\MK$. Nor does the
+proof apply to $T'$: the truth predicate for the sentences of $T'$ contains the new symbols, and
+$T'$ need not prove comprehension or induction for formulas containing them.
+
+\subsection{What was used without proof}
+
+The proof relies on the following standard results: completeness of $\LK$ for first-order
+logic; arithmetization of syntax in $\PA$; cut elimination for $\LK$ and its provability in
+$\PA$ (Theorem~\ref{thm:cut}); the diagonal lemma; $\Sigma_1$-completeness of $\Q$ and its provability in
+$\PA$. The finite axiomatizability of $\NBG$ and the results of Kleene and of Craig and Vaught are
+used only in the remarks. For the second incompleteness theorem and the derivability conditions see also \cite{SEP}.
+
+\begin{thebibliography}{9}
+\bibitem{wikiMK} \emph{Morse--Kelley set theory}. Wikipedia,
+  \url{https://en.wikipedia.org/wiki/Morse-Kelley_set_theory}, accessed 13 December 2026.
+\bibitem{wikiNBG} \emph{Von Neumann--Bernays--G\"odel set theory}. Wikipedia,
+  \url{https://en.wikipedia.org/wiki/Von_Neumann-Bernays-G\%C3\%B6del_set_theory},
+  accessed 13 December 2026.
+\bibitem{SEP} P.~Raatikainen. \emph{G\"odel's Incompleteness Theorems}. Stanford Encyclopedia of
+  Philosophy, \url{https://plato.stanford.edu/entries/goedel-incompleteness/}, accessed 13 December 2026.
+\bibitem{CV} W.~Craig and R.~L.~Vaught. Finite axiomatizability using additional predicates.
+  \emph{The Journal of Symbolic Logic} 23 (1958), 289--308. (Only the published extract was
+  consulted; it also states Kleene's results.)
+\bibitem{PV} F.~Pakhomov and A.~Visser. On a question of Krajewski's. arXiv:1712.01713, 2017.
+  (Contains a proof of the Kleene--Craig--Vaught theorem.)
+\end{thebibliography}
+
+\end{document}
