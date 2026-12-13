@@ -1832,12 +1832,21 @@ The predicate $\operatorname{VStageLaws}(V)$ is the single law
 \forall A,\quad\Ord(A)\implies
  V(A)=\bigcup\{y\mid\exists b\in A,\ y=\power(V(b))\}.
 \]
-The recursion equations are theorems. \texttt{thm\_von\_neumann\_stage\_zero} gives
-$V(\emptyset)=\emptyset$. \texttt{thm\_von\_neumann\_stage\_successor} gives
-$V(\operatorname{Succ}(A))=\power(V(A))$ for $A\in\On$ with $V(A)$ a set.
-\texttt{thm\_von\_neumann\_stage\_limit} gives
-$V(A)=\bigcup\{y\mid\exists b\in A,\ y=V(b)\}$ for a nonzero limit $A$ whose
-earlier stages are sets. None of them needs induction. For ordinals $B\subseteq C$,
+The recursion equations are theorems. At zero, $V(\emptyset)=\emptyset$:
+\[
+\kernelstmt{thm_von_neumann_stage_zero}
+\]
+At a successor, $V(\operatorname{Succ}(A))=\power(V(A))$ for $A\in\On$ with
+$V(A)$ a set:
+\[
+\resizebox{\linewidth}{!}{\kernelstmt{thm_von_neumann_stage_successor}}
+\]
+For a nonzero limit $A$ whose earlier stages are sets, $V(A)$ is the union of
+these stages:
+\[
+\resizebox{\linewidth}{!}{\kernelstmt{thm_von_neumann_stage_limit}}
+\]
+None of them needs induction. For ordinals $B\subseteq C$,
 every $\power(V(b))$ with $b\in B$ also occurs for $C$, so $V(B)\subseteq V(C)$.
 The sethood assumptions are needed because a class comprehension collects only sets.
 The corrected membership expression for the named graph is
