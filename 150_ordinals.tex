@@ -1955,6 +1955,10 @@ membership-comprehension constants.
 % no-kernelstmt: thm_set_rank_graph_is_class_function -- Stated in words in the list below.
 % no-kernelstmt: thm_set_rank_is_least_stage -- Stated in words in the list below.
 % no-kernelstmt: thm_set_rank_graph_laws -- Stated in the notation of this section in the list below.
+% no-kernelstmt: thm_set_rank_emptyset -- Stated in words in the list below.
+% no-kernelstmt: thm_set_rank_singleton -- Stated in words in the list below.
+% no-kernelstmt: thm_set_rank_one -- Stated in words in the list below.
+% no-kernelstmt: thm_set_rank_two -- Stated in words in the list below.
 % no-kernelstmt: thm_class_universe_indexed_union_closed -- Stated in words in the list below.
 % no-kernelstmt: thm_class_universe_eq_von_neumann_stage -- Stated in the notation of this section in the list below.
 % no-kernelstmt: thm_hf_not_class_universe -- Stated in words in the list below.
@@ -1971,6 +1975,11 @@ $\operatorname{SetRankGraph}$ is a class function with domain $\V$.
 least ordinal $\rho$ with $x\subseteq\operatorname{VStageGraph}(\rho)$.
 \item \texttt{thm\_set\_rank\_graph\_laws}:
 $\operatorname{SetRankLaws}(\operatorname{SetRankGraph},\operatorname{VStageGraph})$.
+\item \texttt{thm\_set\_rank\_singleton}: for a set $y$, the rank of $\{y\}$ is
+the successor of the rank of $y$.
+\item \texttt{thm\_set\_rank\_emptyset}, \texttt{thm\_set\_rank\_one},
+\texttt{thm\_set\_rank\_two}: the ranks of $\varnothing$, $\{\varnothing\}$ and
+$\{\{\varnothing\}\}$ are $0$, $1$ and $2$.
 \item \texttt{thm\_class\_universe\_indexed\_union\_closed}: every
 class-universe is closed under indexed unions.
 \item \texttt{thm\_class\_universe\_eq\_von\_neumann\_stage}:
