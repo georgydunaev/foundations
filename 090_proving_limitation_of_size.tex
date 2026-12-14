@@ -148,6 +148,22 @@ for any class $X$ that injects into $D$, by composition. This transfers
 sethood from $D$ to $X$. Consequently a proper class has no ordinal
 injection target, and the empty intersection in its cardinal gives $\On$.
 
+\begin{remark}[The cardinal criterion does not give unions]
+Without the union axiom and without Tarski's axiom, the kernel's form
+$(X\in\V)\iff(|X|\prec|\V|)$ together with the other class axioms does not
+prove that the union of a set is a set. A model is the set $M$ of all $x$
+such that $x$ and all members of its transitive closure have fewer than
+$\beth_\omega$ members, with all subsets of $M$ as classes. In it $\On$ is
+$\beth_\omega$, every class with at least $\beth_\omega$ members has the
+cardinal $\On$, and the set of all $\beth_n$ has no union. The first statement of the
+proposition below is stronger: with pairing and heredity alone it gives unions
+(\texttt{thm\_tightness\_implies\_union}, checked by the kernel of MKTD1).
+Levy's argument in the previous chapter starts from a surjective-image axiom, which is
+also stronger than the cardinal form. The details are in the paper
+\href{https://obeliskproofassistant.github.io/papers/union_and_size.pdf}{\emph{The
+Union Axiom and Limitation of Size}}.
+\end{remark}
+
 \begin{proposition}[The extra class-size assertion]
 Assume $\V$ is proper, heredity, set-image, and class
 Schroeder--Bernstein. The following two class-size statements are equivalent:
