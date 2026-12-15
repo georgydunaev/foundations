@@ -24,9 +24,9 @@ Workspace rules: `/botworkspace/AGENTS.md`. Definitions used by the book's Obeli
 
 ```bash
 cd /botworkspace/foundations
-python3 run_tests.py                                   # Python tests (about 10 s)
+python3 run_tests.py                                   # Python tests
 bash tests/check_preamble.sh                           # LaTeX preamble checks
-# Build the book into a scratch directory (one pass about 1 min; run detached for the full build)
+# Build the book into a scratch directory (run the full build detached)
 pdflatex -interaction=nonstopmode -output-directory=<dir> 001_foundations.tex
 (cd <dir> && BIBINPUTS=/botworkspace/foundations biber 001_foundations)
 pdflatex -interaction=nonstopmode -output-directory=<dir> 001_foundations.tex
