@@ -32,8 +32,8 @@ def check_target(target, entries):
         problems.append("entry kind is not Theorem")
     if entry["status"] != "Verified" or entry["verification"] != "Verified":
         problems.append(f"proof status {entry['status']} / {entry['verification']}")
-    if entry["core_only"] is not True or entry["extensions_used"] != []:
-        problems.append(f"core-only evidence required (extensions {entry['extensions_used']})")
+    if entry.get("principles_used") != []:
+        problems.append(f"uses principles beyond the core: {entry.get('principles_used')}")
     for field, allow in (("axioms_used", "allowed_axioms"), ("defs_used", "allowed_definitions")):
         actual = entry[field]
         if not isinstance(actual, list) or not all(isinstance(s, str) for s in actual):

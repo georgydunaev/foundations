@@ -9,7 +9,7 @@ class CoreLibraryTest(unittest.TestCase):
                            judgements_unicode="", side_condition_unicode="",
                            allowed_axioms=["base"], allowed_definitions=[])
         self.entry = dict(name="example", num="1", kind="Theorem", status="Verified",
-                          verification="Verified", core_only=True, extensions_used=[],
+                          verification="Verified", principles_used=[],
                           axioms_used=["base"], defs_used=[], kernel_ast_unicode="A",
                           judgements_unicode="", side_condition_unicode="")
 
@@ -23,7 +23,7 @@ class CoreLibraryTest(unittest.TestCase):
         for field, value in (("kernel_ast_unicode", "H implies A"),
                              ("side_condition_unicode", "H"),
                              ("judgements_unicode", "H"),
-                             ("core_only", None), ("extensions_used", ["reflection"]),
+                             ("principles_used", None), ("principles_used", ["Class epsilon"]),
                              ("axioms_used", ["unchecked"]), ("defs_used", ["extra"]),
                              ("kind", "Axiom"), ("verification", "postulated"), ("axioms_used", None)):
             with self.subTest(field=field):
