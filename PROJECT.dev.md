@@ -76,26 +76,3 @@ requires a total class function on V. Chapter 120 describes the encoding of
 the generator's argument. The remaining obligation is to
 [assemble the global class graph](tickets/local-2026-12-07-recursion-global-assembly.md)
 and derive its domain and recursion law under #8159.
-
-The full prover gate passed at `cc8c00644a4ee77a66c3791c584c6348ffae021e`.
-The corresponding local website export is `441d80e7`. Running
-`python3 check_core_library.py` against it reported 7 of 10 targets
-satisfied, with #8114, #8159 and #8168 open.
-
-## Checked baseline on 2026-12-05
-
-The full prover gate passed at `20c85541a43367b606d2045dc144542bb921cf68`.
-With the corresponding `generated/KERNEL_PASS.json` and report fingerprint,
-`python3 check_core_library.py` found 7 of 10 targets satisfied and exited
-with status 1. The unordered-set-pair target now passes with entry `thm_unordered_set_pair`.
-The three open targets have distinct proof obligations.
-
-| Target | Evidence still needed | Ticket |
-| --- | --- | --- |
-| The universal class is a universe | A proof of `thm_universal_class_is_class_universe` within the core profile. The current proof uses `CardLessOrderAx`. | #8114 |
-| Transfinite recursion | Existence of the graph on all ordinals for a total set-valued generator. Entry `thm_recursion_graph_unique` proves uniqueness and `thm_empty_recursion_approximation` constructs the empty approximation. | #8159 |
-| Set universes | Derivations of the stage and rank premises that yield the characterization for a wellorderable set universe. | #8168 |
-
-On this two-CPU x86-64 checkout with Poly/ML 5.7.1, the full gate used
-24 minutes 6 seconds of wall time. The maximum resident set size reported
-for a child process was 590,560 KiB. These figures are a single measurement.
