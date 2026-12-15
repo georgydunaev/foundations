@@ -52,27 +52,3 @@ index identity, printed typed AST, judgements, side conditions and approved
 dependencies once a proof exists. Keep the corresponding ticket reference.
 This check consumes the exporter's proof classifications. Independent proof
 replay and external mathematical review have separate acceptance criteria.
-
-## Recursion result on 2026-12-10
-
-The MKTD1 export contains `thm_transfinite_recursion`. For each class function with domain V, it gives a unique recursion solution. The definition `def_recursion_solution` specifies a class function with domain On satisfying the recursion law at every ordinal. The transfinite-recursion target now pins this statement and its dependency lists. The certified-release check still requires a matching kernel receipt and report.
-
-The dependency lists record the biconditional introduction and elimination
-rules used by each proof. The pair-projection proof also uses disjunction
-elimination and the definitions of tagged classes, numerals and successor.
-The omega proof unfolds successor. Two mathematical obligations remain.
-The universal-class proof uses the cardinal-order extension to establish
-tightness. The set-universe characterization still assumes stage and rank
-laws and closure properties that must follow from its universe hypotheses.
-
-## Recursion progress on 2026-12-07
-
-MKTD1 entry `thm_successor_recursion_approximation` extends a set approximation on an ordinal to its successor.
-The kernel checks the zero-to-one instance by applying it to entry `thm_empty_recursion_approximation`.
-Entry `thm_limit_recursion_approximation` constructs an approximation on a nonzero set limit ordinal from
-earlier witnesses. Entry `thm_ordinal_recursion_approximation` in prover commit `f9aa748` applies induction
-on On to the class of stages carrying an approximation. Its omega instance
-requires a total class function on V. Chapter 120 describes the encoding of
-the generator's argument. The remaining obligation is to
-[assemble the global class graph](tickets/local-2026-12-07-recursion-global-assembly.md)
-and derive its domain and recursion law under #8159.
