@@ -38,7 +38,7 @@ THE GOALS, MOST IMPORTANT FIRST
    labelled as such. Statements about consistency are relative ("if this theory is consistent,
    then so is that one") and come with a proof or a citation.
    How to tell: every proof of the main line has been checked by a second reader (a person, or a
-   separate review such as the AstraTasks), the doubtful steps they found are fixed or labelled,
+   separate review, tracked as GitLab issues), the doubtful steps they found are fixed or labelled,
    no unresolved review marker is left in the main line, and no sentence calls a theory
    consistent or a result verified without saying relative to what.
 

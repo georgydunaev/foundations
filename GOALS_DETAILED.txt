@@ -60,10 +60,10 @@ Obelisk guarantees the truth of what it checks.
 
 Where we are. Many sections contain detailed proofs; others are proposals or sketches.
 The former note "DOUBLE CHECK HERE" in 010_logic.tex is now a labelled open item (the
-encode/decode equalities, ASTRA-F02). Every citation resolved in the build of 2026-12-04
+encode/decode equalities, #8406). Every citation resolved in the build of 2026-12-04
 (pdflatex, biber, pdflatex: no undefined citation or reference). Review tasks for Levy's union
 argument, the encode/decode round trip, limitation of size, de Bruijn substitution and the
-Schrödinger chapters are prepared (AstraTasks/ASTRA-F01 to F05). The introduction poses a
+Schrödinger chapters are prepared (#8405 to F05). The introduction poses a
 motivating question (if ZFC is inconsistent, then a certain minimal class theory is
 inconsistent) and says that it is not yet a precise statement. Since 2026-12-08 it also shows
 that for exactly the listed system the implication is equivalent, in Peano arithmetic, to
@@ -71,13 +71,13 @@ Con(ZFC) (the system has a finite model, theorem thm:minimal_class_countermodel)
 prove it unless ZFC is inconsistent; the version for a stronger system is labelled "Open
 question".
 
-Next steps. ASTRA-F01 first (it also feeds the derivation of the union axiom in the prover),
+Next steps. #8405 first (it also feeds the derivation of the union axiom in the prover),
 then F02, F04, F03, F05. Make the motivating question precise, or label it "open" with the
 exact systems named.
 
 How to tell it is achieved.
   - Every main-line proof has a recorded review (who, when, which commit), for example a closed
-    AstraTasks file with "Status: done".
+    GitLab issue that is closed.
   - The main line contains no "% ASTRA-CHECK" marker, no "DOUBLE CHECK" note and no "TODO" that
     is not inside a block labelled as a sketch or an open question.
   - Every \cite resolves to an entry of references.bib (biber reports no missing entry).
@@ -87,7 +87,7 @@ How to tell it is achieved.
     occurrence in a relative statement with its proof or citation, or in a sentence that says
     what is assumed.
 
-Tickets: foundations/AstraTasks (ASTRA-F01 to F05).
+Tickets: (#8405 to F05).
 
 
 3. ONE COHERENT BOOK ON THE FOUNDATIONS
