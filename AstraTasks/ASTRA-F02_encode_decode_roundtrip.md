@@ -12,7 +12,7 @@ set_theory_prover; quotation brackets ‹›⟨⟩ are quotation only, ⟦u⟧ i
 
 Read: `010_logic.tex` (the definitions of `Enc*`/`Dec*` and the surrounding section),
 `/botworkspace/set_theory_prover/FACTBOOK.md` §4–§6,
-`/botworkspace/set_theory_prover/docs/QUOTATION_AND_ANTIQUOTATION_IN_OBELISK.md`.
+`/botworkspace/set_theory_prover/docs/explain/QUOTATION_AND_ANTIQUOTATION_IN_OBELISK.md`.
 
 ## Task
 

@@ -16,7 +16,7 @@ The book has three parts, and each goal below refers to them.
   - Foundations (main line): the chapters "Logical framework" and "Classes" of
     001_foundations.tex (files 010 to 190 that it includes): the core (Morse-Kelley class theory
     with Tarski's axiom) and the extensions that Obelisk implements
-    (set_theory_prover/docs/extensions.txt).
+    (set_theory_prover/docs/reference/extensions.txt).
   - Applications: the chapter "Analysis and categorical applications" (files 230 to 310).
   - Alternatives and other ideas: the chapter "Various logic-related ideas" (descriptors, PFOL,
     conglomerate-valued semantics, de Bruijn substitution, older variants).
@@ -114,12 +114,12 @@ their cross-references and section titles; so do 010 (logic) and 060 (axioms).
 
 How to tell it is achieved.
   - The notation of the main line agrees with set_theory_prover/NOTATION.txt and its words with
-    set_theory_prover/docs/glossary.txt (spot checks recorded; a list of the book's macros in
+    set_theory_prover/docs/reference/glossary.txt (spot checks recorded; a list of the book's macros in
     MACROS_INDEX.md that differ from NOTATION.txt is empty).
   - Each main-line chapter starts with one paragraph that says what it uses from earlier
     chapters and what it provides.
   - Every section about an extension says at its start that it is an extension and gives its
-    status from set_theory_prover/docs/extensions.txt (experimental or justified); a theorem
+    status from set_theory_prover/docs/reference/extensions.txt (experimental or justified); a theorem
     that holds in the core is not proved with an extension when a core proof is available.
   - Where two conventions exist (for example the default value of evaluation), the book chooses
     one for the main line and says where the other is used.

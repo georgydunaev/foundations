@@ -11,7 +11,7 @@ The book "Class-Theoretic Foundations of Mathematics & Applications" (001_founda
 published as foundations.pdf on the Obelisk website) is the human-readable side of Obelisk. It
 explains the class theory that the proof assistant checks: Morse-Kelley class theory with global choice and
 Tarski's axiom of universes (the core), and the project's extensions of it (listed in
-set_theory_prover/docs/extensions.txt). It also shows how ordinary mathematics is built on the
+set_theory_prover/docs/reference/extensions.txt). It also shows how ordinary mathematics is built on the
 core. The prover checks; the book explains.
 
 The repository also holds two separate draft books written by an automated assistant
