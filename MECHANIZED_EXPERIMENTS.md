@@ -73,7 +73,7 @@ that every displayed statement has been proved. The comparison below uses
 No files in that checkout were edited.
 
 `generated/theory_db.json` reports 106 entries, names
-`set_theory_prover/program/newchecker.ML` as its source, and identifies
+`set_theory_prover/program/mktd1/main/newchecker.ML` as its source, and identifies
 `program/html_generator.ML` as its generator. `data/theory_database.json` uses a different numbering scheme and sometimes
 different prose. Prefer a semantic ID together with its source path and
 snapshot over an unqualified item number.
