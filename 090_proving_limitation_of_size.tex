@@ -118,7 +118,8 @@ This direction does not use the set-size assumption.
 
 \begin{remark}[Agreement with the kernel axiom]
 The prover states limitation of size as $(X\in V)\iff(|X|\prec|V|)$
-(\texttt{axm\_size\_limitation}), where $A\prec B$ means
+(\texttt{axm\_size\_limitation\_elim} and
+\texttt{axm\_size\_limitation\_intro}, one for each direction), where $A\prec B$ means
 $\neg(B\preccurlyeq A)$ (\texttt{def\_card\_less}). Assuming heredity and
 set-image, $|K|\prec|V|$ is equivalent to $|K|\neq|V|$, so the two lemmas
 derive the kernel's form.
