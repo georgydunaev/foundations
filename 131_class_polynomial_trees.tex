@@ -428,6 +428,10 @@ terms in \texttt{set\_theory\_prover/program/types/type\_former\_models.ML}.
 \par\smallskip\noindent{\small \kernelstmt{thm_w_type_induction}\par}\smallskip
 \par\smallskip\noindent{\small \kernelstmt{thm_w_type_inversion}\par}\smallskip
 
+Existence and uniqueness of the homomorphism to an algebra are the MKTD1
+theorems \texttt{thm\_w\_type\_recursion} and
+\texttt{thm\_w\_type\_recursion\_unique}.
+
 \begin{proposition}[The kernel W-type is the initial algebra]
 \label{prop:MKTD1_W_initial}
 Put $\sigma(a,s)=\langle a,f\rangle$ where $\langle a,f\rangle=\rho(a,s)$.
@@ -598,7 +602,7 @@ $\mathcal M_B$ with $M_B$.
 \Done
 
 Coinduction by bisimulation is also an MKTD1 theorem,
-\texttt{thm\_m\_bisimulation} (\texttt{set\_theory\_prover/program/types/m\_type\_coinduction.ML}): if a class
+\texttt{thm\_m\_bisimulation} (\texttt{set\_theory\_prover/program/mktd1/library/m\_type\_coinduction.ML}): if a class
 $R$ relates only trees of $\mathrm M(F)$ with equal roots, and relates the
 two $\mathrm{MTail}$ subtrees at every branch $b\in F(t(\emptyclass))$ of
 related trees $t,u$, then $t\mathrel R u$ implies $t=u$. Its proof is the
@@ -611,7 +615,10 @@ $\operatorname{FamEqOver}(H,G,X)$: for every state $x\in X$, the two maps
 produce the same tree. Its proof applies \texttt{thm\_m\_bisimulation} to
 $R=\{(H(x),G(x)) : x\in X\}$.
 \par\smallskip\noindent{\small \kernelstmt{thm_m_corecursion_unique}\par}\smallskip
-Existence of corecursion and finality are proved in this book only.
+Existence is the MKTD1 theorem \texttt{thm\_m\_corecursion}: it assumes that every
+fibre $F(a)$ is a set, and $X$ may be a proper class. If a fibre used by a state is a
+proper class, the unfolded tree of that state is not a set, so it is not a member of an
+M-type.
 
 
 \input{END.tex}
