@@ -1897,35 +1897,39 @@ def condensation_lemma_scaffold(lambda_bound: int = 3) -> Dict[str, Any]:
     }
 
 
-def skolem_hull_l(
+def membership_closure(
     ambient_domain: Iterable[Any],
     generators: Iterable[Any],
     relation_pairs: Optional[Iterable[Any]] = None,
 ) -> FrozenSet[Any]:
-    """Computes the Skolem hull closure H_L(generators) inside ambient_domain.
+    """The least superset of the generators closed under predecessors in ambient_domain.
 
-    In Godel's constructible universe L, canonical well-ordering <_L allows
-    selecting unique minimal witnesses for all existential statements with parameters
-    in the submodel, satisfying the Tarski-Vaught criterion.
-    In transitive constructible stages, closure under membership of parameters
-    ensures transitivity and elementarity.
+    A predecessor of y is an element of y, or, when relation_pairs is given, an x with
+    <x, y>_tag in relation_pairs.
+
+    This is not a Skolem hull: no witnesses of existential formulas are added, so the result
+    need not be an elementary submodel. In {0, {0}} the closure of {0} is {0}, although
+    "exists x. 0 in x" has the witness {0} only. tarski_vaught_criterion tests one formula.
     """
-    amb_list = list(ambient_domain)
-    hull = set(generators)
-    changed = True
-    while changed:
-        changed = False
-        new_elems = set()
-        for elem in amb_list:
-            if elem not in hull:
-                for parent in list(hull):
-                    if isinstance(parent, frozenset) and elem in parent:
-                        new_elems.add(elem)
-                        break
-        if new_elems:
-            hull.update(new_elems)
-            changed = True
-    return frozenset(hull)
+    ambient = list(ambient_domain)
+    if relation_pairs is None:
+        def is_predecessor(x: Any, y: Any) -> bool:
+            return isinstance(y, frozenset) and x in y
+    else:
+        edges = {(pair.first, pair.second) for pair in relation_pairs}
+
+        def is_predecessor(x: Any, y: Any) -> bool:
+            return (x, y) in edges
+
+    closure = set(generators)
+    pending = list(closure)
+    while pending:
+        parent = pending.pop()
+        for elem in ambient:
+            if elem not in closure and is_predecessor(elem, parent):
+                closure.add(elem)
+                pending.append(elem)
+    return frozenset(closure)
 
 
 def condensation_lemma(
@@ -1976,35 +1980,40 @@ def lowenheim_skolem_reflection_l(
     kappa_stage: int = 2,
     lambda_stage: int = 3,
 ) -> Dict[str, Any]:
-    """Lowenheim-Skolem Reflection in L.
+    """A finite sample for the Lowenheim-Skolem theorem in L.
 
-    For any constructible subset X of L_kappa (with X in L_lambda),
-    there exists an elementary submodel M <_elem L_lambda such that
-    L_kappa subseteq M, X in M, and |M| = |L_kappa| = kappa.
+    The theorem: for a constructible subset X of L_kappa (with X in L_lambda) there is an
+    elementary submodel M of L_lambda with L_kappa subseteq M, X in M and |M| = |L_kappa|.
+    Here M is the membership closure of L_kappa and X, and the Tarski-Vaught condition is
+    tested for checked_formula only. This does not show that M is elementary, so
+    reflection_holds is None.
     """
     l_kappa = constructible_hierarchy_stage(kappa_stage)
     l_lambda = constructible_hierarchy_stage(lambda_stage)
     generators = set(l_kappa)
     generators.add(subset_x)
 
-    hull = skolem_hull_l(l_lambda, generators)
+    hull = membership_closure(l_lambda, generators)
     contains_l_kappa = l_kappa.issubset(hull)
     contains_subset_x = subset_x in hull
+    checked_formula = ("in", "x", "p")
     tv_verified = tarski_vaught_criterion(
         hull,
         l_lambda,
-        ("in", "x", "p"),
+        checked_formula,
         {"p": subset_x if subset_x in l_lambda else frozenset()},
     )
 
     return {
-        "reflection_holds": contains_l_kappa and contains_subset_x and tv_verified,
+        "reflection_holds": None,
+        "sample_checks_pass": contains_l_kappa and contains_subset_x and tv_verified,
+        "checked_formula": checked_formula,
         "submodel_size": len(hull),
         "kappa_stage": kappa_stage,
         "lambda_stage": lambda_stage,
         "contains_l_kappa": contains_l_kappa,
         "contains_subset_x": contains_subset_x,
-        "tarski_vaught_verified": tv_verified,
+        "tarski_vaught_for_checked_formula": tv_verified,
         "submodel": hull,
         "pairing_device": "dunaev_pair",
     }
@@ -2120,12 +2129,12 @@ def proves_l_models_gch(max_stage: int = 3) -> Dict[str, Any]:
     return {
         "l_models_gch": (
             cond_res["condensation_holds"]
-            and ls_res["reflection_holds"]
+            and ls_res["sample_checks_pass"]
             and rb_res["rank_bounded"]
             and all_gch
         ),
         "condensation_lemma_verified": cond_res["condensation_holds"],
-        "lowenheim_skolem_verified": ls_res["reflection_holds"],
+        "lowenheim_skolem_sample_passes": ls_res["sample_checks_pass"],
         "rank_bounding_verified": rb_res["rank_bounded"],
         "gch_steps": gch_steps,
         "max_stage": max_stage,
@@ -2608,16 +2617,20 @@ def evaluate_name(tau: Any, g_filter: Iterable[Any]) -> Any:
     return val_G(tau, g_filter)
 
 
-def canonical_check_name(x: Any, poset_one: Any) -> FrozenSet[DunaevTaggedPair]:
+def canonical_check_name(x: Any, poset_one: Any) -> Any:
     """Canonical name x_check for an element x of the ground model:
     x_check = { <y_check, 1> | y in x }.
+
+    The ground objects are the finite sets over Python atoms. An atom (any object that is
+    not a set) has no elements to name, so it is its own name: val_G returns it unchanged,
+    and val_G(canonical_check_name(x, 1), G) == x for every ground object x when 1 is in G.
     """
     if isinstance(x, (frozenset, set, list)):
         return frozenset(
             DunaevTaggedPair(canonical_check_name(y, poset_one), poset_one)
             for y in x
         )
-    return frozenset([DunaevTaggedPair(x, poset_one)])
+    return x
 
 
 def generic_name(poset: ForcingPoset) -> FrozenSet[DunaevTaggedPair]:
@@ -2897,31 +2910,9 @@ def evaluate_cohen_real(
 ) -> FrozenSet[Any]:
     """Read the selected coordinates of a finite Cohen name under the filter.
 
-    canonical_check_name encodes Python atoms as a one-entry name whose child
-    is the atom itself. A ground set, including a singleton, has check names as
-    its children. Decode those distinct representations before erasing tags.
+    The coordinates are check names, so the valuation of the name is the set of them.
     """
-    g_set = frozenset(generic_filter)
-
-    def decode_coordinate(coordinate):
-        if not isinstance(coordinate, (frozenset, set, list)):
-            return coordinate
-        if len(coordinate) == 1:
-            entry = next(iter(coordinate))
-            if isinstance(entry, DunaevTaggedPair) and entry.second in g_set:
-                if not isinstance(entry.first, (frozenset, set, list)):
-                    return entry.first
-        return frozenset(
-            decode_coordinate(entry.first)
-            for entry in coordinate
-            if isinstance(entry, DunaevTaggedPair) and entry.second in g_set
-        )
-
-    return frozenset(
-        decode_coordinate(entry.first)
-        for entry in name
-        if isinstance(entry, DunaevTaggedPair) and entry.second in g_set
-    )
+    return val_G(frozenset(name), generic_filter)
 
 
 def dense_cohen_difference(

@@ -998,7 +998,9 @@ class TestTypeSemantics(unittest.TestCase):
         """Ticket 7725: Godel's Condensation Lemma, Lowenheim-Skolem reflection, rank bounding, and GCH in L."""
         from foundations.type_semantics import (
             constructible_hierarchy_stage,
-            skolem_hull_l,
+            membership_closure,
+            DunaevTaggedPair,
+            tarski_vaught_criterion,
             condensation_lemma,
             lowenheim_skolem_reflection_l,
             rank_bounding,
@@ -1013,12 +1015,16 @@ class TestTypeSemantics(unittest.TestCase):
         l2 = constructible_hierarchy_stage(2)
         l3 = constructible_hierarchy_stage(3)
 
-        # 1. Definable Skolem hull in L
-        hull = skolem_hull_l(l3, [empty])
+        # 1. Closure under membership; it is not closed under witnesses (#8384)
+        hull = membership_closure(l3, [empty])
+        self.assertEqual(membership_closure(l2, [empty]), l1)
+        self.assertFalse(tarski_vaught_criterion(l1, l2, ("in", "z", "x"), {"z": empty}))
+        edges = [DunaevTaggedPair("a", "b"), DunaevTaggedPair("b", "c")]
+        self.assertEqual(membership_closure("abcd", ["c"], edges), frozenset("abc"))
         self.assertIn(empty, hull)
         self.assertTrue(hull.issubset(l3))
 
-        hull_l2 = skolem_hull_l(l3, l2)
+        hull_l2 = membership_closure(l3, l2)
         self.assertTrue(l2.issubset(hull_l2))
 
         # 2. Godel's Condensation Lemma
@@ -1031,10 +1037,11 @@ class TestTypeSemantics(unittest.TestCase):
 
         # 3. Lowenheim-Skolem Reflection in L
         ls_res = lowenheim_skolem_reflection_l(s_empty, kappa_stage=2, lambda_stage=3)
-        self.assertTrue(ls_res["reflection_holds"])
+        self.assertIsNone(ls_res["reflection_holds"])
+        self.assertTrue(ls_res["sample_checks_pass"])
         self.assertTrue(ls_res["contains_l_kappa"])
         self.assertTrue(ls_res["contains_subset_x"])
-        self.assertTrue(ls_res["tarski_vaught_verified"])
+        self.assertTrue(ls_res["tarski_vaught_for_checked_formula"])
         self.assertEqual(ls_res["pairing_device"], "dunaev_pair")
 
         # 4. Rank Bounding Theorem
@@ -1070,7 +1077,7 @@ class TestTypeSemantics(unittest.TestCase):
         gch_master = proves_l_models_gch(max_stage=3)
         self.assertTrue(gch_master["l_models_gch"])
         self.assertTrue(gch_master["condensation_lemma_verified"])
-        self.assertTrue(gch_master["lowenheim_skolem_verified"])
+        self.assertTrue(gch_master["lowenheim_skolem_sample_passes"])
         self.assertTrue(gch_master["rank_bounding_verified"])
         self.assertEqual(len(gch_master["gch_steps"]), 2)
         self.assertEqual(gch_master["pairing_device"], "dunaev_pair")

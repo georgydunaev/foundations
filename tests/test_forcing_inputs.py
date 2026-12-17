@@ -99,6 +99,15 @@ class TestForcingInputs(unittest.TestCase):
             self.assertIsNone(result["neg_ch_holds"])
         self.assertFalse(proves_independence_of_ch(["a", "b", "c"], [3])["cohen_reals_distinct"])
 
+    def test_check_names_and_generic_name_evaluate_to_the_ground_object(self):
+        from foundations.type_semantics import ForcingPoset, generic_name, val_G
+        empty = frozenset()
+        for x in (7, "a", empty, frozenset({7}), frozenset({frozenset({7}), 7})):
+            self.assertEqual(val_G(canonical_check_name(x, 0), [0]), x)
+        for condition in (1, frozenset({empty})):
+            poset = ForcingPoset(carrier=[condition], leq=lambda p, q: p == q, one=condition)
+            self.assertEqual(val_G(generic_name(poset), [condition]), frozenset({condition}))
+
     def test_cohen_check_names_preserve_singleton_coordinates(self):
         from foundations.type_semantics import mk_name, verify_cohen_reals_distinct
         zero = frozenset()

@@ -62,7 +62,7 @@ class TestFoundations(unittest.TestCase):
         """Ticket 7725: verify Godel Condensation Lemma and GCH in L symbols."""
         self.assertTrue(HAS_FOUNDATIONS)
         expected_symbols = [
-            "skolem_hull_l",
+            "membership_closure",
             "condensation_lemma",
             "lowenheim_skolem_reflection_l",
             "rank_bounding",

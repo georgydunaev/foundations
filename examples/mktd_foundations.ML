@@ -667,7 +667,8 @@ signature MKTD_FOUNDATIONS = sig
   val prove_bounded_quant_delta0_absolute : class_term -> class_term -> string -> class_term -> fm -> thm
 
   (* Canonical Well-Ordering of L, Axiom of Choice (L |= AC), and Condensation Scaffolding *)
-  val godel_number_fm : fm -> int
+  (* A sample checksum, not a Goedel numbering: different formulas can have the same value. *)
+  val checksum_fm : fm -> int
   val eval_canonical_well_ordering_l : int -> (class_term * class_term) list
   val check_is_well_ordered : (class_term * class_term -> bool) -> class_term list -> bool
   val eval_l_choice : (class_term * class_term) list -> class_term list -> class_term option
@@ -694,7 +695,7 @@ signature MKTD_FOUNDATIONS = sig
   val prove_condensation_scaffold : class_term -> thm
 
   (* Godel Condensation Lemma and Generalized Continuum Hypothesis in L (L |= GCH) *)
-  val eval_skolem_hull_l : (class_term -> class_term -> bool) ->
+  val eval_membership_closure_l : (class_term -> class_term -> bool) ->
                            class_term list ->
                            class_term list ->
                            class_term list
@@ -3911,194 +3912,197 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
               relativize n (BoundedForall (var, bound, phi))))
 
   (* Canonical Well-Ordering of L, Axiom of Choice (L |= AC), and Condensation Scaffolding *)
+  (* A checksum, not a Goedel numbering: names are reduced modulo 1000 and the subterm values are
+     added with fixed weights, so different formulas can have equal values (the variables Aa and BB).
+     Equal checksums say nothing about equality of syntax. *)
   fun hash_string s =
     List.foldl (fn (c, acc) => (acc * 31 + Char.ord c) mod 1000) 0 (String.explode s)
 
-  fun godel_number_term Empty = 0
-    | godel_number_term Univ = 1
-    | godel_number_term (Var v) = 2 + hash_string v
-    | godel_number_term (TagPair (a, b)) = 3 + 10 * godel_number_term a + 100 * godel_number_term b
-    | godel_number_term (Singleton a) = 4 + 10 * godel_number_term a
-    | godel_number_term (UnorderedPair (a, b)) = 5 + 10 * godel_number_term a + 100 * godel_number_term b
-    | godel_number_term (Union a) = 6 + 10 * godel_number_term a
-    | godel_number_term (Power a) = 7 + 10 * godel_number_term a
-    | godel_number_term (LAlpha a) = 8 + 10 * godel_number_term a
-    | godel_number_term LUniv = 9
-    | godel_number_term (LWellOrder a) = 10 + 10 * godel_number_term a
-    | godel_number_term (GodelCode n) = 11 + n
-    | godel_number_term (ElemSubmodel (m, n)) = 12 + 10 * godel_number_term m + 100 * godel_number_term n
-    | godel_number_term (TransCollapse (m, e)) = 13 + 10 * godel_number_term m + 100 * godel_number_term e
-    | godel_number_term (ChoiceFnL a) = 14 + 10 * godel_number_term a
-    | godel_number_term (SkolemHull (m, s)) = 16 + 10 * godel_number_term m + 100 * godel_number_term s
-    | godel_number_term (CardSucc a) = 17 + 10 * godel_number_term a
-    | godel_number_term (PowersetL a) = 18 + 10 * godel_number_term a
-    | godel_number_term (CondenseTarget a) = 19 + 10 * godel_number_term a
-    | godel_number_term (GodelF1 (a, b)) = 21 + 10 * godel_number_term a + 100 * godel_number_term b
-    | godel_number_term (GodelF2 (a, b)) = 22 + 10 * godel_number_term a + 100 * godel_number_term b
-    | godel_number_term (GodelF3 (a, b)) = 23 + 10 * godel_number_term a + 100 * godel_number_term b
-    | godel_number_term (GodelF4 a) = 24 + 10 * godel_number_term a
-    | godel_number_term (GodelF5 (a, b)) = 25 + 10 * godel_number_term a + 100 * godel_number_term b
-    | godel_number_term (GodelF6 a) = 26 + 10 * godel_number_term a
-    | godel_number_term (GodelF7 a) = 27 + 10 * godel_number_term a
-    | godel_number_term (GodelF8 a) = 28 + 10 * godel_number_term a
-    | godel_number_term TheoryMK = 29
-    | godel_number_term TheoryMK_AC_GCH = 30
-    | godel_number_term TheoryMK_AC_NegCH = 31
-    | godel_number_term TheoryZFC = 32
-    | godel_number_term TheoryZFC_CH = 33
-    | godel_number_term TheoryZFC_NegCH = 34
-    | godel_number_term (Poset (p, l, one)) = 42 + 10 * godel_number_term p + 100 * godel_number_term l + 1000 * godel_number_term one
-    | godel_number_term (PosetLeq p) = 43 + 10 * godel_number_term p
-    | godel_number_term (PosetOne p) = 44 + 10 * godel_number_term p
-    | godel_number_term (ForcingName s) = 45 + 10 * godel_number_term s
-    | godel_number_term (CanonicalCheckName x) = 46 + 10 * godel_number_term x
-    | godel_number_term (GenericName p) = 47 + 10 * godel_number_term p
-    | godel_number_term (NameValuation (tau, g)) = 48 + 10 * godel_number_term tau + 100 * godel_number_term g
-    | godel_number_term (GenericExtension (m, g)) = 49 + 10 * godel_number_term m + 100 * godel_number_term g
-    | godel_number_term (CohenPoset (d, c)) = 50 + 10 * godel_number_term d + 100 * godel_number_term c
-    | godel_number_term (CohenFamilyPoset (i, om)) = 51 + 10 * godel_number_term i + 100 * godel_number_term om
-    | godel_number_term (CohenRealName (a, p)) = 52 + 10 * godel_number_term a + 100 * godel_number_term p
-    | godel_number_term (Aleph a) = 53 + 10 * godel_number_term a
-    | godel_number_term (ContinuumSize m) = 54 + 10 * godel_number_term m
-    | godel_number_term (SuslinTree (t, ord)) = 55 + 10 * godel_number_term t + 100 * godel_number_term ord
-    | godel_number_term (TreePoset t) = 56 + 10 * godel_number_term t
-    | godel_number_term TheoryMK_AC_MA_NegCH = 57
-    | godel_number_term TheoryZFC_MA_NegCH = 58
-    | godel_number_term TheoryZFC_Diamond = 59
-    | godel_number_term TheoryZFC_SH = 60
-    | godel_number_term TheoryZFC_NegSH = 61
-    | godel_number_term (EastonFunction f) = 77 + 10 * godel_number_term f
-    | godel_number_term (EastonPoset f) = 78 + 10 * godel_number_term f
-    | godel_number_term (LevyCollapsePoset (l, k)) = 79 + 10 * godel_number_term l + 100 * godel_number_term k
-    | godel_number_term (SolovayModel (m, k)) = 80 + 10 * godel_number_term m + 100 * godel_number_term k
-    | godel_number_term (TheoryZFC_Easton f) = 81 + 10 * godel_number_term f
-    | godel_number_term TheoryZFC_Inaccessible = 82
-    | godel_number_term TheoryZF_DC_Lebesgue = 83
-    | godel_number_term TheoryZFC_LevyCollapse = 84
-    | godel_number_term (InaccessibleCardinal k) = 85 + 10 * godel_number_term k
-    | godel_number_term (MahloCardinal k) = 86 + 10 * godel_number_term k
-    | godel_number_term (WeaklyCompactCardinal k) = 87 + 10 * godel_number_term k
-    | godel_number_term (MeasurableCardinal k) = 88 + 10 * godel_number_term k
-    | godel_number_term (UltrafilterOn (u, k)) = 89 + 10 * godel_number_term u + 100 * godel_number_term k
-    | godel_number_term (ElementaryEmbedding (j, v, m)) = 90 + 10 * godel_number_term j + 100 * godel_number_term v + 1000 * godel_number_term m
-    | godel_number_term (Ultrapower (v, u)) = 91 + 10 * godel_number_term v + 100 * godel_number_term u
-    | godel_number_term ZeroSharp = 92
-    | godel_number_term TheoryZFC_Mahlo = 93
-    | godel_number_term TheoryZFC_Measurable = 94
-    | godel_number_term (DefinablePowerSet x) = 95 + 10 * godel_number_term x
-    | godel_number_term (LStage a) = 96 + 10 * godel_number_term a
-    | godel_number_term ConstructibleUniverse = 97
-    | godel_number_term TheoryZFC_L = 98
-    | godel_number_term (RelativizedClassCompr (v, m_cls, p)) =
-        99 + 10 * hash_string v + 100 * godel_number_term m_cls + 1000 * godel_number_fm p
-    | godel_number_term (DunaevPName s) = 100 + 10 * godel_number_term s
-    | godel_number_term (GenericVal (tau, g)) =
-        101 + 10 * godel_number_term tau + 100 * godel_number_term g
-    | godel_number_term (PosetPreorder (p, l, one)) =
-        102 + 10 * godel_number_term p + 100 * godel_number_term l + 1000 * godel_number_term one
-    | godel_number_term _ = 20
+  fun checksum_term Empty = 0
+    | checksum_term Univ = 1
+    | checksum_term (Var v) = 2 + hash_string v
+    | checksum_term (TagPair (a, b)) = 3 + 10 * checksum_term a + 100 * checksum_term b
+    | checksum_term (Singleton a) = 4 + 10 * checksum_term a
+    | checksum_term (UnorderedPair (a, b)) = 5 + 10 * checksum_term a + 100 * checksum_term b
+    | checksum_term (Union a) = 6 + 10 * checksum_term a
+    | checksum_term (Power a) = 7 + 10 * checksum_term a
+    | checksum_term (LAlpha a) = 8 + 10 * checksum_term a
+    | checksum_term LUniv = 9
+    | checksum_term (LWellOrder a) = 10 + 10 * checksum_term a
+    | checksum_term (GodelCode n) = 11 + n
+    | checksum_term (ElemSubmodel (m, n)) = 12 + 10 * checksum_term m + 100 * checksum_term n
+    | checksum_term (TransCollapse (m, e)) = 13 + 10 * checksum_term m + 100 * checksum_term e
+    | checksum_term (ChoiceFnL a) = 14 + 10 * checksum_term a
+    | checksum_term (SkolemHull (m, s)) = 16 + 10 * checksum_term m + 100 * checksum_term s
+    | checksum_term (CardSucc a) = 17 + 10 * checksum_term a
+    | checksum_term (PowersetL a) = 18 + 10 * checksum_term a
+    | checksum_term (CondenseTarget a) = 19 + 10 * checksum_term a
+    | checksum_term (GodelF1 (a, b)) = 21 + 10 * checksum_term a + 100 * checksum_term b
+    | checksum_term (GodelF2 (a, b)) = 22 + 10 * checksum_term a + 100 * checksum_term b
+    | checksum_term (GodelF3 (a, b)) = 23 + 10 * checksum_term a + 100 * checksum_term b
+    | checksum_term (GodelF4 a) = 24 + 10 * checksum_term a
+    | checksum_term (GodelF5 (a, b)) = 25 + 10 * checksum_term a + 100 * checksum_term b
+    | checksum_term (GodelF6 a) = 26 + 10 * checksum_term a
+    | checksum_term (GodelF7 a) = 27 + 10 * checksum_term a
+    | checksum_term (GodelF8 a) = 28 + 10 * checksum_term a
+    | checksum_term TheoryMK = 29
+    | checksum_term TheoryMK_AC_GCH = 30
+    | checksum_term TheoryMK_AC_NegCH = 31
+    | checksum_term TheoryZFC = 32
+    | checksum_term TheoryZFC_CH = 33
+    | checksum_term TheoryZFC_NegCH = 34
+    | checksum_term (Poset (p, l, one)) = 42 + 10 * checksum_term p + 100 * checksum_term l + 1000 * checksum_term one
+    | checksum_term (PosetLeq p) = 43 + 10 * checksum_term p
+    | checksum_term (PosetOne p) = 44 + 10 * checksum_term p
+    | checksum_term (ForcingName s) = 45 + 10 * checksum_term s
+    | checksum_term (CanonicalCheckName x) = 46 + 10 * checksum_term x
+    | checksum_term (GenericName p) = 47 + 10 * checksum_term p
+    | checksum_term (NameValuation (tau, g)) = 48 + 10 * checksum_term tau + 100 * checksum_term g
+    | checksum_term (GenericExtension (m, g)) = 49 + 10 * checksum_term m + 100 * checksum_term g
+    | checksum_term (CohenPoset (d, c)) = 50 + 10 * checksum_term d + 100 * checksum_term c
+    | checksum_term (CohenFamilyPoset (i, om)) = 51 + 10 * checksum_term i + 100 * checksum_term om
+    | checksum_term (CohenRealName (a, p)) = 52 + 10 * checksum_term a + 100 * checksum_term p
+    | checksum_term (Aleph a) = 53 + 10 * checksum_term a
+    | checksum_term (ContinuumSize m) = 54 + 10 * checksum_term m
+    | checksum_term (SuslinTree (t, ord)) = 55 + 10 * checksum_term t + 100 * checksum_term ord
+    | checksum_term (TreePoset t) = 56 + 10 * checksum_term t
+    | checksum_term TheoryMK_AC_MA_NegCH = 57
+    | checksum_term TheoryZFC_MA_NegCH = 58
+    | checksum_term TheoryZFC_Diamond = 59
+    | checksum_term TheoryZFC_SH = 60
+    | checksum_term TheoryZFC_NegSH = 61
+    | checksum_term (EastonFunction f) = 77 + 10 * checksum_term f
+    | checksum_term (EastonPoset f) = 78 + 10 * checksum_term f
+    | checksum_term (LevyCollapsePoset (l, k)) = 79 + 10 * checksum_term l + 100 * checksum_term k
+    | checksum_term (SolovayModel (m, k)) = 80 + 10 * checksum_term m + 100 * checksum_term k
+    | checksum_term (TheoryZFC_Easton f) = 81 + 10 * checksum_term f
+    | checksum_term TheoryZFC_Inaccessible = 82
+    | checksum_term TheoryZF_DC_Lebesgue = 83
+    | checksum_term TheoryZFC_LevyCollapse = 84
+    | checksum_term (InaccessibleCardinal k) = 85 + 10 * checksum_term k
+    | checksum_term (MahloCardinal k) = 86 + 10 * checksum_term k
+    | checksum_term (WeaklyCompactCardinal k) = 87 + 10 * checksum_term k
+    | checksum_term (MeasurableCardinal k) = 88 + 10 * checksum_term k
+    | checksum_term (UltrafilterOn (u, k)) = 89 + 10 * checksum_term u + 100 * checksum_term k
+    | checksum_term (ElementaryEmbedding (j, v, m)) = 90 + 10 * checksum_term j + 100 * checksum_term v + 1000 * checksum_term m
+    | checksum_term (Ultrapower (v, u)) = 91 + 10 * checksum_term v + 100 * checksum_term u
+    | checksum_term ZeroSharp = 92
+    | checksum_term TheoryZFC_Mahlo = 93
+    | checksum_term TheoryZFC_Measurable = 94
+    | checksum_term (DefinablePowerSet x) = 95 + 10 * checksum_term x
+    | checksum_term (LStage a) = 96 + 10 * checksum_term a
+    | checksum_term ConstructibleUniverse = 97
+    | checksum_term TheoryZFC_L = 98
+    | checksum_term (RelativizedClassCompr (v, m_cls, p)) =
+        99 + 10 * hash_string v + 100 * checksum_term m_cls + 1000 * checksum_fm p
+    | checksum_term (DunaevPName s) = 100 + 10 * checksum_term s
+    | checksum_term (GenericVal (tau, g)) =
+        101 + 10 * checksum_term tau + 100 * checksum_term g
+    | checksum_term (PosetPreorder (p, l, one)) =
+        102 + 10 * checksum_term p + 100 * checksum_term l + 1000 * checksum_term one
+    | checksum_term _ = 20
 
-  and godel_number_fm False = 0
-    | godel_number_fm True = 1
-    | godel_number_fm (In (t1, t2)) = 2 + 10 * godel_number_term t1 + 100 * godel_number_term t2
-    | godel_number_fm (Eq (t1, t2)) = 3 + 10 * godel_number_term t1 + 100 * godel_number_term t2
-    | godel_number_fm (Subclass (t1, t2)) = 4 + 10 * godel_number_term t1 + 100 * godel_number_term t2
-    | godel_number_fm (Not f) = 5 + 10 * godel_number_fm f
-    | godel_number_fm (And (f1, f2)) = 6 + 10 * godel_number_fm f1 + 100 * godel_number_fm f2
-    | godel_number_fm (Or (f1, f2)) = 7 + 10 * godel_number_fm f1 + 100 * godel_number_fm f2
-    | godel_number_fm (Imp (f1, f2)) = 8 + 10 * godel_number_fm f1 + 100 * godel_number_fm f2
-    | godel_number_fm (Iff (f1, f2)) = 9 + 10 * godel_number_fm f1 + 100 * godel_number_fm f2
-    | godel_number_fm (Forall (v, f)) = 11 + 10 * hash_string v + 100 * godel_number_fm f
-    | godel_number_fm (Exists (v, f)) = 12 + 10 * hash_string v + 100 * godel_number_fm f
-    | godel_number_fm (ExistsUnique (v, f)) = 13 + 10 * hash_string v + 100 * godel_number_fm f
-    | godel_number_fm (BoundedForall (v, b, f)) = 14 + 10 * hash_string v + 100 * godel_number_term b + 1000 * godel_number_fm f
-    | godel_number_fm (BoundedExists (v, b, f)) = 15 + 10 * hash_string v + 100 * godel_number_term b + 1000 * godel_number_fm f
-    | godel_number_fm (IsConstructible t) = 16 + 10 * godel_number_term t
-    | godel_number_fm AxiomVEqualsL = 17
-    | godel_number_fm AxiomChoiceL = 18
-    | godel_number_fm (IsWellOrdered (r, x)) = 19 + 10 * godel_number_term r + 100 * godel_number_term x
-    | godel_number_fm (LWellOrders x) = 20 + 10 * godel_number_term x
-    | godel_number_fm (ElemSubmodelFm (m, n)) = 21 + 10 * godel_number_term m + 100 * godel_number_term n
-    | godel_number_fm (ExtensionalRel (r, m)) = 22 + 10 * godel_number_term r + 100 * godel_number_term m
-    | godel_number_fm (TransCollapseFm (pi, m, t)) = 23 + 10 * godel_number_term pi + 100 * godel_number_term m + 1000 * godel_number_term t
-    | godel_number_fm (CondensationScaffold a) = 24 + 10 * godel_number_term a
-    | godel_number_fm (IsCardinal t) = 26 + 10 * godel_number_term t
-    | godel_number_fm (IsCardSucc (a, b)) = 27 + 10 * godel_number_term a + 100 * godel_number_term b
-    | godel_number_fm (CondensationLemma (m, lam, alp)) = 28 + 10 * godel_number_term m + 100 * godel_number_term lam + 1000 * godel_number_term alp
-    | godel_number_fm (LowenheimSkolemReflection (x, kap, lam)) = 29 + 10 * godel_number_term x + 100 * godel_number_term kap + 1000 * godel_number_term lam
-    | godel_number_fm (RankBounding (m, alp, kap)) = 30 + 10 * godel_number_term m + 100 * godel_number_term alp + 1000 * godel_number_term kap
-    | godel_number_fm (SubclassPowersetL (kap, succ)) = 31 + 10 * godel_number_term kap + 100 * godel_number_term succ
-    | godel_number_fm (CardPowersetLEq (kap, succ)) = 32 + 10 * godel_number_term kap + 100 * godel_number_term succ
-    | godel_number_fm AxiomGCHInL = 33
-    | godel_number_fm (IsInnerModel a) = 35 + 10 * godel_number_term a
-    | godel_number_fm (OrdInModel a) = 36 + 10 * godel_number_term a
-    | godel_number_fm (ClosedGodelOps a) = 37 + 10 * godel_number_term a
-    | godel_number_fm (FormulaAbsolute (m, p)) = 38 + 10 * godel_number_term m + 100 * godel_number_fm p
-    | godel_number_fm (ConsistencyOf a) = 39 + 10 * godel_number_term a
-    | godel_number_fm (RelativeConsistency (a, b)) = 40 + 10 * godel_number_term a + 100 * godel_number_term b
-    | godel_number_fm AxiomConMKImpliesConMKACGCH = 41
-    | godel_number_fm (PosetCompat (p, q, pos)) = 51 + 10 * godel_number_term p + 100 * godel_number_term q + 1000 * godel_number_term pos
-    | godel_number_fm (PosetIncompat (p, q, pos)) = 52 + 10 * godel_number_term p + 100 * godel_number_term q + 1000 * godel_number_term pos
-    | godel_number_fm (IsAntichain (a, pos)) = 53 + 10 * godel_number_term a + 100 * godel_number_term pos
-    | godel_number_fm (HasCCC pos) = 54 + 10 * godel_number_term pos
-    | godel_number_fm (IsDense (d, pos)) = 55 + 10 * godel_number_term d + 100 * godel_number_term pos
-    | godel_number_fm (IsDenseBelow (d, p, pos)) = 56 + 10 * godel_number_term d + 100 * godel_number_term p + 1000 * godel_number_term pos
-    | godel_number_fm (IsFilter (g, pos)) = 57 + 10 * godel_number_term g + 100 * godel_number_term pos
-    | godel_number_fm (IsGenericFilter (g, pos, dfam)) = 58 + 10 * godel_number_term g + 100 * godel_number_term pos + 1000 * godel_number_term dfam
-    | godel_number_fm (Forces (p, pos, phi)) = 59 + 10 * godel_number_term p + 100 * godel_number_term pos + 1000 * godel_number_fm phi
-    | godel_number_fm (TruthLemmaFm (m, g, pos, phi)) = 60 + 10 * godel_number_term m + 100 * godel_number_term g + 1000 * godel_number_fm phi
-    | godel_number_fm (GenericExtensionSat (m, g, phi)) = 61 + 10 * godel_number_term m + 100 * godel_number_term g + 1000 * godel_number_fm phi
-    | godel_number_fm (CardinalsPreserved (m, ext)) = 62 + 10 * godel_number_term m + 100 * godel_number_term ext
-    | godel_number_fm (DistinctCohenReals (f, k, ext)) = 63 + 10 * godel_number_term f + 100 * godel_number_term k + 1000 * godel_number_term ext
-    | godel_number_fm ContinuumHypothesis = 64
-    | godel_number_fm NegContinuumHypothesis = 65
-    | godel_number_fm ContinuumAtLeastAleph2 = 66
-    | godel_number_fm IndependenceOfCH = 67
-    | godel_number_fm (MartinsAxiom k) = 68 + 10 * godel_number_term k
-    | godel_number_fm MartinsAxiomFull = 69
-    | godel_number_fm (IsSuslinTree t) = 70 + 10 * godel_number_term t
-    | godel_number_fm SuslinHypothesis = 71
-    | godel_number_fm NegSuslinHypothesis = 72
-    | godel_number_fm DiamondPrinciple = 73
-    | godel_number_fm MAImpliesSH = 74
-    | godel_number_fm DiamondImpliesNegSH = 75
-    | godel_number_fm IndependenceOfSH = 76
-    | godel_number_fm (IsEastonFunction f) = 77 + 10 * godel_number_term f
-    | godel_number_fm (EastonSupportCondition (p, g)) = 78 + 10 * godel_number_term p + 100 * godel_number_term g
-    | godel_number_fm (PreservesCofinalities (p, m)) = 79 + 10 * godel_number_term p + 100 * godel_number_term m
-    | godel_number_fm (EastonPowersTheorem f) = 80 + 10 * godel_number_term f
-    | godel_number_fm (IsLevyCollapse (p, l, k)) = 81 + 10 * godel_number_term p + 100 * godel_number_term l + 1000 * godel_number_term k
-    | godel_number_fm (LevyCollapsesToOmega1 (m, k)) = 82 + 10 * godel_number_term m + 100 * godel_number_term k
-    | godel_number_fm (SolovayModelLebesgue m) = 83 + 10 * godel_number_term m
-    | godel_number_fm (RelativeConsistencyEaston f) = 84 + 10 * godel_number_term f
-    | godel_number_fm RelativeConsistencySolovay = 85
-    | godel_number_fm (InaccessibleDef k) = 86 + 10 * godel_number_term k
-    | godel_number_fm (IsMahlo k) = 87 + 10 * godel_number_term k
-    | godel_number_fm (IsStationaryIn (s, k)) = 88 + 10 * godel_number_term s + 100 * godel_number_term k
-    | godel_number_fm (IsWeaklyCompact k) = 89 + 10 * godel_number_term k
-    | godel_number_fm (HasTreeProperty k) = 90 + 10 * godel_number_term k
-    | godel_number_fm (IsMeasurable k) = 91 + 10 * godel_number_term k
-    | godel_number_fm (IsKappaCompleteUltrafilter (u, k)) = 92 + 10 * godel_number_term u + 100 * godel_number_term k
-    | godel_number_fm (IsElementaryEmbedding (j, v, m)) = 93 + 10 * godel_number_term j + 100 * godel_number_term v + 1000 * godel_number_term m
-    | godel_number_fm (CriticalPoint (j, k)) = 94 + 10 * godel_number_term j + 100 * godel_number_term k
-    | godel_number_fm (IsUltrapower (u_mod, v, u)) = 95 + 10 * godel_number_term u_mod + 100 * godel_number_term v + 1000 * godel_number_term u
-    | godel_number_fm (ScottsTheoremVNotL k) = 96 + 10 * godel_number_term k
-    | godel_number_fm (ExistsZeroSharp k) = 97 + 10 * godel_number_term k
-    | godel_number_fm (IsDefinableSubset (y, x)) = 98 + 10 * godel_number_term y + 100 * godel_number_term x
-    | godel_number_fm (InLStage (x, a)) = 99 + 10 * godel_number_term x + 100 * godel_number_term a
-    | godel_number_fm (InL x) = 100 + 10 * godel_number_term x
-    | godel_number_fm (LGCHTheorem k) = 101 + 10 * godel_number_term k
-    | godel_number_fm (LWellOrderingTheorem x) = 102 + 10 * godel_number_term x
-    | godel_number_fm (InnerModelCriterionNBG m) = 103 + 10 * godel_number_term m
-    | godel_number_fm (RelativizedAxiomHolds (m, phi)) =
-        104 + 10 * godel_number_term m + 100 * godel_number_fm phi
-    | godel_number_fm (IsForcingPoset (p, l, one)) =
-        105 + 10 * godel_number_term p + 100 * godel_number_term l + 1000 * godel_number_term one
-    | godel_number_fm (IsDunaevPName (tau, pos)) =
-        106 + 10 * godel_number_term tau + 100 * godel_number_term pos
-    | godel_number_fm (CheckNameValIdentity (x, g)) =
-        107 + 10 * godel_number_term x + 100 * godel_number_term g
-    | godel_number_fm _ = 34
+  and checksum_fm False = 0
+    | checksum_fm True = 1
+    | checksum_fm (In (t1, t2)) = 2 + 10 * checksum_term t1 + 100 * checksum_term t2
+    | checksum_fm (Eq (t1, t2)) = 3 + 10 * checksum_term t1 + 100 * checksum_term t2
+    | checksum_fm (Subclass (t1, t2)) = 4 + 10 * checksum_term t1 + 100 * checksum_term t2
+    | checksum_fm (Not f) = 5 + 10 * checksum_fm f
+    | checksum_fm (And (f1, f2)) = 6 + 10 * checksum_fm f1 + 100 * checksum_fm f2
+    | checksum_fm (Or (f1, f2)) = 7 + 10 * checksum_fm f1 + 100 * checksum_fm f2
+    | checksum_fm (Imp (f1, f2)) = 8 + 10 * checksum_fm f1 + 100 * checksum_fm f2
+    | checksum_fm (Iff (f1, f2)) = 9 + 10 * checksum_fm f1 + 100 * checksum_fm f2
+    | checksum_fm (Forall (v, f)) = 11 + 10 * hash_string v + 100 * checksum_fm f
+    | checksum_fm (Exists (v, f)) = 12 + 10 * hash_string v + 100 * checksum_fm f
+    | checksum_fm (ExistsUnique (v, f)) = 13 + 10 * hash_string v + 100 * checksum_fm f
+    | checksum_fm (BoundedForall (v, b, f)) = 14 + 10 * hash_string v + 100 * checksum_term b + 1000 * checksum_fm f
+    | checksum_fm (BoundedExists (v, b, f)) = 15 + 10 * hash_string v + 100 * checksum_term b + 1000 * checksum_fm f
+    | checksum_fm (IsConstructible t) = 16 + 10 * checksum_term t
+    | checksum_fm AxiomVEqualsL = 17
+    | checksum_fm AxiomChoiceL = 18
+    | checksum_fm (IsWellOrdered (r, x)) = 19 + 10 * checksum_term r + 100 * checksum_term x
+    | checksum_fm (LWellOrders x) = 20 + 10 * checksum_term x
+    | checksum_fm (ElemSubmodelFm (m, n)) = 21 + 10 * checksum_term m + 100 * checksum_term n
+    | checksum_fm (ExtensionalRel (r, m)) = 22 + 10 * checksum_term r + 100 * checksum_term m
+    | checksum_fm (TransCollapseFm (pi, m, t)) = 23 + 10 * checksum_term pi + 100 * checksum_term m + 1000 * checksum_term t
+    | checksum_fm (CondensationScaffold a) = 24 + 10 * checksum_term a
+    | checksum_fm (IsCardinal t) = 26 + 10 * checksum_term t
+    | checksum_fm (IsCardSucc (a, b)) = 27 + 10 * checksum_term a + 100 * checksum_term b
+    | checksum_fm (CondensationLemma (m, lam, alp)) = 28 + 10 * checksum_term m + 100 * checksum_term lam + 1000 * checksum_term alp
+    | checksum_fm (LowenheimSkolemReflection (x, kap, lam)) = 29 + 10 * checksum_term x + 100 * checksum_term kap + 1000 * checksum_term lam
+    | checksum_fm (RankBounding (m, alp, kap)) = 30 + 10 * checksum_term m + 100 * checksum_term alp + 1000 * checksum_term kap
+    | checksum_fm (SubclassPowersetL (kap, succ)) = 31 + 10 * checksum_term kap + 100 * checksum_term succ
+    | checksum_fm (CardPowersetLEq (kap, succ)) = 32 + 10 * checksum_term kap + 100 * checksum_term succ
+    | checksum_fm AxiomGCHInL = 33
+    | checksum_fm (IsInnerModel a) = 35 + 10 * checksum_term a
+    | checksum_fm (OrdInModel a) = 36 + 10 * checksum_term a
+    | checksum_fm (ClosedGodelOps a) = 37 + 10 * checksum_term a
+    | checksum_fm (FormulaAbsolute (m, p)) = 38 + 10 * checksum_term m + 100 * checksum_fm p
+    | checksum_fm (ConsistencyOf a) = 39 + 10 * checksum_term a
+    | checksum_fm (RelativeConsistency (a, b)) = 40 + 10 * checksum_term a + 100 * checksum_term b
+    | checksum_fm AxiomConMKImpliesConMKACGCH = 41
+    | checksum_fm (PosetCompat (p, q, pos)) = 51 + 10 * checksum_term p + 100 * checksum_term q + 1000 * checksum_term pos
+    | checksum_fm (PosetIncompat (p, q, pos)) = 52 + 10 * checksum_term p + 100 * checksum_term q + 1000 * checksum_term pos
+    | checksum_fm (IsAntichain (a, pos)) = 53 + 10 * checksum_term a + 100 * checksum_term pos
+    | checksum_fm (HasCCC pos) = 54 + 10 * checksum_term pos
+    | checksum_fm (IsDense (d, pos)) = 55 + 10 * checksum_term d + 100 * checksum_term pos
+    | checksum_fm (IsDenseBelow (d, p, pos)) = 56 + 10 * checksum_term d + 100 * checksum_term p + 1000 * checksum_term pos
+    | checksum_fm (IsFilter (g, pos)) = 57 + 10 * checksum_term g + 100 * checksum_term pos
+    | checksum_fm (IsGenericFilter (g, pos, dfam)) = 58 + 10 * checksum_term g + 100 * checksum_term pos + 1000 * checksum_term dfam
+    | checksum_fm (Forces (p, pos, phi)) = 59 + 10 * checksum_term p + 100 * checksum_term pos + 1000 * checksum_fm phi
+    | checksum_fm (TruthLemmaFm (m, g, pos, phi)) = 60 + 10 * checksum_term m + 100 * checksum_term g + 1000 * checksum_fm phi
+    | checksum_fm (GenericExtensionSat (m, g, phi)) = 61 + 10 * checksum_term m + 100 * checksum_term g + 1000 * checksum_fm phi
+    | checksum_fm (CardinalsPreserved (m, ext)) = 62 + 10 * checksum_term m + 100 * checksum_term ext
+    | checksum_fm (DistinctCohenReals (f, k, ext)) = 63 + 10 * checksum_term f + 100 * checksum_term k + 1000 * checksum_term ext
+    | checksum_fm ContinuumHypothesis = 64
+    | checksum_fm NegContinuumHypothesis = 65
+    | checksum_fm ContinuumAtLeastAleph2 = 66
+    | checksum_fm IndependenceOfCH = 67
+    | checksum_fm (MartinsAxiom k) = 68 + 10 * checksum_term k
+    | checksum_fm MartinsAxiomFull = 69
+    | checksum_fm (IsSuslinTree t) = 70 + 10 * checksum_term t
+    | checksum_fm SuslinHypothesis = 71
+    | checksum_fm NegSuslinHypothesis = 72
+    | checksum_fm DiamondPrinciple = 73
+    | checksum_fm MAImpliesSH = 74
+    | checksum_fm DiamondImpliesNegSH = 75
+    | checksum_fm IndependenceOfSH = 76
+    | checksum_fm (IsEastonFunction f) = 77 + 10 * checksum_term f
+    | checksum_fm (EastonSupportCondition (p, g)) = 78 + 10 * checksum_term p + 100 * checksum_term g
+    | checksum_fm (PreservesCofinalities (p, m)) = 79 + 10 * checksum_term p + 100 * checksum_term m
+    | checksum_fm (EastonPowersTheorem f) = 80 + 10 * checksum_term f
+    | checksum_fm (IsLevyCollapse (p, l, k)) = 81 + 10 * checksum_term p + 100 * checksum_term l + 1000 * checksum_term k
+    | checksum_fm (LevyCollapsesToOmega1 (m, k)) = 82 + 10 * checksum_term m + 100 * checksum_term k
+    | checksum_fm (SolovayModelLebesgue m) = 83 + 10 * checksum_term m
+    | checksum_fm (RelativeConsistencyEaston f) = 84 + 10 * checksum_term f
+    | checksum_fm RelativeConsistencySolovay = 85
+    | checksum_fm (InaccessibleDef k) = 86 + 10 * checksum_term k
+    | checksum_fm (IsMahlo k) = 87 + 10 * checksum_term k
+    | checksum_fm (IsStationaryIn (s, k)) = 88 + 10 * checksum_term s + 100 * checksum_term k
+    | checksum_fm (IsWeaklyCompact k) = 89 + 10 * checksum_term k
+    | checksum_fm (HasTreeProperty k) = 90 + 10 * checksum_term k
+    | checksum_fm (IsMeasurable k) = 91 + 10 * checksum_term k
+    | checksum_fm (IsKappaCompleteUltrafilter (u, k)) = 92 + 10 * checksum_term u + 100 * checksum_term k
+    | checksum_fm (IsElementaryEmbedding (j, v, m)) = 93 + 10 * checksum_term j + 100 * checksum_term v + 1000 * checksum_term m
+    | checksum_fm (CriticalPoint (j, k)) = 94 + 10 * checksum_term j + 100 * checksum_term k
+    | checksum_fm (IsUltrapower (u_mod, v, u)) = 95 + 10 * checksum_term u_mod + 100 * checksum_term v + 1000 * checksum_term u
+    | checksum_fm (ScottsTheoremVNotL k) = 96 + 10 * checksum_term k
+    | checksum_fm (ExistsZeroSharp k) = 97 + 10 * checksum_term k
+    | checksum_fm (IsDefinableSubset (y, x)) = 98 + 10 * checksum_term y + 100 * checksum_term x
+    | checksum_fm (InLStage (x, a)) = 99 + 10 * checksum_term x + 100 * checksum_term a
+    | checksum_fm (InL x) = 100 + 10 * checksum_term x
+    | checksum_fm (LGCHTheorem k) = 101 + 10 * checksum_term k
+    | checksum_fm (LWellOrderingTheorem x) = 102 + 10 * checksum_term x
+    | checksum_fm (InnerModelCriterionNBG m) = 103 + 10 * checksum_term m
+    | checksum_fm (RelativizedAxiomHolds (m, phi)) =
+        104 + 10 * checksum_term m + 100 * checksum_fm phi
+    | checksum_fm (IsForcingPoset (p, l, one)) =
+        105 + 10 * checksum_term p + 100 * checksum_term l + 1000 * checksum_term one
+    | checksum_fm (IsDunaevPName (tau, pos)) =
+        106 + 10 * checksum_term tau + 100 * checksum_term pos
+    | checksum_fm (CheckNameValIdentity (x, g)) =
+        107 + 10 * checksum_term x + 100 * checksum_term g
+    | checksum_fm _ = 34
 
   fun eval_canonical_well_ordering_l 0 = []
     | eval_canonical_well_ordering_l 1 = []
@@ -4151,19 +4155,25 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
       else List.exists (fn c => eval_sat in_rel n_domain ((var, c) :: env) phi) m_domain
     end
 
+  (* class_term has display forms for sets with at most two elements, so an element with more
+     predecessors is refused, as are a cycle and a relation that is not extensional. *)
   fun eval_mostowski_collapse e_rel domain =
     let
-      fun collapse_elem elem =
-        let
-          val preds = List.filter (fn y => e_rel y elem) domain
-          val collapsed_preds = List.map collapse_elem preds
-        in
-          case collapsed_preds of
+      fun member x xs = List.exists (fn y => y = x) xs
+      val carrier = List.rev (List.foldl (fn (x, acc) => if member x acc then acc else x :: acc) [] domain)
+      fun preds_of elem = List.filter (fn y => e_rel y elem) carrier
+      val _ =
+        if List.exists (fn x => List.exists (fn y => x <> y andalso preds_of x = preds_of y) carrier) carrier
+        then raise Fail "eval_mostowski_collapse: the relation is not extensional" else ()
+      fun collapse_below path elem =
+        if member elem path then raise Fail "eval_mostowski_collapse: the relation has a cycle"
+        else
+          case List.map (collapse_below (elem :: path)) (preds_of elem) of
               [] => Empty
             | [p] => Singleton p
             | [p1, p2] => UnorderedPair (p1, p2)
-            | p1 :: p2 :: _ => UnorderedPair (p1, p2)
-        end
+            | _ => raise Fail "eval_mostowski_collapse: an element has more than two predecessors"
+      fun collapse_elem elem = collapse_below [] elem
     in
       List.map (fn x => (x, collapse_elem x)) domain
     end
@@ -4206,9 +4216,11 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
   fun prove_condensation_scaffold lambda = axiom_condensation_scaffold lambda
 
   (* Godel Condensation Lemma and Generalized Continuum Hypothesis in L (L |= GCH) *)
-  fun eval_skolem_hull_l in_rel ambient_domain generators =
+  (* The closure of the generators under predecessors. It adds no witnesses of existential formulas,
+     so it is not a Skolem hull and need not be an elementary submodel. *)
+  fun eval_membership_closure_l in_rel ambient_domain generators =
     let
-      fun add_witnesses current =
+      fun add_predecessors current =
         let
           val new_elems = List.filter (fn d =>
             List.exists (fn g => in_rel d g) current andalso
@@ -4216,10 +4228,10 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
           ) ambient_domain
         in
           if List.null new_elems then current
-          else add_witnesses (current @ new_elems)
+          else add_predecessors (current @ new_elems)
         end
     in
-      add_witnesses generators
+      add_predecessors generators
     end
 
   fun eval_condensation_lemma in_rel submodel_domain lambda_bound =
@@ -8102,8 +8114,8 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
         | _ => false
 
       (* Tests for Canonical Well-Ordering of L, AC, and Condensation Scaffolding *)
-      val gn_false = godel_number_fm False
-      val gn_in = godel_number_fm (In (Var "x", Var "y"))
+      val gn_false = checksum_fm False
+      val gn_in = checksum_fm (In (Var "x", Var "y"))
       val gn_ok = (gn_false = 0 andalso gn_in > 0)
 
       val l_wo_0 = eval_canonical_well_ordering_l 0
@@ -8132,9 +8144,15 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
       fun test_e (Var "a") (Var "b") = true
         | test_e _ _ = false
       val coll_res = eval_mostowski_collapse test_e coll_dom
-      val coll_ok = case coll_res of
+      fun refuses rel dom = (ignore (eval_mostowski_collapse rel dom); false) handle Fail _ => true
+      fun code_less (GodelCode m) (GodelCode n) = m < n
+        | code_less _ _ = false
+      val coll_ok = (case coll_res of
           [(Var "a", Empty), (Var "b", Singleton Empty)] => true
-        | _ => false
+        | _ => false)
+        andalso refuses code_less (List.tabulate (4, GodelCode))
+        andalso refuses (fn _ => fn _ => false) coll_dom
+        andalso refuses (fn x => fn y => x <> y) coll_dom
 
       val can_wo_thm = prove_canonical_well_order (Var "alpha")
       val can_wo_ok = case can_wo_thm of
@@ -8168,7 +8186,7 @@ structure MKTD_Foundations :> MKTD_FOUNDATIONS = struct
 
       (* Tests for Godel Condensation Lemma and GCH in L *)
       val sh_gen = [Empty]
-      val sh_res = eval_skolem_hull_l hf_in l3 sh_gen
+      val sh_res = eval_membership_closure_l hf_in l3 sh_gen
       val sh_ok = List.exists (fn x => x = Empty) sh_res
 
       val (cond_alp, cond_map) = eval_condensation_lemma hf_in l2 3
