@@ -1755,7 +1755,7 @@ etc ...
 \subsection{Grothendieck--Tarski Universes and the Canonical Cumulative Hierarchy \texorpdfstring{$U = V_{U \cap \On}$}{U = V at the ordinal height of U}}
 
 This subsection separates the definitions and conditional kernel result
-in \path{program/types/universe_definitions.ML}
+in \path{program/mktd1/library/universe_definitions.ML}
 from the ordinary mathematical characterization.
 Here $\operatorname{Universe}(U)$ always means all six conditions of
 % no-kernelstmt: def_class_universe -- The class-theory chapter displays def_class_preuniverse and def_class_universe.
@@ -2013,8 +2013,8 @@ The corrected membership comprehensions above denote $H$ and $Q$.
 Consequently, for a wellorderable set universe of \texttt{def\_class\_universe}, all
 premises of the ordinary interpretation of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} hold.
 The library derives the corresponding laws from \texttt{thm\_transfinite\_recursion}
-in \path{program/types/von_neumann_stages.ML} and
-\path{program/types/set_rank.ML}.
+in \path{program/mktd1/library/von_neumann_stages.ML} and
+\path{program/mktd1/library/set_rank.ML}.
 \end{proposition}
 \begin{proof}
 The ordinary transfinite recursion construction below supplies each
@@ -2080,7 +2080,7 @@ hierarchy on set ordinals. For a total class function $G$ on $\V$,
 \texttt{thm\_transfinite\_recursion} gives a unique solution with domain $\On$.
 The induction and recursion chapter displays its kernel statement.
 % no-kernelstmt: thm_transfinite_recursion -- The induction and recursion chapter displays the existence and uniqueness theorem.
-The lemmas in \path{program/types/universe_definitions.ML} isolate individual steps.
+The lemmas in \path{program/mktd1/library/universe_definitions.ML} isolate individual steps.
 In particular \texttt{thm\_transfinite\_recursion\_equation} uses coverage by approximations,
 \texttt{thm\_transfinite\_approx\_coherence} and \texttt{thm\_transfinite\_recursion\_uniqueness}
 use graph agreement, and \texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion}

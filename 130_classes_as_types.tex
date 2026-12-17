@@ -264,11 +264,10 @@ an arbitrary formula requires deciding that formula.
 
 In Obelisk these two laws need no new axiom: for object-level $\varphi$
 they are theorems of the core (Morse--Kelley with Tarski's axiom), by the
-argument just given (MKTD1 model article, ``Conditionals are
-eliminable''). The MKTD1 kernel follows this since 2026-12-04: its rule
-\texttt{IfDef} defines the class conditional as the comprehension class
-above, and the library derives the two laws from it. The former axioms
-\texttt{IfTrueAx} and \texttt{IfFalseAx} remain in the kernel, unused.
+argument just given (\href{https://obeliskproofassistant.github.io/rules/mktd1_rules.pdf}{\emph{Derivation
+Rules of MKTD1}}, lemma ``Eliminability of the class conditional in the core''). The rule
+\texttt{IfDef} of the MKTD1 kernel defines the class conditional as the comprehension class
+above, and the library derives the two laws from it.
 
 
 
@@ -1634,7 +1633,7 @@ with $\pr_1,\pr_2$ obtained by specializing the tag in $\pr(s)(L)$ to $1$ and $2
 and \texttt{def\_second\_projection}: \kernelstmt{def_second_projection}.
 These are theorems of
 MKTD1 (core: MK and Tarski's axiom; no added axiom). Their proof terms are in
-\texttt{set\_theory\_prover/program/types/type\_former\_models.ML} and are checked by
+\texttt{set\_theory\_prover/program/mktd1/library/type\_former\_models.ML} and are checked by
 the MKTD1 kernel (\texttt{DefGen.verify}) during the full kernel load. Entry \texttt{thm\_dependent\_type\_sizes} proves the size assertion of
 Theorem~\ref{thm:sigma_carrier_model}. If the domain and each fibre are sets,
 the dependent sum and product are both sets. The proof collects the sets of
@@ -2188,7 +2187,7 @@ $D\subseteq\Dom(F)$, and $\operatorname{FamIn}(F,G)$ holds.
 Then \texttt{thm\_dependent\_product\_abstraction} gives a unique
 $f\in\Pi G$ with $\operatorname{FamEqOver}(f,F,D)$.
 The proofs of the size and abstraction theorems are in
-\texttt{set\_theory\_prover/program/types/set\_images.ML}.
+\texttt{set\_theory\_prover/program/mktd1/library/set\_images.ML}.
 % no-kernelstmt: thm_dependent_product_abstraction -- the quantified sequent exceeds the print width.
 \pagebreak
 \subsection{Polynomial functors, W--types and M--types}

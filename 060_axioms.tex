@@ -47,15 +47,16 @@ extensionality, heredity (a subclass of a set is a set), powerset,
 $\in$-induction, limitation of size, pairing of sets, infinity ($\omega$
 is a set), Tarski's axiom (every set is an element of a set-sized
 universe) and global choice. The exact list, with the form in which the
-prover states each axiom, is in the MKTD1 model article on the Obelisk website (section ``Axioms of
-the base theory''). This chapter states some of them in other
+prover states each axiom, is in
+\href{https://obeliskproofassistant.github.io/rules/mktd1_rules.pdf}{\emph{Derivation Rules of MKTD1}}
+(section ``Class-theory axioms and extension rules''). This chapter states some of them in other
 forms: limitation of size, for instance, is stated below through
 class-function images, while the prover states it with cardinalities
 ($X\in\V\iff|X|\prec|\V|$); this book does not prove that the two
 forms are equivalent. Everything else in the book (the Dunaev pair,
 families, quotation, explicit substitution and so on) is an extension of
 the core and is experimental (the list of extensions is
-\texttt{docs/extensions.txt} in the prover's repository). The union axiom is
+\texttt{docs/reference/extensions.txt} in the prover's repository). The union axiom is
 not part of the list: it follows from the others. The prover derives it
 % no-kernelstmt: thm_union -- Cited for its proof dependency; the chapter on Levy gives the alternative argument.
 from Tarski's axiom and heredity (entry \texttt{thm\_union}). Levy's proof, in the

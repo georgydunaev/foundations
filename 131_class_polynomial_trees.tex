@@ -423,7 +423,7 @@ like $\omega$ in \texttt{def\_omega} by a quantifier over classes.
 \par\smallskip\noindent{\small \kernelstmt{def_w_closed}\par}\smallskip
 \par\smallskip\noindent{\small \kernelstmt{def_w_type}\par}\smallskip
 Introduction, induction and inversion are MKTD1 theorems, with proof
-terms in \texttt{set\_theory\_prover/program/types/type\_former\_models.ML}.
+terms in \texttt{set\_theory\_prover/program/mktd1/library/type\_former\_models.ML}.
 \par\smallskip\noindent{\small \kernelstmt{thm_w_type_introduction}\par}\smallskip
 \par\smallskip\noindent{\small \kernelstmt{thm_w_type_induction}\par}\smallskip
 \par\smallskip\noindent{\small \kernelstmt{thm_w_type_inversion}\par}\smallskip
@@ -489,9 +489,9 @@ Section~\ref{sec:W_set_arities} identifies the latter with the
 finite-stage carrier for finite arities.
 \Done
 
-The formal recursion rule with its computation equation
-(W--elim and W--comp) is not yet an MKTD1 theorem; the proof above shows
-what it needs.
+The theorem \texttt{thm\_w\_type\_recursion} is recursion into one class
+$X$, with its computation equation. It does not state the rule W--elim for
+a family of types over $\mathrm W(B)$.
 
 \subsubsection{M--types}
 A word over $\V$ is coded by the empty set or by a Dunaev pair of its
