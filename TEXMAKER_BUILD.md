@@ -89,7 +89,7 @@ references or citations. The book still has underfull boxes. Both supplements
 have an empty bibliography.
 
 The book reads the datatype listing directly between the PDF markers in the
-companion prover's `program/newchecker/01_core_ast.ML`. Keep the two checkouts
+companion prover's `program/mktd1/kernel/01_core_ast.ML`. Keep the two checkouts
 next to each other to include it. A standalone foundations checkout prints
 the explanatory note in its place.
 

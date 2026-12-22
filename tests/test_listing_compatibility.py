@@ -83,7 +83,7 @@ class TestOptionalListingCompatibility(unittest.TestCase):
             book = root / "book"
             book.mkdir()
             if companion_present:
-                companion = root / "set_theory_prover" / "program" / "newchecker"
+                companion = root / "set_theory_prover" / "program" / "mktd1" / "kernel"
                 companion.mkdir(parents=True)
                 (companion / "01_core_ast.ML").write_text(
                     "(*!\\typeout{LISTING-BEFORE}!*)\n"
