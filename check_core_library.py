@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from sibling import sibling
+
 
 ROOT = Path(__file__).resolve().parent
 REQUIRED = {
@@ -46,8 +48,8 @@ def check_target(target, entries):
 
 
 def main():
-    prover = ROOT.parent / "set_theory_prover"
-    generated = ROOT.parent / "obeliskproofassistant.github.io" / "generated"
+    prover = sibling("set_theory_prover")
+    generated = sibling("obeliskproofassistant.github.io") / "generated"
     try:
         subprocess.run([sys.executable, str(prover / "tools/kernel_pass.py"), "validate"],
                        check=True)

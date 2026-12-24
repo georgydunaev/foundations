@@ -4,9 +4,12 @@
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from sibling import sibling
 MKTD_ML = ROOT / "examples" / "mktd_foundations.ML"
 POLY = shutil.which("poly")
 
@@ -1109,7 +1112,7 @@ class TestMKTDML(unittest.TestCase):
         import json
         import re
 
-        db_path = ROOT.parent / "obeliskproofassistant.github.io" / "generated" / "theory_db.json"
+        db_path = sibling("obeliskproofassistant.github.io") / "generated" / "theory_db.json"
         self.assertTrue(db_path.is_file(), f"Missing {db_path}")
         db = json.loads(db_path.read_text(encoding="utf-8"))
         entries_by_id = {e["name"]: e for e in db.get("entries", [])}
