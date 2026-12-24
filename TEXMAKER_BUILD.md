@@ -1,7 +1,7 @@
 # Building the book with Texmaker and TeX Live 2024
 
 The Schrödinger thesis and notes moved to the repository `thesis2027`
-(`schrodinger_manuscript/README.md` has their build steps).
+(`thesis2027/schrodinger_manuscript/README.md` has their build steps).
 For the complete book, select `001_foundations.tex`. Run commands from the
 repository directory. Keep the source encoding UTF-8 and the build-subdirectory
 option disabled (`Tools\OutputDir=false`) for the commands below. The book uses

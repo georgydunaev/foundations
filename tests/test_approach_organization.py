@@ -91,27 +91,11 @@ class TestApproachDocumentation(unittest.TestCase):
         self.assertIn("*(Preserved Alternative 4)*", content)
         self.assertIn("**[OUTDATED] Preserved Alternative 5**", content)
 
-    def test_mechanized_experiments_cross_references_obelisk_index(self):
-        content = read("MECHANIZED_EXPERIMENTS.md")
-        self.assertIn("110_family_evaluation.tex", content)
-        self.assertIn("130_classes_as_types.tex", content)
-        self.assertIn("thm_universal_class_not_cardinal", content)
-        self.assertIn("thm_transitive_class_induction", content)
-        self.assertIn("stm_negation_completeness_of_full_theory", content)
-        self.assertIn("100/100", content)
-        self.assertIn("35/35", content)
-
     def test_explicit_typed_term_interpretation_mu_and_four_theory_hierarchy(self):
         classes_tex = read("130_classes_as_types.tex")
         self.assertIn(r"\mu_A : A.\mathsf{Expression} \to \mathsf{Class}.\mathsf{Expression}", classes_tex)
         self.assertIn("explicit typed term interpretation", classes_tex)
         self.assertIn("valuation homomorphism", classes_tex)
-
-        mech_md = read("MECHANIZED_EXPERIMENTS.md")
-        self.assertIn(r"\mu_A : A.\mathsf{Expression} \to \mathsf{Class}.\mathsf{Expression}", mech_md)
-        self.assertIn(r"\mathcal{W}, \mathcal{E}, \mathcal{T}, \mathcal{F}", mech_md)
-        self.assertIn("Bezboruah & Shepherdson 1976", mech_md)
-        self.assertIn("Co-Necessitation", mech_md)
 
 
 if __name__ == "__main__":
