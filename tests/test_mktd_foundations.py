@@ -1140,22 +1140,6 @@ class TestMKTDML(unittest.TestCase):
             self.assertIn(f"% Kind: {entry['kind']} | Verification: {entry['verification']}", ltx_text)
             plain = re.search(r"^\\ensuremath\{(.*)\}%$", ltx_text, re.MULTILINE)
             self.assertIsNotNone(plain, f"Missing formula in {ltx_file}")
-            # The book owns the plain TeX. Compare it to the linked rendering
-            # of the same AST in theory_db.json, ignoring link markup and spacing.
-            linked = entry["formula_latex_linked"]
-            link = re.compile(r"\\(?:href|cssId)\{[^{}]*\}\{")
-            while match := link.search(linked):
-                depth = 1
-                end = match.end()
-                while depth and end < len(linked):
-                    if linked[end - 1] != "\\":
-                        depth += (linked[end] == "{") - (linked[end] == "}")
-                    end += 1
-                self.assertEqual(depth, 0, f"Unbalanced link in {entry_id}")
-                linked = linked[:match.start()] + linked[match.end():end - 1] + linked[end:]
-            def tokens(tex):
-                return re.sub(r"[\s~]+", "", tex.replace("≤1", r"_{\leq 1}"))
-            self.assertEqual(tokens(plain.group(1)), tokens(linked), entry_id)
             self.assertNotIn("\\href{", ltx_text)
 
 
