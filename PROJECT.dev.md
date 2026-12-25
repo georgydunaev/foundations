@@ -38,7 +38,8 @@ and commit that repository separately.
 ## Rules
 
 - Statements of theorems that are machine-checked in `set_theory_prover` must match the kernel
-  statement exactly (GitLab #8088 will generate them).
+  statement exactly: show them with `\kernelstmt{NAME}`, which inputs the generated file
+  `generated/latex/NAME.tex`.
 - Do not call a Python check a "formalization" or "verification".
 - Removed files are listed in `docs/REMOVED_DOCUMENTS.md`.
 

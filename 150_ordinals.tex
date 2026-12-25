@@ -574,6 +574,11 @@ is founded, completing the proof of $\Ord(\On)$. No global regularity
 axiom was needed: foundedness was included in the definition of each
 ordinal class.
 \end{proof}
+MKTD1 checks this as \texttt{thm\_ordinals\_is\_ordinal}, for its shorter
+definition of an ordinal class, which relies on regularity:
+\[
+\kernelstmt{thm_ordinals_is_ordinal}
+\]
 
 \begin{lemma}[union of subclass of ordinals is transitive class]
 \[
@@ -979,6 +984,10 @@ $K\preccurlyeq\kappa\preccurlyeq\lambda$ shows $\lambda\in C$,
 so minimality of $\kappa$ gives $\kappa\subseteq\lambda$.
 Extensionality yields $\lambda=\kappa$, as required.
 \end{proof}
+MKTD1 checks this as \texttt{thm\_cardinality\_idempotent}:
+\[
+\kernelstmt{thm_cardinality_idempotent}
+\]
 
 
 
@@ -1037,6 +1046,11 @@ and $b\notin f[C]$. Hence $h(g(b))=b$ on the second branch.
 This proves surjectivity. All graphs use set coordinates; no proper
 class is collected as a member of another class.
 \end{proof}
+MKTD1 checks a statement with a weaker conclusion, equal cardinalities
+instead of a bijection (\texttt{thm\_cantor\_bernstein}):
+\[
+\kernelstmt{thm_cantor_bernstein}
+\]
 
 \begin{corollary}[Bijection between the universal and ordinal classes]
 Under the limitation-of-size assumption supplying an injection
@@ -1198,6 +1212,13 @@ exactly foundedness as defined above: every subclass with no minimal
 element is empty. The argument uses class complements and set elements;
 it never treats a proper class as a member of itself or of $\V$.
 \end{proof}
+MKTD1 checks this equivalence as
+\texttt{thm\_epsilon\_induction\_iff\_regularity}:
+\begin{small}
+\begin{flushleft}
+\kernelstmt{thm_epsilon_induction_iff_regularity}
+\end{flushleft}
+\end{small}
 \begin{corollary}[transfinite induction]
 \[
 ((\On\cap(\power A))\subclass A)
@@ -1630,6 +1651,25 @@ recursion, so uniqueness follows from the recursion theorem. The
 nonzero restriction on the limit clause is necessary: this book's
 limit convention includes zero, whose value is specified separately.
 \end{proof}
+MKTD1 defines the sum by iterating the successor map
+(\texttt{def\_ordinal\_sum}),
+\[
+\kernelstmt{def_ordinal_sum}
+\]
+and checks the three equations as
+\texttt{thm\_ordinal\_sum\_zero}, \texttt{thm\_ordinal\_sum\_successor}
+and \texttt{thm\_ordinal\_sum\_limit}:
+\begin{footnotesize}
+\[
+\kernelstmt{thm_ordinal_sum_zero}
+\]
+\begin{flushleft}
+\kernelstmt{thm_ordinal_sum_successor}
+\end{flushleft}
+\begin{flushleft}
+\kernelstmt{thm_ordinal_sum_limit}
+\end{flushleft}
+\end{footnotesize}
 
 \begin{proposition}[Elementary addition identities]
 For every ordinal set $\beta$ and every finite ordinal $n$,
@@ -1659,8 +1699,25 @@ since $\omega\notin\omega$.
 
 Thus left addition by $1$ preserves the bound $\omega$ used for depth
 in the recursion chapter, whereas the successor operation strictly
-increases every ordinal rank. Multiplication and exponentiation require
-separate recursions and are not implicit in this construction.
+increases every ordinal rank. MKTD1 checks the first identity of the
+proposition as \texttt{thm\_ordinal\_zero\_sum}:
+\[
+\kernelstmt{thm_ordinal_zero_sum}
+\]
+Multiplication and exponentiation require separate recursions and are not
+implicit in this construction. This book does not carry them out; MKTD1
+does, for example in \texttt{thm\_ordinal\_product\_successor}:
+\begin{footnotesize}
+\begin{flushleft}
+\kernelstmt{thm_ordinal_product_successor}
+\end{flushleft}
+\end{footnotesize}
+and in \texttt{thm\_ordinal\_power\_successor}:
+\begin{footnotesize}
+\begin{flushleft}
+\kernelstmt{thm_ordinal_power_successor}
+\end{flushleft}
+\end{footnotesize}
 
 \subsection{Ordinals' definition if the axiom of regularity is present}
 This final comparison assumes regularity locally. The shorter
@@ -1728,9 +1785,8 @@ this shorter condition, in an index that also assumes
 \texttt{axm\_regularity}. Its \texttt{thm\_transitive\_class\_induction} consequently need not repeat foundedness in each statement.
 The extra hypothesis in this chapter's general induction theorem records
 a different local setting, rather than a contradiction between the results.
-The site's prose dossier \texttt{docs/axioms/ordinals.md} additionally
-restricts ``ordinal'' to sets, whereas the generated predicate and this
-chapter also admit ordinal classes. The set instances are collected in
+The generated predicate and this chapter admit ordinal classes, not only
+ordinal sets. The set instances are collected in
 $\On$; the predicate itself must not be identified with membership in $\On$.
 \begin{definition} predicates on classes "is transitive" and "is ordinal"
 \[

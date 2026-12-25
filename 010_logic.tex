@@ -4908,7 +4908,7 @@ chosen interpretation $M$. For an open formula, evaluation also needs an
 assignment, written $\operatorname{eval}_{M,s}(\phi)$. This makes explicit the
 semantic operation that some of the earlier displays leave implicit. In the
 \texttt{MKTD1-system} (\texttt{MKTD1-theory}) database exported by
-\texttt{program/export\_theory\_db.ML}, the companion metatheoretic entries
+\path{program/mktd1/site/export_MKTD1.ML}, the companion metatheoretic entries
 are
 \begin{itemize}
   \item \texttt{rul\_soundness\_of\_full\_theory}: \kernelstmt{rul_soundness_of_full_theory},
@@ -4931,7 +4931,7 @@ and specification comments:
 \begin{enumerate}
   \item \textbf{Semantic Completeness / Omniscience} (\texttt{stm\_semantic\_completeness\_of\_full\_theory},
   Entry \texttt{stm\_semantic\_completeness\_of\_full\_theory}, a metatheorem (not a kernel rule), formula defined in
-  \path{program/types/foundations.ML} by \texttt{semantic\_completeness\_of\_F\_axm\_entry\_fm}):
+  \path{program/mktd1/library/foundations.ML} by \texttt{semantic\_completeness\_of\_F\_axm\_entry\_fm}):
   \[
   \kernelstmt{stm_semantic_completeness_of_full_theory}
   \]
@@ -4940,7 +4940,7 @@ and specification comments:
   undischarged context $[]$.
   \item \textbf{Syntactic Negation-Completeness} (\texttt{stm\_negation\_completeness\_of\_full\_theory},
   Entry \texttt{stm\_negation\_completeness\_of\_full\_theory}, a metatheorem (not a kernel rule), formula defined in
-  \path{program/types/foundations.ML} by \texttt{negation\_completeness\_of\_F\_axm\_entry\_fm}):
+  \path{program/mktd1/library/foundations.ML} by \texttt{negation\_completeness\_of\_F\_axm\_entry\_fm}):
   \[
   \kernelstmt{stm_negation_completeness_of_full_theory}
   \]

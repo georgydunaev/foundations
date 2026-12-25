@@ -53,15 +53,34 @@ prover states each axiom, is in
 forms: limitation of size, for instance, is stated below through
 class-function images, while the prover states it with cardinalities
 ($X\in\V\iff|X|\prec|\V|$); this book does not prove that the two
-forms are equivalent. Everything else in the book (the Dunaev pair,
-families, quotation, explicit substitution and so on) is an extension of
-the core and is experimental (the list of extensions is
+forms are equivalent. The core also contains its means of definition:
+checked definitions, the class conditional, and explicit substitution in
+object-level terms and formulas. They are meant to add abbreviations, not
+new statements; the argument that they add none is not yet written out in full.
+The Dunaev pair, families and the class models of types are such
+definitions. What goes beyond the core are the principles about formulas
+and derivations themselves: quotation and evaluation of formulas, theories
+as part of the language, and the reflection rules. Each of them is
+experimental (the list, with the state of each principle, is
 \texttt{docs/reference/extensions.txt} in the prover's repository). The union axiom is
 not part of the list: it follows from the others. The prover derives it
 % no-kernelstmt: thm_union -- Cited for its proof dependency; the chapter on Levy gives the alternative argument.
 from Tarski's axiom and heredity (entry \texttt{thm\_union}). Levy's proof, in the
 section ``Azriel Levy's Union Theorem'' (\myref{thm:unionisset}), does
 not use Tarski's axiom.
+
+\paragraph{The systems of Obelisk.} A statement of the prover that this
+book displays is a statement of MKTD1, a sequent calculus, unless the text
+names another system. MKTD3 develops the same core in a dependent type
+theory, and MKTD2 is the part of MKTD3 in which every type is a predicate
+on classes. BASE and MKTDS state Morse--Kelley class theory with global
+choice and Tarski's axiom by another list of axioms, the same for both; no
+equivalence with MKTD1 is claimed. NBGT is predicative: it is the finitely
+axiomatised class theory NBG with Tarski's axiom, without comprehension for
+formulas that quantify over classes, so it does not implement the core.
+ZFCT (the set theory ZFC with Tarski's axiom) and several type theories are
+given only by their rules, in theory files; nothing in this book is
+proved from them.
 
 Types provide a second way to describe which objects a construction accepts.
 A predicate on classes can serve as a type even when its instances cannot

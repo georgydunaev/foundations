@@ -29,13 +29,14 @@ thing, and the book's statement is the generated kernel statement. The book stat
 is checked by a kernel, and claims nothing more.
 
 Where we are. The kernel statements are generated as LaTeX (generated/latex/, macro
-\kernelstmt, from #8088), but the main line uses them only in a few places. The bot-written
+\kernelstmt), and the site run of set_theory_prover refreshes them. The chapters on classes, pairs,
+ordinals, recursion, types and paradoxes show the statements of the entries they cite; the chapters
+140 and 190 show few. The arithmetic of cardinals in MKTD1 has no chapter in the book. The bot-written
 chapters were moved into separate draft books on 2026-11-28, and the unfounded "formalised in
-MKTD" wording was removed. tools/check_references.py reported 0 issues for the book on
-2026-11-28.
+MKTD" wording was removed.
 
 Next steps. Match each theorem of the main line with its index entry and show the kernel
-statement next to it (#8123). Refresh generated/latex after every site export.
+statement next to it (foundations #8548).
 
 How to tell it is achieved.
   - python3 tools/check_references.py (in set_theory_prover) reports 0 issues for the book after
@@ -46,7 +47,7 @@ How to tell it is achieved.
     "certified" finds each occurrence next to an entry whose generated status is "Verified", or
     in a sentence that says the result is not checked.
 
-Tickets: #8123.
+Tickets: foundations #8548.
 
 
 2. CORRECT AND HONESTLY STATED MATHEMATICS
@@ -60,10 +61,10 @@ Obelisk guarantees the truth of what it checks.
 
 Where we are. Many sections contain detailed proofs; others are proposals or sketches.
 The former note "DOUBLE CHECK HERE" in 010_logic.tex is now a labelled open item (the
-encode/decode equalities, #8406). Every citation resolved in the build of 2026-12-04
+encode/decode equalities). Every citation resolved in the build of 2026-12-04
 (pdflatex, biber, pdflatex: no undefined citation or reference). Review tasks for Levy's union
 argument, the encode/decode round trip, limitation of size, de Bruijn substitution and the
-Schrödinger chapters are prepared (#8405 to F05). The introduction poses a
+Schrödinger chapters: the first four are foundations #8549. The introduction poses a
 motivating question (if ZFC is inconsistent, then a certain minimal class theory is
 inconsistent) and says that it is not yet a precise statement. Since 2026-12-08 it also shows
 that for exactly the listed system the implication is equivalent, in Peano arithmetic, to
@@ -71,8 +72,8 @@ Con(ZFC) (the system has a finite model, theorem thm:minimal_class_countermodel)
 prove it unless ZFC is inconsistent; the version for a stronger system is labelled "Open
 question".
 
-Next steps. #8405 first (it also feeds the derivation of the union axiom in the prover),
-then F02, F04, F03, F05. Make the motivating question precise, or label it "open" with the
+Next steps. The reviews, in the order of foundations #8549. Make the motivating question precise,
+or label it "open" with the
 exact systems named.
 
 How to tell it is achieved.
@@ -87,7 +88,7 @@ How to tell it is achieved.
     occurrence in a relative statement with its proof or citation, or in a sentence that says
     what is assumed.
 
-Tickets: (#8405 to F05).
+Tickets: foundations #8549.
 
 
 3. ONE COHERENT BOOK ON THE FOUNDATIONS
@@ -139,7 +140,7 @@ category-theory chapter), that the real numbers are taken as given sets (the boo
 construct them), that its choice principles follow from global choice, what it demonstrates,
 and that nothing in it is formalised. Not yet reviewed by a second reader. Chapters 293 to 296 (Schrödinger kernels) are not part
 of the book; they moved to the repository thesis2027, folder schrodinger_manuscript/ (operator,
-2026-12-04, #8089).
+2026-12-04).
 
 How to tell it is achieved.
   - Each application chapter starts by saying which notions it uses (from the core, or from a
@@ -148,8 +149,6 @@ How to tell it is achieved.
   - No application chapter claims to be formalised; where an argument relies on choice or on
     universes, the text says so.
   - 001_foundations.tex inputs no Schrödinger chapter (they are in thesis2027).
-
-Tickets: #8089.
 
 
 5. ALTERNATIVE APPROACHES KEPT, BUT CLEARLY SEPARATED
@@ -173,9 +172,8 @@ How to tell it is achieved.
 Meaning. Anyone can build the book from this repository alone. The documents describe the
 repository as it is. Nothing claims more than it is.
 
-Where we are. The book builds without errors. 001_foundations.tex optionally includes a file
-from ../THESIS, a frozen project outside this repository (#8089). README.md was rewritten on
-2026-12-04 as a short overview that agrees with PROJECT.dev.md and this file (#8121).
+Where we are. The book builds without errors, from files of this repository only. README.md was rewritten on
+2026-12-04 as a short overview that agrees with PROJECT.dev.md and this file.
 Checked 2026-12-08 (commit 252b1bb): the build commands of PROJECT.dev.md in a scratch directory
 give 0 errors, 0 undefined references and 0 undefined citations; both draft books build on
 their own and carry the unreviewed-draft notice on their first page; run_tests.py
@@ -193,8 +191,6 @@ How to tell it is achieved.
   - The two separate draft books each build on their own,
     and each draft book says on its first page that it is an unreviewed draft, not formalised in
     Obelisk.
-
-Tickets: #8089, #8121.
 
 
 WHAT IS NOT A GOAL, AND WHY

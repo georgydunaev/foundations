@@ -100,6 +100,13 @@ then give $R\in R\iff R\notin R$, contradicting the preceding
 intuitionistic argument. Thus $\V$ is proper.
 \Done
 
+MKTD1 checks the conclusion as \texttt{thm\_v\_is\_proper\_class}:
+\[
+\kernelstmt{thm_v_is_proper_class}
+\]
+Its proof in MKTD1 uses $\in$-induction, so it does not check that the
+argument above needs no regularity.
+
 This conclusion is compatible with non-well-founded sets: it rules out
 a universal set under separation, without ruling out individual membership
 cycles. The next irreflexivity theorem uses the stronger hypothesis of
@@ -155,6 +162,11 @@ Since $V\subseteq C$, we obtain $Y\in C$ and hence $Y\notin Y$, a
 contradiction. Thus $Y\notin Y$, without deciding whether $Y$ is a set.
 \Done
 \end{theorem}
+MKTD1 checks this statement, also from $\in$-induction, as
+\texttt{thm\_not\_in\_self}:
+\[
+\kernelstmt{thm_not_in_self}
+\]
 \begin{theorem}[intersection set then nonempty]
 In classical logic, if the intersection of a class $A$ is a set, then
 $A$ is nonempty. Here the empty intersection is the universal class $\V$.
@@ -208,6 +220,20 @@ from the range. The proof does not need the powerclass to be a set;
 the powerset axiom is needed only when treating that whole collection
 as a set-valued codomain.
 \end{proof}
+
+MKTD1 checks two related statements, about injections instead of
+surjections. The powerclass of a set does not inject into the set
+(\texttt{thm\_cantor\_no\_injection}):
+\[
+\kernelstmt{thm_cantor_no_injection}
+\]
+A class is smaller than its powerclass exactly when it is a set
+(\texttt{thm\_cantor}):
+\[
+\kernelstmt{thm_cantor}
+\]
+The second statement agrees with the following remark: $\V$ is not
+smaller than $\power\V=\V$.
 
 \begin{remark}[Why the domain in Cantor's theorem is a set]
 The book's powerclass $\power C$ collects the \emph{set} subclasses
@@ -305,5 +331,9 @@ By theorem \myref{thm:ordon}, $\Ord(\On)$. The rest is done as in the previous l
 \]
 \Done
 \end{theorem}
+MKTD1 checks this statement as \texttt{thm\_burali\_forti\_on\_proper}:
+\[
+\kernelstmt{thm_burali_forti_on_proper}
+\]
 
 \input{END.tex}
