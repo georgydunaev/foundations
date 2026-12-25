@@ -194,12 +194,13 @@ where
 \[
 \llcorner\cdot\lrcorner : \ClassTerm \to \Fm
 \]
-For any formula $\phi$,
+For any formula $\phi$, the intended identity is
 \[
 \llcorner\ulcorner\phi\urcorner\lrcorner
 \equiv
-\phi.
+\phi;
 \]
+Corollary~\ref{thm:quote_round_trip} below states the two conditions under which it holds.
 \end{example*}
 \begin{example}[extension rule]
 The following proposed \textit{extension rule} records a further design question.
@@ -380,7 +381,8 @@ No!%(\DecFm \circ \text{QuoteClass})
 \]%\EncFm(\Antiquote(\phi))
 %%%(\text{AntiquoteClass} \circ \DecFm)
 
-So the following computational equality is an identity:
+So the following computational equality is the intended identity; it is proved below, under two stated
+conditions, as Corollary~\ref{thm:quote_round_trip}:
 \[
 \boxed{
 \llcorner
@@ -453,6 +455,73 @@ For a theory term $\Wau$, a context term $C$, and a formula term $\phi$,
 The right-hand side applies a first-order function symbol to the codes of the
 three arguments. Its value represents the code of the whole statement. Other
 syntactic constructors are encoded in the same way.
+
+\begin{theorem}[Decoding inverts encoding]
+\label{thm:decode_encode}
+Let the expressions of finitely many syntactic sorts be the finite trees built by constructors, each with a
+fixed finite list of argument sorts and a fixed result sort; an identifier of a variable is a
+constructor without arguments, and a binder takes the identifier of its bound variable as an argument.
+Suppose that to every constructor $c$ an operation $\pmb{c}$ on codes is assigned such that
+\begin{enumerate}
+\item $\pmb{c}(k_1,\dots,k_n)\ne\pmb{d}(l_1,\dots,l_m)$ for different constructors $c$ and $d$;
+\item $\pmb{c}(k_1,\dots,k_n)=\pmb{c}(l_1,\dots,l_n)$ implies $k_i=l_i$ for every $i$.
+\end{enumerate}
+Define $\operatorname{Enc}(c(e_1,\dots,e_n))\eqdef\pmb{c}(\operatorname{Enc}(e_1),\dots,\operatorname{Enc}(e_n))$ by
+recursion on the expression, and let $\operatorname{Code}(A)$ be the set of the codes of the expressions of
+sort $A$. Then there is exactly one family of maps
+$\operatorname{Dec}_A:\operatorname{Code}(A)\to A$ with
+\[
+\operatorname{Dec}(\pmb{c}(k_1,\dots,k_n))=c(\operatorname{Dec}(k_1),\dots,\operatorname{Dec}(k_n))
+\]
+for all codes $k_i$ of the argument sorts of $c$, and
+\[
+\operatorname{Dec}_A(\operatorname{Enc}(e))=e\quad(e:A),\qquad
+\operatorname{Enc}(\operatorname{Dec}_A(k))=k\quad(k\in\operatorname{Code}(A)).
+\]
+\end{theorem}
+\begin{proof}
+$\operatorname{Enc}$ is injective, by induction on $e=c(e_1,\dots,e_n)$: if
+$\operatorname{Enc}(e)=\operatorname{Enc}(e')$ with $e'=d(e'_1,\dots,e'_m)$, then $c=d$ by (1), hence $n=m$ and
+$\operatorname{Enc}(e_i)=\operatorname{Enc}(e'_i)$ by (2), and the induction hypotheses give $e_i=e'_i$.
+So $\operatorname{Enc}$ is a bijection from $A$ to $\operatorname{Code}(A)$; let $\operatorname{Dec}_A$ be its
+inverse. Both displayed identities hold by this choice. For the clause of a constructor, let
+$k_i=\operatorname{Enc}(e_i)$. Then $\pmb{c}(k_1,\dots,k_n)=\operatorname{Enc}(c(e_1,\dots,e_n))$, and its decoding is
+$c(e_1,\dots,e_n)=c(\operatorname{Dec}(k_1),\dots,\operatorname{Dec}(k_n))$.
+
+Conversely, let $\operatorname{Dec}'$ satisfy the clauses. By induction on $e=c(e_1,\dots,e_n)$,
+\[
+\operatorname{Dec}'(\operatorname{Enc}(e))
+=c(\operatorname{Dec}'(\operatorname{Enc}(e_1)),\dots,\operatorname{Dec}'(\operatorname{Enc}(e_n)))=e .
+\]
+Every code is some $\operatorname{Enc}(e)$, so $\operatorname{Dec}'=\operatorname{Dec}$.
+\end{proof}
+
+The two conditions hold, for example, when $\pmb{c}(k_1,\dots,k_n)$ is the nested ordered pair
+$(t_c,(k_1,\dots,(k_{n-1},k_n)\dots))$, and $(t_c,\emptyclass)$ for $n=0$, with different sets $t_c$ for different
+constructors. In MKTD1 the codes of the connectives have this form, with a numeral as the tag; for an implication:
+\[
+\kernelstmt{axm_enc_impl}
+\]
+This is an axiom of the kernel, one clause of the definition of the encoding. MKTD1 has no decoding operation, so the theorem
+has no counterpart there. The theorem has three limits. It speaks about valid codes only:
+for a term $k$ that is not a valid code, $\operatorname{Dec}(k)$ needs a default value $e_0$, and then
+$\operatorname{Enc}(\operatorname{Dec}(k))=\operatorname{Enc}(e_0)\ne k$. It speaks about raw expressions: formulas that differ
+only in the names of bound variables have different codes. And it is a statement of the metatheory about given finite expressions.
+
+\begin{corollary}[The boxed identity]
+\label{thm:quote_round_trip}
+Let $\phi$ be a formula built by the constructors of the theorem, and suppose that quotation undoes antiquotation on
+codes, $\Quote\Class(\text{AntiquoteClass}(k))\equiv k$ for every $k\in\operatorname{Code}(\Fm)$. Then
+\[
+(\DecFm\circ\Quote\Class\circ\text{AntiquoteClass}\circ\EncFm)(\phi)\equiv\phi .
+\]
+\end{corollary}
+\begin{proof}
+Put $k=\EncFm(\phi)$. By the assumption the left side is $\DecFm(k)$, and this is $\phi$ by
+Theorem~\ref{thm:decode_encode}.
+\end{proof}
+
+The assumption is a rule for the two notations, not a consequence of the coding.
 
 \iffalse
 \begin{definition}
@@ -1221,17 +1290,13 @@ $(\psi\implies\chi)$. No binder occurs, so no capture can arise.
 The theorem covers formulas, not formula terms. A formula term may
 contain $\DecFm(c)$ for a class term $c$; the round trip then needs a
 further clause $\EncFm(\DecFm(c))\reductsto c$, which this section does
-not define. Quantifiers, the other connectives and the class-term
-functions $\EncClass$ and $\DecClass$ are not defined clause by clause
-here, so the equalities below remain unproved.
+not define. For all constructors, also the quantifiers and the class terms, the
+equalities below are Theorem~\ref{thm:decode_encode}.
 
 %If a variable of an arbitrary type is being encoded, then the the quotation marks are used for brevity.\\
 For example, if a class--term $t$ is an occurrence of a variable $\pmb{x}$, then
 
 Left and right sides of these definitional equalities are computationally equivalent (conversions).
-\emph{Not yet checked:} the following equalities are stated without proof (the theorem above
-proves the formula case for $\implies$ only); the open part of
-\texttt{AstraTasks/ASTRA-F02} is their proof.
 \[
 t\equiv \DecClass(\EncClass(t))
 \]

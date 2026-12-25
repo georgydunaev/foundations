@@ -23,13 +23,28 @@ proof elsewhere assumes the union axiom. Evaluation of an ordinary function
 means its unique graph value on its domain, with the empty class supplied
 outside that domain. This local totalization must not be replaced by the
 $V$-default convention from another section.
+In this section a \emph{function} is a set of ordered pairs of sets in which every first coordinate
+occurs with exactly one second coordinate. The definition of a function as a set-sized family, in the axioms
+chapter, is not used: that every value of such a family is a set was proved there with the union axiom.
+The enumeration $\text{F}$ below is a closed term given by the witness scheme \myref{axm:H}. It contains no parameter and the
+theorem does not mention it, so the term only names an arbitrary surjection $\On\to\V$ whose existence has
+been proved; it is not a use of choice.
 
 The diagonal step below follows the author's handwritten reconstruction in
 \texttt{azriel\_levy/2.jpg} and \texttt{azriel\_levy/3.jpg}. Its essential
 point is to restrict the diagonal function to the supposed unbounded set
 before giving it an index in the enumeration of all sets. The ordinal prerequisites are justified below using only the elementary
-comparison proofs, not ordinal recursion. This is a paper proof; it is
-not a kernel derivation of \texttt{UnionSetAx}.
+comparison proofs, not ordinal recursion. This is a paper proof, and no kernel checks it.
+MKTD1 proves the conclusion in two other ways. The first uses Tarski's axiom and heredity, and no limitation of size:
+\[
+\kernelstmt{thm_union}
+\]
+The second uses neither Tarski's axiom nor ordinals, but a form of limitation of size:
+\[
+\kernelstmt{thm_tightness_implies_union}
+\]
+Its hypothesis says that every proper class receives an injection from $\V$ (the entry that says this is shown in the
+next section); here the hypothesis is that every proper class has a class-function image that contains $\V$.
 
 \begin{theorem}[The ordinal-enumeration form of the union argument]
 Suppose there is a class surjection $F:\On\to\V$. Assume heredity,
@@ -74,9 +89,7 @@ if that member is $m$, comparison gives $m\subseteq q$ for every
 member $q$, while $m$ itself occurs in the intersection. This also
 justifies every use of \myref{thm:infordmin} below.
 
-% ASTRA-CHECK: Kernel transport remains open: the elementary ordinal proofs
-% and Kuratowski graph coding above must be elaborated without UnionSetAx.
-% Importing membership recursion (120, thm:membership_recursion_on_W),
+% [WHY] Importing membership recursion (120, thm:membership_recursion_on_W),
 % the recursive pair construction (070), or the union-evaluation sethood
 % argument (060) would reintroduce union. No such import is made here.
 The ordinal cardinal convention in the next chapter does not replace the
@@ -370,21 +383,21 @@ Step 2:
 \[
 (y\set)
 \LAND
-(F:\On\to\V\text{ surjective})
+(\F:\On\to\V\text{ surjective})
 \IMPLIES
-F^\top[\{y\}]\neq\emptyclass
+\F^\top[\{y\}]\neq\emptyclass
 \]
 \[
 \IMPLIES
-\inf(F^\top[\{y\}])\in F^\top[\{y\}]
+\inf(\F^\top[\{y\}])\in\F^\top[\{y\}]
 \]
 \[
 \IMPLIES
-G(y)\in F^\top[\{y\}]
+\G(y)\in\F^\top[\{y\}]
 \]
 \[
 \IMPLIES
-(G(y)\in\On)\land( F(G(y))=y)
+(\G(y)\in\On)\land(\F(\G(y))=y)
 \]
 Step 3: suppose, for a contradiction, that $b$ is an unbounded set of
 ordinals. Form the restricted diagonal graph

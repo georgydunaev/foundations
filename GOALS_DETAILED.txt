@@ -60,8 +60,8 @@ book does not say or suggest that the foundations are consistent in an absolute 
 Obelisk guarantees the truth of what it checks.
 
 Where we are. Many sections contain detailed proofs; others are proposals or sketches.
-The former note "DOUBLE CHECK HERE" in 010_logic.tex is now a labelled open item (the
-encode/decode equalities). Every citation resolved in the build of 2026-12-04
+That decoding inverts encoding is proved in 010_logic.tex
+(theorem thm:decode_encode). Every citation resolved in the build of 2026-12-04
 (pdflatex, biber, pdflatex: no undefined citation or reference). Review tasks for Levy's union
 argument, the encode/decode round trip, limitation of size, de Bruijn substitution and the
 Schrödinger chapters: the first four are foundations #8549. The introduction poses a
