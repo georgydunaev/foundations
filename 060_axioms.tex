@@ -172,6 +172,13 @@ Instantiating the hypothesis at $Y := \{A\}$ yields $B \in \{A\}$, whence $A = B
 (For proper classes $P, Q \notin \V$, $\{P\} = \emptyclass$ and $P \notin \{P\}$,
 so the restriction $A, B \in \V$ is indispensable.)
 \end{proof}
+MKTD1 checks this direction as \texttt{thm\_intensionality}:
+\begin{footnotesize}
+\[
+\kernelstmt{thm_intensionality}
+\]
+\end{footnotesize}
+The two kernel statements together are the theorem; the first of them holds for all classes.
 
 \subsection{Kleene star of Dunaev tuples and tuple pattern-matching notation}
 \label{subsec:kleene_star_dunaev_tuples}
@@ -577,6 +584,11 @@ NBG instance, unless the formula is separately shown equivalent to an
 admitted one. A sethood guard on the collected value does not remove
 quantification over arbitrary classes.
 \end{axiom}
+In MKTD1 the schema for one variable is a theorem, \texttt{thm\_class\_comprehension}, because the kernel postulates its two
+directions separately:
+\[
+\kernelstmt{thm_class_comprehension}
+\]
 \begin{notation}[class comprehension with a term's evaluation agreement]
 If a term is an evaluation of a function $f$ (technically, it is an arbitrary term $f$), and if the argument is a variable, then it is agreed to be restored from the argument in the following way:
 \[
@@ -1120,6 +1132,13 @@ Both graphs consist precisely of the pairs $(x,f_i(x))$ with $x\in X$.
 Agreement on $X$ gives the same pairs in each graph. Unlike the preceding
 formulation, this argument needs no convention for off-domain evaluation.
 \end{proof}
+MKTD1 checks this as \texttt{thm\_functions\_extensional}, for functions with the common domain $X$ and values in a common
+class $A$, which may be $\V$:
+\begin{footnotesize}
+\begin{flushleft}
+\kernelstmt{thm_functions_extensional}
+\end{flushleft}
+\end{footnotesize}
 
 
 \begin{axiom}[ordered pair of proper classes is a proper class]
@@ -1447,6 +1466,13 @@ same size axiom implies that $A$ is proper, a contradiction.
 Classical logic gives that $F[A]$ is a set. No off-domain evaluation,
 choice of preimages, or union axiom was used.
 \end{proof}
+MKTD1 checks a statement of the same form as \texttt{thm\_set\_image}:
+\[
+\kernelstmt{thm_set_image}
+\]
+It differs in three ways: $F$ is any class; $F[D]$ is the image by evaluation, the class of the sets $F(a)$ with $a\in D$; and it is
+proved from the cardinal form of limitation of size together with Tarski's axiom and global choice, not from the axiom used here.
+For a class function the two images are equal.
 
 \begin{corollary}[A set domain gives a set graph]
 \label{thm:set_domain_set_graph}

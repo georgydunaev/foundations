@@ -190,6 +190,12 @@ contradiction. If $K$ is proper, either class-size statement supplies
 the forbidden injection. Classical case distinction proves the displayed
 equivalence.
 \end{proof}
+MKTD1 calls $\V$ tight if every subclass $B$ of $\V$ satisfies $B\prec\V\iff B\in\V$, which is the injection form above.
+It checks that this is the first statement of the proposition (\texttt{thm\_universal\_tightness\_iff\_proper\_class\_injections}):
+\[
+\kernelstmt{thm_universal_tightness_iff_proper_class_injections}
+\]
+The kernel's proof uses heredity, but not set-image. The bijections of the second statement have no entry.
 
 The union argument of the preceding section uses only the case $K=\On$ of the first statement: from
 $\V\preccurlyeq\On$, which it derives from the surjective-image axiom, it obtains an ordinal enumeration of

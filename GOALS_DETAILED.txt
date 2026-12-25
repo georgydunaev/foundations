@@ -30,8 +30,8 @@ is checked by a kernel, and claims nothing more.
 
 Where we are. The kernel statements are generated as LaTeX (generated/latex/, macro
 \kernelstmt), and the site run of set_theory_prover refreshes them. The chapters on classes, pairs,
-ordinals, recursion, types and paradoxes show the statements of the entries they cite; the chapters
-140 and 190 show few. The arithmetic of cardinals in MKTD1 has no chapter in the book. The bot-written
+ordinals, recursion, types and paradoxes show the statements of the entries they cite; chapter 140 shows
+those that exist, and most theorems of chapter 190 have no entry in MKTD1. The arithmetic of cardinals in MKTD1 has no chapter in the book. The bot-written
 chapters were moved into separate draft books on 2026-11-28, and the unfounded "formalised in
 MKTD" wording was removed.
 

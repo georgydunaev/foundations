@@ -710,6 +710,11 @@ an ordinal class by \myref{thm:ordon}. Thus ordinality holds in either
 case; the additional set-size axiom excludes the second case for set
 arguments.
 \end{proof}
+In MKTD1 the set-size axiom is a theorem, \texttt{thm\_set\_cardinality\_in\_on}, proved from the cardinal form of limitation
+of size:
+\[
+\kernelstmt{thm_set_cardinality_in_on}
+\]
 \begin{iaxiom}[heredity]
 Sets are hereditary:
 \[
@@ -803,6 +808,11 @@ subclass of $\V$; compose its inclusion into $\V$ with the bijection
 from $\V$ to the proper class. In each case there is an injection in
 at least one direction.
 \end{proof}
+MKTD1 checks the conclusion as \texttt{thm\_class\_size\_comparable}; there the two size assumptions are not hypotheses,
+because they follow from its axioms, among them global choice:
+\[
+\kernelstmt{thm_class_size_comparable}
+\]
 \iffalse
 \begin{definition}[$X$ is smaller than or equal to $Y$ in cardinality]
 \[
@@ -907,6 +917,11 @@ $G^\top[D]=\V$. The set-image principle would make $\V$ a set,
 contradicting its properness. Thus no such $a$ exists. Using the actual
 domain $D$ makes the argument independent of off-domain default values.
 \end{proof}
+MKTD1 checks this for every set, not only for ordinals (\texttt{thm\_set\_less\_than\_universal\_class}), by a diagonal argument that needs no
+set-image principle; $B\prec\V$ means that $\V$ does not inject into $B$:
+\[
+\kernelstmt{thm_set_less_than_universal_class}
+\]
 \begin{theorem}[cardinality of the universal class]
 \[
 |\V|=\On
@@ -964,6 +979,10 @@ New? no need: is it ok? not really: extended def of function! It doesn't  matter
 
 \Done
 \end{theorem}
+MKTD1 checks this equality as \texttt{thm\_cardinality\_of\_universal\_class}:
+\[
+\kernelstmt{thm_cardinality_of_universal_class}
+\]
 \subsection{Properties}
 \begin{theorem}[$| \cdot |$ is a projection]
 \[
@@ -1063,6 +1082,11 @@ $\V$ is derived from limitation of size in the union-theorem chapter;
 it does not follow merely from writing $|\V|=\On$ under the
 ordinal-valued cardinality convention.
 \end{proof}
+MKTD1 checks this injection, not the bijection, as \texttt{thm\_universe\_injects\_into\_ordinals}; its proof uses global choice and
+Tarski's axiom:
+\[
+\kernelstmt{thm_universe_injects_into_ordinals}
+\]
 
 %\dots
 
@@ -1127,6 +1151,10 @@ inclusion, hence $\omega=\bigcup\omega$ is a nonzero limit ordinal.
 Finally, if $\omega$ is a set, its already proved successor-inductiveness
 is itself a witness to Infinity.
 \end{proof}
+MKTD1 postulates that $\omega$ is a set and checks that it is a set ordinal as \texttt{thm\_omega\_in\_ordinals}:
+\[
+\kernelstmt{thm_omega_in_ordinals}
+\]
 \begin{proposition}[From set regularity to class foundedness]
 \label{thm:set_regularity_class_foundedness}
 Assume Infinity, pairing, union, heredity, set-image, class comprehension,
@@ -1543,6 +1571,20 @@ into $X$, since that would give $H\in H$, contradicting ordinal
 irreflexivity. Every smaller ordinal is a member of $H$ and does inject
 into $X$. Set $\mathfrak h(X)=H$.
 \end{proof}
+In MKTD1 the class $H$ of the ordinals that inject into $X$ is defined for every class $X$ (\texttt{def\_successor\_cardinal}):
+\[
+\kernelstmt{def_successor_cardinal}
+\]
+The theorem corresponds to two entries, \texttt{thm\_successor\_cardinal\_in\_on} and
+\texttt{thm\_set\_less\_than\_successor\_cardinal}:
+\[
+\kernelstmt{thm_successor_cardinal_in_on}
+\]
+\[
+\kernelstmt{thm_set_less_than_successor_cardinal}
+\]
+The kernel's proofs use neither global choice nor this argument with sets of well-orders; they use limitation of size and
+Tarski's axiom. That $H$ is the least such ordinal follows from its definition: every smaller ordinal is a member of $H$.
 
 \begin{theorem}[Well-ordering from a choice function]
 If a set $X$ has a choice function $c$ on its nonempty subsets, then
