@@ -862,12 +862,13 @@ F(x) \eqdef \left(\lif\ (x\in\Dom(F))\ \lthen\ \union(F[\{x\}])\ \lelse \ \text{
 \iffalse\[
 \dom(F) \eqdef \cc{x}{\exists (y\set),\ F(x)=y}
 \]\fi
-\begin{definition}[small domain ``dom'']
+\begin{definition}[set-valued domain ``dom'']
 For any set-record relation $f$, put
 \[
 \dom(f) \eqdef \cc{x}{f(x)\set}
 \]
-(note: if $f$ is a function or a class--function, then $\dom(f)=\Dom(f)$)
+(note: if $f$ is a function or a class--function, then $\dom(f)=\Dom(f)$.
+``Set-valued'' describes the values $f(x)$: the class $\dom(f)$ itself may be proper.)
 \end{definition}
 \begin{definition}[graph of the (class--)function]
 \[
@@ -879,7 +880,7 @@ For any set-record relation $f$, put
 (f\text{ class--function})\iffdef (f=\Gamma(f))
 \]
 \end{definition}
-\begin{definition}[range]
+\begin{definition}[set-valued range ``ran'']
 \[
 \ran(f) \eqdef \cc{f(x)}{x\in\dom(f)}
 \]
