@@ -29,7 +29,7 @@ thing, and the book's statement is the generated kernel statement. The book stat
 is checked by a kernel, and claims nothing more.
 
 Where we are. The kernel statements are generated as LaTeX (generated/latex/, macro
-\kernelstmt), and the site run of set_theory_prover refreshes them. The chapters on classes, pairs,
+\pedestalstmt), and the site run of set_theory_prover refreshes them. The chapters on classes, pairs,
 ordinals, recursion, types and paradoxes show the statements of the entries they cite; chapter 140 shows
 those that exist, and most theorems of chapter 190 have no entry in MKTD1. The arithmetic of cardinals in MKTD1 has no chapter in the book. The bot-written
 chapters were moved into separate draft books on 2026-11-28, and the unfounded "formalised in
@@ -41,7 +41,7 @@ statement next to it (foundations #8548).
 How to tell it is achieved.
   - python3 tools/check_references.py (in set_theory_prover) reports 0 issues for the book after
     the latest export.
-  - Every main-line result that has an index entry shows its \kernelstmt, with one sentence
+  - Every main-line result that has an index entry shows its \pedestalstmt, with one sentence
     on how the book's wording relates to it.
   - A grep of the book for "formalised", "formalized", "verified", "machine-checked" and
     "certified" finds each occurrence next to an entry whose generated status is "Verified", or

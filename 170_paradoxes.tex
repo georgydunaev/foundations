@@ -102,7 +102,7 @@ intuitionistic argument. Thus $\V$ is proper.
 
 MKTD1 checks the conclusion as \texttt{thm\_v\_is\_proper\_class}:
 \[
-\kernelstmt{thm_v_is_proper_class}
+\pedestalstmt{thm_v_is_proper_class}
 \]
 Its proof in MKTD1 uses $\in$-induction, so it does not check that the
 argument above needs no regularity.
@@ -165,7 +165,7 @@ contradiction. Thus $Y\notin Y$, without deciding whether $Y$ is a set.
 MKTD1 checks this statement, also from $\in$-induction, as
 \texttt{thm\_not\_in\_self}:
 \[
-\kernelstmt{thm_not_in_self}
+\pedestalstmt{thm_not_in_self}
 \]
 \begin{theorem}[intersection set then nonempty]
 In classical logic, if the intersection of a class $A$ is a set, then
@@ -225,12 +225,12 @@ MKTD1 checks two related statements, about injections instead of
 surjections. The powerclass of a set does not inject into the set
 (\texttt{thm\_cantor\_no\_injection}):
 \[
-\kernelstmt{thm_cantor_no_injection}
+\pedestalstmt{thm_cantor_no_injection}
 \]
 A class is smaller than its powerclass exactly when it is a set
 (\texttt{thm\_cantor}):
 \[
-\kernelstmt{thm_cantor}
+\pedestalstmt{thm_cantor}
 \]
 The second statement agrees with the following remark: $\V$ is not
 smaller than $\power\V=\V$.
@@ -333,7 +333,7 @@ By theorem \myref{thm:ordon}, $\Ord(\On)$. The rest is done as in the previous l
 \end{theorem}
 MKTD1 checks this statement as \texttt{thm\_burali\_forti\_on\_proper}:
 \[
-\kernelstmt{thm_burali_forti_on_proper}
+\pedestalstmt{thm_burali_forti_on_proper}
 \]
 
 \input{END.tex}

@@ -5,12 +5,12 @@ from check_core_library import check_target
 
 class CoreLibraryTest(unittest.TestCase):
     def setUp(self):
-        self.target = dict(entry="example", kernel_ast_unicode="A",
+        self.target = dict(entry="example", pedestal_ast_unicode="A",
                            judgements_unicode="", side_condition_unicode="",
                            allowed_axioms=["base"], allowed_definitions=[])
         self.entry = dict(name="example", num="1", kind="Theorem", status="Verified",
                           verification="Verified", principles_used=[],
-                          axioms_used=["base"], defs_used=[], kernel_ast_unicode="A",
+                          axioms_used=["base"], defs_used=[], pedestal_ast_unicode="A",
                           judgements_unicode="", side_condition_unicode="")
 
     def test_exact_core_theorem(self):
@@ -20,7 +20,7 @@ class CoreLibraryTest(unittest.TestCase):
         self.assertEqual(check_target(self.target, [dict(self.entry, num="42")]), [])
 
     def test_weaker_statement_or_extra_dependencies(self):
-        for field, value in (("kernel_ast_unicode", "H implies A"),
+        for field, value in (("pedestal_ast_unicode", "H implies A"),
                              ("side_condition_unicode", "H"),
                              ("judgements_unicode", "H"),
                              ("principles_used", None), ("principles_used", ["Class epsilon"]),

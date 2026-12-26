@@ -29,7 +29,7 @@ THE GOALS, MOST IMPORTANT FIRST
 
 1. The book never contradicts the prover.
    How to tell: tools/check_references.py in set_theory_prover reports 0 issues for the book;
-   every statement that Obelisk checks appears in the book through the generated \kernelstmt
+   every statement that Obelisk checks appears in the book through the generated \pedestalstmt
    files, not retyped; the words "formalised" or "verified in Obelisk" appear only next to an
    entry whose generated status is "Verified".
 

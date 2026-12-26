@@ -64,7 +64,7 @@ as part of the language, and the reflection rules. Each of them is
 experimental (the list, with the state of each principle, is
 \texttt{docs/reference/extensions.txt} in the prover's repository). The union axiom is
 not part of the list: it follows from the others. The prover derives it
-% no-kernelstmt: thm_union -- Cited for its proof dependency; the chapter on Levy gives the alternative argument.
+% no-pedestalstmt: thm_union -- Cited for its proof dependency; the chapter on Levy gives the alternative argument.
 from Tarski's axiom and heredity (entry \texttt{thm\_union}). Levy's proof, in the
 section ``Azriel Levy's Union Theorem'' (\myref{thm:unionisset}), does
 not use Tarski's axiom.
@@ -163,7 +163,7 @@ If $Y$ is free in neither $A$ nor $B$, then for all sets $A \in \V$ and $B \in \
 Fix sets $A, B \in \V$. If $A = B$, then for every class $Y$, $A \in Y \iff B \in Y$
 holds because equal classes are members of the same classes:
 \[
-\kernelstmt{thm_right_in_sound}
+\pedestalstmt{thm_right_in_sound}
 \]
 Conversely, assume
 $\forall Y,\ (A \in Y \iff B \in Y)$. Because $A \in \V$ is a set, the singleton
@@ -175,7 +175,7 @@ so the restriction $A, B \in \V$ is indispensable.)
 MKTD1 checks this direction as \texttt{thm\_intensionality}:
 \begin{footnotesize}
 \[
-\kernelstmt{thm_intensionality}
+\pedestalstmt{thm_intensionality}
 \]
 \end{footnotesize}
 The two kernel statements together are the theorem; the first of them holds for all classes.
@@ -195,7 +195,7 @@ $\omega$ be the class of von Neumann natural numbers. For any set $a \in \V$,
 write $S_3(a) \eqdef \{\{\{a\}\}\}$. A tagged element pairs this code
 with its coordinate:
 \[
-\kernelstmt{def_tagged_element}
+\pedestalstmt{def_tagged_element}
 \]
 \begin{enumerate}
   \item \textbf{Coordinate marker operator (\texttt{def\_mark}):}
@@ -204,7 +204,7 @@ with its coordinate:
   \[
   \operatorname{mark}(A, i) \eqdef \{\{0, i\}\} \cup \cc{\operatorname{TaggedElement}(a,i)}{a \in A}.
   \]
-  This is the index definition {\small \kernelstmt{def_mark}}
+  This is the index definition {\small \pedestalstmt{def_mark}}
   (with $S_3(a)=\{\{\{a\}\}\}$ and $0=\emptyset$).
   \item \textbf{Dunaev $n$-tuple and projections (\texttt{def\_dunaev\_ordered\_pair}):}
   For any $n \in \omega$ and classes $A_1, \dots, A_n$, the Dunaev $n$-tuple is
@@ -214,13 +214,13 @@ with its coordinate:
   so that $()_D = []_D = \emptyclass$ for $n = 0$, $(A)_D = \operatorname{mark}(A,1)$
   for $n = 1$, and $(A,B)_D = \operatorname{mark}(A,1) \cup \operatorname{mark}(B,2)$
   for $n = 2$. The case $n=2$ is exactly the index definition
-  {\small \kernelstmt{def_dunaev_ordered_pair}}
+  {\small \pedestalstmt{def_dunaev_ordered_pair}}
   (there $\{\emptyset,\{\emptyset\}\}=\{0,1\}$, $\{\{\{a\}\}\}=S_3(a)$ and
-% no-kernelstmt: thm_dunaev_first_projection -- The ordered-pair chapter displays this projection law.
-% no-kernelstmt: thm_dunaev_second_projection -- The ordered-pair chapter displays this projection law.
+% no-pedestalstmt: thm_dunaev_first_projection -- The ordered-pair chapter displays this projection law.
+% no-pedestalstmt: thm_dunaev_second_projection -- The ordered-pair chapter displays this projection law.
   $\{\emptyset\}=1$). For pairs, MKTD1 verifies \texttt{thm\_dunaev\_first\_projection} and \texttt{thm\_dunaev\_second\_projection}. The index has no entry for general $n$. For a class $T$, the coordinate projection at tag $i$ is
   \[
-  \kernelstmt{def_tagged_projection}
+  \pedestalstmt{def_tagged_projection}
   \]
   We write $\pr_i(T)$ for $\pr(i)(T)$. The index set and length of a tuple are
   \[
@@ -587,7 +587,7 @@ quantification over arbitrary classes.
 In MKTD1 the schema for one variable is a theorem, \texttt{thm\_class\_comprehension}, because the kernel postulates its two
 directions separately:
 \[
-\kernelstmt{thm_class_comprehension}
+\pedestalstmt{thm_class_comprehension}
 \]
 \begin{notation}[class comprehension with a term's evaluation agreement]
 If a term is an evaluation of a function $f$ (technically, it is an arbitrary term $f$), and if the argument is a variable, then it is agreed to be restored from the argument in the following way:
@@ -845,7 +845,7 @@ F[A] \eqdef \cc{b}{\exists (a\in A),\ (a,b)\in F}.
 The newer Obelisk index's \texttt{def\_relational\_image} instead
 uses the evaluated-image expression
 \[
-\kernelstmt{def_relational_image}
+\pedestalstmt{def_relational_image}
 \] These agree for class functions with
 the proper-class off-domain default, but not for general families. If the
 value at $x$ is a proper class $P$, the evaluated image of $\{x\}$ is
@@ -1136,7 +1136,7 @@ MKTD1 checks this as \texttt{thm\_functions\_extensional}, for functions with th
 class $A$, which may be $\V$:
 \begin{footnotesize}
 \begin{flushleft}
-\kernelstmt{thm_functions_extensional}
+\pedestalstmt{thm_functions_extensional}
 \end{flushleft}
 \end{footnotesize}
 
@@ -1468,7 +1468,7 @@ choice of preimages, or union axiom was used.
 \end{proof}
 MKTD1 checks a statement of the same form as \texttt{thm\_set\_image}:
 \[
-\kernelstmt{thm_set_image}
+\pedestalstmt{thm_set_image}
 \]
 It differs in three ways: $F$ is any class; $F[D]$ is the image by evaluation, the class of the sets $F(a)$ with $a\in D$; and it is
 proved from the cardinal form of limitation of size together with Tarski's axiom and global choice, not from the axiom used here.

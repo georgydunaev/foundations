@@ -55,9 +55,9 @@ class object. The term \emph{valuation homomorphism}
 can be used for the resulting semantic interpretation when preservation of
 the relevant constructors has been proved. That preservation is an
 obligation of the model, not a consequence of the map's displayed type.
-% no-kernelstmt: axm_meta_generalisation -- about its index comment; the statement is shown in 010_logic.tex
-% no-kernelstmt: def_class_universe -- shown in 100_class_theory.tex (subsec:tight_universe_indexed_union)
-% no-kernelstmt: def_tight_class -- shown in 100_class_theory.tex (subsec:tight_universe_indexed_union)
+% no-pedestalstmt: axm_meta_generalisation -- about its index comment; the statement is shown in 010_logic.tex
+% no-pedestalstmt: def_class_universe -- shown in 100_class_theory.tex (subsec:tight_universe_indexed_union)
+% no-pedestalstmt: def_tight_class -- shown in 100_class_theory.tex (subsec:tight_universe_indexed_union)
 The companion index's comment on \texttt{axm\_meta\_generalisation}
 likewise describes a typed expression translation. Its symbol page for
 $\mu_A$ instead uses $A$ for an assignment and describes semantic
@@ -729,7 +729,7 @@ MKTD1 also has a one-based marker encoding. The following construction
 relates its positions to the zero-based family model above.
 
 \subsubsection{Transport to finite marker lists}
-The coordinate marker has kernel definition \kernelstmt{def_mark}.
+The coordinate marker has kernel definition \pedestalstmt{def_mark}.
 For a class $H$, its set members $a$, and a positive finite ordinal $k$, write
 \[
 e(a)=\{\{\{a\}\}\},\qquad
@@ -741,10 +741,10 @@ $F$ of finite ordinal domain contains exactly the members of the markers
 of $F(i)$ at positions $i+1$. Thus an empty value still occupies its
 position, and a family of empty domain gives the empty list.
 \[
-\resizebox{\linewidth}{!}{\kernelstmt{def_class_lists}}
+\resizebox{\linewidth}{!}{\pedestalstmt{def_class_lists}}
 \]
 The tagged pair uses this construction at two positions:
-{\small \kernelstmt{def_dunaev_ordered_pair}}
+{\small \pedestalstmt{def_dunaev_ordered_pair}}
 
 \begin{lemma}[Separation of markers and payloads]
 For sets $a,b$ and positive natural ordinals $k,l$, the following hold:
@@ -1612,7 +1612,7 @@ has been selected in this argument, so no choice axiom is used.
 
 The newer index records the dependent-sum membership interface as
 \texttt{thm\_sigma\_model}:
-{\small \kernelstmt{thm_sigma_model}}
+{\small \pedestalstmt{thm_sigma_model}}
 Projection and computation additionally
 use the selected pairing model, as the proof shows. This carrier model
 has set-valued coordinates even when $A$ or a fibre is proper: membership
@@ -1622,15 +1622,15 @@ by treating those coordinates as members of this carrier.
 
 \paragraph{Formal counterpart in MKTD1.}
 The class $\Sigma B$ is the index definition \texttt{def\_dependent\_sum},
-\kernelstmt{def_dependent_sum}
+\pedestalstmt{def_dependent_sum}
 for an arbitrary class $B$ (no family hypothesis). Pairing is
-\texttt{thm\_dependent\_sum\_pairs}: \kernelstmt{thm_dependent_sum_pairs}
+\texttt{thm\_dependent\_sum\_pairs}: \pedestalstmt{thm_dependent_sum_pairs}
 projections and $\eta$ are \texttt{thm\_dependent\_sum\_projections}:
-\kernelstmt{thm_dependent_sum_projections}
-and $\beta$ is \texttt{thm\_projections\_of\_pair}: \kernelstmt{thm_projections_of_pair}
+\pedestalstmt{thm_dependent_sum_projections}
+and $\beta$ is \texttt{thm\_projections\_of\_pair}: \pedestalstmt{thm_projections_of_pair}
 with $\pr_1,\pr_2$ obtained by specializing the tag in $\pr(s)(L)$ to $1$ and $2$, respectively, as in
-\texttt{def\_first\_projection}: \kernelstmt{def_first_projection}
-and \texttt{def\_second\_projection}: \kernelstmt{def_second_projection}.
+\texttt{def\_first\_projection}: \pedestalstmt{def_first_projection}
+and \texttt{def\_second\_projection}: \pedestalstmt{def_second_projection}.
 These are theorems of
 MKTD1 (core: MK and Tarski's axiom; no added axiom). Their proof terms are in
 \texttt{set\_theory\_prover/program/mktd1/library/type\_former\_models.ML} and are checked by
@@ -1640,7 +1640,7 @@ the dependent sum and product are both sets. The proof collects the sets of
 pairs in each fibre, takes their union, and bounds the product by the power
 set of the sum.
 \[
-\resizebox{\linewidth}{!}{\kernelstmt{thm_dependent_type_sizes}}
+\resizebox{\linewidth}{!}{\pedestalstmt{thm_dependent_type_sizes}}
 \]
 
 \begin{theorem}[Dependent elimination for the set sum]
@@ -1899,7 +1899,7 @@ membership condition must therefore be part of the section predicate. The
 MKTD1 theorem \texttt{thm\_dependent\_product\_characterization} says that
 membership in $\Pi B$ is equivalent to being a set function with domain
 $\Dom(B)$ and values in the corresponding fibres:
-\kernelstmt{thm_dependent_product_characterization}.
+\pedestalstmt{thm_dependent_product_characterization}.
 The predicate defined below retains the same condition.
 \end{remark}
 
@@ -2166,14 +2166,14 @@ function graphs cannot be members of this class of set graphs.
 
 \paragraph{Formal counterpart in MKTD1.}
 The index states the product of Theorem~\ref{thm:pi_carrier_model} in an equivalent
-form, \texttt{def\_dependent\_product}: \kernelstmt{def_dependent_product}
+form, \texttt{def\_dependent\_product}: \pedestalstmt{def_dependent_product}
 that is, sets $f\subseteq\Sigma B$ that give every $x\in\Dom(B)$ exactly one value.
 The rules are theorems of MKTD1:
-application \texttt{thm\_dependent\_product\_application} \kernelstmt{thm_dependent_product_application},
+application \texttt{thm\_dependent\_product\_application} \pedestalstmt{thm_dependent_product_application},
 abstraction with $\beta$ \texttt{thm\_dependent\_product\_lambda}
-\kernelstmt{thm_dependent_product_lambda}
+\pedestalstmt{thm_dependent_product_lambda}
 and extensionality ($\eta$) \texttt{thm\_dependent\_product\_extensionality}
-\kernelstmt{thm_dependent_product_extensionality}.
+\pedestalstmt{thm_dependent_product_extensionality}.
 For abstraction, let $t$ be a single-valued set graph. If $t\cap\Sigma B$
 is total on $\Dom(B)$, then it belongs to $\Pi B$ and agrees with $t$ at
 every index in $\Dom(B)$.
@@ -2188,7 +2188,7 @@ Then \texttt{thm\_dependent\_product\_abstraction} gives a unique
 $f\in\Pi G$ with $\operatorname{FamEqOver}(f,F,D)$.
 The proofs of the size and abstraction theorems are in
 \texttt{set\_theory\_prover/program/mktd1/library/set\_images.ML}.
-% no-kernelstmt: thm_dependent_product_abstraction -- the quantified sequent exceeds the print width.
+% no-pedestalstmt: thm_dependent_product_abstraction -- the quantified sequent exceeds the print width.
 \pagebreak
 \subsection{Polynomial functors, W--types and M--types}
 \label{sec:polynomial_WM}

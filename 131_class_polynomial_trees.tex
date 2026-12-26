@@ -290,7 +290,7 @@ claim about that different interface, or about an encoding with
 proper-class term values. Those versions still require their own
 representation and recursion principles.
 
-% no-kernelstmt: def_mark -- The class-theory chapter displays the coordinate marker.
+% no-pedestalstmt: def_mark -- The class-theory chapter displays the coordinate marker.
 \subsection{Transport of Finite Class-Lists and Address Words via Dunaev Tagged Pairs}
 \label{subsec:polynomial_tree_class_lists_transport}
 
@@ -299,7 +299,7 @@ finite-list encoding of Subsection~\ref{subsec:class_lists_dunaev}.
 The empty word is coded by $\emptyset$ and prepending $c$ to a word
 with code $w$ gives $\pair{c}{w}$. This is a mathematical construction
 using the coordinate marker of \texttt{def\_mark} and the pair of
-% no-kernelstmt: def_dunaev_ordered_pair -- The ordered-pair chapter displays the tagged-pair definition.
+% no-pedestalstmt: def_dunaev_ordered_pair -- The ordered-pair chapter displays the tagged-pair definition.
 \texttt{def\_dunaev\_ordered\_pair}.
 The injective word encoding transports subtree extraction and grafting.
 The following proof establishes the additional size assertion.
@@ -313,7 +313,7 @@ $B(a)\in U$ for $a\in A$. Both the ordinary finite-address W- and
 M-carriers and their tagged encodings belong to $U$. The encoding and
 decoding graphs also belong to $U$.
 In particular this holds for a wellorderable set universe of
-% no-kernelstmt: def_class_universe -- The class-theory chapter displays def_class_preuniverse and def_class_universe.
+% no-pedestalstmt: def_class_universe -- The class-theory chapter displays def_class_preuniverse and def_class_universe.
 \texttt{def\_class\_universe}, by Lemma~\ref{lem:tight_universe_indexed_union}.
 \end{proposition}
 \begin{proof}
@@ -397,7 +397,7 @@ and $\langle x,y\rangle=\langle x',y'\rangle$ implies $x=x'$ and $y=y'$.
 A class $B$ is read as a signature: its labels are the members of
 $\Dom(B)$, and the arity of a label $r$ is the value $B(r)$. The kernel
 function space is \texttt{def\_function\_space}:
-\par\smallskip\noindent{\small \kernelstmt{def_function_space}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{def_function_space}\par}\smallskip
 \noindent Its members are sets $f$, and totality on $Y$ makes $Y\subseteq\Dom(f)$.
 So $\mathrm{Arrow}(Y,X)$ is empty when $Y$ is a proper class. Put
 \[
@@ -419,20 +419,20 @@ $\rho_X$ a bijection, natural in $X$.
 \subsubsection{W--types}
 The kernel W-type is the least class closed under forming trees, defined
 like $\omega$ in \texttt{def\_omega} by a quantifier over classes.
-% no-kernelstmt: def_omega -- named only for comparison; its statement is shown with omega.
-\par\smallskip\noindent{\small \kernelstmt{def_w_closed}\par}\smallskip
-\par\smallskip\noindent{\small \kernelstmt{def_w_type}\par}\smallskip
+% no-pedestalstmt: def_omega -- named only for comparison; its statement is shown with omega.
+\par\smallskip\noindent{\small \pedestalstmt{def_w_closed}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{def_w_type}\par}\smallskip
 Introduction, induction and inversion are MKTD1 theorems, with proof
 terms in \texttt{set\_theory\_prover/program/mktd1/library/type\_former\_models.ML}.
-\par\smallskip\noindent{\small \kernelstmt{thm_w_type_introduction}\par}\smallskip
-\par\smallskip\noindent{\small \kernelstmt{thm_w_type_induction}\par}\smallskip
-\par\smallskip\noindent{\small \kernelstmt{thm_w_type_inversion}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{thm_w_type_introduction}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{thm_w_type_induction}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{thm_w_type_inversion}\par}\smallskip
 
 Existence and uniqueness of the homomorphism to an algebra are the MKTD1
 theorems \texttt{thm\_w\_type\_recursion} and
 \texttt{thm\_w\_type\_recursion\_unique}.
-\par\smallskip\noindent{\small \kernelstmt{thm_w_type_recursion}\par}\smallskip
-\par\smallskip\noindent{\small \kernelstmt{thm_w_type_recursion_unique}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{thm_w_type_recursion}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{thm_w_type_recursion_unique}\par}\smallskip
 
 \begin{proposition}[The kernel W-type is the initial algebra]
 \label{prop:MKTD1_W_initial}
@@ -499,9 +499,9 @@ a family of types over $\mathrm W(B)$.
 A word over $\V$ is coded by the empty set or by a Dunaev pair of its
 first letter and the code of its suffix. The class of codes, its tail
 operation and the carrier are as follows.
-\par\smallskip\noindent{\small \kernelstmt{def_m_paths}\par}\smallskip
-\par\smallskip\noindent{\small \kernelstmt{def_m_tail}\par}\smallskip
-\par\smallskip\noindent{\small \kernelstmt{def_m_type}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{def_m_paths}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{def_m_tail}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{def_m_type}\par}\smallskip
 Here $\mathrm{MPaths}$ is the least class containing $\emptyclass$ and
 closed under $q\mapsto\langle c,q\rangle$ for sets $c$, and
 $\mathrm{MTail}(u,c)=\{\langle q,x\rangle:\langle\langle c,q\rangle,x\rangle\in u\}$.
@@ -514,9 +514,9 @@ $\mathrm{MTail}(u,\langle u(\emptyclass),b\rangle)\in X$ for every
 $b\in B(u(\emptyclass))$. The two observation laws are MKTD1 theorems:
 \begin{description}
 \item[\href{https://obeliskproofassistant.github.io/MKTD1/theorems/thm_m_root.html}{Root}]
-\par\smallskip\noindent{\small \kernelstmt{thm_m_root}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{thm_m_root}\par}\smallskip
 \item[\href{https://obeliskproofassistant.github.io/MKTD1/theorems/thm_m_branch.html}{Subtree}]
-{\small \kernelstmt{thm_m_branch}\par}
+{\small \pedestalstmt{thm_m_branch}\par}
 \end{description}
 
 For a word $p$ over $C=\{(a,b):a\in A',\ b\in B(a)\}$ define its code by
@@ -609,19 +609,19 @@ $R$ relates only trees of $\mathrm M(F)$ with equal roots, and relates the
 two $\mathrm{MTail}$ subtrees at every branch $b\in F(t(\emptyclass))$ of
 related trees $t,u$, then $t\mathrel R u$ implies $t=u$. Its proof is the
 induction over $\mathrm{MPaths}$ used in the \emph{Onto} step above.
-\par\smallskip\noindent{\small \kernelstmt{thm_m_bisimulation}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{thm_m_bisimulation}\par}\smallskip
 Uniqueness of corecursion is the MKTD1 theorem
 \texttt{thm\_m\_corecursion\_unique}. If $H$ and $G$ are coalgebra
 morphisms for the same data $(F,X,a,s)$, then
 $\operatorname{FamEqOver}(H,G,X)$: for every state $x\in X$, the two maps
 produce the same tree. Its proof applies \texttt{thm\_m\_bisimulation} to
 $R=\{(H(x),G(x)) : x\in X\}$.
-\par\smallskip\noindent{\small \kernelstmt{thm_m_corecursion_unique}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{thm_m_corecursion_unique}\par}\smallskip
 Existence is the MKTD1 theorem \texttt{thm\_m\_corecursion}: it assumes that every
 fibre $F(a)$ is a set, and $X$ may be a proper class. If a fibre used by a state is a
 proper class, the unfolded tree of that state is not a set, so it is not a member of an
 M-type.
-\par\smallskip\noindent{\small \kernelstmt{thm_m_corecursion}\par}\smallskip
+\par\smallskip\noindent{\small \pedestalstmt{thm_m_corecursion}\par}\smallskip
 
 
 \input{END.tex}

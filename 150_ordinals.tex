@@ -577,7 +577,7 @@ ordinal class.
 MKTD1 checks this as \texttt{thm\_ordinals\_is\_ordinal}, for its shorter
 definition of an ordinal class, which relies on regularity:
 \[
-\kernelstmt{thm_ordinals_is_ordinal}
+\pedestalstmt{thm_ordinals_is_ordinal}
 \]
 
 \begin{lemma}[union of subclass of ordinals is transitive class]
@@ -713,7 +713,7 @@ arguments.
 In MKTD1 the set-size axiom is a theorem, \texttt{thm\_set\_cardinality\_in\_on}, proved from the cardinal form of limitation
 of size:
 \[
-\kernelstmt{thm_set_cardinality_in_on}
+\pedestalstmt{thm_set_cardinality_in_on}
 \]
 \begin{iaxiom}[heredity]
 Sets are hereditary:
@@ -811,7 +811,7 @@ at least one direction.
 MKTD1 checks the conclusion as \texttt{thm\_class\_size\_comparable}; there the two size assumptions are not hypotheses,
 because they follow from its axioms, among them global choice:
 \[
-\kernelstmt{thm_class_size_comparable}
+\pedestalstmt{thm_class_size_comparable}
 \]
 \iffalse
 \begin{definition}[$X$ is smaller than or equal to $Y$ in cardinality]
@@ -920,7 +920,7 @@ domain $D$ makes the argument independent of off-domain default values.
 MKTD1 checks this for every set, not only for ordinals (\texttt{thm\_set\_less\_than\_universal\_class}), by a diagonal argument that needs no
 set-image principle; $B\prec\V$ means that $\V$ does not inject into $B$:
 \[
-\kernelstmt{thm_set_less_than_universal_class}
+\pedestalstmt{thm_set_less_than_universal_class}
 \]
 \begin{theorem}[cardinality of the universal class]
 \[
@@ -981,7 +981,7 @@ New? no need: is it ok? not really: extended def of function! It doesn't  matter
 \end{theorem}
 MKTD1 checks this equality as \texttt{thm\_cardinality\_of\_universal\_class}:
 \[
-\kernelstmt{thm_cardinality_of_universal_class}
+\pedestalstmt{thm_cardinality_of_universal_class}
 \]
 \subsection{Properties}
 \begin{theorem}[$| \cdot |$ is a projection]
@@ -1005,7 +1005,7 @@ Extensionality yields $\lambda=\kappa$, as required.
 \end{proof}
 MKTD1 checks this as \texttt{thm\_cardinality\_idempotent}:
 \[
-\kernelstmt{thm_cardinality_idempotent}
+\pedestalstmt{thm_cardinality_idempotent}
 \]
 
 
@@ -1068,7 +1068,7 @@ class is collected as a member of another class.
 MKTD1 checks a statement with a weaker conclusion, equal cardinalities
 instead of a bijection (\texttt{thm\_cantor\_bernstein}):
 \[
-\kernelstmt{thm_cantor_bernstein}
+\pedestalstmt{thm_cantor_bernstein}
 \]
 
 \begin{corollary}[Bijection between the universal and ordinal classes]
@@ -1085,7 +1085,7 @@ ordinal-valued cardinality convention.
 MKTD1 checks this injection, not the bijection, as \texttt{thm\_universe\_injects\_into\_ordinals}; its proof uses global choice and
 Tarski's axiom:
 \[
-\kernelstmt{thm_universe_injects_into_ordinals}
+\pedestalstmt{thm_universe_injects_into_ordinals}
 \]
 
 %\dots
@@ -1095,15 +1095,15 @@ Tarski's axiom:
 \section{Various induction and recursion principles}
 \subsection{Induction principles}
 \begin{note}[successor--inductive (Peano--inductive) classes and $\omega$ as the $\subseteq$--minimal successor--inductive class]
-% no-kernelstmt: def_inductive_class -- Expanded in the display for the successor-inductive predicate.
-% no-kernelstmt: def_successor -- Expanded in the display for successor and induction.
+% no-pedestalstmt: def_inductive_class -- Expanded in the display for the successor-inductive predicate.
+% no-pedestalstmt: def_successor -- Expanded in the display for successor and induction.
 Because several distinct induction principles appear in class theory (countable Peano successor--induction, transfinite $\in$--induction on ordinals, and $\power$--induction on well--founded sets), the predicate $\mathrm{Ind}(X)$ (Entry \texttt{def\_inductive\_class} in the Obelisk index) uses ``inductive'' in its narrowest possible sense, namely \textbf{successor--inductive} (or \textbf{Peano--inductive} / $0$--successor--closed). With the successor of \texttt{def\_successor}, this reads
 \[
 \mathrm{Succ}(a) \eqdef a \cup \{a\},\qquad
 \mathrm{Ind}(X) \iffdef (\emptyclass \in X) \land (\forall (a:\Class),\ (a \in X) \implies (\mathrm{Succ}(a) \in X)).
 \]
-% no-kernelstmt: def_omega -- The text gives the membership biconditional in the notation of this chapter.
-% no-kernelstmt: thm_omega_inductive -- The assertion is written inline as Ind(omega).
+% no-pedestalstmt: def_omega -- The text gives the membership biconditional in the notation of this chapter.
+% no-pedestalstmt: thm_omega_inductive -- The assertion is written inline as Ind(omega).
 By its definition $\forall (x:\Class),\ (x \in \omega) \iff (\forall (Q:\Class),\ \mathrm{Ind}(Q) \implies (x \in Q))$ (Entry \texttt{def\_omega}) together with $\mathrm{Ind}(\omega)$ (Entry \texttt{thm\_omega\_inductive}), $\omega$ is not only the smallest successor--inductive ordinal, but also the \textbf{$\subseteq$--minimal (least) element among all successor--inductive classes in the subclass ($\subseteq$) order}:
 \[
 \mathrm{Ind}(\omega) \land \forall (Q:\Class),\ \mathrm{Ind}(Q) \implies (\omega \subseteq Q),
@@ -1153,7 +1153,7 @@ is itself a witness to Infinity.
 \end{proof}
 MKTD1 postulates that $\omega$ is a set and checks that it is a set ordinal as \texttt{thm\_omega\_in\_ordinals}:
 \[
-\kernelstmt{thm_omega_in_ordinals}
+\pedestalstmt{thm_omega_in_ordinals}
 \]
 \begin{proposition}[From set regularity to class foundedness]
 \label{thm:set_regularity_class_foundedness}
@@ -1244,7 +1244,7 @@ MKTD1 checks this equivalence as
 \texttt{thm\_epsilon\_induction\_iff\_regularity}:
 \begin{small}
 \begin{flushleft}
-\kernelstmt{thm_epsilon_induction_iff_regularity}
+\pedestalstmt{thm_epsilon_induction_iff_regularity}
 \end{flushleft}
 \end{small}
 \begin{corollary}[transfinite induction]
@@ -1573,15 +1573,15 @@ into $X$. Set $\mathfrak h(X)=H$.
 \end{proof}
 In MKTD1 the class $H$ of the ordinals that inject into $X$ is defined for every class $X$ (\texttt{def\_successor\_cardinal}):
 \[
-\kernelstmt{def_successor_cardinal}
+\pedestalstmt{def_successor_cardinal}
 \]
 The theorem corresponds to two entries, \texttt{thm\_successor\_cardinal\_in\_on} and
 \texttt{thm\_set\_less\_than\_successor\_cardinal}:
 \[
-\kernelstmt{thm_successor_cardinal_in_on}
+\pedestalstmt{thm_successor_cardinal_in_on}
 \]
 \[
-\kernelstmt{thm_set_less_than_successor_cardinal}
+\pedestalstmt{thm_set_less_than_successor_cardinal}
 \]
 The kernel's proofs use neither global choice nor this argument with sets of well-orders; they use limitation of size and
 Tarski's axiom. That $H$ is the least such ordinal follows from its definition: every smaller ordinal is a member of $H$.
@@ -1696,20 +1696,20 @@ limit convention includes zero, whose value is specified separately.
 MKTD1 defines the sum by iterating the successor map
 (\texttt{def\_ordinal\_sum}),
 \[
-\kernelstmt{def_ordinal_sum}
+\pedestalstmt{def_ordinal_sum}
 \]
 and checks the three equations as
 \texttt{thm\_ordinal\_sum\_zero}, \texttt{thm\_ordinal\_sum\_successor}
 and \texttt{thm\_ordinal\_sum\_limit}:
 \begin{footnotesize}
 \[
-\kernelstmt{thm_ordinal_sum_zero}
+\pedestalstmt{thm_ordinal_sum_zero}
 \]
 \begin{flushleft}
-\kernelstmt{thm_ordinal_sum_successor}
+\pedestalstmt{thm_ordinal_sum_successor}
 \end{flushleft}
 \begin{flushleft}
-\kernelstmt{thm_ordinal_sum_limit}
+\pedestalstmt{thm_ordinal_sum_limit}
 \end{flushleft}
 \end{footnotesize}
 
@@ -1744,20 +1744,20 @@ in the recursion chapter, whereas the successor operation strictly
 increases every ordinal rank. MKTD1 checks the first identity of the
 proposition as \texttt{thm\_ordinal\_zero\_sum}:
 \[
-\kernelstmt{thm_ordinal_zero_sum}
+\pedestalstmt{thm_ordinal_zero_sum}
 \]
 Multiplication and exponentiation require separate recursions and are not
 implicit in this construction. This book does not carry them out; MKTD1
 does, for example in \texttt{thm\_ordinal\_product\_successor}:
 \begin{footnotesize}
 \begin{flushleft}
-\kernelstmt{thm_ordinal_product_successor}
+\pedestalstmt{thm_ordinal_product_successor}
 \end{flushleft}
 \end{footnotesize}
 and in \texttt{thm\_ordinal\_power\_successor}:
 \begin{footnotesize}
 \begin{flushleft}
-\kernelstmt{thm_ordinal_power_successor}
+\pedestalstmt{thm_ordinal_power_successor}
 \end{flushleft}
 \end{footnotesize}
 
@@ -1769,16 +1769,16 @@ without global regularity.
 
 The newer Obelisk export \texttt{def\_ordinal\_class},
 \[
-\kernelstmt{def_ordinal_class}
+\pedestalstmt{def_ordinal_class}
 \]
 uses precisely this shorter condition, in an index that also assumes
 \texttt{axm\_regularity},
 \[
-\kernelstmt{axm_regularity}
+\pedestalstmt{axm_regularity}
 \]
 Its \texttt{thm\_transitive\_class\_induction},
 \[
-\kernelstmt{thm_transitive_class_induction}
+\pedestalstmt{thm_transitive_class_induction}
 \]
 consequently need not repeat foundedness in each statement.
 The extra hypothesis in this chapter's general induction theorem records
@@ -1856,7 +1856,7 @@ This subsection separates the definitions and conditional kernel result
 in \path{program/mktd1/library/universe_definitions.ML}
 from the ordinary mathematical characterization.
 Here $\operatorname{Universe}(U)$ always means all six conditions of
-% no-kernelstmt: def_class_universe -- The class-theory chapter displays def_class_preuniverse and def_class_universe.
+% no-pedestalstmt: def_class_universe -- The class-theory chapter displays def_class_preuniverse and def_class_universe.
 \texttt{def\_class\_universe}, stated in Subsection~\ref{subsec:tight_universe_indexed_union}.
 Indexed-union closure is a separate predicate. It follows from the six
 conditions by the diagonal argument of
@@ -1878,14 +1878,14 @@ $U\cap\On=\On$, not a set ordinal.
 MKTD1 calls an ordinal class a limit ordinal class when it contains the
 successor of each of its elements:
 \[
-\kernelstmt{def_limit_ordinal}
+\pedestalstmt{def_limit_ordinal}
 \]
-This condition holds vacuously at zero: \kernelstmt{thm_empty_limit_ordinal}.
+This condition holds vacuously at zero: \pedestalstmt{thm_empty_limit_ordinal}.
 The nonempty limit predicate adds $\kappa\ne\emptyset$:
 \[
-\kernelstmt{def_nonempty_limit_ordinal_class}
+\pedestalstmt{def_nonempty_limit_ordinal_class}
 \]
-% no-kernelstmt: def_indexed_union_closed -- The local definition below writes the closure predicate in conventional notation.
+% no-pedestalstmt: def_indexed_union_closed -- The local definition below writes the closure predicate in conventional notation.
 In MKTD1, \emph{indexed union closure} on $U$ using Dunaev tagged pairs $(i, y)_D$ is defined by
 \[
 \begin{split}
@@ -1910,16 +1910,16 @@ would force $U\in U$, contrary to Foundation.
 For unary union, take the indexing function to be the identity on all sets.
 Its graph contains precisely the pairs $(x,x)_D$ for $x\in\V$:
 \[
-\kernelstmt{def_identity_class_function}
+\pedestalstmt{def_identity_class_function}
 \]
 It has domain $\V$ and fixes each set:
 \[
-\resizebox{\linewidth}{!}{\kernelstmt{thm_identity_class_function}}
+\resizebox{\linewidth}{!}{\pedestalstmt{thm_identity_class_function}}
 \]
 If $x\in U$ and $U$ is transitive, the image of $x$ under this function
 is $x\subseteq U$. Indexed-union closure therefore gives $\bigcup x\in U$:
 \[
-\resizebox{\linewidth}{!}{\kernelstmt{thm_universe_union_closed_from_indexed_union}}
+\resizebox{\linewidth}{!}{\pedestalstmt{thm_universe_union_closed_from_indexed_union}}
 \]
 
 \begin{definition}[Von Neumann stage and rank laws]
@@ -1932,17 +1932,17 @@ The predicate $\operatorname{VStageLaws}(V)$ is the single law
 \]
 The recursion equations are theorems. At zero, $V(\emptyset)=\emptyset$:
 \[
-\kernelstmt{thm_von_neumann_stage_zero}
+\pedestalstmt{thm_von_neumann_stage_zero}
 \]
 At a successor, $V(\operatorname{Succ}(A))=\power(V(A))$ for $A\in\On$ with
 $V(A)$ a set:
 \[
-\resizebox{\linewidth}{!}{\kernelstmt{thm_von_neumann_stage_successor}}
+\resizebox{\linewidth}{!}{\pedestalstmt{thm_von_neumann_stage_successor}}
 \]
 For a nonzero limit $A$ whose earlier stages are sets, $V(A)$ is the union of
 these stages:
 \[
-\resizebox{\linewidth}{!}{\kernelstmt{thm_von_neumann_stage_limit}}
+\resizebox{\linewidth}{!}{\pedestalstmt{thm_von_neumann_stage_limit}}
 \]
 None of them needs induction. For ordinals $B\subseteq C$,
 every $\power(V(b))$ with $b\in B$ also occurs for $C$, so $V(B)\subseteq V(C)$.
@@ -2002,7 +2002,7 @@ $T(x)\in U$ for $x\in U$. The kernel statement is
 \par\begingroup\raggedright\small
 \let\originaland\land
 \def\land{\originaland\allowbreak}
-\kernelstmt{thm_universe_eq_von_neumann_stage_inter_on}.\par
+\pedestalstmt{thm_universe_eq_von_neumann_stage_inter_on}.\par
 \endgroup
 The ordinal trace contains $0$. If $a\in\kappa$, transitivity of $a$
 gives $b\subseteq a$ for each $b\in a$. Also $a\subseteq a$, so
@@ -2010,13 +2010,13 @@ $\operatorname{Succ}(a)\subseteq\power(a)$. Power closure puts
 $\power(a)$ in $U$, and heredity puts $\operatorname{Succ}(a)$ in $U$.
 This proves successor closure of the trace for every class-universe.
 \[
-\resizebox{.80\linewidth}{!}{\kernelstmt{thm_transitive_successor_sub_power}}
+\resizebox{.80\linewidth}{!}{\pedestalstmt{thm_transitive_successor_sub_power}}
 \]
 \[
-\resizebox{.80\linewidth}{!}{\kernelstmt{thm_universe_inter_on_is_limit_ordinal}}
+\resizebox{.80\linewidth}{!}{\pedestalstmt{thm_universe_inter_on_is_limit_ordinal}}
 \]
-% no-kernelstmt: thm_von_neumann_stage_sub_universe -- One inclusion in the equality displayed above.
-% no-kernelstmt: thm_universe_sub_von_neumann_stage -- The reverse inclusion in the same equality.
+% no-pedestalstmt: thm_von_neumann_stage_sub_universe -- One inclusion in the equality displayed above.
+% no-pedestalstmt: thm_universe_sub_von_neumann_stage -- The reverse inclusion in the same equality.
 The two inclusions in the equality are
 \texttt{thm\_von\_neumann\_stage\_sub\_universe} and
 \texttt{thm\_universe\_sub\_von\_neumann\_stage}.
@@ -2056,19 +2056,19 @@ Neither successor is a continuity stage.
 The hypotheses of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on}
 are discharged by separate library theorems about the two
 membership-comprehension constants.
-% no-kernelstmt: thm_von_neumann_stage_graph_is_class_function -- Stated in words in the list below.
-% no-kernelstmt: thm_von_neumann_stage_graph_laws -- Stated in the notation of this section in the list below.
-% no-kernelstmt: thm_every_set_in_von_neumann_stage -- Stated in words in the list below.
-% no-kernelstmt: thm_set_rank_graph_is_class_function -- Stated in words in the list below.
-% no-kernelstmt: thm_set_rank_is_least_stage -- Stated in words in the list below.
-% no-kernelstmt: thm_set_rank_graph_laws -- Stated in the notation of this section in the list below.
-% no-kernelstmt: thm_set_rank_emptyset -- Stated in words in the list below.
-% no-kernelstmt: thm_set_rank_singleton -- Stated in words in the list below.
-% no-kernelstmt: thm_set_rank_one -- Stated in words in the list below.
-% no-kernelstmt: thm_set_rank_two -- Stated in words in the list below.
-% no-kernelstmt: thm_class_universe_indexed_union_closed -- Stated in words in the list below.
-% no-kernelstmt: thm_class_universe_eq_von_neumann_stage -- Stated in the notation of this section in the list below.
-% no-kernelstmt: thm_hf_not_class_universe -- Stated in words in the list below.
+% no-pedestalstmt: thm_von_neumann_stage_graph_is_class_function -- Stated in words in the list below.
+% no-pedestalstmt: thm_von_neumann_stage_graph_laws -- Stated in the notation of this section in the list below.
+% no-pedestalstmt: thm_every_set_in_von_neumann_stage -- Stated in words in the list below.
+% no-pedestalstmt: thm_set_rank_graph_is_class_function -- Stated in words in the list below.
+% no-pedestalstmt: thm_set_rank_is_least_stage -- Stated in words in the list below.
+% no-pedestalstmt: thm_set_rank_graph_laws -- Stated in the notation of this section in the list below.
+% no-pedestalstmt: thm_set_rank_emptyset -- Stated in words in the list below.
+% no-pedestalstmt: thm_set_rank_singleton -- Stated in words in the list below.
+% no-pedestalstmt: thm_set_rank_one -- Stated in words in the list below.
+% no-pedestalstmt: thm_set_rank_two -- Stated in words in the list below.
+% no-pedestalstmt: thm_class_universe_indexed_union_closed -- Stated in words in the list below.
+% no-pedestalstmt: thm_class_universe_eq_von_neumann_stage -- Stated in the notation of this section in the list below.
+% no-pedestalstmt: thm_hf_not_class_universe -- Stated in words in the list below.
 \begin{itemize}
 \item \texttt{thm\_von\_neumann\_stage\_graph\_is\_class\_function}:
 $\operatorname{VStageGraph}$ is a class function with domain $\On$.
@@ -2177,13 +2177,13 @@ The following is an ordinary NBG mathematical construction of the
 hierarchy on set ordinals. For a total class function $G$ on $\V$,
 \texttt{thm\_transfinite\_recursion} gives a unique solution with domain $\On$.
 The induction and recursion chapter displays its kernel statement.
-% no-kernelstmt: thm_transfinite_recursion -- The induction and recursion chapter displays the existence and uniqueness theorem.
+% no-pedestalstmt: thm_transfinite_recursion -- The induction and recursion chapter displays the existence and uniqueness theorem.
 The lemmas in \path{program/mktd1/library/universe_definitions.ML} isolate individual steps.
 In particular \texttt{thm\_transfinite\_recursion\_equation} uses coverage by approximations,
 \texttt{thm\_transfinite\_approx\_coherence} and \texttt{thm\_transfinite\_recursion\_uniqueness}
 use graph agreement, and \texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion}
 gives the conditional hierarchy step equation.
-% no-kernelstmt: def_von_neumann_stage_graph -- The earlier stage-and-rank definition displays its membership expression.
+% no-pedestalstmt: def_von_neumann_stage_graph -- The earlier stage-and-rank definition displays its membership expression.
 Applied to the step generator, \texttt{thm\_transfinite\_recursion} gives a class
 function $H$ on $\On$. It satisfies the stage laws and is contained in every class
 function that satisfies them, so $H$ is the constant \texttt{VStageGraph} of
@@ -2212,18 +2212,18 @@ Because $\operatorname{function}(g) \implies (g\ \set)$ by \texttt{def\_set\_fun
 \end{enumerate}
 The four exported definitions above and the definition of a set function are
 \begin{sloppypar}\small
-\noindent\kernelstmt{def_domain_restriction},\par
-\noindent\kernelstmt{def_transfinite_approximation},\par
-\noindent\kernelstmt{def_transfinite_recursion_graph},\par
-\noindent\kernelstmt{def_von_neumann_step_generator},\par
-\noindent\kernelstmt{def_set_function}.
+\noindent\pedestalstmt{def_domain_restriction},\par
+\noindent\pedestalstmt{def_transfinite_approximation},\par
+\noindent\pedestalstmt{def_transfinite_recursion_graph},\par
+\noindent\pedestalstmt{def_von_neumann_step_generator},\par
+\noindent\pedestalstmt{def_set_function}.
 \end{sloppypar}
 \end{definition}
 
 \paragraph{Kernel statements for coherence, the recursion equation, uniqueness, and hierarchy steps.}
 The kernel uses \texttt{def\_graph\_agreement} to express when equality of
 two graph values implies agreement on membership:
-% no-kernelstmt: def_graph_agreement -- The displayed biconditional gives the defining clause in the chapter's notation.
+% no-pedestalstmt: def_graph_agreement -- The displayed biconditional gives the defining clause in the chapter's notation.
 \[
 \operatorname{GraphAgree}(g,h)\iffdef
  \forall z,\ \bigl(g(\operatorname{pr}_1(z))=h(\operatorname{pr}_1(z))
@@ -2231,7 +2231,7 @@ two graph values implies agreement on membership:
 \]
 In \texttt{def\_recursion\_law}, $F$ is the candidate solution, $G$ is the
 generator, and $D$ specifies the indices where the equation must hold:
-% no-kernelstmt: def_recursion_law -- The displayed biconditional gives the defining clause for arbitrary D.
+% no-pedestalstmt: def_recursion_law -- The displayed biconditional gives the defining clause for arbitrary D.
 \[
 \begin{aligned}
 \operatorname{RecursionLaw}(F,G,D)\iffdef
@@ -2264,7 +2264,7 @@ report gives these conditional statements as \texttt{Verified}.
  g(A)=G(\operatorname{Restrict}(g,A))\land g(A)=h(A).
 \end{split}
 \]
-Exported statement: {\small \kernelstmt{thm_transfinite_approx_coherence}}.
+Exported statement: {\small \pedestalstmt{thm_transfinite_approx_coherence}}.
 \item \texttt{thm\_transfinite\_recursion\_equation} is the
 conjunction of these two implications (quantified over $G,g,F,A$):
 \[
@@ -2279,7 +2279,7 @@ It assumes coverage; it does not conclude it or identify $F$ with the
 union graph.
 Exported statement:
 \begin{center}
-\small\kernelstmt{thm_transfinite_recursion_equation}.
+\small\pedestalstmt{thm_transfinite_recursion_equation}.
 \end{center}
 \item \texttt{thm\_transfinite\_recursion\_uniqueness}:
 \[
@@ -2292,7 +2292,7 @@ Exported statement:
 \]
 This is pointwise equality on $\On$, not an unguarded equality of arbitrary
 graphs that might contain irrelevant elements.
-Exported statement: {\small \kernelstmt{thm_transfinite_recursion_uniqueness}}.
+Exported statement: {\small \pedestalstmt{thm_transfinite_recursion_uniqueness}}.
 \item \texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion}:
 put $P(V,A)=\bigcup\{y\mid\exists b\in A,\ y=\power(V(b))\}$ and
 $\mathsf{Step}=\operatorname{VonNeumannStepG}$. The statement is the
@@ -2309,7 +2309,7 @@ conjunction (quantified over $F,V,A$)
 Here $\operatorname{FamEqOver}(F,V,A)$ says that $F$ and $V$ agree at every index in $A$.
 The exported step equation is
 \begin{sloppypar}\small\noindent
-\kernelstmt{thm_von_neumann_hierarchy_by_transfinite_recursion}.
+\pedestalstmt{thm_von_neumann_hierarchy_by_transfinite_recursion}.
 \end{sloppypar}
 \end{enumerate}
 
@@ -2369,9 +2369,9 @@ defined argument equality of values determines pair membership; if
 exactly one graph is defined its set value differs from the other's
 default $\V$; if neither is defined neither contains a pair there.
 Non-pair objects belong to neither graph. MKTD1 now derives this
-% no-kernelstmt: thm_approx_coherence_on_overlap -- Cited to identify the agreement theorem used in the ordinary construction.
-% no-kernelstmt: thm_class_function_agreement -- Cited for the agreement law used by the recursion results.
-% no-kernelstmt: thm_recursion_graph_unique -- Cited to distinguish the uniqueness result from existence of the graph.
+% no-pedestalstmt: thm_approx_coherence_on_overlap -- Cited to identify the agreement theorem used in the ordinary construction.
+% no-pedestalstmt: thm_class_function_agreement -- Cited for the agreement law used by the recursion results.
+% no-pedestalstmt: thm_recursion_graph_unique -- Cited to distinguish the uniqueness result from existence of the graph.
 agreement law in entry \texttt{thm\_class\_function\_agreement}. Entries \texttt{thm\_approx\_coherence\_on\_overlap} and \texttt{thm\_recursion\_graph\_unique} apply it to
 approximation coherence and uniqueness of a solution graph, respectively.
 \end{proof}
@@ -2397,7 +2397,7 @@ At a nonzero limit, the indices $\beta+1$ are cofinal, giving
 $V_\lambda=\bigcup_{\beta<\lambda}V_\beta$. In particular
 $V_0=\emptyset$, $V_1=\{\emptyset\}$ and
 $V_2=\{\emptyset,\{\emptyset\}\}$.
-% no-kernelstmt: thm_empty_recursion_approximation -- Cited for the base case of the recursion construction.
+% no-pedestalstmt: thm_empty_recursion_approximation -- Cited for the base case of the recursion construction.
 Entry \texttt{thm\_empty\_recursion\_approximation} supplies the empty approximation. The existence proof extends approximations at successors and assembles compatible earlier stages at limits. The global theorem \texttt{thm\_transfinite\_recursion} then supplies the solution once the chosen step generator is a total class function on $\V$.
 
 \input{END.tex}

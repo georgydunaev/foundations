@@ -1,7 +1,7 @@
 {
   "extensionality": {
     "entry": "thm_extensionality",
-    "kernel_ast_unicode": "(∀([X@Variable]:[Class@Type])∀([Y@Variable]:[Class@Type])((∀([z@Variable]:[Class@Type])(([z@Class.Expression]∈[X@Class.Expression])⟷([z@Class.Expression]∈[Y@Class.Expression])))⟶([X@Class.Expression]=[Y@Class.Expression])))",
+    "pedestal_ast_unicode": "(∀([X@Variable]:[Class@Type])∀([Y@Variable]:[Class@Type])((∀([z@Variable]:[Class@Type])(([z@Class.Expression]∈[X@Class.Expression])⟷([z@Class.Expression]∈[Y@Class.Expression])))⟶([X@Class.Expression]=[Y@Class.Expression])))",
     "judgements_unicode": "",
     "side_condition_unicode": "",
     "allowed_axioms": [
@@ -16,7 +16,7 @@
   },
   "pairs": {
     "entry": "thm_projections_of_pair",
-    "kernel_ast_unicode": "(∀([A@Variable]:[Class@Type])∀([B@Variable]:[Class@Type])((pr1(([A@Class.Expression],[B@Class.Expression]))=[A@Class.Expression])∧(pr2(([A@Class.Expression],[B@Class.Expression]))=[B@Class.Expression])))",
+    "pedestal_ast_unicode": "(∀([A@Variable]:[Class@Type])∀([B@Variable]:[Class@Type])((pr1(([A@Class.Expression],[B@Class.Expression]))=[A@Class.Expression])∧(pr2(([A@Class.Expression],[B@Class.Expression]))=[B@Class.Expression])))",
     "judgements_unicode": "",
     "side_condition_unicode": "",
     "allowed_axioms": [
@@ -61,7 +61,7 @@
   },
   "functions": {
     "entry": "thm_evaluation_at_unique_pair",
-    "kernel_ast_unicode": "(∀([f@Variable]:[Class@Type])∀([x@Variable]:[Class@Type])∀([y@Variable]:[Class@Type])(((([x@Class.Expression],[y@Class.Expression])∈[f@Class.Expression])∧(([y@Class.Expression] set)∧∀([z@Variable]:[Class@Type])((([x@Class.Expression],[z@Class.Expression])∈[f@Class.Expression])⟶([z@Class.Expression]=[y@Class.Expression]))))⟶([f@Class.Expression]([x@Class.Expression])=[y@Class.Expression])))",
+    "pedestal_ast_unicode": "(∀([f@Variable]:[Class@Type])∀([x@Variable]:[Class@Type])∀([y@Variable]:[Class@Type])(((([x@Class.Expression],[y@Class.Expression])∈[f@Class.Expression])∧(([y@Class.Expression] set)∧∀([z@Variable]:[Class@Type])((([x@Class.Expression],[z@Class.Expression])∈[f@Class.Expression])⟶([z@Class.Expression]=[y@Class.Expression]))))⟶([f@Class.Expression]([x@Class.Expression])=[y@Class.Expression])))",
     "judgements_unicode": "",
     "side_condition_unicode": "",
     "allowed_axioms": [
@@ -85,7 +85,7 @@
   },
   "ordinals": {
     "entry": "thm_ordinals_is_ordinal",
-    "kernel_ast_unicode": "Ord(On)",
+    "pedestal_ast_unicode": "Ord(On)",
     "judgements_unicode": "",
     "side_condition_unicode": "",
     "allowed_axioms": [
@@ -105,7 +105,7 @@
   },
   "omega": {
     "entry": "thm_omega_ordinal",
-    "kernel_ast_unicode": "Ord(ω)",
+    "pedestal_ast_unicode": "Ord(ω)",
     "judgements_unicode": "",
     "side_condition_unicode": "",
     "allowed_axioms": [
@@ -136,7 +136,7 @@
   },
   "union": {
     "entry": "thm_union",
-    "kernel_ast_unicode": "(∀([x@Variable]:[Class@Type])(([x@Class.Expression] set)⟶(⋃[x@Class.Expression] set)))",
+    "pedestal_ast_unicode": "(∀([x@Variable]:[Class@Type])(([x@Class.Expression] set)⟶(⋃[x@Class.Expression] set)))",
     "judgements_unicode": "",
     "side_condition_unicode": "",
     "allowed_axioms": [
@@ -160,7 +160,7 @@
   },
   "universal-class": {
     "entry": "thm_universal_class_is_class_universe",
-    "kernel_ast_unicode": "(V class-universe)",
+    "pedestal_ast_unicode": "(V class-universe)",
     "judgements_unicode": "",
     "side_condition_unicode": "",
     "allowed_axioms": [
@@ -194,7 +194,7 @@
   },
   "transfinite-recursion": {
     "entry": "thm_transfinite_recursion",
-    "kernel_ast_unicode": "(∀([G@Variable]:[Class@Type])((([G@Class.Expression] class-function)∧(Dom([G@Class.Expression])=V))⟶∃!([F@Variable]:[Class@Type])RecSolution([G@Class.Expression],[F@Class.Expression])))",
+    "pedestal_ast_unicode": "(∀([G@Variable]:[Class@Type])((([G@Class.Expression] class-function)∧(Dom([G@Class.Expression])=V))⟶∃!([F@Variable]:[Class@Type])RecSolution([G@Class.Expression],[F@Class.Expression])))",
     "judgements_unicode": "",
     "side_condition_unicode": "",
     "allowed_axioms": [
@@ -286,7 +286,7 @@
   },
   "unordered-set-pair": {
     "entry": "thm_unordered_set_pair",
-    "kernel_ast_unicode": "(∀([a@Variable]:[Class@Type])∀([b@Variable]:[Class@Type])((([a@Class.Expression] set)∧([b@Class.Expression] set))⟶(({[a@Class.Expression],[b@Class.Expression]} set)∧∀([z@Variable]:[Class@Type])(([z@Class.Expression]∈{[a@Class.Expression],[b@Class.Expression]})⟷(([z@Class.Expression]=[a@Class.Expression])∨([z@Class.Expression]=[b@Class.Expression]))))))",
+    "pedestal_ast_unicode": "(∀([a@Variable]:[Class@Type])∀([b@Variable]:[Class@Type])((([a@Class.Expression] set)∧([b@Class.Expression] set))⟶(({[a@Class.Expression],[b@Class.Expression]} set)∧∀([z@Variable]:[Class@Type])(([z@Class.Expression]∈{[a@Class.Expression],[b@Class.Expression]})⟷(([z@Class.Expression]=[a@Class.Expression])∨([z@Class.Expression]=[b@Class.Expression]))))))",
     "judgements_unicode": "",
     "side_condition_unicode": "",
     "allowed_axioms": [

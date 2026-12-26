@@ -27,7 +27,7 @@ def check_target(target, entries):
         return [f"expected one entry for {target['entry']}, found {len(matches)}"]
     entry, = matches
     problems = []
-    for field in ("kernel_ast_unicode", "judgements_unicode", "side_condition_unicode"):
+    for field in ("pedestal_ast_unicode", "judgements_unicode", "side_condition_unicode"):
         if entry[field] != target[field]:
             problems.append(f"changed {field}")
     if entry["kind"] != "Theorem":
@@ -51,12 +51,12 @@ def main():
     prover = sibling("set_theory_prover")
     generated = sibling("obeliskproofassistant.github.io") / "generated"
     try:
-        subprocess.run([sys.executable, str(prover / "tools/kernel_pass.py"), "validate"],
+        subprocess.run([sys.executable, str(prover / "tools/pedestal_pass.py"), "validate"],
                        check=True)
-        receipt = load(prover / "build/KERNEL_PASS.json")
-        if receipt != load(generated / "KERNEL_PASS.json"):
+        receipt = load(prover / "build/PEDESTAL_PASS.json")
+        if receipt != load(generated / "PEDESTAL_PASS.json"):
             raise ValueError("the exported certificate differs from the current kernel certificate")
-        subprocess.run([sys.executable, str(prover / "tools/kernel_pass.py"),
+        subprocess.run([sys.executable, str(prover / "tools/pedestal_pass.py"),
                         "check-reports", str(generated)], check=True)
         entries = load(generated / "theory_db.json")["entries"]
         targets = load(ROOT / "docs/core_library_targets.json")

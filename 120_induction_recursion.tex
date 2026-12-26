@@ -61,7 +61,7 @@ on their common ordinal domain. Entry \texttt{thm\_recursion\_graph\_unique} pro
 with domain $\On$ satisfying the displayed recursion equation are equal.
 Graph membership agreement follows from the definition of a class
 function, including the convention that evaluation outside the domain
-% no-kernelstmt: thm_empty_recursion_approximation -- Cited for the base case of the recursion construction.
+% no-pedestalstmt: thm_empty_recursion_approximation -- Cited for the base case of the recursion construction.
 returns the proper class $\V$. Entry \texttt{thm\_empty\_recursion\_approximation} provides the empty approximation.
 Entry \texttt{thm\_successor\_recursion\_approximation} extends a set approximation $g$ on $A$ to an approximation
 $h$ on $A\cup\{A\}$, with $h\restriction A=g$ and $h(A)=G(g)$.
@@ -78,18 +78,18 @@ the same gluing construction as in \texttt{thm\_limit\_recursion\_approximation}
 on $A$. In particular, existence at $\omega$ now follows from the
 generator assumptions alone. The global result is \texttt{thm\_transfinite\_recursion}. For a total class function $G$ on $\V$, there is a unique class function on $\On$ satisfying the recursion law at every ordinal:
 \[
-\kernelstmt{thm_transfinite_recursion}
+\pedestalstmt{thm_transfinite_recursion}
 \]
 Here \texttt{def\_recursion\_solution} specifies the function, its domain, and the recursion law:
 \begin{center}
-\small\kernelstmt{def_recursion_solution}.
+\small\pedestalstmt{def_recursion_solution}.
 \end{center}
 The kernel states the approximation theorem for set ordinals as
 \begin{center}
-\small\kernelstmt{thm_ordinal_recursion_approximation}.
+\small\pedestalstmt{thm_ordinal_recursion_approximation}.
 \end{center}
-% no-kernelstmt: thm_limit_recursion_approximation -- the quantified sequent exceeds the print width.
-% no-kernelstmt: thm_successor_recursion_approximation -- the quantified sequent exceeds the print width.
+% no-pedestalstmt: thm_limit_recursion_approximation -- the quantified sequent exceeds the print width.
+% no-pedestalstmt: thm_successor_recursion_approximation -- the quantified sequent exceeds the print width.
 
 The statement applies to the kernel's marker-pair graphs. The paper
 construction above uses Kuratowski graphs. This distinction matters for
@@ -103,23 +103,23 @@ next values are respectively one and zero. To compare the outputs for
 an arbitrary paper generator, decode the marker history to its
 Kuratowski graph before applying that generator. Generators invariant
 under this recoding already give the same values.
-% no-kernelstmt: thm_approx_coherence_on_overlap -- the quantified sequent exceeds the print width.
-% no-kernelstmt: thm_recursion_graph_unique -- The text above states the uniqueness of the recursion solution.
+% no-pedestalstmt: thm_approx_coherence_on_overlap -- the quantified sequent exceeds the print width.
+% no-pedestalstmt: thm_recursion_graph_unique -- The text above states the uniqueness of the recursion solution.
 
 The set-image theorem used at limits is entry \texttt{thm\_set\_image}.
 \[
-\kernelstmt{thm_set_image}
+\pedestalstmt{thm_set_image}
 \]
 Here is the size argument. If $D$ is a set and every set ordinal admitting
-% no-kernelstmt: thm_set_by_ordinal_injection_bounds -- The surrounding sentence spells out the implication about injections.
+% no-pedestalstmt: thm_set_by_ordinal_injection_bounds -- The surrounding sentence spells out the implication about injections.
 an injection from $D$ also admits one from $X$, then $X$ is a set (\texttt{thm\_set\_by\_ordinal\_injection\_bounds}).
 The intersection defining $|X|$ is contained in the one defining $|D|$.
 An injection from $|\V|$ into $|X|$ would therefore also inject into $|D|$,
 contradicting limitation of size for $D$. For $X=F[D]$, choose one preimage
 in $D$ for each value and send it through the given ordinal injection.
 Different values have different preimages. This constructs the required
-% no-kernelstmt: thm_set_domain -- Cited for the set-domain step in the injection argument.
-% no-kernelstmt: thm_set_restriction -- Cited for the set-restriction step in the injection argument.
+% no-pedestalstmt: thm_set_domain -- Cited for the set-domain step in the injection argument.
+% no-pedestalstmt: thm_set_restriction -- Cited for the set-restriction step in the injection argument.
 injection. Entries \texttt{thm\_set\_restriction} and \texttt{thm\_set\_domain} establish sethood of a restriction to a
 set and of the domain of a set graph.
 \paragraph{Syntax and interpretation.}

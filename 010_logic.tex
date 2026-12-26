@@ -107,13 +107,13 @@ particular checker, a representation of proofs and types, conversion
 rules, and a cost analysis. The author's choice to verify certificates
 without executing their denotations is retained throughout.
 
-\IfFileExists{../set_theory_prover/program/mktd1/kernel/01_core_ast.ML}{%
+\IfFileExists{../set_theory_prover/program/mktd1/pedestal/01_core_ast.ML}{%
 \begin{nolinenumbers}%
 % Keep filename underscores literal when the underscore package is active.
 \lstinputlisting[basicstyle=\ttfamily\footnotesize,
   rangeprefix={(***\ TO\ PDF\ PART\ },rangesuffix={\ ***)},
   linerange={BEGIN-END},includerangemarker=true]{%
-\detokenize{../set_theory_prover/program/mktd1/kernel/01_core_ast.ML}%
+\detokenize{../set_theory_prover/program/mktd1/pedestal/01_core_ast.ML}%
 }%
 \end{nolinenumbers}%
 }{%
@@ -503,7 +503,7 @@ The two conditions hold, for example, when $\pmb{c}(k_1,\dots,k_n)$ is the neste
 and $(t_c,\emptyclass)$ for $n=0$, with different sets $t_c$ for different
 constructors. In MKTD1 the codes of the connectives have this form, with a numeral as the tag; for an implication:
 \[
-\kernelstmt{axm_enc_impl}
+\pedestalstmt{axm_enc_impl}
 \]
 This is an axiom of the kernel, one clause of the definition of the encoding. MKTD1 has no decoding operation, so the theorem
 has no counterpart there. The theorem has three limits. It speaks about valid codes only:
@@ -2253,9 +2253,9 @@ rule B2), and \texttt{rul\_generalisation} (\texttt{Generalisation\_rul})---are
 presented as theorem-level displays specialized to the empty undischarged
 assumption context $C = []$:
 \[
-\kernelstmt{rul_forall_abstraction}\qquad
-\kernelstmt{rul_exists_abstraction}\qquad
-\kernelstmt{rul_generalisation}
+\pedestalstmt{rul_forall_abstraction}\qquad
+\pedestalstmt{rul_exists_abstraction}\qquad
+\pedestalstmt{rul_generalisation}
 \]
 (their freshness side conditions are listed separately in the index). Accordingly, the short generalisation display
 (\texttt{rul\_generalisation}) lists no object-level context freshness condition (as $\neg\operatorname{Ctx.IFV}(x,[])$
@@ -2264,7 +2264,7 @@ closed), while \texttt{rul\_forall\_abstraction} and \texttt{rul\_exists\_abstra
 $\operatorname{NFV}(X, x, \beta)$ ($x \notin \FV(\beta)$). By contrast, the
 context-indexed metatheoretic generalisation rule \texttt{axm\_meta\_generalisation}
 (\texttt{axm\_meta\_generalisation}, \texttt{generalisation\_def\_entry\_fm}),
-{\small \kernelstmt{axm_meta_generalisation}}
+{\small \pedestalstmt{axm_meta_generalisation}}
 and the primitive sequent kernel
 constructors \texttt{PForaR\_prf} and \texttt{PExisL\_prf} explicitly enforce the
 context freshness restriction $\neg\operatorname{Ctx.IFV}(v, C)$ ($v \notin \FV(C)$).
@@ -4979,10 +4979,10 @@ semantic operation that some of the earlier displays leave implicit. In the
 \path{program/mktd1/site/export_MKTD1.ML}, the companion metatheoretic entries
 are
 \begin{itemize}
-  \item \texttt{rul\_soundness\_of\_full\_theory}: \kernelstmt{rul_soundness_of_full_theory},
-  \item \texttt{stm\_semantic\_completeness\_of\_full\_theory}: \kernelstmt{stm_semantic_completeness_of_full_theory},
-  \item \texttt{stm\_negation\_completeness\_of\_full\_theory}: \kernelstmt{stm_negation_completeness_of_full_theory},
-  \item \texttt{stm\_base\_subtheory\_of\_full}: \kernelstmt{stm_base_subtheory_of_full}.
+  \item \texttt{rul\_soundness\_of\_full\_theory}: \pedestalstmt{rul_soundness_of_full_theory},
+  \item \texttt{stm\_semantic\_completeness\_of\_full\_theory}: \pedestalstmt{stm_semantic_completeness_of_full_theory},
+  \item \texttt{stm\_negation\_completeness\_of\_full\_theory}: \pedestalstmt{stm_negation_completeness_of_full_theory},
+  \item \texttt{stm\_base\_subtheory\_of\_full}: \pedestalstmt{stm_base_subtheory_of_full}.
 \end{itemize}
 Here $\operatorname{eval}$ is $\operatorname{eval}_M$ for the intended model $M$. The first
 is the soundness axiom of $\Fau$ (\texttt{rul\_soundness\_of\_full\_theory}); the other three
@@ -5001,7 +5001,7 @@ and specification comments:
   Entry \texttt{stm\_semantic\_completeness\_of\_full\_theory}, a metatheorem (not a kernel rule), formula defined in
   \path{program/mktd1/library/foundations.ML} by \texttt{semantic\_completeness\_of\_F\_axm\_entry\_fm}):
   \[
-  \kernelstmt{stm_semantic_completeness_of_full_theory}
+  \pedestalstmt{stm_semantic_completeness_of_full_theory}
   \]
   This semantic principle relates truth under the evaluation operator
   $\operatorname{eval}_M$ (\texttt{EEval}) to derivability in $\Fau$ with empty
@@ -5010,7 +5010,7 @@ and specification comments:
   Entry \texttt{stm\_negation\_completeness\_of\_full\_theory}, a metatheorem (not a kernel rule), formula defined in
   \path{program/mktd1/library/foundations.ML} by \texttt{negation\_completeness\_of\_F\_axm\_entry\_fm}):
   \[
-  \kernelstmt{stm_negation_completeness_of_full_theory}
+  \pedestalstmt{stm_negation_completeness_of_full_theory}
   \]
   This purely syntactic principle states that if the negation $\neg\phi$ is not
   derivable in $\Fau$ from the empty context $[]$, then $\phi$ itself is derivable
@@ -5970,7 +5970,7 @@ it does not apply a rule reserved for $\Fau$ to an arbitrary theory.
 \end{proof}
 
 \begin{remark}[co-necessitation and the two contexts]
-% no-kernelstmt: axm_meta_conecessitation -- The inference display below distinguishes the quoted and outer contexts.
+% no-pedestalstmt: axm_meta_conecessitation -- The inference display below distinguishes the quoted and outer contexts.
 The companion rule \texttt{axm\_meta\_conecessitation} retains a context inside the quoted sequent:
 \[
 \frac{

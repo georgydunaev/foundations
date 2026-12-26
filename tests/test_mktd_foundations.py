@@ -1107,7 +1107,7 @@ class TestMKTDML(unittest.TestCase):
             f"Poly/ML execution failed:\nSTDOUT:\n{result.stdout}\nSTDERR:\n{result.stderr}",
         )
 
-    def test_kernelstmt_references_exist_in_theory_db_and_generated_latex(self):
+    def test_pedestalstmt_references_exist_in_theory_db_and_generated_latex(self):
         """Check displayed and explicitly omitted kernel statements against the export."""
         import json
         import re
@@ -1117,8 +1117,8 @@ class TestMKTDML(unittest.TestCase):
         db = json.loads(db_path.read_text(encoding="utf-8"))
         entries_by_id = {e["name"]: e for e in db.get("entries", [])}
 
-        displayed = re.compile(r"\\kernelstmt\{([A-Za-z0-9_]+)\}")
-        omitted = re.compile(r"^\s*%\s*no-kernelstmt:\s*([A-Za-z0-9_]+)", re.MULTILINE)
+        displayed = re.compile(r"\\pedestalstmt\{([A-Za-z0-9_]+)\}")
+        omitted = re.compile(r"^\s*%\s*no-pedestalstmt:\s*([A-Za-z0-9_]+)", re.MULTILINE)
         found_ids = []
         for tex_file in sorted(ROOT.glob("*.tex")):
             if tex_file.name == "000_preamble.tex":
@@ -1127,7 +1127,7 @@ class TestMKTDML(unittest.TestCase):
             for pattern in (displayed, omitted):
                 found_ids.extend((tex_file.name, m.group(1)) for m in pattern.finditer(text))
 
-        self.assertGreaterEqual(len(found_ids), 3, "Expected at least 3 \\kernelstmt{...} invocations in foundations")
+        self.assertGreaterEqual(len(found_ids), 3, "Expected at least 3 \\pedestalstmt{...} invocations in foundations")
         for tex_name, entry_id in found_ids:
             self.assertTrue(entry_id in entries_by_id, f"{entry_id} in {tex_name} not found in theory_db.json")
             entry = entries_by_id[entry_id]

@@ -429,7 +429,7 @@ bridge between their carriers.
   \item \textbf{Guarded union evaluation (\texttt{def\_value\_at\_arg}).}
   The exact exported statement is
   \begin{center}
-  \kernelstmt{def_value_at_arg}
+  \pedestalstmt{def_value_at_arg}
   \end{center}
   A represented fibre triggers union of its set members; an absent fibre
   returns $\V$. There is no uniqueness test in this definition. For example,
@@ -442,7 +442,7 @@ bridge between their carriers.
   Despite the historical index name, the exact definition collects
   evaluated values:
   \[
-  \kernelstmt{def_relational_image}
+  \pedestalstmt{def_relational_image}
   \]
   A different operation, the raw relational image, would be
   \[
@@ -459,13 +459,13 @@ bridge between their carriers.
   \texttt{def\_family}).}
   The index statements are
   \begin{center}
-  \kernelstmt{def_has_concentrated_values}
+  \pedestalstmt{def_has_concentrated_values}
   \end{center}
   \begin{center}
-  \kernelstmt{def_flat_values}
+  \pedestalstmt{def_flat_values}
   \end{center}
   \begin{center}
-  \kernelstmt{def_family}
+  \pedestalstmt{def_family}
   \end{center}
   Concentration requires a unique represented value when the evaluated value
   is a set. Flatness requires singleton records when the evaluated value is
@@ -498,7 +498,7 @@ For any class $F$ and any $x\in\dom(F)$, evaluation takes the union of
 the second components paired with $x$. MKTD1 proves this directly for
 $F$, without a family hypothesis:
 \[
-\kernelstmt{thm_family_evaluation}
+\pedestalstmt{thm_family_evaluation}
 \]
 The semi-singleton predicates describe the possible second components
 in the family encoding:
@@ -508,10 +508,10 @@ in the family encoding:
 \end{align}
 The exported index statements are
 \[
-\kernelstmt{def_semi_singleton}
+\pedestalstmt{def_semi_singleton}
 \]
 \[
-\kernelstmt{def_semi_singleton_subclass}
+\pedestalstmt{def_semi_singleton_subclass}
 \]
 In particular, $\emptyclass$ and every singleton $\{q\}$ with $q \in A$ satisfy $\mathrm{Sss}(s, A)$, whereas any class $s$ containing two distinct sets $q_1 \neq q_2$ fails $\mathrm{SemiSingleton}(s)$ and hence fails $\mathrm{Sss}(s, A)$.
 

@@ -38,7 +38,7 @@ and commit that repository separately.
 ## Rules
 
 - Statements of theorems that are machine-checked in `set_theory_prover` must match the kernel
-  statement exactly: show them with `\kernelstmt{NAME}`, which inputs the file of
+  statement exactly: show them with `\pedestalstmt{NAME}`, which inputs the file of
   that name in the generated folder `generated/latex/`.
 - Do not call a Python check a "formalization" or "verification".
 - Removed files are listed in `docs/REMOVED_DOCUMENTS.md`.

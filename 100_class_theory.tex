@@ -255,12 +255,12 @@ The coordinate marker has defining expression
 \]
 MKTD1 exports this definition as
 \[
-\resizebox{\linewidth}{!}{\kernelstmt{def_mark}.}
+\resizebox{\linewidth}{!}{\pedestalstmt{def_mark}.}
 \]
 A finite marker list combines these coordinates at the positive positions
 of a finite sequence.
-% no-kernelstmt: def_class_lists -- The classes-as-types chapter displays the finite marker-list definition.
-% no-kernelstmt: def_dunaev_ordered_pair -- The ordered-pair chapter displays the tagged-pair definition.
+% no-pedestalstmt: def_class_lists -- The classes-as-types chapter displays the finite marker-list definition.
+% no-pedestalstmt: def_dunaev_ordered_pair -- The ordered-pair chapter displays the tagged-pair definition.
 For $1=\{\emptyset\}$ and $2=\{\emptyset,1\}$, item \texttt{def\_dunaev\_ordered\_pair}
 defines $\pair{A}{B}=\operatorname{mark}(A,1)\cup
 \operatorname{mark}(B,2)$. The headers make this pair nonempty,
@@ -309,33 +309,33 @@ class $U$:
 \end{enumerate}
 A \emph{class-universe} (\texttt{def\_class\_universe}) is a class-preuniverse containing $\omega$, that is, $\omega\in U$ together with $(U\ \text{class-preuniverse})$.
 The exported index statements of \texttt{def\_class\_preuniverse}, \texttt{def\_class\_universe} and tightness are
-\[\resizebox{\linewidth}{!}{\kernelstmt{def_class_preuniverse}}\]
-\[\kernelstmt{def_class_universe}\]
+\[\resizebox{\linewidth}{!}{\pedestalstmt{def_class_preuniverse}}\]
+\[\pedestalstmt{def_class_universe}\]
 \[
-\kernelstmt{def_tight_class}
+\pedestalstmt{def_tight_class}
 \]
 For classes $A,B$, MKTD1 writes $G:A\to B$ when $G$ is a class
 function with domain $A$ and $G[A]\subseteq B$.
 \[
-\resizebox{\linewidth}{!}{\kernelstmt{def_class_map}}
+\resizebox{\linewidth}{!}{\pedestalstmt{def_class_map}}
 \]
 The cardinal comparison asks for an injective map of this form.
 \[
-\kernelstmt{def_card_less_eq}
+\pedestalstmt{def_card_less_eq}
 \]
 A witness $F$ on a larger domain yields the graph of $x\mapsto F(x)$
 on $A$. This graph has domain exactly $A$, including when $A$ is empty,
 and it inherits injectivity. Conversely, an exact-domain witness is
 already defined throughout $A$. MKTD1 checks both directions in
 \texttt{thm\_card\_less\_eq\_iff\_injection\_on\_superdomain}.
-% no-kernelstmt: thm_card_less_eq_iff_injection_on_superdomain -- Both directions are given above.
-% no-kernelstmt: def_card_less -- The limitation-of-size chapter displays the strict comparison.
+% no-pedestalstmt: thm_card_less_eq_iff_injection_on_superdomain -- Both directions are given above.
+% no-pedestalstmt: def_card_less -- The limitation-of-size chapter displays the strict comparison.
 The strict comparison $A\prec B$ means $\neg(B\preccurlyeq A)$.
 On wellorderable sets this is strict cardinal inequality. Tightness is the equivalence in
 \texttt{def\_tight\_class}, not merely downward cardinal closure.
 A universe is a class-universe that is a set:
 \[
-\kernelstmt{def_universe}
+\pedestalstmt{def_universe}
 \]
 \end{definition}
 
@@ -350,7 +350,7 @@ the ordinal $\omega=\{0,1,2,\dots\}$ is not: although $1=\{\emptyset\}\in\omega$
 its singleton $\{1\}=\{\{\emptyset\}\}$ is not transitive
 ($0\in 1\in\{1\}$ and $0\notin\{1\}$), hence not an ordinal.
 Thus $\{1,1\}\notin\omega$, which violates pair closure.
-MKTD1 proves \kernelstmt{thm_omega_not_class_preuniverse}.
+MKTD1 proves \pedestalstmt{thm_omega_not_class_preuniverse}.
 
 \begin{lemma}[Indexed unions from the tight set-universe condition]
 \label{lem:tight_universe_indexed_union}
@@ -420,11 +420,11 @@ $\omega\in U$ already give this membership.
 
 \paragraph{Universal-class case and kernel-checked statement.}
 Item \texttt{thm\_universal\_class\_is\_class\_universe} states
-$\kernelstmt{thm_universal_class_is_class_universe}$ in the kernel's class-theory setting.
+$\pedestalstmt{thm_universal_class_is_class_universe}$ in the kernel's class-theory setting.
 Infinity, transitivity, separation, powersets and pairing supply five of the
 class-universe conditions. For tightness, MKTD1 proves
 \[
-\kernelstmt{thm_universal_tightness_iff_proper_class_injections}
+\pedestalstmt{thm_universal_tightness_iff_proper_class_injections}
 \]
 The forward direction applies tightness to a proper class $B\subseteq\V$:
 $B\notin\V$, so $B\prec\V$ fails, which classically yields $\V\preccurlyeq B$.
@@ -434,7 +434,7 @@ the other half of tightness.
 
 Taking $B=\On$ in the forward direction gives
 \[
-\kernelstmt{thm_universal_tightness_implies_ordinal_injection}
+\pedestalstmt{thm_universal_tightness_implies_ordinal_injection}
 \]
 An injection $j:\V\to\On$ supplies global choice: select from each
 nonempty set its unique member of least $j$-value. The release target
@@ -444,7 +444,7 @@ as its cardinal, and each proper class has the default cardinal $\On$.
 Thus it cannot supply the required class injection. The full MKTD1 system
 also has global choice, from which \texttt{thm\_universal\_class\_is\_tight}
 derives tightness.
-% no-kernelstmt: thm_universal_class_is_tight -- The text states it in words.
+% no-pedestalstmt: thm_universal_class_is_tight -- The text states it in words.
 For the relative consistency of set choice
 with failure of global choice in Kelley--Morse class theory, see
 \href{https://mathoverflow.net/questions/301017/tarskis-axiom-a-mk-set-theory-and-the-global-choice-axiom}{Hamkins's model construction}.
@@ -456,7 +456,7 @@ for $\V$. Replacement and Limitation of Size are distinct principles.
 The wellordering argument above is not used for arbitrary proper classes; the last paragraph of this section treats them with global choice.
 
 \paragraph{Indexed unions for every class-universe.}
-% no-kernelstmt: thm_class_universe_indexed_union_closed -- The text states it in words; the ordinal chapter lists it with the stage laws.
+% no-pedestalstmt: thm_class_universe_indexed_union_closed -- The text states it in words; the ordinal chapter lists it with the stage laws.
 Entry \texttt{thm\_class\_universe\_indexed\_union\_closed} states indexed-union
 closure for every class-universe $U$, set or proper class. Its proof is a variant
 of the diagonal argument above that needs no wellordering of $U$. Suppose
