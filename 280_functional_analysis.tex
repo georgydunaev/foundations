@@ -234,7 +234,7 @@ whole dual determines the norm by the preceding proposition.
 \subsection{Completeness and uniform boundedness}
 \begin{lemma}[Baire's theorem for complete metric spaces]
 In a nonempty complete metric space, the intersection of countably many
-dense open sets is dense. Equivalently, such a space cannot be the union
+dense open sets is dense. In particular, such a space cannot be the union
 of countably many closed sets all having empty interior.
 \end{lemma}
 \Proof
@@ -248,8 +248,9 @@ smaller radii ensure closed containment. Their centres form a Cauchy
 sequence because the balls are nested and their diameters tend to zero.
 Completeness gives a limit $x$. Each $B_n$ is closed and contains all
 later centres, so $x\in B_n$ for every $n$. Thus
-$x\in U\cap\bigcap_nG_n$. Taking complements proves the equivalent
-closed-set statement. The successive choices are made in the classical
+$x\in U\cap\bigcap_nG_n$. For the last
+statement, the complements of the closed sets are dense and open, so their
+intersection is dense and hence nonempty. The successive choices are made in the classical
 set-theoretic setting of this chapter.
 \Done
 
