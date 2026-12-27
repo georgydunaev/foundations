@@ -615,7 +615,7 @@ the same parameters free on both sides.
 
 \begin{theorem}[Equivalence of generalized class term comprehension and variable comprehension]
 \label{thm:term_comprehension_derivable}
-Let $s \in \ClassTerm$ be a class term, $\varphi \in \Fm$ a formula, and $\vv{x} = (x_1, \dots, x_n)$ a list of distinct variables with medium types $\vv{\mathcal{T}} = (\mathcal{T}_1, \dots, \mathcal{T}_n)$. Choose $w := \mathrm{fresh}(\FV(s) \cup \FV(\varphi) \cup \{x_1, \dots, x_n\})$ and define
+Let $s \in \ClassTerm$ be a class term, $\varphi \in \Fm$ a formula, and $\vv{x} = (x_1, \dots, x_n)$ a list of distinct variables with medium types $\vv{\mathcal{T}} = (\mathcal{T}_1, \dots, \mathcal{T}_n)$. Choose $w := \mathrm{fresh}(\FV(s) \cup \FV(\varphi) \cup \FV(\vv{\mathcal{T}}) \cup \{x_1, \dots, x_n\})$, where $\FV(\vv{\mathcal{T}})$ collects the parameters of the types, and define
 \[
 \ccc{\vv{x} : \vv{\mathcal{T}}}{s}{\varphi} \eqdef \cc{w}{\exists (x_1 : \mathcal{T}_1) \dots \exists (x_n : \mathcal{T}_n),\ (w = s) \land \varphi}.
 \]
@@ -626,12 +626,12 @@ Then from the single-variable class comprehension schema (\texttt{varComprehensi
 \end{theorem}
 
 \begin{proof}
-By fresh-variable selection, $w \notin \FV(s) \cup \FV(\varphi) \cup \{x_1, \dots, x_n\}$. Expanding the definition of $\ccc{\vv{x} : \vv{\mathcal{T}}}{s}{\varphi}$ and instantiating the variable comprehension axiom (\texttt{varComprehension}) at the class term $t$ gives
+By fresh-variable selection, $w \notin \FV(s) \cup \FV(\varphi) \cup \FV(\vv{\mathcal{T}}) \cup \{x_1, \dots, x_n\}$. Expanding the definition of $\ccc{\vv{x} : \vv{\mathcal{T}}}{s}{\varphi}$ and instantiating the variable comprehension axiom (\texttt{varComprehension}) at the class term $t$ gives
 \[
 t \in \cc{w}{\exists (\vv{x} : \vv{\mathcal{T}}),\ (w = s) \land \varphi}
 \iff (t\set) \land \Big(\exists (\vv{x} : \vv{\mathcal{T}}),\ (w = s) \land \varphi\Big)[t/w].
 \]
-Because $w \notin \{x_1, \dots, x_n\}$, $\FV(t) \cap \{x_1, \dots, x_n\} = \emptyclass$, and $w \notin \FV(s) \cup \FV(\varphi)$, the substitution $[t/w]$ distributes directly inside the existential quantifiers $\exists (\vv{x} : \vv{\mathcal{T}})$ without variable capture and leaves $s$ and $\varphi$ unchanged, transforming $(w = s) \land \varphi$ into $(t = s) \land \varphi$.
+Because $w \notin \{x_1, \dots, x_n\}$, $\FV(t) \cap \{x_1, \dots, x_n\} = \emptyclass$, and $w \notin \FV(s) \cup \FV(\varphi) \cup \FV(\vv{\mathcal{T}})$, the substitution $[t/w]$ distributes directly inside the existential quantifiers $\exists (\vv{x} : \vv{\mathcal{T}})$ without variable capture and leaves $s$, $\varphi$ and the types unchanged, transforming $(w = s) \land \varphi$ into $(t = s) \land \varphi$.
 \end{proof}
 
 %In particular, this explains the notation \myref{notation:cccxx}:
