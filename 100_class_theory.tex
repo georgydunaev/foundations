@@ -211,18 +211,24 @@ $A \notin V$ is a proper class, and the Kuratowski pair
 $\kuratowskipair{A}{B} = \{\{A\}, \{A, B\}\}$ collapses to $\{\emptyclass\}$
 whenever $A$ and $B$ are proper classes, destroying injectivity of projections.
 Therefore, Kuratowski pairs must never be used for proper classes or general
-class-level pairing. Instead, class-level ordered pairs use Dunaev Tagged
-Ordered Pairs (Sections~\ref{sec:ordered_pairs_foundations} and~\ref{sec:dunaev_tagged_ordered_pair}):
+class-level pairing. A pair of classes instead tags the members of its
+components. The simplest pair of this kind uses Kuratowski pairs of sets as tags:
 \[
-\pair{A}{B} \eqdef \cc{z}{\exists x,\ (z = \kuratowskipair{\emptyclass}{x} \land x \in A) \lor (z = \kuratowskipair{\{\emptyclass\}}{x} \land x \in B)}.
+T(A,B) \eqdef \cc{z}{\exists x,\ (z = \kuratowskipair{\emptyclass}{x} \land x \in A) \lor (z = \kuratowskipair{\{\emptyclass\}}{x} \land x \in B)}.
 \]
 Because the tag coordinates $\emptyclass$ and $\{\emptyclass\}$ and the element
 witnesses $x \in A \subseteq V$ and $x \in B \subseteq V$ are always sets,
-every member of $\pair{A}{B}$ is a set in $V$ regardless of whether $A$ and $B$
+every member of $T(A,B)$ is a set in $V$ regardless of whether $A$ and $B$
 are sets or proper classes, and the projections
 $\Fst(P) = \cc{x}{\kuratowskipair{\emptyclass}{x} \in P}$ and
 $\Snd(P) = \cc{x}{\kuratowskipair{\{\emptyclass\}}{x} \in P}$ recover $A$ and $B$
 uniquely for all classes $A, B$.
+
+The Dunaev tagged pairs of Sections~\ref{sec:ordered_pairs_foundations}
+and~\ref{sec:dunaev_tagged_ordered_pair} follow the same idea with other tags,
+and the three constructions are different classes: $T(\emptyclass,\emptyclass)$
+is empty, whereas the marker pair of \texttt{def\_dunaev\_ordered\_pair} is
+never empty. In the rest of this section $\pair{A}{B}$ denotes the marker pair.
 
 \subsection{Binders: Quantifiers, Class Comprehension, and Descriptors}
 \label{subsec:binders_overview}
@@ -463,8 +469,10 @@ of the diagonal argument above that needs no wellordering of $U$. Suppose
 $e$ is an injection of $U$ into the union $Y$ of the classes $X_i$, $i\in J$.
 Let $D_i$ be the class of those $x\in U$ for which some $g\in U$ satisfies
 $e(g)\in X_i$, $(i,x)\in g$, and $(i,y)\in g$ only for $y=x$. Here $(i,x)$ is the
-Kuratowski pair. Choosing such a $g$ for each $x$ injects $D_i$ into $X_i$, so
-$D_i$ does not contain all of $U$. Global choice selects
+Kuratowski pair. Global choice selects such a $g_x$ for each $x\in D_i$, and
+$x\mapsto e(g_x)$ injects $D_i$ into $X_i$: equal values give equal $g_x$, and
+$g_x$ determines $x$. Tightness gives $X_i\prec U$, so
+$D_i$ does not contain all of $U$. Global choice also selects
 $t(i)\in U\setminus D_i$. The class $T=\{(i,t(i)):i\in J\}$ is a subclass
 of $U$ that injects into $J$, so $T\in U$ by tightness. Now $e(T)\in X_j$ for
 some $j\in J$, and $T$ itself shows $t(j)\in D_j$, a contradiction.
