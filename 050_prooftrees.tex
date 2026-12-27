@@ -96,7 +96,8 @@ Standard ML listing. Formula substitution is capture-avoiding. Assumptions
 are occurrences at leaves, with discharge labels recording exactly which
 occurrences an introduction or elimination rule discharges. Two leaves
 bearing the same formula need not have the same discharge label.
-An occurrence is \emph{open} if no rule above it discharges it.
+An occurrence is \emph{open} if no rule between it and the conclusion of the
+tree discharges it.
 
 We use the parameter form of the quantifier rules. Universal introduction
 passes from $\phi(a)$ to $\forall x\,\phi(x)$, with the parameter $a$
@@ -153,7 +154,7 @@ so that distinct original discharge groups and distinct inserted copies
 have distinct labels. Replace each selected leaf by its corresponding
 proof, identifying its conclusion $A_i$ with the old leaf formula.
 
-We verify the resulting tree from the replaced leaves upwards. Inside
+We verify the resulting tree from the replaced leaves towards its conclusion. Inside
 an inserted proof all rule instances are unchanged. At an original
 propositional rule, the premise conclusions have not changed; its rule
 instance therefore still applies. Its original discharge labels still
