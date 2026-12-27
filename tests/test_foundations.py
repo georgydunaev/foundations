@@ -328,7 +328,7 @@ class TestFoundations(unittest.TestCase):
         """Ticket 63: test inner model relativization, forcing posets, and Dunaev P-names."""
         self.assertTrue(HAS_FOUNDATIONS)
 
-        # 1. Syntactic relativization phi^M for MKTD1-theory / NBG formulas
+        # 1. Syntactic relativization phi^M for MKTD1A-theory / NBG formulas
         fm_isset = ("exists", "x", ("is_set", "x"))
         rel_isset = foundations.relativize_class_formula(fm_isset, "M")
         self.assertEqual(rel_isset, ("exists", "x", ("and", ("in", "x", "M"), ("in", "x", "M"))))

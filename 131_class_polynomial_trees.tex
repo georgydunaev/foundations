@@ -381,8 +381,8 @@ properties still apply, but they do not assert that the carriers belong
 to a set universe. The proposition asserts closure only under its
 explicit set-label and universe hypotheses.
 
-\subsection{Formal counterparts in MKTD1}
-\label{sec:WM_MKTD1}
+\subsection{Formal counterparts in MKTD1A}
+\label{sec:WM_MKTD1A}
 The kernel definitions use the kernel's ordered pair, the Dunaev pair
 (\texttt{def\_dunaev\_ordered\_pair}), written $\langle x,y\rangle$ in this subsection (the generated kernel
 statements display it as $(x,y)$), and set
@@ -422,20 +422,20 @@ like $\omega$ in \texttt{def\_omega} by a quantifier over classes.
 % no-pedestalstmt: def_omega -- named only for comparison; its statement is shown with omega.
 \par\smallskip\noindent{\small \pedestalstmt{def_w_closed}\par}\smallskip
 \par\smallskip\noindent{\small \pedestalstmt{def_w_type}\par}\smallskip
-Introduction, induction and inversion are MKTD1 theorems, with proof
+Introduction, induction and inversion are MKTD1A theorems, with proof
 terms in \texttt{set\_theory\_prover/program/mktd1/library/type\_former\_models.ML}.
 \par\smallskip\noindent{\small \pedestalstmt{thm_w_type_introduction}\par}\smallskip
 \par\smallskip\noindent{\small \pedestalstmt{thm_w_type_induction}\par}\smallskip
 \par\smallskip\noindent{\small \pedestalstmt{thm_w_type_inversion}\par}\smallskip
 
-Existence and uniqueness of the homomorphism to an algebra are the MKTD1
+Existence and uniqueness of the homomorphism to an algebra are the MKTD1A
 theorems \texttt{thm\_w\_type\_recursion} and
 \texttt{thm\_w\_type\_recursion\_unique}.
 \par\smallskip\noindent{\small \pedestalstmt{thm_w_type_recursion}\par}\smallskip
 \par\smallskip\noindent{\small \pedestalstmt{thm_w_type_recursion_unique}\par}\smallskip
 
 \begin{proposition}[The kernel W-type is the initial algebra]
-\label{prop:MKTD1_W_initial}
+\label{prop:MKTD1A_W_initial}
 Put $\sigma(a,s)=\langle a,f\rangle$ where $\langle a,f\rangle=\rho(a,s)$.
 Then $\sigma:P_B(\mathrm W(B))\to\mathrm W(B)$ is a class bijection,
 the relation
@@ -511,11 +511,11 @@ $u(\emptyclass)\in\Dom(B)$, every key in $\mathrm{MPaths}$ and equal to
 $\emptyclass$ or of the form $\langle\langle u(\emptyclass),i\rangle,q\rangle$
 with $i\in B(u(\emptyclass))$, and
 $\mathrm{MTail}(u,\langle u(\emptyclass),b\rangle)\in X$ for every
-$b\in B(u(\emptyclass))$. The two observation laws are MKTD1 theorems:
+$b\in B(u(\emptyclass))$. The two observation laws are MKTD1A theorems:
 \begin{description}
-\item[\href{https://obeliskproofassistant.github.io/MKTD1/theorems/thm_m_root.html}{Root}]
+\item[\href{https://obeliskproofassistant.github.io/MKTD1A/theorems/thm_m_root.html}{Root}]
 \par\smallskip\noindent{\small \pedestalstmt{thm_m_root}\par}\smallskip
-\item[\href{https://obeliskproofassistant.github.io/MKTD1/theorems/thm_m_branch.html}{Subtree}]
+\item[\href{https://obeliskproofassistant.github.io/MKTD1A/theorems/thm_m_branch.html}{Subtree}]
 {\small \pedestalstmt{thm_m_branch}\par}
 \end{description}
 
@@ -526,7 +526,7 @@ $t\in\mathcal M_B$ put
 $\widehat t=\{\langle\kappa(p),t(p)\rangle:p\in D_t\}$.
 
 \begin{proposition}[The kernel M-type is the class of address trees]
-\label{prop:MKTD1_M_trees}
+\label{prop:MKTD1A_M_trees}
 The map $t\mapsto\widehat t$ is a class bijection
 $\mathcal M_B\to\mathrm M(B)$. It satisfies
 $\widehat t(\emptyclass)=t(\epsilon)$ and
@@ -603,21 +603,21 @@ a set $A'$, Section~\ref{sec:class_polynomial_trees} identifies
 $\mathcal M_B$ with $M_B$.
 \Done
 
-Coinduction by bisimulation is also an MKTD1 theorem,
+Coinduction by bisimulation is also an MKTD1A theorem,
 \texttt{thm\_m\_bisimulation} (\texttt{set\_theory\_prover/program/mktd1/library/m\_type\_coinduction.ML}): if a class
 $R$ relates only trees of $\mathrm M(F)$ with equal roots, and relates the
 two $\mathrm{MTail}$ subtrees at every branch $b\in F(t(\emptyclass))$ of
 related trees $t,u$, then $t\mathrel R u$ implies $t=u$. Its proof is the
 induction over $\mathrm{MPaths}$ used in the \emph{Onto} step above.
 \par\smallskip\noindent{\small \pedestalstmt{thm_m_bisimulation}\par}\smallskip
-Uniqueness of corecursion is the MKTD1 theorem
+Uniqueness of corecursion is the MKTD1A theorem
 \texttt{thm\_m\_corecursion\_unique}. If $H$ and $G$ are coalgebra
 morphisms for the same data $(F,X,a,s)$, then
 $\operatorname{FamEqOver}(H,G,X)$: for every state $x\in X$, the two maps
 produce the same tree. Its proof applies \texttt{thm\_m\_bisimulation} to
 $R=\{(H(x),G(x)) : x\in X\}$.
 \par\smallskip\noindent{\small \pedestalstmt{thm_m_corecursion_unique}\par}\smallskip
-Existence is the MKTD1 theorem \texttt{thm\_m\_corecursion}: it assumes that every
+Existence is the MKTD1A theorem \texttt{thm\_m\_corecursion}: it assumes that every
 fibre $F(a)$ is a set, and $X$ may be a proper class. If a fibre used by a state is a
 proper class, the unfolded tree of that state is not a set, so it is not a member of an
 M-type.

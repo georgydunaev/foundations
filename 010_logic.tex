@@ -21,7 +21,7 @@ explicit. The historical semantic experiments retained in the source use
 additional conventions of their own.
 
 Figure~\ref{fig:mktd1a_axioms} shows what the proof assistant prints today.
-Its main system, MKTD1, publishes an \emph{outline}: the list of its rules,
+Its main system, MKTD1A, publishes an \emph{outline}: the list of its rules,
 axioms, definitions and theorems in the order in which they are checked. The
 outline of the system as it is described in this book is called MKTD1A; MKTD1B is an experimental second form of
 the same class theory, in which proofs are terms. The figure shows the axioms of MKTD1A
@@ -63,7 +63,7 @@ is an explicit substitution. $X=Y$ is defined as mutual inclusion, so extensiona
 \texttt{axm\_equal\_elements} says that equal classes belong to the same classes.
 % no-pedestalstmt: axm_class_epsilon -- shown in the figure above
 % no-pedestalstmt: axm_equal_elements -- shown in the figure above
-The \href{https://obeliskproofassistant.github.io/MKTD1/MKTD1_outline.html}{outline} also
+The \href{https://obeliskproofassistant.github.io/MKTD1A/MKTD1A_outline.html}{outline} also
 lists the axioms that the figure leaves out: those of propositional logic, the
 axiom that a class exists, the rules on quantifiers and provability at the metalevel, and the
 equations that code syntax by classes.
@@ -76,7 +76,7 @@ equations that code syntax by classes.
 The book also documents a proof assistant. Its architecture is inspired by the
 LCF approach: a small trusted part, called the \emph{pedestal}, is the only code that can construct
 a theorem, while the rest of the program searches for proofs and organises them. This section is about
-MKTD1. Its judgements are sequents of a classical calculus, and its types classify
+MKTD1A. Its judgements are sequents of a classical calculus, and its types classify
 \emph{syntax}: they say whether an expression is a class term, a formula, a context or a statement.
 They must be distinguished from the types \emph{discussed inside} a class
 theory, which are predicates on classes
@@ -127,9 +127,9 @@ particular checker, a representation of proofs and types, conversion
 rules, and a cost analysis. The author's choice to verify certificates
 without executing their denotations is retained throughout.
 
-\subsection{The sorts of MKTD1}
+\subsection{The sorts of MKTD1A}
 \label{sec:mktd1_sorts}
-The expressions of MKTD1 are finite trees, and every expression has a sort. The \emph{base sorts} are
+The expressions of MKTD1A are finite trees, and every expression has a sort. The \emph{base sorts} are
 \begin{center}
 \begin{tabular}{ll}
 $\mathrm{Class}$ & classes\\
@@ -172,22 +172,22 @@ statements & $(\mathcal W,\ \Gamma\vdash\varphi)$, where $\Gamma$ is a list of o
 \end{center}
 At every sort there are also variables, antiquotations, conditionals, explicit
 substitutions and the construct ``let''. A statement is itself a formula that can stand inside
-another one, and this is how MKTD1 speaks about its own provability. The sort $\mathrm{Type}$ is not a type
+another one, and this is how MKTD1A speaks about its own provability. The sort $\mathrm{Type}$ is not a type
 annotation, so $\mathrm{Type}:\mathrm{Type}$ cannot be written.
 
 The full grammar, with the correspondence to the program, is the article
-\href{https://obeliskproofassistant.github.io/syntaxes/mktd1_syntax.pdf}{\emph{Syntax of MKTD1}},
+\href{https://obeliskproofassistant.github.io/syntaxes/mktd1_syntax.pdf}{\emph{Syntax of MKTD1A}},
 and the rules are in
-\href{https://obeliskproofassistant.github.io/rules/mktd1_rules.pdf}{\emph{Derivation Rules of MKTD1}}.
+\href{https://obeliskproofassistant.github.io/rules/mktd1_rules.pdf}{\emph{Derivation Rules of MKTD1A}}.
 
 \restoregeometry
 \subsection{Primitive definitions and notation}
 \begin{definition}[variable]
 In the displays below a \textit{variable} is an ordered pair consisting of a string, called its \textit{name}, and a natural number, called its \textit{level}. The two components record the identifier and its metalevel.
 \end{definition}
-MKTD1 stores only the name; the level follows from the sort at which the variable occurs (Section~\ref{sec:mktd1_sorts}).
+MKTD1A stores only the name; the level follows from the sort at which the variable occurs (Section~\ref{sec:mktd1_sorts}).
 The rest of this section records an earlier notation, with operations of
-decoding that MKTD1 does not have. Where a statement of MKTD1 corresponds to it, the text shows that statement. %(Especially during the development.)\\
+decoding that MKTD1A does not have. Where a statement of MKTD1A corresponds to it, the text shows that statement. %(Especially during the development.)\\
 %For any variables $x$,$\phi$,\dots , define
 %\subsection{Meaning of dots and bold symbols}%Second bold notation
 The following examples connect the typed notation of the implementation with ordinary mathematical notation.
@@ -559,11 +559,11 @@ The two conditions hold, for example, when $\pmb{c}(k_1,\dots,k_n)$ is the neste
 (t_c,(k_1,\dots,(k_{n-1},k_n)\dots)),
 \]
 and $(t_c,\emptyclass)$ for $n=0$, with different sets $t_c$ for different
-constructors. In MKTD1 the codes of the connectives have this form, with a numeral as the tag; for an implication:
+constructors. In MKTD1A the codes of the connectives have this form, with a numeral as the tag; for an implication:
 \[
 \pedestalstmt{axm_enc_impl}
 \]
-This is an axiom of the pedestal, one clause of the definition of the encoding. MKTD1 has no decoding operation, so the theorem
+This is an axiom of the pedestal, one clause of the definition of the encoding. MKTD1A has no decoding operation, so the theorem
 has no counterpart there. The theorem has three limits. It speaks about valid codes only:
 for a term $k$ that is not a valid code, $\operatorname{Dec}(k)$ needs a default value $e_0$, and then
 $\operatorname{Enc}(\operatorname{Dec}(k))=\operatorname{Enc}(e_0)\ne k$. It speaks about raw expressions: formulas that differ
@@ -1679,7 +1679,7 @@ is a notation for
 \section{Predicate calculus as an object language}
 \label{subsec:object_language_predicate_calculus}
 
-In the foundational development, both the object theory and the metatheory operate over classes. To reason rigorously about syntax, substitution, and derivability without conflating object-level formulas and metalevel propositions, we formalize the object language of class theory as an inductive algebraic data type. This aligns directly with the typed abstract syntax tree architecture of the \texttt{MKTD1-framework} (\texttt{MKTD1-system} / \texttt{MKTD1-prover} / \texttt{MKTD1-theory}) and the proof-term interpretation of the \texttt{MKTD3-framework} (\texttt{MKTD3-system} / \texttt{MKTD3-prover} / \texttt{MKTD3-theory}).
+In the foundational development, both the object theory and the metatheory operate over classes. To reason rigorously about syntax, substitution, and derivability without conflating object-level formulas and metalevel propositions, we formalize the object language of class theory as an inductive algebraic data type. This aligns directly with the typed abstract syntax tree architecture of the \texttt{MKTD1A-framework} (\texttt{MKTD1A-system} / \texttt{MKTD1A-prover} / \texttt{MKTD1A-theory}) and the proof-term interpretation of the \texttt{MKTD3-framework} (\texttt{MKTD3-system} / \texttt{MKTD3-prover} / \texttt{MKTD3-theory}).
 
 \begin{definition}[Object-language alphabet, variables, and antiquotation fragments]
 \label{def:object_language_alphabet}
@@ -2318,7 +2318,7 @@ the derivability of $\varphi$  implies the derivability of $(\forall (x:X),\varp
 \]
 \end{definition}
 \begin{note}[Theorem rules and rules under assumptions]
-Among the entries of MKTD1, \path{program/mktd1/library/entries.ML},
+Among the entries of MKTD1A, \path{program/mktd1/library/entries.ML},
 the quantifier inference rules---\texttt{rul\_forall\_abstraction}
 (\texttt{FA\_rul}, rule B1), \texttt{rul\_exists\_abstraction} (\texttt{EA\_rul},
 rule B2), and \texttt{rul\_generalisation} (\texttt{Generalisation\_rul})---are
@@ -5056,8 +5056,8 @@ Write $\operatorname{eval}_M(\phi)$ for the truth of a sentence $\phi$ in the
 chosen interpretation $M$. For an open formula, evaluation also needs an
 assignment, written $\operatorname{eval}_{M,s}(\phi)$. This makes explicit the
 semantic operation that some of the earlier displays leave implicit. In the
-\texttt{MKTD1-system} (\texttt{MKTD1-theory}) database exported by
-\path{program/mktd1/site/export_MKTD1.ML}, the companion metatheoretic entries
+\texttt{MKTD1A-system} (\texttt{MKTD1A-theory}) database exported by
+\path{program/mktd1/site/export_MKTD1A.ML}, the companion metatheoretic entries
 are
 \begin{itemize}
   \item \texttt{rul\_soundness\_of\_full\_theory}: \pedestalstmt{rul_soundness_of_full_theory},
@@ -6198,7 +6198,7 @@ gives completeness.
 \subsection{Explicit Context-Freshness Side Condition \texorpdfstring{$\mathrm{Ctx.IFV}(x,C)$}{Ctx.IFV(x,C)} on Quantifier Rules}
 \label{subsec:ctx_ifv_quantifier_hygiene}
 
-In the internalized sequent and Hilbert-style calculus of \textsf{MKTD1-system}
+In the internalized sequent and Hilbert-style calculus of \textsf{MKTD1A-system}
 (Index Items \texttt{rul\_forall\_abstraction}, \texttt{rul\_exists\_abstraction}, \texttt{rul\_generalisation}, and \texttt{axm\_meta\_generalisation}),
 derivations are parameterized by a finite hypothesis context $C$.
 The kernel compares these contexts as sets; list notation below is a
@@ -6251,7 +6251,7 @@ To avoid conflating distinct notions of completeness across the theory hierarchy
 
 \begin{proposition}[Stratification of Completeness between $\Tau$ and $\Fau$]
 \label{prop:tau_vs_fau_completeness}
-For the MKTD1 reflective theory objects, assume an admissible intended
+For the MKTD1A reflective theory objects, assume an admissible intended
 structure $M$ and an effectively axiomatized arithmetic base $\Tau$ sound in
 $M$. The existence/admissibility assumption is an open model obligation;
 MKTD3's dependent typing judgement is not identified with this hierarchy.

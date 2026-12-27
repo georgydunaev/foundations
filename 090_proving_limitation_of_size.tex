@@ -11,7 +11,7 @@
 The goal is to derive a cardinal form of limitation of size from a smaller
 collection of assumptions. Here $V$ is the class of all sets, and $|K|$ is
 the ordinal-valued cardinality convention developed in the cardinal section,
-with $|V|=\On$. MKTD1 proves that every set is strictly smaller than $V$:
+with $|V|=\On$. MKTD1A proves that every set is strictly smaller than $V$:
 \[
 \pedestalstmt{thm_set_less_than_universal_class}
 \]
@@ -138,7 +138,7 @@ The proved equivalence uses the primary cardinal convention. Under the
 ordinary set-formation assumptions in the cardinal chapter, its set-size
 premise is equivalent to the axiom of choice for sets. It does not by
 itself construct a class injection $\V\to K$ for every proper class $K$.
-MKTD1 checks the exact default-cardinal criterion:
+MKTD1A checks the exact default-cardinal criterion:
 \[
 \pedestalstmt{thm_proper_class_iff_cardinality_ordinals}
 \]
@@ -161,7 +161,7 @@ $\beth_\omega$, every class with at least $\beth_\omega$ members has the
 cardinal $\On$, and the set of all $\beth_n$ has no union. The first statement of the
 proposition below is stronger: with pairing and heredity alone it gives unions
 % no-pedestalstmt: thm_tightness_implies_union -- cited in a remark; the linked paper states and proves it.
-(\texttt{thm\_tightness\_implies\_union}, checked by the kernel of MKTD1).
+(\texttt{thm\_tightness\_implies\_union}, checked by the kernel of MKTD1A).
 Levy's argument in the previous chapter starts from a surjective-image axiom, which is
 also stronger than the cardinal form. The details are in the paper
 \href{https://obeliskproofassistant.github.io/papers/math/union_and_size.pdf}{\emph{The
@@ -190,7 +190,7 @@ contradiction. If $K$ is proper, either class-size statement supplies
 the forbidden injection. Classical case distinction proves the displayed
 equivalence.
 \end{proof}
-MKTD1 calls $\V$ tight if every subclass $B$ of $\V$ satisfies $B\prec\V\iff B\in\V$, which is the injection form above.
+MKTD1A calls $\V$ tight if every subclass $B$ of $\V$ satisfies $B\prec\V\iff B\in\V$, which is the injection form above.
 It checks that this is the first statement of the proposition (\texttt{thm\_universal\_tightness\_iff\_proper\_class\_injections}):
 \[
 \pedestalstmt{thm_universal_tightness_iff_proper_class_injections}

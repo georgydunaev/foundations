@@ -4247,7 +4247,7 @@ def relativize_class_formula(
     formula: Tuple[Any, ...],
     model_class_name: str = "M",
 ) -> Tuple[Any, ...]:
-    """Syntactically relativizes an MKTD1-theory / NBG / ZF formula phi to phi^M.
+    """Syntactically relativizes an MKTD1A-theory / NBG / ZF formula phi to phi^M.
 
     For a transitive proper class M:
     - ("is_set", x) relativizes to ("in", x, M);
@@ -4319,7 +4319,7 @@ def inner_model_relativization_check(
 ) -> Dict[str, Any]:
     """Verifies transitive proper-class inner model closure and phi^M relativization.
 
-    Checks over finite transitive stages in MKTD1-theory and MKTD3-theory:
+    Checks over finite transitive stages in MKTD1A-theory and MKTD3-theory:
     1. Non-emptiness, ambient inclusion, transitivity, and ordinal containment;
     2. Closure under basic Godel operations F1, F3, F5 (with DunaevTaggedPair),
        set unions, and bounded separation;

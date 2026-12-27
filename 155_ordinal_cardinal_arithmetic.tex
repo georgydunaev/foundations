@@ -8,9 +8,9 @@
 \paragraph{Conventions.} Greek letters denote ordinal sets, and $\gamma<\beta$ means $\gamma\in\beta$. A \emph{limit ordinal}
 may be $0$, as in the ordinals chapter. $X\preccurlyeq Y$ says that $X$ injects into $Y$, $X\prec Y$ is $\neg(Y\preccurlyeq X)$, and
 $X\approx Y$ says that there is a bijection. $X$, $Y$, $A$, $B$ are classes; they are sets only where this is said. A \emph{cardinal} is a
-$\kappa\in\On$ with $|\kappa|=\kappa$, and it is \emph{infinite} if $\omega\subseteq\kappa$. (The predicate $\mathrm{isCard}$ of MKTD1 also holds for $\On$,
+$\kappa\in\On$ with $|\kappa|=\kappa$, and it is \emph{infinite} if $\omega\subseteq\kappa$. (The predicate $\mathrm{isCard}$ of MKTD1A also holds for $\On$,
 the size of every proper class; its entries add $\kappa\in\On$ where a set is meant.)
-In the statements of MKTD1 the values of the ordinal operations are
+In the statements of MKTD1A the values of the ordinal operations are
 $\mathrm{OrdSum}$, $\mathrm{OrdProd}$, $\mathrm{OrdPow}$, and the successor cardinal $X^+$ is $\mathrm{SuccCard}(X)$.
 
 \paragraph{Axioms, and where choice is used.}
@@ -18,11 +18,11 @@ The proofs of Section~\ref{sec:ordinal_operations_laws} use no choice. From Sect
 ways: every set has an ordinal as its size (choice for sets); any two proper classes have the same size (from $\V\preccurlyeq\On$, which rests on global choice); and
 one injection or one element is selected for each member of a class (global choice, or choice for sets if the class is a set). Each proof below says where it does so.
 
-The proofs in MKTD1 are built on common lemmas, so their axioms are not always the least possible. Besides logic, comprehension and definitions, the
+The proofs in MKTD1A are built on common lemmas, so their axioms are not always the least possible. Besides logic, comprehension and definitions, the
 entries displayed in this chapter use
 \texttt{axm\_equal\_elements}, \texttt{axm\_heredity}, \texttt{axm\_pair\_set}, \texttt{axm\_exponent} (powerset), \texttt{axm\_omega\_is\_set}, \texttt{axm\_regularity},
 \texttt{axm\_tarski\_universes}, \texttt{axm\_size\_limitation\_intro}, \texttt{axm\_size\_limitation\_elim} and \texttt{axm\_global\_choice}. The exceptions are \texttt{thm\_omega\_cardinal} and the entries
-of Proposition~\ref{prop:class_arithmetic_laws} marked there, which use neither limitation of size nor choice. In particular MKTD1 uses
+of Proposition~\ref{prop:class_arithmetic_laws} marked there, which use neither limitation of size nor choice. In particular MKTD1A uses
 \texttt{axm\_global\_choice} already for ordinal arithmetic, because its proof of \texttt{thm\_transfinite\_recursion} does.
 The page of each entry on the site lists the axioms of its proof.
 % no-pedestalstmt: axm_equal_elements -- Named only as an axiom that the proofs use.
@@ -52,7 +52,7 @@ The right side depends only on the set $F\restriction\beta$. Transfinite recursi
 gives a unique $F$ on $\On$. By induction its values are ordinals: a union of a set of ordinals is an ordinal.
 \end{proof}
 
-MKTD1 names this function $\mathrm{OrdIteration}(S,\alpha)$ and states the clause through members:
+MKTD1A names this function $\mathrm{OrdIteration}(S,\alpha)$ and states the clause through members:
 \begin{footnotesize}
 \begin{flushleft}
 \texttt{thm\_ordinal\_iteration\_in\_on}: \pedestalstmt{thm_ordinal_iteration_in_on}
@@ -338,7 +338,7 @@ If $X$ is proper, so is $X\times X$, which contains a copy of $X$, and all prope
 \par \texttt{thm\_infinite\_class\_square}: \pedestalstmt{thm_infinite_class_square}
 \end{flushleft}
 \end{footnotesize}
-MKTD1 orders the pairs only by the larger coordinate and concludes with \texttt{thm\_exhaustion\_by\_rank} instead of an ordinal type.
+MKTD1A orders the pairs only by the larger coordinate and concludes with \texttt{thm\_exhaustion\_by\_rank} instead of an ordinal type.
 % no-pedestalstmt: thm_exhaustion_by_rank -- Named only to compare the two proofs.
 
 \begin{corollary}[Sums, products and unions]
@@ -483,7 +483,7 @@ $e(f)\in A\subseteq\bigcup S$ lies in some $s\in S$. So $f(s)\in D_s$, a contrad
 \end{flushleft}
 \end{footnotesize}
 
-MKTD1 has no definition of cofinality; the following is stated and proved only here.
+MKTD1A has no definition of cofinality; the following is stated and proved only here.
 \begin{definition}[Cofinality]
 \label{def:cofinality}
 Let $\kappa$ be an infinite cardinal. Its cofinality $\operatorname{cf}(\kappa)$ is the least of the cardinals $|S|$ with $S\subseteq\kappa$ and $\bigcup S=\kappa$. The cardinal $\kappa$ is \emph{regular} if $\operatorname{cf}(\kappa)=\kappa$.
@@ -563,6 +563,6 @@ where the last step is Corollary~\ref{cor:infinite_sum_product}.
 \texttt{thm\_aleph\_power}: \pedestalstmt{thm_aleph_power}
 \end{flushleft}
 \end{footnotesize}
-Here MKTD1 does not mention the aleph sequence: the statement holds for every $F$ with $F(0)=\omega$ and $F(n+1)=F(n)^+$ for $n\in\omega$.
+Here MKTD1A does not mention the aleph sequence: the statement holds for every $F$ with $F(0)=\omega$ and $F(n+1)=F(n)^+$ for $n\in\omega$.
 
 \input{END.tex}

@@ -44,7 +44,7 @@ and commit that repository separately.
 - Removed files are listed in `docs/REMOVED_DOCUMENTS.md`.
 
 Run `python3 check_core_library.py` from this repository to compare the
-book's proposed MKTD1 core library with the sibling prover's certified
+book's proposed MKTD1A core library with the sibling prover's certified
 `theory_db.json` export. Exit 0 means every target passes, 1 means a target
 is open, and 2 means the required evidence or configuration is unavailable.
 The proposed inputs live in `docs/core_library_targets.json`. It pins each theorem by name, typed statement and permitted proof dependencies.

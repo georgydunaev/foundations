@@ -574,7 +574,7 @@ is founded, completing the proof of $\Ord(\On)$. No global regularity
 axiom was needed: foundedness was included in the definition of each
 ordinal class.
 \end{proof}
-MKTD1 checks this as \texttt{thm\_ordinals\_is\_ordinal}, for its shorter
+MKTD1A checks this as \texttt{thm\_ordinals\_is\_ordinal}, for its shorter
 definition of an ordinal class, which relies on regularity:
 \[
 \pedestalstmt{thm_ordinals_is_ordinal}
@@ -710,7 +710,7 @@ an ordinal class by \myref{thm:ordon}. Thus ordinality holds in either
 case; the additional set-size axiom excludes the second case for set
 arguments.
 \end{proof}
-In MKTD1 the set-size axiom is a theorem, \texttt{thm\_set\_cardinality\_in\_on}, proved from the cardinal form of limitation
+In MKTD1A the set-size axiom is a theorem, \texttt{thm\_set\_cardinality\_in\_on}, proved from the cardinal form of limitation
 of size:
 \[
 \pedestalstmt{thm_set_cardinality_in_on}
@@ -808,7 +808,7 @@ subclass of $\V$; compose its inclusion into $\V$ with the bijection
 from $\V$ to the proper class. In each case there is an injection in
 at least one direction.
 \end{proof}
-MKTD1 checks the conclusion as \texttt{thm\_class\_size\_comparable}; there the two size assumptions are not hypotheses,
+MKTD1A checks the conclusion as \texttt{thm\_class\_size\_comparable}; there the two size assumptions are not hypotheses,
 because they follow from its axioms, among them global choice:
 \[
 \pedestalstmt{thm_class_size_comparable}
@@ -917,7 +917,7 @@ $G^\top[D]=\V$. The set-image principle would make $\V$ a set,
 contradicting its properness. Thus no such $a$ exists. Using the actual
 domain $D$ makes the argument independent of off-domain default values.
 \end{proof}
-MKTD1 checks this for every set, not only for ordinals (\texttt{thm\_set\_less\_than\_universal\_class}), by a diagonal argument that needs no
+MKTD1A checks this for every set, not only for ordinals (\texttt{thm\_set\_less\_than\_universal\_class}), by a diagonal argument that needs no
 set-image principle; $B\prec\V$ means that $\V$ does not inject into $B$:
 \[
 \pedestalstmt{thm_set_less_than_universal_class}
@@ -979,7 +979,7 @@ New? no need: is it ok? not really: extended def of function! It doesn't  matter
 
 \Done
 \end{theorem}
-MKTD1 checks this equality as \texttt{thm\_cardinality\_of\_universal\_class}:
+MKTD1A checks this equality as \texttt{thm\_cardinality\_of\_universal\_class}:
 \[
 \pedestalstmt{thm_cardinality_of_universal_class}
 \]
@@ -1003,7 +1003,7 @@ $K\preccurlyeq\kappa\preccurlyeq\lambda$ shows $\lambda\in C$,
 so minimality of $\kappa$ gives $\kappa\subseteq\lambda$.
 Extensionality yields $\lambda=\kappa$, as required.
 \end{proof}
-MKTD1 checks this as \texttt{thm\_cardinality\_idempotent}:
+MKTD1A checks this as \texttt{thm\_cardinality\_idempotent}:
 \[
 \pedestalstmt{thm_cardinality_idempotent}
 \]
@@ -1065,7 +1065,7 @@ and $b\notin f[C]$. Hence $h(g(b))=b$ on the second branch.
 This proves surjectivity. All graphs use set coordinates; no proper
 class is collected as a member of another class.
 \end{proof}
-MKTD1 checks a statement with a weaker conclusion, equal cardinalities
+MKTD1A checks a statement with a weaker conclusion, equal cardinalities
 instead of a bijection (\texttt{thm\_cantor\_bernstein}):
 \[
 \pedestalstmt{thm_cantor_bernstein}
@@ -1082,7 +1082,7 @@ $\V$ is derived from limitation of size in the union-theorem chapter;
 it does not follow merely from writing $|\V|=\On$ under the
 ordinal-valued cardinality convention.
 \end{proof}
-MKTD1 checks this injection, not the bijection, as \texttt{thm\_universe\_injects\_into\_ordinals}; its proof uses global choice and
+MKTD1A checks this injection, not the bijection, as \texttt{thm\_universe\_injects\_into\_ordinals}; its proof uses global choice and
 Tarski's axiom:
 \[
 \pedestalstmt{thm_universe_injects_into_ordinals}
@@ -1151,7 +1151,7 @@ inclusion, hence $\omega=\bigcup\omega$ is a nonzero limit ordinal.
 Finally, if $\omega$ is a set, its already proved successor-inductiveness
 is itself a witness to Infinity.
 \end{proof}
-MKTD1 postulates that $\omega$ is a set and checks that it is a set ordinal as \texttt{thm\_omega\_in\_ordinals}:
+MKTD1A postulates that $\omega$ is a set and checks that it is a set ordinal as \texttt{thm\_omega\_in\_ordinals}:
 \[
 \pedestalstmt{thm_omega_in_ordinals}
 \]
@@ -1240,7 +1240,7 @@ exactly foundedness as defined above: every subclass with no minimal
 element is empty. The argument uses class complements and set elements;
 it never treats a proper class as a member of itself or of $\V$.
 \end{proof}
-MKTD1 checks this equivalence as
+MKTD1A checks this equivalence as
 \texttt{thm\_epsilon\_induction\_iff\_regularity}:
 \begin{small}
 \begin{flushleft}
@@ -1571,7 +1571,7 @@ into $X$, since that would give $H\in H$, contradicting ordinal
 irreflexivity. Every smaller ordinal is a member of $H$ and does inject
 into $X$. Set $\mathfrak h(X)=H$.
 \end{proof}
-In MKTD1 the class $H$ of the ordinals that inject into $X$ is defined for every class $X$ (\texttt{def\_successor\_cardinal}):
+In MKTD1A the class $H$ of the ordinals that inject into $X$ is defined for every class $X$ (\texttt{def\_successor\_cardinal}):
 \[
 \pedestalstmt{def_successor_cardinal}
 \]
@@ -1693,7 +1693,7 @@ recursion, so uniqueness follows from the recursion theorem. The
 nonzero restriction on the limit clause is necessary: this book's
 limit convention includes zero, whose value is specified separately.
 \end{proof}
-MKTD1 defines the sum by iterating the successor map
+MKTD1A defines the sum by iterating the successor map
 (\texttt{def\_ordinal\_sum}),
 \[
 \pedestalstmt{def_ordinal_sum}
@@ -1741,7 +1741,7 @@ since $\omega\notin\omega$.
 
 Thus left addition by $1$ preserves the bound $\omega$ used for depth
 in the recursion chapter, whereas the successor operation strictly
-increases every ordinal rank. MKTD1 checks the first identity of the
+increases every ordinal rank. MKTD1A checks the first identity of the
 proposition as \texttt{thm\_ordinal\_zero\_sum}:
 \[
 \pedestalstmt{thm_ordinal_zero_sum}
@@ -1864,7 +1864,7 @@ identified as a kernel value. In particular $U=\V$ gives
 $U\cap\On=\On$, not a set ordinal.
 
 \begin{definition}[Limit ordinal classes and indexed union closure]
-MKTD1 calls an ordinal class a limit ordinal class when it contains the
+MKTD1A calls an ordinal class a limit ordinal class when it contains the
 successor of each of its elements:
 \[
 \pedestalstmt{def_limit_ordinal}
@@ -1875,7 +1875,7 @@ The nonempty limit predicate adds $\kappa\ne\emptyset$:
 \pedestalstmt{def_nonempty_limit_ordinal_class}
 \]
 % no-pedestalstmt: def_indexed_union_closed -- The local definition below writes the closure predicate in conventional notation.
-In MKTD1, \emph{indexed union closure} on $U$ using Dunaev tagged pairs $(i, y)_D$ is defined by
+In MKTD1A, \emph{indexed union closure} on $U$ using Dunaev tagged pairs $(i, y)_D$ is defined by
 \[
 \begin{split}
 \operatorname{IndexedUnionClosed}(U) \iffdef \forall D\,\forall F,\quad
@@ -2179,7 +2179,7 @@ function that satisfies them, so $H$ is the constant \texttt{VStageGraph} of
 \texttt{def\_von\_neumann\_stage\_graph}.
 
 \begin{definition}[Domain restriction, transfinite approximations, and the recursion graph]
-Let $F,G,A,g$ be classes. MKTD1 uses the following definitions.
+Let $F,G,A,g$ be classes. MKTD1A uses the following definitions.
 \begin{enumerate}
 \item The \emph{domain restriction} (\texttt{def\_domain\_restriction}) of $F$ to $A$ is
 \[
@@ -2357,7 +2357,7 @@ For such pure set-valued graphs $F,H$, $\operatorname{GraphAgree}(F,H)$ follows.
 defined argument equality of values determines pair membership; if
 exactly one graph is defined its set value differs from the other's
 default $\V$; if neither is defined neither contains a pair there.
-Non-pair objects belong to neither graph. MKTD1 now derives this
+Non-pair objects belong to neither graph. MKTD1A now derives this
 % no-pedestalstmt: thm_approx_coherence_on_overlap -- Cited to identify the agreement theorem used in the ordinary construction.
 % no-pedestalstmt: thm_class_function_agreement -- Cited for the agreement law used by the recursion results.
 % no-pedestalstmt: thm_recursion_graph_unique -- Cited to distinguish the uniqueness result from existence of the graph.

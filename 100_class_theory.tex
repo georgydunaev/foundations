@@ -259,7 +259,7 @@ The coordinate marker has defining expression
 \operatorname{mark}(A,n)=\{\{\emptyset,n\}\}\cup
  \{\{\{\{\{a\}\}\},n\}:a\in A\},
 \]
-MKTD1 exports this definition as
+MKTD1A exports this definition as
 \[
 \resizebox{\linewidth}{!}{\pedestalstmt{def_mark}.}
 \]
@@ -320,7 +320,7 @@ The exported index statements of \texttt{def\_class\_preuniverse}, \texttt{def\_
 \[
 \pedestalstmt{def_tight_class}
 \]
-For classes $A,B$, MKTD1 writes $G:A\to B$ when $G$ is a class
+For classes $A,B$, MKTD1A writes $G:A\to B$ when $G$ is a class
 function with domain $A$ and $G[A]\subseteq B$.
 \[
 \resizebox{\linewidth}{!}{\pedestalstmt{def_class_map}}
@@ -332,7 +332,7 @@ The cardinal comparison asks for an injective map of this form.
 A witness $F$ on a larger domain yields the graph of $x\mapsto F(x)$
 on $A$. This graph has domain exactly $A$, including when $A$ is empty,
 and it inherits injectivity. Conversely, an exact-domain witness is
-already defined throughout $A$. MKTD1 checks both directions in
+already defined throughout $A$. MKTD1A checks both directions in
 \texttt{thm\_card\_less\_eq\_iff\_injection\_on\_superdomain}.
 % no-pedestalstmt: thm_card_less_eq_iff_injection_on_superdomain -- Both directions are given above.
 % no-pedestalstmt: def_card_less -- The limitation-of-size chapter displays the strict comparison.
@@ -356,7 +356,7 @@ the ordinal $\omega=\{0,1,2,\dots\}$ is not: although $1=\{\emptyset\}\in\omega$
 its singleton $\{1\}=\{\{\emptyset\}\}$ is not transitive
 ($0\in 1\in\{1\}$ and $0\notin\{1\}$), hence not an ordinal.
 Thus $\{1,1\}\notin\omega$, which violates pair closure.
-MKTD1 proves \pedestalstmt{thm_omega_not_class_preuniverse}.
+MKTD1A proves \pedestalstmt{thm_omega_not_class_preuniverse}.
 
 \begin{lemma}[Indexed unions from the tight set-universe condition]
 \label{lem:tight_universe_indexed_union}
@@ -428,7 +428,7 @@ $\omega\in U$ already give this membership.
 Item \texttt{thm\_universal\_class\_is\_class\_universe} states
 $\pedestalstmt{thm_universal_class_is_class_universe}$ in the kernel's class-theory setting.
 Infinity, transitivity, separation, powersets and pairing supply five of the
-class-universe conditions. For tightness, MKTD1 proves
+class-universe conditions. For tightness, MKTD1A proves
 \[
 \pedestalstmt{thm_universal_tightness_iff_proper_class_injections}
 \]
@@ -447,7 +447,7 @@ nonempty set its unique member of least $j$-value. The release target
 permits the cardinal-valued size-limitation axiom. With choice for sets,
 that axiom holds even when global choice fails: each set has a set ordinal
 as its cardinal, and each proper class has the default cardinal $\On$.
-Thus it cannot supply the required class injection. The full MKTD1 system
+Thus it cannot supply the required class injection. The full MKTD1A system
 also has global choice, from which \texttt{thm\_universal\_class\_is\_tight}
 derives tightness.
 % no-pedestalstmt: thm_universal_class_is_tight -- The text states it in words.

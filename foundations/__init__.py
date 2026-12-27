@@ -5,7 +5,7 @@ Status of the code in this package (GitLab #8087):
   V_n, small sample sets, finite Boolean algebras).  A result such as ``"status": "RESOLVED"``
   means the finite example behaved as the theorem predicts.  It is NOT a proof of the theorem
   for classes, proper classes or infinite sets, and it is not a formalization.
-- Machine-checked proofs live in the set_theory_prover kernels (MKTD1: program/mktd1/pedestal/,
+- Machine-checked proofs live in the set_theory_prover kernels (MKTD1A: program/mktd1/pedestal/,
   MKTD3: program/mktd3/pedestal/); the monograph should cite those entries.
 """
 

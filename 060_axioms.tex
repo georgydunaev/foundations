@@ -48,7 +48,7 @@ $\in$-induction, limitation of size, pairing of sets, infinity ($\omega$
 is a set), Tarski's axiom (every set is an element of a set-sized
 universe) and global choice. The exact list, with the form in which the
 prover states each axiom, is in
-\href{https://obeliskproofassistant.github.io/rules/mktd1_rules.pdf}{\emph{Derivation Rules of MKTD1}}
+\href{https://obeliskproofassistant.github.io/rules/mktd1_rules.pdf}{\emph{Derivation Rules of MKTD1A}}
 (section ``Class-theory axioms and extension rules''). This chapter states some of them in other
 forms: limitation of size, for instance, is stated below through
 class-function images, while the prover states it with cardinalities
@@ -70,12 +70,12 @@ section ``Azriel Levy's Union Theorem'' (\myref{thm:unionisset}), does
 not use Tarski's axiom.
 
 \paragraph{The systems of Obelisk.} A statement of the prover that this
-book displays is a statement of MKTD1, a sequent calculus, unless the text
+book displays is a statement of MKTD1A, a sequent calculus, unless the text
 names another system. MKTD3 develops the same core in a dependent type
 theory, and MKTD2 is the part of MKTD3 in which every type is a predicate
 on classes; Section~\ref{sec:mktd2_mktd3} explains the difference. BASE and MKTDS state Morse--Kelley class theory with global
 choice and Tarski's axiom by another list of axioms, the same for both; no
-equivalence with MKTD1 is claimed. NBGT is predicative: it is the finitely
+equivalence with MKTD1A is claimed. NBGT is predicative: it is the finitely
 axiomatised class theory NBG with Tarski's axiom, without comprehension for
 formulas that quantify over classes, so it does not implement the core.
 ZFCT (the set theory ZFC with Tarski's axiom) and several type theories are
@@ -172,7 +172,7 @@ Instantiating the hypothesis at $Y := \{A\}$ yields $B \in \{A\}$, whence $A = B
 (For proper classes $P, Q \notin \V$, $\{P\} = \emptyclass$ and $P \notin \{P\}$,
 so the restriction $A, B \in \V$ is indispensable.)
 \end{proof}
-MKTD1 checks this direction as \texttt{thm\_intensionality}:
+MKTD1A checks this direction as \texttt{thm\_intensionality}:
 \begin{footnotesize}
 \[
 \pedestalstmt{thm_intensionality}
@@ -218,7 +218,7 @@ with its coordinate:
   (there $\{\emptyset,\{\emptyset\}\}=\{0,1\}$, $\{\{\{a\}\}\}=S_3(a)$ and
 % no-pedestalstmt: thm_dunaev_first_projection -- The ordered-pair chapter displays this projection law.
 % no-pedestalstmt: thm_dunaev_second_projection -- The ordered-pair chapter displays this projection law.
-  $\{\emptyset\}=1$). For pairs, MKTD1 verifies \texttt{thm\_dunaev\_first\_projection} and \texttt{thm\_dunaev\_second\_projection}. The index has no entry for general $n$. For a class $T$, the coordinate projection at tag $i$ is
+  $\{\emptyset\}=1$). For pairs, MKTD1A verifies \texttt{thm\_dunaev\_first\_projection} and \texttt{thm\_dunaev\_second\_projection}. The index has no entry for general $n$. For a class $T$, the coordinate projection at tag $i$ is
   \[
   \pedestalstmt{def_tagged_projection}
   \]
@@ -584,7 +584,7 @@ NBG instance, unless the formula is separately shown equivalent to an
 admitted one. A sethood guard on the collected value does not remove
 quantification over arbitrary classes.
 \end{axiom}
-In MKTD1 the schema for one variable is a theorem, \texttt{thm\_class\_comprehension}, because the pedestal postulates its two
+In MKTD1A the schema for one variable is a theorem, \texttt{thm\_class\_comprehension}, because the pedestal postulates its two
 directions separately:
 \[
 \pedestalstmt{thm_class_comprehension}
@@ -1133,7 +1133,7 @@ Both graphs consist precisely of the pairs $(x,f_i(x))$ with $x\in X$.
 Agreement on $X$ gives the same pairs in each graph. Unlike the preceding
 formulation, this argument needs no convention for off-domain evaluation.
 \end{proof}
-MKTD1 checks this as \texttt{thm\_functions\_extensional}, for functions with the common domain $X$ and values in a common
+MKTD1A checks this as \texttt{thm\_functions\_extensional}, for functions with the common domain $X$ and values in a common
 class $A$, which may be $\V$:
 \begin{footnotesize}
 \begin{flushleft}
@@ -1467,7 +1467,7 @@ same size axiom implies that $A$ is proper, a contradiction.
 Classical logic gives that $F[A]$ is a set. No off-domain evaluation,
 choice of preimages, or union axiom was used.
 \end{proof}
-MKTD1 checks a statement of the same form as \texttt{thm\_set\_image}:
+MKTD1A checks a statement of the same form as \texttt{thm\_set\_image}:
 \[
 \pedestalstmt{thm_set_image}
 \]

@@ -1,4 +1,4 @@
-"""Check the foundations book's proposed MKTD1 core library against a local export."""
+"""Check the foundations book's proposed MKTD1A core library against a local export."""
 
 import json
 from pathlib import Path
@@ -62,7 +62,7 @@ def main():
         targets = load(ROOT / "docs/core_library_targets.json")
         if not REQUIRED.issubset(targets):
             raise ValueError(f"missing release targets: {sorted(REQUIRED - targets.keys())}")
-        print(f"MKTD1 core library at {receipt['commit']}")
+        print(f"MKTD1A core library at {receipt['commit']}")
         blocked = 0
         for topic, target in targets.items():
             issues = check_target(target, entries)

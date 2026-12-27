@@ -100,11 +100,11 @@ then give $R\in R\iff R\notin R$, contradicting the preceding
 intuitionistic argument. Thus $\V$ is proper.
 \Done
 
-MKTD1 checks the conclusion as \texttt{thm\_v\_is\_proper\_class}:
+MKTD1A checks the conclusion as \texttt{thm\_v\_is\_proper\_class}:
 \[
 \pedestalstmt{thm_v_is_proper_class}
 \]
-Its proof in MKTD1 uses $\in$-induction, so it does not check that the
+Its proof in MKTD1A uses $\in$-induction, so it does not check that the
 argument above needs no regularity.
 
 This conclusion is compatible with non-well-founded sets: it rules out
@@ -162,7 +162,7 @@ Since $V\subseteq C$, we obtain $Y\in C$ and hence $Y\notin Y$, a
 contradiction. Thus $Y\notin Y$, without deciding whether $Y$ is a set.
 \Done
 \end{theorem}
-MKTD1 checks this statement, also from $\in$-induction, as
+MKTD1A checks this statement, also from $\in$-induction, as
 \texttt{thm\_not\_in\_self}:
 \[
 \pedestalstmt{thm_not_in_self}
@@ -221,7 +221,7 @@ the powerset axiom is needed only when treating that whole collection
 as a set-valued codomain.
 \Done
 
-MKTD1 checks two related statements, about injections instead of
+MKTD1A checks two related statements, about injections instead of
 surjections. The powerclass of a set does not inject into the set
 (\texttt{thm\_cantor\_no\_injection}):
 \[
@@ -336,7 +336,7 @@ By theorem \myref{thm:ordon}, $\Ord(\On)$. The rest is done as in the previous l
 \]
 \Done
 \end{theorem}
-MKTD1 checks this statement as \texttt{thm\_burali\_forti\_on\_proper}:
+MKTD1A checks this statement as \texttt{thm\_burali\_forti\_on\_proper}:
 \[
 \pedestalstmt{thm_burali_forti_on_proper}
 \]
