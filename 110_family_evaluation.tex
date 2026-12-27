@@ -394,7 +394,7 @@ q \in (\Lambda x,\ t)(z)
 \iff q \in \bigcup\cc{s}{(z, s) \in (\Lambda x,\ t)}
 \iff \exists s,\ (q \in s \land (z, s) \in (\Lambda x,\ t)).
 \]
-By pair injectivity and the comprehension $(\Lambda x,\ t) = \ccc{x:\V,\,s:\V}{(x,s)}{s\ \mbox{sss}\ t}$ (under capture-avoidance $\mathrm{FFI}(z, v_x, (s\ \mbox{sss}\ t))$), $(z, s) \in (\Lambda x,\ t)$ holds if and only if $s$ is a set satisfying $(s\ \mbox{sss}\ t[z/x])$. If $q \in s$ and $s \subseteq t[z/x]$, then $q \in t[z/x]$; conversely, if $q \in t[z/x]$, then $q$ is a set and $s \ceq \{q\}$ is a semi-singleton subclass of $t[z/x]$ with $q \in \{q\}$. Thus:
+By pair injectivity and the comprehension $(\Lambda x,\ t) = \ccc{x:\V,\,s:\V}{(x,s)}{s\ \mbox{sss}\ t}$ (under capture-avoidance $\mathrm{FFI}(z, v_x, (s\ \mbox{sss}\ t))$), $(z, s) \in (\Lambda x,\ t)$ holds if and only if $s$ is a set satisfying $(s\ \mbox{sss}\ t[z/x])$. If $q \in s$ and $s \subseteq t[z/x]$, then $q \in t[z/x]$; conversely, if $q \in t[z/x]$, then $q$ is a set, so $s \ceq \{q\}$ is a set by pairing and is a semi-singleton subclass of $t[z/x]$ with $q \in \{q\}$. Thus:
 \[
 q \in (\Lambda x,\ t)(z) \iff q \in t[z/x].
 \]
