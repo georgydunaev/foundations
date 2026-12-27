@@ -101,7 +101,8 @@ Inductive definition of expressions:
 %Let $\alpha$ and $\beta$ be arbitrary types, then
 \begin{enumerate}
 \item $(\alpha::\Type)\CImplies (\var^\alpha :: \Expr)$.
-\item $(\alpha::\Type)\ ;\ (\beta::\Type)\CImplies ((x^{\alpha}.s) :: \Expr)$.
+\item $(\alpha::\Type)\ ;\ (s::\Expr)\CImplies ((x^{\alpha}.s) :: \Expr)$.
+\item $(g::\Expr)\ ;\ (t::\Expr)\CImplies (g(t) :: \Expr)$.
 \item $(\alpha::\Type)\ ;\ (\beta::\Type)\CImplies (\pr^{\alpha\times\beta}_1 :: \Expr)$.
 \item $(\alpha::\Type)\ ;\ (\beta::\Type)\CImplies (\pr^{\alpha\times\beta}_2 :: \Expr)$.
 \item $(a::\Expr)\ ;\ (b::\Expr)\CImplies ((a,b) :: \Expr)$.
