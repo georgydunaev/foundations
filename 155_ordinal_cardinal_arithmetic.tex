@@ -1,0 +1,554 @@
+\def\topic{Ordinal and cardinal arithmetic}
+\input{BEGIN.tex}
+\section{Ordinal and cardinal arithmetic}
+\label{sec:cardinal_ordinal_arithmetic}
+
+\paragraph{Uses and provides.} Uses: ordinals, cardinality, Hartogs' ordinal, ordinal addition and transfinite recursion (ordinals chapter), Cantor's theorem, and the injection of the universal class into $\On$ (limitation-of-size chapters). Provides: the laws of ordinal addition, multiplication and exponentiation with division with remainder; sums, products and function classes with their laws up to size; the square of an infinite class; the alephs; K\"onig's inequality with its consequences for cofinality; and Hausdorff's formula.
+
+\paragraph{Conventions.} Greek letters denote ordinal sets, and $\gamma<\beta$ means $\gamma\in\beta$. A \emph{limit ordinal}
+may be $0$, as in the ordinals chapter. $X\preccurlyeq Y$ says that $X$ injects into $Y$, $X\prec Y$ is $\neg(Y\preccurlyeq X)$, and
+$X\approx Y$ says that there is a bijection. $X$, $Y$, $A$, $B$ are classes; they are sets only where this is said. A \emph{cardinal} is a
+$\kappa\in\On$ with $|\kappa|=\kappa$, and it is \emph{infinite} if $\omega\subseteq\kappa$. (The predicate $\mathrm{isCard}$ of MKTD1 also holds for $\On$,
+the size of every proper class; its entries add $\kappa\in\On$ where a set is meant.)
+In the statements of MKTD1 the values of the ordinal operations are
+$\mathrm{OrdSum}$, $\mathrm{OrdProd}$, $\mathrm{OrdPow}$, and the successor cardinal $X^+$ is $\mathrm{SuccCard}(X)$.
+
+\paragraph{Axioms, and where choice is used.}
+The proofs of Section~\ref{sec:ordinal_operations_laws} use no choice. From Section~\ref{sec:class_sizes} on, choice enters in three
+ways: every set has an ordinal as its size (choice for sets); any two proper classes have the same size (from $\V\preccurlyeq\On$, which rests on global choice); and
+one injection or one element is selected for each member of a class (global choice, or choice for sets if the class is a set). Each proof below says where it does so.
+
+The proofs in MKTD1 are built on common lemmas, so their axioms are not always the least possible. Besides logic, comprehension and definitions, the
+entries displayed in this chapter use
+\texttt{axm\_equal\_elements}, \texttt{axm\_heredity}, \texttt{axm\_pair\_set}, \texttt{axm\_exponent} (powerset), \texttt{axm\_omega\_is\_set}, \texttt{axm\_regularity},
+\texttt{axm\_tarski\_universes}, \texttt{axm\_size\_limitation\_intro}, \texttt{axm\_size\_limitation\_elim} and \texttt{axm\_global\_choice}. The exceptions are \texttt{thm\_omega\_cardinal} and the entries
+of Proposition~\ref{prop:class_arithmetic_laws} marked there, which use neither limitation of size nor choice. In particular MKTD1 uses
+\texttt{axm\_global\_choice} already for ordinal arithmetic, because its proof of \texttt{thm\_transfinite\_recursion} does.
+The page of each entry on the site lists the axioms of its proof.
+
+\subsection{The ordinal operations}
+\label{sec:ordinal_operations_laws}
+All three operations come from one recursion with a single clause.
+\begin{theorem}[Iteration along the ordinals]
+\label{thm:ordinal_iteration}
+Let $\alpha\in\On$ and let $S$ be a class function that maps $\On$ into $\On$. There is a unique class function $F:\On\to\On$ such that for every $\beta$
+\[
+F(\beta)=\alpha\cup\bigcup_{\gamma<\beta}S(F(\gamma)).
+\]
+\end{theorem}
+\begin{proof}
+The right side depends only on the set $F\restriction\beta$. Transfinite recursion on $\On$, proved in the ordinals chapter,
+gives a unique $F$ on $\On$. By induction its values are ordinals: a union of a set of ordinals is an ordinal.
+\end{proof}
+
+MKTD1 names this function $\mathrm{OrdIteration}(S,\alpha)$ and states the clause through members:
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_ordinal\_iteration\_in\_on}: \pedestalstmt{thm_ordinal_iteration_in_on}
+\par \texttt{thm\_ordinal\_iteration\_members}: \pedestalstmt{thm_ordinal_iteration_members}
+\end{flushleft}
+\end{footnotesize}
+
+\begin{definition}[Sum, product and power of ordinals]
+\label{def:ordinal_operations}
+For $\alpha,\beta\in\On$ let
+\[
+\alpha+\beta=\alpha\cup\bigcup_{\gamma<\beta}\bigl((\alpha+\gamma)\cup\{\alpha+\gamma\}\bigr),\qquad
+\alpha\cdot\beta=\bigcup_{\gamma<\beta}(\alpha\cdot\gamma+\alpha),\qquad
+\alpha^{\beta}=1\cup\bigcup_{\gamma<\beta}\alpha^{\gamma}\cdot\alpha .
+\]
+These are the iterations of $\xi\mapsto\xi\cup\{\xi\}$ from $\alpha$, of $\xi\mapsto\xi+\alpha$ from $0$, and of $\xi\mapsto\xi\cdot\alpha$ from $1$.
+\end{definition}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{def\_ordinal\_product}: \pedestalstmt{def_ordinal_product}
+\par \texttt{def\_ordinal\_power}: \pedestalstmt{def_ordinal_power}
+\end{flushleft}
+\end{footnotesize}
+Here \texttt{OrdProductMap} and \texttt{OrdPowerMap} are the graphs of the two maps on $\On$. The definition \texttt{def\_ordinal\_sum} and the zero, successor and limit clauses of the sum
+are displayed in Section~\ref{sec:ordinal_addition}; those clauses follow from the single clause by monotonicity, so the two definitions of the sum agree.
+
+\begin{theorem}[Laws of the sum]
+\label{thm:ordinal_sum_laws}
+For all ordinals $\alpha,\beta,\gamma$:
+\begin{enumerate}
+\item $\alpha+\beta=\alpha\cup\{\alpha+\gamma\mid\gamma<\beta\}$;
+\item $\beta<\gamma$ implies $\alpha+\beta<\alpha+\gamma$; hence $\alpha+\beta=\alpha+\gamma$ implies $\beta=\gamma$;
+\item $(\alpha+\beta)+\gamma=\alpha+(\beta+\gamma)$;
+\item if $\alpha\leq\beta$, there is a unique $\gamma$ with $\alpha+\gamma=\beta$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Induction on $\beta$. A member of $\alpha+\beta$ is in $\alpha$, or it is some $\alpha+\gamma$ or a member of $\alpha+\gamma$ with $\gamma<\beta$. In the last case the induction
+hypothesis puts it in $\alpha$ or makes it $\alpha+\delta$ with $\delta<\gamma<\beta$. The other inclusion is immediate.
+
+(2) The first part is (1). If $\beta\ne\gamma$, one of them is smaller, and the sums differ.
+
+(3) Induction on $\gamma$. By (1), used twice, and by the induction hypothesis, both sides consist of the members of $\alpha$, the ordinals $\alpha+\eta$ with $\eta<\beta$, and the ordinals
+$(\alpha+\beta)+\delta=\alpha+(\beta+\delta)$ with $\delta<\gamma$.
+
+(4) First, $\beta\subseteq\alpha+\beta$, by induction: if $\gamma<\beta$ then $\gamma\leq\alpha+\gamma<\alpha+\beta$. Hence $\beta<\alpha+(\beta+1)$. By (1)
+either $\beta\in\alpha$, which $\alpha\leq\beta$ excludes, or $\beta=\alpha+\gamma$ for some $\gamma$. Uniqueness is (2).
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_ordinal\_sum\_members}: \pedestalstmt{thm_ordinal_sum_members}
+\par \texttt{thm\_ordinal\_sum\_right\_monotone}: \pedestalstmt{thm_ordinal_sum_right_monotone}
+\par \texttt{thm\_ordinal\_sum\_left\_cancellation}: \pedestalstmt{thm_ordinal_sum_left_cancellation}
+\par \texttt{thm\_ordinal\_sum\_associative}: \pedestalstmt{thm_ordinal_sum_associative}
+\par \texttt{thm\_ordinal\_subtraction}: \pedestalstmt{thm_ordinal_subtraction}
+\end{flushleft}
+\end{footnotesize}
+
+\begin{theorem}[Laws of the product]
+\label{thm:ordinal_product_laws}
+For all ordinals $\alpha,\beta,\gamma$:
+\begin{enumerate}
+\item $\alpha\cdot\beta=\{\alpha\cdot\gamma+\rho\mid\gamma<\beta,\ \rho<\alpha\}$;
+\item $\alpha\cdot0=0$, $\alpha\cdot(\beta+1)=\alpha\cdot\beta+\alpha$, and $\alpha\cdot\lambda=\bigcup_{\gamma<\lambda}\alpha\cdot\gamma$ for a limit ordinal $\lambda$;
+\item if $0<\alpha$ and $\beta<\gamma$, then $\alpha\cdot\beta<\alpha\cdot\gamma$;
+\item (division with remainder) if $0<\alpha$, there are unique $\xi$ and $\rho<\alpha$ with $\beta=\alpha\cdot\xi+\rho$;
+\item $\alpha\cdot(\beta+\gamma)=\alpha\cdot\beta+\alpha\cdot\gamma$;
+\item $(\alpha\cdot\beta)\cdot\gamma=\alpha\cdot(\beta\cdot\gamma)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Induction on $\beta$. By the definition and by the law (1) of the sum, a member of $\alpha\cdot\beta$ is, for some $\gamma<\beta$, either $\alpha\cdot\gamma+\rho$ with $\rho<\alpha$, or a member of
+$\alpha\cdot\gamma$, to which the induction hypothesis applies.
+
+(2) The case $0$ is clear. By the definition, $\gamma<\beta$ implies $\alpha\cdot\gamma+\alpha\subseteq\alpha\cdot\beta\subseteq\alpha\cdot\beta+\alpha$, so in the union that defines
+$\alpha\cdot(\beta+1)$ the last member $\alpha\cdot\beta+\alpha$ contains the others. For a limit $\lambda$, replace each $\alpha\cdot\gamma+\alpha$ by $\alpha\cdot(\gamma+1)$, where $\gamma+1<\lambda$.
+
+(3) By (1), $\alpha\cdot\beta=\alpha\cdot\beta+0\in\alpha\cdot\gamma$.
+
+(4) By (3) and induction, $\beta\leq\alpha\cdot\beta<\alpha\cdot\beta+\alpha=\alpha\cdot(\beta+1)$, so (1) gives $\xi$ and $\rho$. Let also $\beta=\alpha\cdot\eta+\sigma$ with $\sigma<\alpha$. If $\xi<\eta$, then
+$\alpha\cdot\xi+\rho<\alpha\cdot\xi+\alpha\leq\alpha\cdot\eta\leq\alpha\cdot\eta+\sigma$, a contradiction. So $\xi=\eta$ by symmetry, and $\rho=\sigma$ by cancellation.
+
+(5) Induction on $\gamma$. By (1), the members of the left side are $\alpha\cdot\varepsilon+\rho$ with $\varepsilon<\beta+\gamma$ and $\rho<\alpha$. If $\varepsilon<\beta$, these are the members of $\alpha\cdot\beta$.
+Otherwise $\varepsilon=\beta+\delta$ with $\delta<\gamma$, and by the induction hypothesis and associativity of the sum
+$\alpha\cdot(\beta+\delta)+\rho=\alpha\cdot\beta+(\alpha\cdot\delta+\rho)$; these are the ordinals $\alpha\cdot\beta+\tau$ with $\tau<\alpha\cdot\gamma$. Together they are the members of the right side.
+
+(6) Induction on $\gamma$. By (1), used twice, the members of the left side are $(\alpha\cdot\beta)\cdot\delta+(\alpha\cdot\varepsilon+\rho)$ with $\delta<\gamma$, $\varepsilon<\beta$, $\rho<\alpha$. By the induction hypothesis, associativity
+of the sum and (5) this ordinal is $\alpha\cdot(\beta\cdot\delta+\varepsilon)+\rho$. By (1) the ordinals $\beta\cdot\delta+\varepsilon$ are the members of $\beta\cdot\gamma$, so these are the members of the right side.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_ordinal\_product\_members}: \pedestalstmt{thm_ordinal_product_members}
+\par \texttt{thm\_ordinal\_product\_zero}: \pedestalstmt{thm_ordinal_product_zero}
+\par \texttt{thm\_ordinal\_product\_successor}: \pedestalstmt{thm_ordinal_product_successor}
+\par \texttt{thm\_ordinal\_product\_limit}: \pedestalstmt{thm_ordinal_product_limit}
+\par \texttt{thm\_ordinal\_product\_right\_monotone}: \pedestalstmt{thm_ordinal_product_right_monotone}
+\par \texttt{thm\_ordinal\_division}: \pedestalstmt{thm_ordinal_division}
+\par \texttt{thm\_ordinal\_division\_unique}: \pedestalstmt{thm_ordinal_division_unique}
+\par \texttt{thm\_ordinal\_product\_distributive}: \pedestalstmt{thm_ordinal_product_distributive}
+\par \texttt{thm\_ordinal\_product\_associative}: \pedestalstmt{thm_ordinal_product_associative}
+\end{flushleft}
+\end{footnotesize}
+The order of the factors matters: $2\cdot\omega=\bigcup_{n<\omega}2\cdot n=\omega$, but $\omega\cdot2=\omega+\omega>\omega$.
+
+\begin{theorem}[Laws of the power]
+\label{thm:ordinal_power_laws}
+For all ordinals $\alpha,\beta,\gamma$:
+\begin{enumerate}
+\item $\alpha^0=1$; if $0<\alpha$, then $\alpha^{\beta+1}=\alpha^\beta\cdot\alpha$; and $\alpha^\lambda=\bigcup_{\gamma<\lambda}\alpha^\gamma$ for a limit ordinal $\lambda\ne0$;
+\item if $1<\alpha$ and $\beta<\gamma$, then $\alpha^\beta<\alpha^\gamma$;
+\item $\alpha^{\beta+\gamma}=\alpha^\beta\cdot\alpha^\gamma$;
+\item $\alpha^{\beta\cdot\gamma}=(\alpha^\beta)^\gamma$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By the definition, $1\subseteq\alpha^\beta$ for all $\alpha,\beta$, and $\gamma\leq\beta$ implies $\alpha^\gamma\subseteq\alpha^\beta$. Also $0^\beta=1$ and $1^\beta=1$ for every $\beta$, by induction and $1\cdot0=0$, $1\cdot1=1$.
+
+(1) Let $0<\alpha$. Then $\alpha^\beta=\alpha^\beta\cdot1\subseteq\alpha^\beta\cdot\alpha$. For $\gamma<\beta$ we have $\alpha^\gamma\cdot\alpha\subseteq\alpha^\beta$, and also $1\subseteq\alpha^\beta$. So $\alpha^\beta\cdot\alpha$ contains the other parts
+of the union that defines $\alpha^{\beta+1}$. For the limit clause let $0<\alpha$, replace $\alpha^\gamma\cdot\alpha$ by $\alpha^{\gamma+1}$ and $1$ by $\alpha^0$. If $\alpha=0$, both sides are $1$.
+
+(2) $\alpha^\beta=\alpha^\beta\cdot1<\alpha^\beta\cdot\alpha\subseteq\alpha^\gamma$, because $0<\alpha^\beta$ and $1<\alpha$.
+
+(3) For $\alpha=0$ both sides are $1$. Let $0<\alpha$ and use induction on $\gamma$. The case $\gamma=0$ is clear, and
+$\alpha^{\beta+\gamma+1}=\alpha^{\beta+\gamma}\cdot\alpha=(\alpha^\beta\cdot\alpha^\gamma)\cdot\alpha=\alpha^\beta\cdot\alpha^{\gamma+1}$. Let $\gamma\ne0$ be a limit. Then $\beta+\gamma$ is a limit, and every ordinal below it is at most some $\beta+\delta$ with $\delta<\gamma$. So
+\[
+\alpha^{\beta+\gamma}=\bigcup_{\delta<\gamma}\alpha^{\beta+\delta}=\bigcup_{\delta<\gamma}\alpha^\beta\cdot\alpha^\delta=\alpha^\beta\cdot\bigcup_{\delta<\gamma}\alpha^\delta=\alpha^\beta\cdot\alpha^\gamma .
+\]
+The third equality holds by law (1) of the product: an ordinal $\alpha^\beta\cdot\varepsilon+\rho$ with $\rho<\alpha^\beta$ is in the union on the left exactly when $\varepsilon$ belongs to some $\alpha^\delta$.
+
+(4) For $\alpha=0$ both sides are $1$, and so they are for $\beta=0$. Let $0<\alpha$ and $0<\beta$ and use induction on $\gamma$. The case $\gamma=0$ is clear, and by (3)
+$\alpha^{\beta\cdot\gamma+\beta}=\alpha^{\beta\cdot\gamma}\cdot\alpha^\beta=(\alpha^\beta)^\gamma\cdot\alpha^\beta=(\alpha^\beta)^{\gamma+1}$. If $\gamma\ne0$ is a limit, then $\beta\cdot\gamma=\bigcup_{\delta<\gamma}\beta\cdot\delta$ is a nonzero limit, since the ordinals $\beta\cdot\delta$ increase strictly.
+Hence $\alpha^{\beta\cdot\gamma}=\bigcup_{\delta<\gamma}\alpha^{\beta\cdot\delta}=\bigcup_{\delta<\gamma}(\alpha^\beta)^\delta=(\alpha^\beta)^\gamma$.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_ordinal\_power\_zero}: \pedestalstmt{thm_ordinal_power_zero}
+\par \texttt{thm\_ordinal\_power\_successor}: \pedestalstmt{thm_ordinal_power_successor}
+\par \texttt{thm\_ordinal\_power\_limit}: \pedestalstmt{thm_ordinal_power_limit}
+\par \texttt{thm\_ordinal\_power\_right\_monotone}: \pedestalstmt{thm_ordinal_power_right_monotone}
+\par \texttt{thm\_ordinal\_power\_of\_sum}: \pedestalstmt{thm_ordinal_power_of_sum}
+\par \texttt{thm\_ordinal\_power\_of\_product}: \pedestalstmt{thm_ordinal_power_of_product}
+\end{flushleft}
+\end{footnotesize}
+The hypothesis $0<\alpha$ of the successor clause cannot be dropped: here $0^1=1$, but $0^0\cdot0=0$. Conventions with $0^\beta=0$ for $\beta>0$ differ from this one only at $\alpha=0$.
+
+\subsection{Sizes of sums, products and function classes}
+\label{sec:class_sizes}
+\begin{lemma}[Comparison through ordinals]
+\label{lem:size_criterion}
+For all classes $X,Y$: $X\preccurlyeq|X|$ and $|X|\preccurlyeq X$; $X\preccurlyeq Y$ holds exactly when $|X|\subseteq|Y|$; and $|X|=|Y|$ holds exactly when
+$X\preccurlyeq Y$ and $Y\preccurlyeq X$.
+\end{lemma}
+\begin{proof}
+If $X$ is a set, it can be well-ordered (choice for sets), so it injects into an ordinal, and then $X\approx|X|$ by the theorem on the least ordinal bound in the ordinals chapter.
+If $X$ is proper, then $|X|=\On$. We have $X\subseteq\V\preccurlyeq\On$; let $T$ be the image of $X$ in $\On$. It is proper, hence not bounded by an ordinal set, so by recursion $\alpha\mapsto$ (the least member of $T$ above all earlier values)
+is a strictly increasing function $\On\to T$. Hence $\On\preccurlyeq T\preccurlyeq X$.
+
+If $|X|\subseteq|Y|$, then $X\preccurlyeq|X|\preccurlyeq|Y|\preccurlyeq Y$. Conversely let $X\preccurlyeq Y$. If $Y$ is proper, $|X|\subseteq\On=|Y|$. If $Y$ is a set, so is $X$, and $X\preccurlyeq Y\preccurlyeq|Y|$ makes $|Y|$ one of
+the ordinals of which $|X|$ is the least. The last claim follows by extensionality.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_class\_le\_iff\_cardinality\_sub}: \pedestalstmt{thm_class_le_iff_cardinality_sub}
+\par \texttt{thm\_cardinality\_eq\_iff}: \pedestalstmt{thm_cardinality_eq_iff}
+\end{flushleft}
+\end{footnotesize}
+So $X\prec Y$ holds exactly when $|X|\in|Y|$ (\texttt{thm\_class\_less\_iff\_cardinality\_member}), and the relation $\prec$ is transitive and compatible with $\preccurlyeq$. A bijection $X\approx Y$ gives $|X|=|Y|$ without choice, because $X$ and $Y$ then inject into the same ordinals.
+
+\begin{definition}[Sum, product and function class]
+\label{def:class_arithmetic}
+\[
+A\uplus B=(A\times\{0\})\cup(B\times\{1\}),\qquad A\times B=\{(a,b)\mid a\in A,\ b\in B\},
+\]
+and $\Fun(X,A)$ is the class of the set functions with domain $X$ and values in $A$. If $X$ is a proper class, $\Fun(X,A)$ is empty.
+\end{definition}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{def\_class\_sum}: \pedestalstmt{def_class_sum}
+\par \texttt{def\_class\_product}: \pedestalstmt{def_class_product}
+\par \texttt{def\_functions\_class}: \pedestalstmt{def_functions_class}
+\end{flushleft}
+\end{footnotesize}
+For sets, $|A\uplus B|$, $|A\times B|$ and $|\Fun(X,A)|$ are the cardinal sum, the cardinal product and the cardinal power $|A|^{|X|}$. They are not the ordinal operations: $|\omega\uplus1|=\omega$, but $\omega+1>\omega$.
+
+\begin{proposition}[Laws of sum and product]
+\label{prop:class_arithmetic_laws}
+If $A\preccurlyeq C$ and $B\preccurlyeq D$, then $A\uplus B\preccurlyeq C\uplus D$ and $A\times B\preccurlyeq C\times D$. If $|A|=|C|$ and $|B|=|D|$, then
+$|A\uplus B|=|C\uplus D|$ and $|A\times B|=|C\times D|$. Up to size, sum and product are commutative and associative, and the product distributes over the sum.
+\end{proposition}
+\begin{proof}
+Let $f:A\to C$ and $g:B\to D$ be injective. Then $(a,0)\mapsto(f(a),0)$, $(b,1)\mapsto(g(b),1)$ and $(a,b)\mapsto(f(a),g(b))$ are injective. With Lemma~\ref{lem:size_criterion} this gives the claim on sizes; only this step uses choice. The laws are given by the bijections
+\[
+(a,b)\mapsto(b,a),\qquad ((a,b),c)\mapsto(a,(b,c)),\qquad (a,(d,i))\mapsto((a,d),i),
+\]
+and, for the sum, by $(x,i)\mapsto(x,1-i)$ and
+\[
+((a,0),0)\mapsto(a,0),\qquad((b,1),0)\mapsto((b,0),1),\qquad(c,1)\mapsto((c,1),1).
+\]
+\end{proof}
+
+The first six of the following entries use neither limitation of size nor choice:
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_class\_sum\_monotone}: \pedestalstmt{thm_class_sum_monotone}
+\par \texttt{thm\_class\_product\_monotone}: \pedestalstmt{thm_class_product_monotone}
+\par \texttt{thm\_class\_sum\_commutative}: \pedestalstmt{thm_class_sum_commutative}
+\par \texttt{thm\_class\_product\_commutative}: \pedestalstmt{thm_class_product_commutative}
+\par \texttt{thm\_class\_product\_associative}: \pedestalstmt{thm_class_product_associative}
+\par \texttt{thm\_class\_product\_distributive}: \pedestalstmt{thm_class_product_distributive}
+\par \texttt{thm\_class\_sum\_associative}: \pedestalstmt{thm_class_sum_associative}
+\par \texttt{thm\_class\_sum\_cardinality\_cong}: \pedestalstmt{thm_class_sum_cardinality_cong}
+\par \texttt{thm\_class\_product\_cardinality\_cong}: \pedestalstmt{thm_class_product_cardinality_cong}
+\end{flushleft}
+\end{footnotesize}
+
+\begin{proposition}[Laws of function classes]
+\label{prop:function_class_laws}
+Let $X$ and $Y$ be sets.
+\begin{enumerate}
+\item If $A\preccurlyeq B$, then $\Fun(X,A)\preccurlyeq\Fun(X,B)$.
+\item If $Z\preccurlyeq Y$ and $A$ is not empty, then $\Fun(Z,A)\preccurlyeq\Fun(Y,A)$.
+\item $|\Fun(X\uplus Y,A)|=|\Fun(X,A)\times\Fun(Y,A)|$.
+\item $|\Fun(X\times Y,A)|=|\Fun(Y,\Fun(X,A))|$.
+\item $|\Fun(X,A\times B)|=|\Fun(X,A)\times\Fun(X,B)|$.
+\item If $p\ne q$ are sets, then $|\Fun(X,\{p,q\})|=|\power(X)|$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+All functions named here are sets, because their domains are sets.
+(1) Compose with an injection $A\to B$. (2) Let $i:Z\to Y$ be injective and $p\in A$. Send $f$ to the function with the value $f(z)$ at $i(z)$ and the value $p$ outside $i[Z]$; $f$ is recovered by composing with $i$.
+(3) Send $f$ to the pair of the functions $x\mapsto f(x,0)$ and $y\mapsto f(y,1)$. (4) Send $f$ to $y\mapsto(x\mapsto f(x,y))$. (5) Send $f$ to the pair of its two coordinate functions. (6) Send $f$ to $\{x\in X\mid f(x)=q\}$.
+The maps in (3) to (6) are bijections.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_functions\_monotone\_values}: \pedestalstmt{thm_functions_monotone_values}
+\par \texttt{thm\_functions\_monotone\_domain}: \pedestalstmt{thm_functions_monotone_domain}
+\par \texttt{thm\_functions\_on\_sum}: \pedestalstmt{thm_functions_on_sum}
+\par \texttt{thm\_functions\_on\_product}: \pedestalstmt{thm_functions_on_product}
+\par \texttt{thm\_functions\_into\_product}: \pedestalstmt{thm_functions_into_product}
+\par \texttt{thm\_two\_valued\_functions}: \pedestalstmt{thm_two_valued_functions}
+\end{flushleft}
+\end{footnotesize}
+
+\subsection{Infinite classes}
+\begin{lemma}[Finite ordinals]
+\label{lem:omega_closed}
+$\omega$ is a cardinal, and $m+n\in\omega$ and $m\cdot n\in\omega$ for $m,n\in\omega$.
+\end{lemma}
+\begin{proof}
+The closure follows by induction on $n$ from the successor clauses. For the first claim it is enough that $n+1$ does not inject into $n$, for $n\in\omega$: an injection of $\omega$ into $n$ would restrict to $n+1$. This is clear for $n=0$. Let $f:n+2\to n+1$ be injective. Exchanging two values
+we may assume that $f(n+1)=n$ if $n$ is a value of $f$; in both cases $f$ restricts to an injection $n+1\to n$, which the induction hypothesis excludes.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_omega\_cardinal}: \pedestalstmt{thm_omega_cardinal}
+\par \texttt{thm\_omega\_closed\_under\_sum}: \pedestalstmt{thm_omega_closed_under_sum}
+\par \texttt{thm\_omega\_closed\_under\_product}: \pedestalstmt{thm_omega_closed_under_product}
+\end{flushleft}
+\end{footnotesize}
+
+\begin{theorem}[The square of an infinite class]
+\label{thm:infinite_square}
+If $\omega\preccurlyeq X$, then $|X\times X|=|X|$.
+\end{theorem}
+\begin{proof}
+\emph{Infinite cardinals.} We show $\kappa\times\kappa\preccurlyeq\kappa$ by induction on the infinite cardinal $\kappa$. First, $\kappa$ is a limit: if $\kappa=\mu+1$, then $\mu$ is infinite, and $\mu\mapsto0$, $n\mapsto n+1$ for $n<\omega$, $\xi\mapsto\xi$ otherwise is an injection $\mu+1\to\mu$,
+against $|\kappa|=\kappa$. Order $\kappa\times\kappa$ by the larger coordinate, then by the first, then by the second coordinate. This is a well-order; let $\theta$ be its ordinal type (Corollary~\ref{thm:set_wellorder_type}). The predecessors of a pair with larger coordinate $\mu$ lie in $(\mu+1)\times(\mu+1)$. We claim that $\kappa$ does not inject into this set.
+\begin{itemize}
+\item If $\mu\in\omega$, put $n=\mu+1$. By division with remainder $(\xi,\eta)\mapsto n\cdot\eta+\xi$ is an injection $n\times n\to n\cdot n$, and $n\cdot n\in\omega$. An injection of $\kappa\supseteq\omega$ would contradict Lemma~\ref{lem:omega_closed}.
+\item If $\omega\subseteq\mu$, then $\nu=|\mu+1|$ is an infinite cardinal with $\nu\leq\mu+1<\kappa$. The induction hypothesis gives $(\mu+1)\times(\mu+1)\preccurlyeq\nu\times\nu\preccurlyeq\nu<\kappa$. An injection of $\kappa$ would contradict $|\kappa|=\kappa$.
+\end{itemize}
+If $\kappa<\theta$, then the pair with the position $\kappa$ would have $\kappa$ many predecessors, which the claim excludes. So $\theta\leq\kappa$ and $\kappa\times\kappa\approx\theta\preccurlyeq\kappa$. This part uses no choice.
+
+\emph{Arbitrary classes.} Let $X$ be a set. Then $\kappa=|X|$ is a cardinal, and it is infinite because $\omega=|\omega|\subseteq|X|$. By Lemma~\ref{lem:size_criterion}, $X\times X\preccurlyeq\kappa\times\kappa\preccurlyeq\kappa\preccurlyeq X$.
+If $X$ is proper, so is $X\times X$, which contains a copy of $X$, and all proper classes have the size $\On$. In both cases $X\preccurlyeq X\times X$ by $x\mapsto(x,x)$.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_infinite\_ordinal\_square}: \pedestalstmt{thm_infinite_ordinal_square}
+\par \texttt{thm\_infinite\_class\_square}: \pedestalstmt{thm_infinite_class_square}
+\end{flushleft}
+\end{footnotesize}
+MKTD1 orders the pairs only by the larger coordinate and concludes with \texttt{thm\_exhaustion\_by\_rank} instead of an ordinal type.
+
+\begin{corollary}[Sums, products and unions]
+\label{cor:infinite_sum_product}
+Let $\omega\preccurlyeq X$ and $Y\preccurlyeq X$. Then $|X\uplus Y|=|X\cup Y|=|X|$, and if $Y$ is not empty, $|X\times Y|=|X|$.
+\end{corollary}
+\begin{proof}
+All these classes receive an injection from $X$. For the converse, $X\times Y\preccurlyeq X\times X$, and $X\cup Y\preccurlyeq X\uplus Y\preccurlyeq X\uplus X=X\times\{0,1\}\preccurlyeq X\times X$. Apply the theorem.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_infinite\_class\_sum}: \pedestalstmt{thm_infinite_class_sum}
+\par \texttt{thm\_infinite\_class\_union}: \pedestalstmt{thm_infinite_class_union}
+\par \texttt{thm\_infinite\_class\_product}: \pedestalstmt{thm_infinite_class_product}
+\end{flushleft}
+\end{footnotesize}
+
+\begin{theorem}[Few small unions]
+\label{thm:infinite_union_bound}
+Let $\omega\preccurlyeq X$ and $I\preccurlyeq X$, and let $x\preccurlyeq X$ for every $x\in I$. Then $\bigcup I\preccurlyeq X$. In particular a countable union of countable sets is countable.
+\end{theorem}
+\begin{proof}
+For $x\in I$ choose an injection $g_x:x\to X$; it is a set because $x$ is one. For $y\in\bigcup I$ choose $x(y)\in I$ with $y\in x(y)$. Both choices use global choice, or choice for sets if $I$ is a set. Then $y\mapsto(x(y),g_{x(y)}(y))$ is an injection
+$\bigcup I\to I\times X$, and $I\times X\preccurlyeq X\times X\preccurlyeq X$.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_infinite\_union\_bound}: \pedestalstmt{thm_infinite_union_bound}
+\par \texttt{thm\_countable\_union}: \pedestalstmt{thm_countable_union}
+\end{flushleft}
+\end{footnotesize}
+
+\begin{theorem}[Powers with an infinite exponent]
+\label{thm:infinite_functions}
+Let $X$ be a set with $\omega\preccurlyeq X$, and let $A\preccurlyeq\power(X)$ have at least two members. Then $|\Fun(X,A)|=|\power(X)|$.
+\end{theorem}
+\begin{proof}
+Let $p\ne q$ be in $A$. By Proposition~\ref{prop:function_class_laws} and Theorem~\ref{thm:infinite_square},
+\[
+\power(X)\preccurlyeq\Fun(X,\{p,q\})\preccurlyeq\Fun(X,A)\preccurlyeq\Fun(X,\power(X))\preccurlyeq\Fun(X,\Fun(X,\{0,1\}))
+\]
+and the last class has the size of $\Fun(X\times X,\{0,1\})$, hence of $\power(X\times X)$ and of $\power(X)$.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_infinite\_functions\_cardinality}: \pedestalstmt{thm_infinite_functions_cardinality}
+\end{flushleft}
+\end{footnotesize}
+
+\subsection{Successor cardinals and the alephs}
+Recall $X^+=\{\alpha\in\On\mid\alpha\preccurlyeq X\}$. For a set $X$ this is Hartogs' ordinal, and $X\prec X^+$; for a proper class it is $\On$.
+\begin{proposition}[The successor cardinal]
+\label{prop:successor_cardinal}
+Let $X$ be a set. Then $X^+$ is a cardinal, and for every class $Y$: $Y\prec X^+$ holds exactly when $Y\preccurlyeq X$, and $X\prec Y$ holds exactly when $X^+\preccurlyeq Y$.
+\end{proposition}
+\begin{proof}
+Every $\alpha<X^+$ injects into $X$, and $X^+$ does not, so $X^+$ does not inject into $\alpha$. Hence $X^+$ is a cardinal. If $Y\preccurlyeq X$, then $X^+\preccurlyeq Y$ is impossible. If $Y\prec X^+$, then $|Y|\in|X^+|=X^+$, so $Y\preccurlyeq|Y|\preccurlyeq X$.
+The second equivalence is the negation of the first, by the definition of $\prec$. The size $|Y|$ of a set uses choice.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_successor\_cardinal\_is\_cardinal}: \pedestalstmt{thm_successor_cardinal_is_cardinal}
+\par \texttt{thm\_less\_successor\_cardinal\_iff}: \pedestalstmt{thm_less_successor_cardinal_iff}
+\par \texttt{thm\_less\_iff\_successor\_cardinal\_le}: \pedestalstmt{thm_less_iff_successor_cardinal_le}
+\end{flushleft}
+\end{footnotesize}
+
+\begin{theorem}[Successor cardinals are regular]
+\label{thm:successor_regular}
+Let $\omega\preccurlyeq X$, $B\subseteq X^+$ and $B\prec X^+$. Then $\bigcup B\in X^+$.
+\end{theorem}
+\begin{proof}
+If $X$ is proper, then $X^+=\On$, $B$ is a set of ordinals, and its union is an ordinal. Let $X$ be a set. Then $B\preccurlyeq X$ by Proposition~\ref{prop:successor_cardinal}, and every member of $B$ injects into $X$. By Theorem~\ref{thm:infinite_union_bound}, $\bigcup B\preccurlyeq X$, and $\bigcup B$ is an ordinal.
+So $\bigcup B\in X^+$. The choice used is that of Theorem~\ref{thm:infinite_union_bound}.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_successor\_cardinal\_regular}: \pedestalstmt{thm_successor_cardinal_regular}
+\end{flushleft}
+\end{footnotesize}
+
+\begin{definition}[Aleph sequence]
+\label{def:aleph_sequence}
+For $\beta\in\On$ let $\aleph_\beta=\omega\cup\bigcup_{\gamma<\beta}\aleph_\gamma^{\,+}$.
+\end{definition}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{def\_aleph\_sequence}: \pedestalstmt{def_aleph_sequence}
+\end{flushleft}
+\end{footnotesize}
+\begin{theorem}[The alephs are the infinite cardinals]
+\label{thm:alephs}
+The sequence exists. Every $\aleph_\beta$ is an infinite cardinal, $\gamma<\beta$ implies $\aleph_\gamma<\aleph_\beta$, and every infinite cardinal is $\aleph_\beta$ for some $\beta$.
+\end{theorem}
+\begin{proof}
+Existence is Theorem~\ref{thm:ordinal_iteration} for $\xi\mapsto\xi^+$ and $\alpha=\omega$. If $\gamma<\beta$, then $\aleph_\gamma\in\aleph_\gamma^{\,+}\subseteq\aleph_\beta$.
+
+$\aleph_\beta$ is the union of a set of cardinals, namely of $\omega$ and the $\aleph_\gamma^{\,+}$ with $\gamma<\beta$. Such a union $\kappa$ is a cardinal: if $\kappa\preccurlyeq\delta<\kappa$, then $\delta\in\mu$ for one of these cardinals $\mu$, and $\mu\subseteq\kappa\preccurlyeq\delta$ contradicts $|\mu|=\mu$.
+
+Let $\kappa$ be an infinite cardinal. Since the sequence increases strictly, $\kappa\subseteq\aleph_\kappa$ by induction. Let $\beta$ be least with $\kappa\subseteq\aleph_\beta$ and suppose $\kappa\ne\aleph_\beta$. Then $\kappa\in\aleph_\beta$. As $\kappa\notin\omega$, there is $\gamma<\beta$ with $\kappa\in\aleph_\gamma^{\,+}$, that is $\kappa\preccurlyeq\aleph_\gamma$.
+Hence $\kappa=|\kappa|\subseteq|\aleph_\gamma|=\aleph_\gamma$, against the choice of $\beta$. This proof uses no choice.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_aleph\_sequence\_exists}: \pedestalstmt{thm_aleph_sequence_exists}
+\par \texttt{thm\_aleph\_is\_cardinal}: \pedestalstmt{thm_aleph_is_cardinal}
+\par \texttt{thm\_aleph\_strictly\_increasing}: \pedestalstmt{thm_aleph_strictly_increasing}
+\par \texttt{thm\_infinite\_cardinal\_is\_aleph}: \pedestalstmt{thm_infinite_cardinal_is_aleph}
+\end{flushleft}
+\end{footnotesize}
+
+\subsection{K\"onig's inequality and cofinality}
+For a family $F$ of classes with domain $I$ let $\Sigma(F)=\{(i,a)\mid i\in I,\ a\in F(i)\}$ and let $\Pi(F)$ be the class of the functions $f$ with domain $I$ and $f(i)\in F(i)$ for all $i\in I$.
+\begin{theorem}[K\"onig's inequality]
+\label{thm:koenig}
+Let $I$ be a set and let $F,G$ be families of classes with domain $I$. If $F(i)\prec G(i)$ for every $i\in I$, then $\Sigma(F)\prec\Pi(G)$.
+\end{theorem}
+\begin{proof}
+Suppose that $e:\Pi(G)\to\Sigma(F)$ is injective. For $i\in I$ let $D_i$ be the class of the values $g(i)$ of those $g\in\Pi(G)$ for which $e(g)$ has the first coordinate $i$. For $v\in D_i$ choose such a $g_v$ with $g_v(i)=v$, and let $h(v)$ be the second coordinate of $e(g_v)$. Then $h:D_i\to F(i)$ is injective: if $h(v)=h(w)$, then $e(g_v)=e(g_w)$, so $g_v=g_w$ and $v=w$.
+Hence $D_i\preccurlyeq F(i)$. Since $G(i)$ does not inject into $F(i)$, there is an element of $G(i)$ outside $D_i$; choose one and call it $f(i)$. As $I$ is a set, $f$ is a set, and $f\in\Pi(G)$. Let $i$ be the first coordinate of $e(f)$. Then $f(i)\in D_i$ by the definition of $D_i$, a contradiction.
+
+Both choices use global choice: the classes $G(i)$ and $D_i$ may be proper.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_koenig}: \pedestalstmt{thm_koenig}
+\end{flushleft}
+\end{footnotesize}
+Choice cannot be avoided: for $F(i)=\emptyclass$ and nonempty sets $G(i)$ the theorem says that $\Pi(G)$ is not empty, which is the axiom of choice for sets. For $F(i)=\{0\}$ and $G(i)=\{0,1\}$ it gives $I\prec\power(I)$, Cantor's theorem.
+
+\begin{theorem}[A class covered by smaller sets]
+\label{thm:koenig_cofinality}
+Let $S$ be a set with $A\subseteq\bigcup S$, and let $s\prec A$ for every $s\in S$. Then $A\prec\Fun(S,A)$.
+\end{theorem}
+\begin{proof}
+Suppose that $e:\Fun(S,A)\to A$ is injective. For $s\in S$ let $D_s=\{g(s)\mid g\in\Fun(S,A),\ e(g)\in s\}$. Choosing for $v\in D_s$ such a $g_v$ with $g_v(s)=v$ gives the injection $v\mapsto e(g_v)$ of $D_s$ into $s$. Since $A$ does not inject into $s$, we can choose $f(s)\in A$ outside $D_s$. Then $f\in\Fun(S,A)$, and
+$e(f)\in A\subseteq\bigcup S$ lies in some $s\in S$. So $f(s)\in D_s$, a contradiction. The two choices are as before; $A$ is a set, so choice for sets is enough.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_koenig\_cofinality}: \pedestalstmt{thm_koenig_cofinality}
+\end{flushleft}
+\end{footnotesize}
+
+MKTD1 has no definition of cofinality; the following is stated and proved only here.
+\begin{definition}[Cofinality]
+\label{def:cofinality}
+Let $\kappa$ be an infinite cardinal. Its cofinality $\operatorname{cf}(\kappa)$ is the least of the cardinals $|S|$ with $S\subseteq\kappa$ and $\bigcup S=\kappa$. The cardinal $\kappa$ is \emph{regular} if $\operatorname{cf}(\kappa)=\kappa$.
+\end{definition}
+The set $S=\kappa$ is allowed because $\kappa$ is a limit ordinal, so $\operatorname{cf}(\kappa)\leq\kappa$.
+\begin{corollary}[Consequences for cofinality]
+\label{cor:cofinality}
+Let $\kappa$ be an infinite cardinal. Then
+\[
+\kappa\prec\Fun(\operatorname{cf}(\kappa),\kappa),\qquad
+\kappa<\operatorname{cf}(|\power(\kappa)|),\qquad
+\operatorname{cf}(\kappa^+)=\kappa^+ .
+\]
+\end{corollary}
+\begin{proof}
+Let $S\subseteq\kappa$ with $\bigcup S=\kappa$ and $|S|=\operatorname{cf}(\kappa)$. Every $s\in S$ is an ordinal below the cardinal $\kappa$, so $s\prec\kappa$. Theorem~\ref{thm:koenig_cofinality} gives $\kappa\prec\Fun(S,\kappa)$, and $\Fun(S,\kappa)\approx\Fun(\operatorname{cf}(\kappa),\kappa)$.
+
+Let $\lambda=|\power(\kappa)|$ and suppose that $S\subseteq\lambda$, $\bigcup S=\lambda$ and $S\preccurlyeq\kappa$. As before, $\lambda\prec\Fun(S,\lambda)\preccurlyeq\Fun(\kappa,\lambda)$. But $|\Fun(\kappa,\lambda)|=|\power(\kappa)|=\lambda$ by Theorem~\ref{thm:infinite_functions}, a contradiction.
+
+If $S\subseteq\kappa^+$ and $|S|<\kappa^+$, then $\bigcup S\in\kappa^+$ by Theorem~\ref{thm:successor_regular}, so $\bigcup S\ne\kappa^+$.
+\end{proof}
+
+For example, $|\power(\omega)|$ is not $\aleph_\omega$: the set $\{\aleph_n\mid n<\omega\}$ shows $\operatorname{cf}(\aleph_\omega)\leq\omega$, but $\operatorname{cf}(|\power(\omega)|)>\omega$.
+
+\subsection{Hausdorff's formula}
+\begin{lemma}[Functions into a successor cardinal]
+\label{lem:functions_into_successor}
+Let $\omega\preccurlyeq X$, and let $Y$ be a set with $Y\prec X^+$. Then $\Fun(Y,X^+)\preccurlyeq\Fun(Y,X)\times X^+$.
+\end{lemma}
+\begin{proof}
+Let $f\in\Fun(Y,X^+)$ and let $R\subseteq X^+$ be the set of its values. Choosing an argument for each value gives $R\preccurlyeq Y$, so $R\prec X^+$, and $\bigcup R\in X^+$ by Theorem~\ref{thm:successor_regular}. Let $d(f)=\bigcup R+1$. It is in $X^+$, since $\bigcup R+1\preccurlyeq X\uplus X\preccurlyeq X$ by Corollary~\ref{cor:infinite_sum_product},
+and all values of $f$ are below $d(f)$. For every $\delta\in X^+$ choose an injection $j_\delta:\delta\to X$. Then
+\[
+f\mapsto\bigl(j_{d(f)}\circ f,\ d(f)\bigr)
+\]
+is injective: the second coordinate determines $j_{d(f)}$, and then the first determines $f$. The choice of the $j_\delta$ uses global choice, or choice for sets if $X$ is a set.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_functions\_into\_successor\_bounded}: \pedestalstmt{thm_functions_into_successor_bounded}
+\end{flushleft}
+\end{footnotesize}
+
+\begin{theorem}[Hausdorff's formula]
+\label{thm:hausdorff}
+Let $X$ and $Y$ be sets with $\omega\preccurlyeq X$ and $\omega\preccurlyeq Y$. Then
+\[
+|\Fun(Y,X^+)|=|\Fun(Y,X)\times X^+| .
+\]
+For cardinals this is $(\kappa^+)^\mu=\kappa^\mu\cdot\kappa^+$, with cardinal operations.
+\end{theorem}
+\begin{proof}
+\emph{From right to left.} Put $P=\Fun(Y,X^+)$. Then $\Fun(Y,X)\preccurlyeq P$ because $X\preccurlyeq X^+$, and $X^+\preccurlyeq P$ by the constant functions. Since $\omega\preccurlyeq X^+\preccurlyeq P$, Theorem~\ref{thm:infinite_square} gives $\Fun(Y,X)\times X^+\preccurlyeq P\times P\preccurlyeq P$.
+
+\emph{From left to right.} By the definition of $\prec$, $Y\prec X^+$ or $X^+\preccurlyeq Y$. In the first case use Lemma~\ref{lem:functions_into_successor}. In the second case $X^+\preccurlyeq Y\preccurlyeq\power(Y)$, so by Theorem~\ref{thm:infinite_functions} and since $X$ has two members
+$P\preccurlyeq\power(Y)\preccurlyeq\Fun(Y,X)\preccurlyeq\Fun(Y,X)\times X^+$.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_hausdorff\_formula}: \pedestalstmt{thm_hausdorff_formula}
+\end{flushleft}
+\end{footnotesize}
+
+\begin{corollary}[Powers of $\aleph_n$]
+\label{cor:aleph_power}
+Let $Y$ be a set with $\omega\preccurlyeq Y$. Then $|\Fun(Y,\aleph_n)|=|\power(Y)\times\aleph_n|$ for every $n\in\omega$.
+\end{corollary}
+\begin{proof}
+Induction on $n$. For $n=0$ both sides have the size of $\power(Y)$, by Theorem~\ref{thm:infinite_functions} and Corollary~\ref{cor:infinite_sum_product}, since $\omega\preccurlyeq Y\preccurlyeq\power(Y)$. For the step put $X=\aleph_n$, so $X^+=\aleph_{n+1}$. By Hausdorff's formula and the induction hypothesis,
+\[
+|\Fun(Y,X^+)|=|\Fun(Y,X)\times X^+|=|(\power(Y)\times X)\times X^+|=|\power(Y)\times(X\times X^+)|=|\power(Y)\times X^+| ,
+\]
+where the last step is Corollary~\ref{cor:infinite_sum_product}.
+\end{proof}
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_aleph\_power}: \pedestalstmt{thm_aleph_power}
+\end{flushleft}
+\end{footnotesize}
+Here MKTD1 does not mention the aleph sequence: the statement holds for every $F$ with $F(0)=\omega$ and $F(n+1)=F(n)^+$ for $n\in\omega$.
+
+\input{END.tex}
