@@ -20,10 +20,12 @@ notions; the notation introduced below is intended to make their interaction
 explicit. The historical semantic experiments retained in the source use
 additional conventions of their own.
 
-The screenshot below illustrates tests of a kernel that stores proof objects.
-Storing the entire derivation is an implementation choice; it is distinct from
-checking that each inference is licensed by the kernel.
-
+Figure~\ref{fig:mktd1a_axioms} shows what the proof assistant prints today.
+Its main system, MKTD1, publishes an \emph{outline}: the list of its rules,
+axioms, definitions and theorems in the order in which they are checked. The
+outline of the system as it is described in this book is called MKTD1A; MKTD1B is an experimental second form of
+the same class theory, in which proofs are terms. The figure shows the axioms of MKTD1A
+on classes and sets.
 The motivating question is how much metatheory can be represented
 \textit{syntactically} inside the theory. Encoding a metatheoretic statement is
 only the first step: a rule that reflects that statement back into the theory
@@ -49,8 +51,22 @@ A guest type $A$ in a [conglomerate--level] type theory of this book is called \
 \end{informaldefinition}
 
 
-% Extension-free selection uses PNG for PDF engines and EPS for LaTeX/DVI.
-\includegraphics[scale=0.5]{pictures/DEMO}
+\outlinepicture{0.68}{mktd1a_class_axioms}{The axioms of MKTD1A on classes and sets, from its outline.}{fig:mktd1a_axioms}
+
+In the figure $\mathrm{Fm}$ is the sort of formulas. A variable $\varphi$ of
+this sort stands for a formula as a piece of syntax, and $\llbracket\varphi\rrbracket$ is
+that formula in use. The two axioms of comprehension say that the elements of
+$\{x\mid\varphi\}$ are the sets that satisfy $\varphi$. The operator
+$\varepsilon x.\varphi$ chooses a set that satisfies $\varphi$, if there is one, and the
+operator in \texttt{axm\_class\_epsilon} chooses a class. The last bracket in that axiom
+is an explicit substitution. $X=Y$ is defined as mutual inclusion, so extensionality needs no axiom, and
+\texttt{axm\_equal\_elements} says that equal classes belong to the same classes.
+% no-pedestalstmt: axm_class_epsilon -- shown in the figure above
+% no-pedestalstmt: axm_equal_elements -- shown in the figure above
+The \href{https://obeliskproofassistant.github.io/MKTD1/MKTD1_outline.html}{outline} also
+lists the axioms that the figure leaves out: those of propositional logic, the
+axiom that a class exists, the rules on quantifiers and provability at the metalevel, and the
+equations that code syntax by classes.
 
 %\restoregeometry
 \pagebreak
@@ -58,10 +74,14 @@ A guest type $A$ in a [conglomerate--level] type theory of this book is called \
 
 \section{Type theory of the proof assistant}
 The book also documents a proof assistant. Its architecture is inspired by the
-LCF approach: a small kernel controls the construction of certified theorems,
-while higher-level code organises proofs. The type notation below describes
-syntactic objects manipulated by that implementation. It must be distinguished
-from the classes and types discussed inside an object theory.
+LCF approach: a small trusted part, called the \emph{pedestal}, is the only code that can construct
+a theorem, while the rest of the program searches for proofs and organises them. This section is about
+MKTD1. Its judgements are sequents of a classical calculus, and its types classify
+\emph{syntax}: they say whether an expression is a class term, a formula, a context or a statement.
+They must be distinguished from the types \emph{discussed inside} a class
+theory, which are predicates on classes
+(Section~\ref{sec:predicate_type_interface}), and from the dependent types of
+MKTD2 and MKTD3 (Section~\ref{sec:mktd2_mktd3}).
 
 \begin{note}[Checking, normalization, and semantic values]
 The companion compiler documentation specifies verification of derivations,
@@ -107,29 +127,67 @@ particular checker, a representation of proofs and types, conversion
 rules, and a cost analysis. The author's choice to verify certificates
 without executing their denotations is retained throughout.
 
-\IfFileExists{../set_theory_prover/program/mktd1/pedestal/01_core_ast.ML}{%
-\begin{nolinenumbers}%
-% Keep filename underscores literal when the underscore package is active.
-\lstinputlisting[basicstyle=\ttfamily\footnotesize,
-  rangeprefix={(***\ TO\ PDF\ PART\ },rangesuffix={\ ***)},
-  linerange={BEGIN-END},includerangemarker=true]{%
-\detokenize{../set_theory_prover/program/mktd1/pedestal/01_core_ast.ML}%
-}%
-\end{nolinenumbers}%
-}{%
-\begin{note}[companion implementation]
-The full datatype listing belongs to the companion proof-assistant project
-and is not included in this checkout. The definitions and notation below
-provide the reading conventions needed for this chapter.
-\end{note}
-}
+\subsection{The sorts of MKTD1}
+\label{sec:mktd1_sorts}
+The expressions of MKTD1 are finite trees, and every expression has a sort. The \emph{base sorts} are
+\begin{center}
+\begin{tabular}{ll}
+$\mathrm{Class}$ & classes\\
+$\mathrm{Bool}$ & truth values\\
+$\mathrm{Type}$, $\mathrm{SmallType}$ & type annotations of bound variables\\
+$\mathrm{Ctx}$ & contexts, the finite lists of hypotheses\\
+$\mathrm{Stmt}$ & statements $(\mathcal W,\ \Gamma\vdash\varphi)$\\
+$\mathrm{Theory}$ & the theories $\Tau$ and $\Fau$\\
+$\mathrm{Variable}$ & names of variables\\
+\end{tabular}
+\end{center}
+For every sort $s$ there is the sort $s.\mathrm{Expression}$, whose objects are
+the expressions that denote objects of sort $s$. The sort of formulas is
+$\Fm=\mathrm{Bool}.\mathrm{Expression}$, and a class term is an object of sort
+$\mathrm{Class}.\mathrm{Expression}$. The number of times that
+``$.\mathrm{Expression}$'' is applied to a base sort is the \emph{metalevel}: a formula has metalevel~1,
+and an expression that denotes a formula has metalevel~2.
+
+Two operations change the metalevel. \emph{Quotation} takes an expression $e$ of sort
+$s.\mathrm{Expression}$ and forms an expression
+$\mbox{\guilsinglleft} e\mbox{\guilsinglright}$ that denotes $e$ itself. \emph{Antiquotation}
+$\llbracket u\rrbracket$ goes back: if $u$ denotes an expression of sort $s$, then
+$\llbracket u\rrbracket$ is used as that expression. This is why a schema can be one
+statement. The axiom
+\[
+\forall(\varphi:\Fm)\ (\llbracket\varphi\rrbracket\lor\lnot\llbracket\varphi\rrbracket)
+\]
+quantifies over formulas, and $\varphi$ is a variable of sort $\Fm$, not a formula.
+
+The main constructors of each sort are the following; $x$ is a variable and $A$ a type annotation.
+\begin{center}
+\begin{tabular}{ll}
+class terms & $\{x:A\mid\varphi\}$, the two choice operators, defined operators $f(\dots)$, codes of syntax\\
+formulas & $\bot$, $\top$, $\lnot\varphi$, $\varphi\to\psi$, $\varphi\leftrightarrow\psi$,
+finite conjunctions and disjunctions,\\
+& $\forall(x:A)\varphi$, $\exists(x:A)\varphi$, $s\in t$, defined predicates $P(\dots)$, statements\\
+type annotations & $\mathrm{Class}$, $\mathrm{Set}$, $\mathrm{Family}$, small types, defined types\\
+statements & $(\mathcal W,\ \Gamma\vdash\varphi)$, where $\Gamma$ is a list of objects of sort $\Fm$ and $\varphi:\Fm$\\
+\end{tabular}
+\end{center}
+At every sort there are also variables, antiquotations, conditionals, explicit
+substitutions and the construct ``let''. A statement is itself a formula that can stand inside
+another one, and this is how MKTD1 speaks about its own provability. The sort $\mathrm{Type}$ is not a type
+annotation, so $\mathrm{Type}:\mathrm{Type}$ cannot be written.
+
+The full grammar, with the correspondence to the program, is the article
+\href{https://obeliskproofassistant.github.io/syntaxes/mktd1_syntax.pdf}{\emph{Syntax of MKTD1}},
+and the rules are in
+\href{https://obeliskproofassistant.github.io/rules/mktd1_rules.pdf}{\emph{Derivation Rules of MKTD1}}.
 
 \restoregeometry
 \subsection{Primitive definitions and notation}
 \begin{definition}[variable]
-A \textit{variable} is an ordered pair consisting of a string, called its \textit{name}, and a natural number, called its \textit{level}. The two components record the identifier and its metalevel in the syntactic representation.
+In the displays below a \textit{variable} is an ordered pair consisting of a string, called its \textit{name}, and a natural number, called its \textit{level}. The two components record the identifier and its metalevel.
 \end{definition}
-The companion code gives the corresponding datatype constructors. The mathematical notation below suppresses some of those constructors, so the translation conventions are stated explicitly. %(Especially during the development.)\\
+MKTD1 stores only the name; the level follows from the sort at which the variable occurs (Section~\ref{sec:mktd1_sorts}).
+The rest of this section records an earlier notation, with operations of
+decoding that MKTD1 does not have. Where a statement of MKTD1 corresponds to it, the text shows that statement. %(Especially during the development.)\\
 %For any variables $x$,$\phi$,\dots , define
 %\subsection{Meaning of dots and bold symbols}%Second bold notation
 The following examples connect the typed notation of the implementation with ordinary mathematical notation.
@@ -505,7 +563,7 @@ constructors. In MKTD1 the codes of the connectives have this form, with a numer
 \[
 \pedestalstmt{axm_enc_impl}
 \]
-This is an axiom of the kernel, one clause of the definition of the encoding. MKTD1 has no decoding operation, so the theorem
+This is an axiom of the pedestal, one clause of the definition of the encoding. MKTD1 has no decoding operation, so the theorem
 has no counterpart there. The theorem has three limits. It speaks about valid codes only:
 for a term $k$ that is not a valid code, $\operatorname{Dec}(k)$ needs a default value $e_0$, and then
 $\operatorname{Enc}(\operatorname{Dec}(k))=\operatorname{Enc}(e_0)\ne k$. It speaks about raw expressions: formulas that differ

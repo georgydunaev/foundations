@@ -1310,6 +1310,17 @@
   \input{generated/latex/#1.tex}%
 }
 
+% \outlinepicture{WIDTH}{NAME}{CAPTION}{LABEL}: rows of a published outline, WIDTH as a part of the line. The picture
+% generated/pictures/NAME.png is taken by set_theory_prover/tools/book_pictures.py in every site run. It is a PNG,
+% so the DVI output has only the caption.
+\newcommand{\outlinepicture}[4]{%
+  \begin{figure}[!htbp]
+  \centering
+  \ifpdf\includegraphics[width=#1\linewidth]{generated/pictures/#2.png}\else\fbox{The picture is in the PDF.}\fi
+  \caption{#3}\label{#4}
+  \end{figure}%
+}
+
 
 
 \fi % guard

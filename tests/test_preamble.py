@@ -20,6 +20,7 @@ _CONDITIONAL_COMMANDS = frozenset(
         "iffirstchoice@",
         "ifmeasuring@",
         "ifmmode",
+        "ifpdf",
         "iftrue",
         "ifx",
     }

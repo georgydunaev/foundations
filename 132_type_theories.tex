@@ -1,0 +1,245 @@
+\def\topic{The type theories MKTD2 and MKTD3}
+\input{BEGIN.tex}
+\section{The type theories MKTD2 and MKTD3}
+\label{sec:mktd2_mktd3}
+
+The preceding sections interpret single type formers by predicates on classes.
+Two systems of Obelisk are dependent type theories about the same classes.
+In both, a proof is a term and a proposition is the type of its proofs. They
+share one type checker, and every record of MKTD2 is also a record of MKTD3.
+They differ in what a type may be:
+\begin{itemize}
+\item in MKTD2 every type is meant as a predicate on classes, so every element
+of every type is a class;
+\item in MKTD3 there are types whose elements are not classes, such as
+$\Class\to\Class$, and a hierarchy of universes that contain such types.
+\end{itemize}
+The rules are in the articles
+\href{https://obeliskproofassistant.github.io/rules/mktd2_rules.pdf}{\emph{Derivation Rules of MKTD2}} and
+\href{https://obeliskproofassistant.github.io/rules/mktd3_rules.pdf}{\emph{Derivation Rules of MKTD3}}.
+This section explains the difference and what it costs in cardinals.
+
+\subsection{The axioms}
+Both systems have the axioms of Figure~\ref{fig:mktd2_axioms}. They speak
+about the type $\Class$ and are the class theory of this book in the language
+of types: $\Pi$ over a type with values in $\Prop$ is the universal
+quantifier, $\to$ is the implication, $\times$ between propositions is the
+conjunction, and the zero in the figures is the false proposition $\mathrm{False}$. Class comprehension is
+not in the list, because it is a definition: for every $P:\Class\to\Prop$ there
+is a class $\mathrm{Kappa}(P)$, and $z\in\mathrm{Kappa}(P)$ unfolds to
+$\mathrm{isSet}(z)\times P(z)$. The property $P$ may quantify over all classes,
+as in Morse--Kelley class theory.
+
+\outlinepicture{0.82}{mktd2_axioms}{The class axioms of MKTD2, from its outline. MKTD3 has the same.}{fig:mktd2_axioms}
+
+The \emph{postulates} are the assumptions about logic and types. Those of
+MKTD2 are in Figure~\ref{fig:mktd2_postulates}: classical logic, the equality of
+any two proofs of a proposition, and extensionality of functions on a small
+type. MKTD3 has the same postulates and in addition extensionality of functions on every type $A$ of
+$\mathrm{LargeType}_0$, that is, the last statement of the figure with $A:\mathrm{LargeType}_0$. In MKTD2
+$A$ and $B$ are parameters of a schema: every use names a particular type and family, and $\mathrm{LargeType}_0$ is not
+a type of MKTD2.
+
+\outlinepicture{0.82}{mktd2_postulates}{The postulates of MKTD2.}{fig:mktd2_postulates}
+
+\subsection{MKTD2: types are predicates on classes}
+Fix a model of class theory. In the intended reading of MKTD2 a type $A$ is a
+formula $A(z)$ with one free class variable $z$, and $t:A$ says that the class
+$t$ satisfies it. A type is not an object of the theory: ``$A$ is a type'' is a
+judgement. For example:
+\begin{center}
+\begin{tabular}{ll}
+type & predicate of the class $z$\\\hline
+$\Class$ & $\top$\\
+$\Set$ & $z$ is a set\\
+$\Nat$ & $z\in\omega$\\
+$\Prop$ & $z\in\{\emptyclass,\{\emptyclass\}\}$\\
+a proposition $P$ & $z=\emptyclass$, and $P$ is true\\
+$\mathrm{SmallType}_n$ & $z\in U_n$, the $n$-th universe\\
+$\Sigma(x:A),B$ & $z=(a,b)$ for some $a$ with $A(a)$ and $b$ with $B[a/x](b)$\\
+\end{tabular}
+\end{center}
+The pair in the last line is the Dunaev pair, which also exists for proper
+classes. A function is a class too, and this restricts its domain.
+
+\begin{proposition}[Which functions are classes]
+\label{thm:functions_as_classes}
+\begin{enumerate}
+\item Let $D$ be a class (of sets), and let $\varphi(x,y)$ be a formula, possibly
+with class parameters. For $x\in D$ put $F_x=\{y:\varphi(x,y)\}$. There is a class $G$ from which every
+$F_x$ is recovered: $F_x=\{y:(x,y)\in G\}$ for all $x\in D$. The classes $F_x$ may be proper.
+\item Let $\kappa$ be an inaccessible cardinal, and consider the model whose
+sets are the elements of $V_\kappa$ and whose classes are all subsets of
+$V_\kappa$. No map from the classes of this model onto the set of all functions
+from its classes to its classes exists.
+\end{enumerate}
+\end{proposition}
+\Proof
+(1) By class comprehension take $G=\{(x,y):x\in D\land\varphi(x,y)\}$, with a
+pair of sets. A pair of sets determines its components, so $(x,y)\in G$ holds
+exactly when $x\in D$ and $\varphi(x,y)$.
+
+(2) Let $K=\mathcal P(V_\kappa)$ and suppose $e:K\to K^K$ is onto. Choose
+distinct $a,b\in K$, and define $g(X)=b$ if $e(X)(X)=a$, and $g(X)=a$
+otherwise. Then $g(X)\neq e(X)(X)$ for every $X$, so $g\neq e(X)$ for every
+$X$, a contradiction.
+\Done
+
+By (1), functions from a class of sets to classes can be represented by
+classes. MKTD2 accepts exactly the data functions whose domain is \emph{set-elemented}: its rules
+derive that all elements are sets. So $\Set\to\Class$ is a type of MKTD2. By
+(2), in the full model the elements of $\Class\to\Class$ cannot all be
+represented by classes, and
+$\Class\to\Class$ is not a type of MKTD2. An operation on classes, such as
+$\mathcal P$, is there a symbol that is always written with its arguments, as
+in first-order logic. Quantification over all classes stays possible, because
+$\Pi(X:\Class),P(X)$ is a proposition and its proof is not kept as data.
+
+\paragraph{What is established.} The reading above is worked out for all rules
+in the article
+\href{https://obeliskproofassistant.github.io/models/mktd2_model.pdf}{\emph{Models of MKTD2}}.
+It needs no cardinal beyond a model of MKTD1. The article reduces the
+soundness of the reading to a list of statements of MKTD1. No machine has
+checked this list as a whole, so this book uses the reading as the
+intended meaning of MKTD2 and not as a theorem.
+
+\subsection{MKTD3: types beyond classes}
+MKTD3 drops the restriction. It has the types $\Class\to\Class$,
+$(\Class\to\Class)\to\Class$ and so on, and universes
+$\mathrm{LargeType}_0:\mathrm{LargeType}_1:\cdots$ with
+$\Set:\mathrm{LargeType}_0$ and $\Class:\mathrm{LargeType}_1$, each closed
+under $\Pi$ and $\Sigma$. A theorem of MKTD3 can therefore quantify over all
+types of a level, where MKTD2 has only a schema.
+
+An inaccessible cardinal is here an uncountable, regular, strong limit
+cardinal. A \emph{limit of inaccessible cardinals} is a cardinal $\kappa$ such
+that the inaccessible cardinals below $\kappa$ are unbounded in $\kappa$.
+Consider the hypothesis
+\[
+(\mathrm H)\qquad
+\begin{array}{l}
+\text{there is an inaccessible cardinal $\kappa$ that is a limit of inaccessible cardinals, and}\\
+\text{there are inaccessible cardinals }\lambda_0<\lambda_1<\lambda_2<\cdots\text{ above }\kappa .
+\end{array}
+\]
+
+\begin{theorem}[Cardinals that suffice for MKTD3]
+\label{thm:mktd3_model}
+\begin{enumerate}
+\item ZFC with $(\mathrm H)$ proves that MKTD3 has a model whose carriers are sets. In particular it
+proves that MKTD3 is consistent: no closed term has the type $\mathrm{False}$.
+\item In Morse--Kelley class theory with choice and Tarski's axiom, the core of this
+book, the first half of $(\mathrm H)$ implies the second. So it suffices to add one axiom:
+\emph{there is an inaccessible cardinal that is a limit of inaccessible cardinals}.
+\end{enumerate}
+\end{theorem}
+\Proof
+(1) Let $\mu_n$ be the $n$-th inaccessible cardinal. Interpret
+\[
+\begin{gathered}
+\Prop=\{0,1\},\quad \Nat=\omega,\quad \Set=V_\kappa,\quad \Class=\mathcal P(V_\kappa),\\
+\mathrm{SmallType}_n=V_{\mu_n},\quad \mathrm{LargeType}_i=V_{\lambda_i},
+\end{gathered}
+\]
+a true proposition by $\{\emptyclass\}$ and a false one by $\emptyclass$, a
+$\Pi$-type with values in $\Prop$ by the truth value of the universal statement, and every
+other $\Pi$-type by the set of all dependent functions.
+
+\emph{Universes.} If $\lambda$ is inaccessible, $A\in V_\lambda$ and
+$B(a)\in V_\lambda$ for all $a\in A$, then the ranks of the $B(a)$ are bounded
+below $\lambda$, since $|A|<\lambda$ and $\lambda$ is regular. Hence the sets of dependent
+functions and of pairs are in $V_\lambda$; the same argument serves the other
+type formers. This gives the rules of $\mathrm{SmallType}_n$ and
+$\mathrm{LargeType}_i$. Moreover $V_\kappa$ and $\mathcal P(V_\kappa)$ belong to
+$V_{\lambda_0}$, and $V_{\lambda_i}\in V_{\lambda_{i+1}}$.
+
+\emph{Class axioms.} They hold in $(V_\kappa,\mathcal P(V_\kappa))$. Every subset
+of $V_\kappa$ is a class, which gives comprehension, and extensionality is
+that of sets. $V_\kappa$ is closed under subsets, pairs, unions and power
+sets and contains $\omega$. An element of $V_\kappa$ outside $X$ of least rank
+refutes $\mathcal P(X)\subseteq X$, which gives regularity. For
+$X\subseteq V_\kappa$, if $|X|<\kappa$ then $X\in V_\kappa$ by regularity of
+$\kappa$, which is limitation of size. A set $x\in V_\kappa$ belongs to $V_\mu$ for an
+inaccessible $\mu<\kappa$, because $\kappa$ is a limit of such $\mu$; this is
+Tarski's axiom. A choice function on the non-empty
+subsets of $V_\kappa$ interprets $\mathrm{choice}$.
+
+\emph{Postulates.} There are two truth values, all proofs denote $\emptyclass$,
+and two functions with the same values are the same set.
+
+\emph{Rules.} By induction on derivations every derivable $t:A$ holds in the model for all
+values of its free variables. The cases of all rules, with the inductive types and
+the definitions, are written out in
+\href{https://obeliskproofassistant.github.io/models/mktd3_model.pdf}{\emph{Models of MKTD3}}.
+Since $\mathrm{False}$ is interpreted by $\emptyclass$, it has no closed term.
+
+(2) In the core every set belongs to a universe, and the cardinality of a
+universe that is a set is inaccessible. MKTD1 proves both:
+\par\smallskip\noindent{\small \pedestalstmt{thm_inaccessible_above_ordinal}\par}\smallskip
+\par\noindent{\small \pedestalstmt{thm_class_universe_cardinality_inaccessible}\par}\smallskip
+So above every ordinal there is an inaccessible cardinal. Let $\lambda_0$ be
+the least one above $\kappa$ and $\lambda_{n+1}$ the least one above
+$\lambda_n$. This recursion defines a sequence on $\omega$, which is a set by
+replacement. The sets of the core satisfy ZFC, so (1) applies.
+\Done
+
+The rules of MKTD3 and the proof of (1) were not checked by a machine: (1) is a proof on paper
+about the rules as the articles state them, not about the program that implements them.
+
+\paragraph{Is the cardinal needed?} Not in the strict sense, but much less does
+not suffice. For the second statement let $\mathrm T$ be the first-order theory of
+classes whose axioms are the comprehension schema and the statements of
+Figure~\ref{fig:mktd2_axioms}, with $\in$ and $\mathrm{choice}$ as its symbols and the other
+notions defined. It has Tarski's axiom, so it proves that the inaccessible cardinals are
+unbounded.
+
+\begin{theorem}[What does not suffice, and what is not necessary]
+\label{thm:mktd3_bounds}
+\begin{enumerate}
+\item If MKTD3 is consistent, then $\mathrm T$ does not prove that MKTD3 is consistent.
+\item Let $n$ be a natural number, and let $\mathrm{MK}_n$ be Morse--Kelley class
+theory with global choice and the axiom that there are at least $n$ inaccessible
+cardinals. If $\mathrm{MK}_n$ is consistent, it does not prove that MKTD3 is consistent.
+\item $(\mathrm H)$ is not necessary: ZFC with $(\mathrm H)$ proves that there is a model of $\mathrm T$ in
+which MKTD3 is consistent and no inaccessible cardinal is a limit of inaccessible cardinals.
+\end{enumerate}
+\end{theorem}
+\Proof
+(1) Translate a formula of $\mathrm T$ into a term of type $\Prop$: a quantifier over
+classes becomes $\Pi$ over $\Class$, equality becomes the identity type of
+$\Class$, and the connectives become those of $\Prop$. The rules of
+classical logic are derivable, by the postulate of double negation. The
+comprehension schema holds by the definition of $\mathrm{Kappa}(P)$, and the other
+axioms are axioms of MKTD3. So a proof of a contradiction in $\mathrm T$
+becomes a closed term of type $\mathrm{False}$. This translation of finite proofs is computable, and
+elementary arithmetic proves that if MKTD3 is consistent, so is $\mathrm T$.
+If $\mathrm T$ proved the consistency of MKTD3, it would prove its own
+consistency, and by G\"odel's second incompleteness theorem $\mathrm T$ would be
+inconsistent, hence also MKTD3.
+
+(2) $\mathrm T$ proves that $\mathrm{MK}_n$ is consistent: with $\mu$ the inaccessible
+cardinal that has exactly $n$ inaccessible cardinals below it,
+$(V_\mu,\mathcal P(V_\mu))$ is a model of $\mathrm{MK}_n$ whose classes form a set. The statement
+that $\mathrm T$ proves this is itself provable in arithmetic, since the proof is a given finite
+object. Therefore $\mathrm{MK}_n$ proves: if $\mathrm T$ is consistent, so is $\mathrm{MK}_n$. For if
+$\mathrm{MK}_n$ were inconsistent, $\mathrm T$ would prove this true existential statement of
+arithmetic as well, and would be inconsistent. If now $\mathrm{MK}_n$ proved that MKTD3 is consistent, it would prove
+by (1) that $\mathrm T$ is, hence that $\mathrm{MK}_n$ is, and would be inconsistent by G\"odel's theorem.
+
+(3) Let $\kappa$ be the least inaccessible cardinal that is a limit of
+inaccessible cardinals. The hypothesis $(\mathrm H)$ also holds for this
+$\kappa$, because the $\lambda_i$ above the given cardinal are above the least one too.
+As shown in the proof of Theorem~\ref{thm:mktd3_model},
+$M=(V_\kappa,\mathcal P(V_\kappa))$ is a model of $\mathrm T$. A cardinal below
+$\kappa$ is inaccessible in $M$ exactly when it is inaccessible, because
+$V_\kappa$ contains all subsets of its elements. By the choice of $\kappa$ none of
+them is a limit of inaccessible cardinals. MKTD3 is consistent by
+Theorem~\ref{thm:mktd3_model}. This is a statement about natural numbers, and
+the natural numbers of $M$ are the true ones, so it holds in $M$.
+\Done
+
+So the consistency of MKTD3 is unprovable in the core of this book, unless MKTD3 is
+inconsistent, and one more axiom on cardinals suffices to prove it. The theorems leave open
+how much weaker that axiom can be made.
+
+\input{END.tex}

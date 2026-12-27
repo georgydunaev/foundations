@@ -474,6 +474,7 @@ not modified; this file is documentation only.
 | `\var` | Foundations preamble macro / notation |
 | `\xdetokenize` | Foundations preamble macro / notation |
 | `\pedestalstmt` | Includes generated plain-LaTeX kernel statement from `generated/latex/<EntryId>.tex` (GitLab #8088) |
+| `\outlinepicture` | Figure with rows of a published outline, `generated/pictures/<Name>.png` |
 
 ## BEGIN.tex
 

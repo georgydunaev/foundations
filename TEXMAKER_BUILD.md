@@ -88,11 +88,6 @@ Biber. Their final logs reported zero overfull boxes and zero unresolved
 references or citations. The book still has underfull boxes. Both supplements
 have an empty bibliography.
 
-The book reads the datatype listing directly between the PDF markers in the
-companion prover's `program/mktd1/pedestal/01_core_ast.ML`. Keep the two checkouts
-next to each other to include it. A standalone foundations checkout prints
-the explanatory note in its place.
-
 Earlier build (2026-12-04, TeX Live 2024, PdfLaTeX, Biber, two further PdfLaTeX passes in a
 scratch copy of the repository; counts taken from the `.log` files):
 
@@ -128,11 +123,9 @@ prefix differs from the supplied `/usr/local/texlive/2024`, but the engine
 and bibliography versions match that release. The Texmaker GUI and viewers
 have not been launched; these are backend compilation checks.
 
-The illustration is selected without a filename extension: PDF engines use
-`pictures/DEMO.png`, while LaTeX/DVI uses its lossless EPS companion. The EPS
-was rendered independently and its RGB pixels matched the original image
-composited on white. Keep the PNG as the source when regenerating this asset.
-The DVI preamble uses `breakurl` so long web and bibliography links can wrap.
+The pictures of the outlines (`generated/pictures/`, macro `\outlinepicture`) are taken by
+`set_theory_prover/tools/book_pictures.py` in every site run. They are PNG files, so the DVI output
+prints only their captions.
 
 The dynamical-potential illustration likewise has PDF and EPS versions in
 `pictures/`, selected automatically by the output engine. Both are included
