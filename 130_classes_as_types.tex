@@ -2180,10 +2180,12 @@ every index in $\Dom(B)$.
 For a specified class $A$, $\operatorname{FamEqOver}(F,G,A)$ means
 $F(x)=G(x)$ for every $x\in A$, and $\operatorname{FamInOver}(F,G,A)$
 means $F(x)\in G(x)$ at those indices. The binary forms
-$\operatorname{FamEq}(F,G)$ and $\operatorname{FamIn}(F,G)$ use
-$A=\Dom(G)$, the domain of the second family.
+$\operatorname{FamEq}(F,G)$ and $\operatorname{FamIn}(F,G)$ also require
+$\Dom(F)=\Dom(G)$, and compare the values on this common domain. Without the
+equality of domains the characterization of $\Pi B$ above would fail: a set
+function with a larger domain is not contained in $\Sigma B$.
 Suppose $D=\Dom(G)$ is a set, $F$ is a class function with
-$D\subseteq\Dom(F)$, and $\operatorname{FamIn}(F,G)$ holds.
+$D\subseteq\Dom(F)$, and $\operatorname{FamInOver}(F,G,D)$ holds.
 Then \texttt{thm\_dependent\_product\_abstraction} gives a unique
 $f\in\Pi G$ with $\operatorname{FamEqOver}(f,F,D)$.
 The proofs of the size and abstraction theorems are in
