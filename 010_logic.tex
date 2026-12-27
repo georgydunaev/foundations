@@ -1776,6 +1776,20 @@ are derivable in $\Wau$:
 (A\lor \neg A) \labeltagd{axm}{LEM}
 \]
 \end{metaaxiom}
+The formulas of Definition~\ref{def:mutual_ast_terms_formulas} also contain
+$\top$, $\iff$, $\exists!$ and $=$ as primitive constructors. For them $\Wau$
+includes the following schemes, where $y$ is distinct from $x$ and not free in
+$\varphi$, and $s,t$ are class terms:
+\begin{gather*}
+\top,\qquad
+(A\iff B)\implies(A\implies B),\qquad
+(A\iff B)\implies(B\implies A),\\
+(A\implies B)\implies((B\implies A)\implies(A\iff B)),\\
+(\exists! x,\ \varphi)\iff
+ (\exists y,\ \forall x,\ (\varphi\iff x=y)),\\
+t=t,\qquad
+s=t\implies(\varphi[s/x]\implies\varphi[t/x]).
+\end{gather*}
 \begin{metaaxiom}[Modus Ponens]
 %All mentioned theories $\Wau$, $\Tau$ and $\Fau$ are
 The theory $\Wau$ must be closed w.r.t. the \textit{modus ponens} inference rule:
@@ -4507,17 +4521,22 @@ In the terminology used later, this direction is \emph{credibility};
 omniscience is the converse direction. The proposed obstruction to making
 reflection effective is recorded schematically as
 \[
-\Tau \vdash
+\neg\Bigl(\Tau \vdash
 \mquote{
 (
-\neg (\forall (\phi:\Fm),\ % 
+\forall (\phi:\Fm),\ % 
 ((\Tau \vdash \phi) \implies \mantiquote{\phi})
-))
-}
+)
+}\Bigr)
 \tag{Proposed effective-reflection obstruction}
 \]
-To read this as a theorem of $\Tau$, one must first specify an internal
+The negation stands outside: the claim is that $\Tau$ does not prove its own
+reflection principle, not that $\Tau$ refutes it. To make the claim precise,
+one must first specify an internal
 provability predicate and the meaning of formula evaluation in the display.
+For a consistent theory and a provability predicate that satisfy the hypotheses of
+Theorem~\ref{thm:local_Lob}, that theorem gives a precise form: the instance
+of reflection for $\bot$ is not provable.
 The ordinary second incompleteness theorem concerns the resulting
 arithmetised consistency statement; the displayed unrestricted truth
 notation is not, by itself, such an arithmetisation.
@@ -4929,7 +4948,7 @@ by $z$. Other choices of fresh binders give $\alpha$-equivalent instances.
 
 \begin{theorem}[Conservativity and eliminability of primitive definitions]
 \label{thm:conservativity_of_definitions}
-Let $\Fau'$ be obtained from $\Fau$ by adding finitely many predicate and descriptor-based operator definitions as in Definition~\ref{def:conservative_extension_by_definition}. Then there exists a computable translation $(\cdot)^\star : \Fm(\mathcal{L}') \to \Fm(\mathcal{L})$ such that:
+Let $\Fau'$ be obtained from $\Fau$ by adding finitely many predicate and descriptor-based operator definitions as in Definition~\ref{def:conservative_extension_by_definition}. If the axiom schemes of $\Fau$ are also used for $\mathcal{L}'$-formulas in $\Fau'$, assume that the translation below sends each such instance to a theorem of $\Fau$. For item 2 assume also that each term binder $\mathcal{D}\in\{\kappa,\iota,\tau,\varepsilon\}$ respects provable equivalence: if $\Fau'\vdash\varphi\iff\chi$, then $\Fau'\vdash(\mathcal{D}x,\ \varphi)=(\mathcal{D}x,\ \chi)$. Then there exists a computable translation $(\cdot)^\star : \Fm(\mathcal{L}') \to \Fm(\mathcal{L})$ such that:
 \begin{enumerate}
 \item For every $\mathcal{L}$-formula $\chi$, $\chi^\star = \chi$.
 \item For every $\mathcal{L}'$-formula $\psi$, $\Fau' \vdash (\psi \iff \psi^\star)$.
@@ -4938,7 +4957,11 @@ Let $\Fau'$ be obtained from $\Fau$ by adding finitely many predicate and descri
 \end{theorem}
 
 \begin{proof}
-Order the definitions by stage $k = 1, \dots, m$. At a single stage extending $\mathcal{L}$ by $P(v_1, \dots, v_n) \iff \varphi(v_1, \dots, v_n)$, define $\psi^\star$ by recursively replacing every atomic subformula $P(t_1, \dots, t_n)$ with the capture-avoiding substitution $\varphi[t_1^\star/v_1, \dots, t_n^\star/v_n]$ (and for a descriptor definition $F(\vec{v}) = (\mathcal{D} y,\ \psi(\vec{v}, y))$, replacing $F(t_1, \dots, t_n)$ by $(\mathcal{D} z,\ \psi^\star[t_1^\star/v_1, \dots, t_n^\star/v_n, z/y])$ with $z$ fresh). An induction on formula structure shows $\Fau' \vdash (\psi \iff \psi^\star)$, and since the defining axiom itself translates to the logical tautology $\forall \vec{v},\ (\varphi(\vec{v}) \iff \varphi(\vec{v}))$, any $\Fau'$-derivation of an $\mathcal{L}$-formula $\chi$ translates line-by-line into an $\Fau$-derivation of $\chi^\star = \chi$.
+Order the definitions by stage $k = 1, \dots, m$. At a single stage extending $\mathcal{L}$ by $P(v_1, \dots, v_n) \iff \varphi(v_1, \dots, v_n)$, define $\psi^\star$ by recursively replacing every atomic subformula $P(t_1, \dots, t_n)$ with the capture-avoiding substitution $\varphi[t_1^\star/v_1, \dots, t_n^\star/v_n]$ (and for a descriptor definition $F(\vec{v}) = (\mathcal{D} y,\ \psi(\vec{v}, y))$, replacing $F(t_1, \dots, t_n)$ by $(\mathcal{D} z,\ \psi^\star[t_1^\star/v_1, \dots, t_n^\star/v_n, z/y])$ with $z$ fresh). The recursion also enters the bodies of the binders inside class terms, so terms and formulas are translated together. The translation introduces no new free variables, $\FV(\psi^\star)\subseteq\FV(\psi)$, and commutes with capture-avoiding substitution up to $\alpha$-equivalence; hence it preserves the freshness conditions and the instances of the quantifier rules.
+
+A simultaneous induction on terms and formulas shows $\Fau' \vdash t=t^\star$ and $\Fau' \vdash (\psi \iff \psi^\star)$: new symbols use their defining axioms, the other constructors use substitutivity of equality and equivalence, and a term binder uses the assumption that it respects provable equivalence. This assumption does not follow from the other axioms for a choice binder whose value may depend on the form of its body.
+
+For item 3, a defining axiom of a predicate translates to $\forall \vec{v},\ (\varphi(\vec{v}) \iff \varphi(\vec{v}))$ and that of an operator to an instance of reflexivity of equality, both theorems of $\Fau$. The instances of axiom schemes translate to theorems of $\Fau$ by assumption. Thus any $\Fau'$-derivation of an $\mathcal{L}$-formula $\chi$ translates line-by-line into an $\Fau$-derivation of $\chi^\star = \chi$.
 \end{proof}
 
 \section{Informal definitions}
@@ -6134,20 +6157,20 @@ but the sequent rules displayed here are not its primitive typing rules. When a 
 \label{prop:ctx_ifv_quantifier_hygiene}
 Let $\Wau$ be a theory, $C$ a context of formulas, $\phi(x)$ and $\psi$ formulas, and $x:\mathsf{Class}$ a variable.
 \begin{enumerate}
-  \item \textbf{Right Universal Rule ($\mathrm{ForaR}$, Items \texttt{rul\_forall\_abstraction}, \texttt{rul\_exists\_abstraction}, \texttt{axm\_meta\_generalisation})}:
+  \item \textbf{Right Universal Rule ($\mathrm{ForaR}$, Items \texttt{rul\_forall\_abstraction}, \texttt{rul\_generalisation}, \texttt{axm\_meta\_generalisation})}:
   \[
   \big((\Wau, C \vdash \phi(x)) \land \neg \mathrm{Ctx.IFV}(x, C)\big)
   \implies
   (\Wau, C \vdash \forall x,\ \phi(x)).
   \]
   Omitting $\neg \mathrm{Ctx.IFV}(x, C)$ is unsound: for $C = [x = a]$ and $\phi(x) \equiv (x = a)$, the identity sequent $(\Wau, [x = a] \vdash x = a)$ is valid in every structure, whereas $(\Wau, [x = a] \vdash \forall x,\ x = a)$ fails in any two-element domain $\{a, b\}$ with $a \neq b$ under the valuation assigning $a$ to $x$.
-  \item \textbf{Left Existential Rule ($\mathrm{ExisL}$, Item \texttt{rul\_generalisation})}:
+  \item \textbf{Left Existential Rule ($\mathrm{ExisL}$, Item \texttt{rul\_exists\_abstraction})}:
   \[
   \big((\Wau, \phi(x) :: C \vdash \psi) \land \neg \mathrm{Ctx.IFV}(x, C) \land \neg \mathrm{Fm.IFV}(x, \psi)\big)
   \implies
   (\Wau, (\exists x,\ \phi(x)) :: C \vdash \psi).
   \]
-  Omitting $\neg \mathrm{Ctx.IFV}(x, C)$ is unsound even when $\neg \mathrm{Fm.IFV}(x, \psi)$ holds: taking $C = [x = a]$, $\phi(x) \equiv (x = b)$ with $a \neq b$, and $\psi \equiv \bot$, the premise $(\Wau, [x = b, x = a] \vdash \bot)$ holds, whereas $(\Wau, [\exists x,\ x = b,\ x = a] \vdash \bot)$ refutes $x = a$ whenever $b$ exists.
+  Omitting $\neg \mathrm{Ctx.IFV}(x, C)$ is unsound even when $\neg \mathrm{Fm.IFV}(x, \psi)$ holds: taking $C = [x = a]$, $\phi(x) \equiv (x = b)$ with $\Wau \vdash a \neq b$, and $\psi \equiv \bot$, the premise $(\Wau, [x = b, x = a] \vdash \bot)$ holds, whereas $(\Wau, [\exists x,\ x = b,\ x = a] \vdash \bot)$ fails in every model of $\Wau$ under a valuation assigning to $x$ the value of $a$, since $\exists x,\ x = b$ is true there.
 \end{enumerate}
 \end{proposition}
 
