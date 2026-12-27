@@ -25,6 +25,17 @@ entries displayed in this chapter use
 of Proposition~\ref{prop:class_arithmetic_laws} marked there, which use neither limitation of size nor choice. In particular MKTD1 uses
 \texttt{axm\_global\_choice} already for ordinal arithmetic, because its proof of \texttt{thm\_transfinite\_recursion} does.
 The page of each entry on the site lists the axioms of its proof.
+% no-pedestalstmt: axm_equal_elements -- Named only as an axiom that the proofs use.
+% no-pedestalstmt: axm_heredity -- Named only as an axiom that the proofs use.
+% no-pedestalstmt: axm_pair_set -- Named only as an axiom that the proofs use.
+% no-pedestalstmt: axm_exponent -- Named only as an axiom that the proofs use.
+% no-pedestalstmt: axm_omega_is_set -- Named only as an axiom that the proofs use.
+% no-pedestalstmt: axm_regularity -- Named only as an axiom that the proofs use.
+% no-pedestalstmt: axm_tarski_universes -- Named only as an axiom that the proofs use.
+% no-pedestalstmt: axm_size_limitation_intro -- Named only as an axiom that the proofs use.
+% no-pedestalstmt: axm_size_limitation_elim -- Named only as an axiom that the proofs use.
+% no-pedestalstmt: axm_global_choice -- Named only as an axiom that the proofs use.
+% no-pedestalstmt: thm_transfinite_recursion -- The chapter on induction and recursion displays the theorem.
 
 \subsection{The ordinal operations}
 \label{sec:ordinal_operations_laws}
@@ -67,6 +78,7 @@ These are the iterations of $\xi\mapsto\xi\cup\{\xi\}$ from $\alpha$, of $\xi\ma
 \end{footnotesize}
 Here \texttt{OrdProductMap} and \texttt{OrdPowerMap} are the graphs of the two maps on $\On$. The definition \texttt{def\_ordinal\_sum} and the zero, successor and limit clauses of the sum
 are displayed in Section~\ref{sec:ordinal_addition}; those clauses follow from the single clause by monotonicity, so the two definitions of the sum agree.
+% no-pedestalstmt: def_ordinal_sum -- The section on ordinal addition displays the definition.
 
 \begin{theorem}[Laws of the sum]
 \label{thm:ordinal_sum_laws}
@@ -209,6 +221,7 @@ the ordinals of which $|X|$ is the least. The last claim follows by extensionali
 \end{flushleft}
 \end{footnotesize}
 So $X\prec Y$ holds exactly when $|X|\in|Y|$ (\texttt{thm\_class\_less\_iff\_cardinality\_member}), and the relation $\prec$ is transitive and compatible with $\preccurlyeq$. A bijection $X\approx Y$ gives $|X|=|Y|$ without choice, because $X$ and $Y$ then inject into the same ordinals.
+% no-pedestalstmt: thm_class_less_iff_cardinality_member -- The sentence above states the equivalence.
 
 \begin{definition}[Sum, product and function class]
 \label{def:class_arithmetic}
@@ -326,6 +339,7 @@ If $X$ is proper, so is $X\times X$, which contains a copy of $X$, and all prope
 \end{flushleft}
 \end{footnotesize}
 MKTD1 orders the pairs only by the larger coordinate and concludes with \texttt{thm\_exhaustion\_by\_rank} instead of an ordinal type.
+% no-pedestalstmt: thm_exhaustion_by_rank -- Named only to compare the two proofs.
 
 \begin{corollary}[Sums, products and unions]
 \label{cor:infinite_sum_product}
