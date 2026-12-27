@@ -205,6 +205,15 @@ Intersection of a singleton is in it.
 \tag{by \myref{def:powerclass}}
 \]
 \Done
+MKTD1 postulates the first step as \texttt{axm\_heredity}:
+\[
+\pedestalstmt{axm_heredity}
+\]
+It checks the converse of the theorem, that every member of a powerclass is a
+subclass, as \texttt{thm\_power\_member\_subclass}; there $A$ is any class:
+\[
+\pedestalstmt{thm_power_member_subclass}
+\]
 
 
 \begin{theorem}[Union and powerclass comparison]
@@ -308,6 +317,13 @@ Assume $(x\in\union A)$. To show:$(x\in A)$.
 \Proof
 By \myref{thm:UACA=ACPA}.
 \Done
+In MKTD1 transitivity is defined by the inclusion of every member,
+\texttt{def\_transitive\_class}:
+\[
+\pedestalstmt{def_transitive_class}
+\]
+Every member of a class is a set, so this condition says exactly
+$A\subseteq\power A$, the left side of \myref{thm:UACA=ACPA}.
 
 \begin{theorem}[intersection of a nonempty transitive class]
 \[
