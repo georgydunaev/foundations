@@ -115,9 +115,10 @@ Here is the size argument. If $D$ is a set and every set ordinal admitting
 an injection from $D$ also admits one from $X$, then $X$ is a set (\texttt{thm\_set\_by\_ordinal\_injection\_bounds}).
 The intersection defining $|X|$ is contained in the one defining $|D|$.
 An injection from $|\V|$ into $|X|$ would therefore also inject into $|D|$,
-contradicting limitation of size for $D$. For $X=F[D]$, choose one preimage
-in $D$ for each value and send it through the given ordinal injection.
-Different values have different preimages. This constructs the required
+contradicting limitation of size for $D$. For $X=F[D]$, let $j:D\to a$ be
+the given injection into an ordinal $a$. Send each value to the least $j(d)$
+among its preimages $d\in D$; this selection needs no choice principle.
+Different values have different preimages, and $j$ is injective. This constructs the required
 % no-pedestalstmt: thm_set_domain -- Cited for the set-domain step in the injection argument.
 % no-pedestalstmt: thm_set_restriction -- Cited for the set-restriction step in the injection argument.
 injection. Entries \texttt{thm\_set\_restriction} and \texttt{thm\_set\_domain} establish sethood of a restriction to a
@@ -419,7 +420,7 @@ symbol, $r$, so that its recurrence is not confused with that of $h$:
 r(x)\ceq\inf\cc{\alpha\in\On}{r[x]\subseteq\alpha}
        =\sup\cc{r(y)+1}{y\in x}.
 \]
-The condition $r[x]\subseteq\alpha$ says that every member-height is
+The condition $r[x]\subseteq\alpha$ says that every member-rank $r(y)$, $y\in x$, is
 strictly below $\alpha$. This is the usual rank recurrence, with
 $r(\emptyclass)=0$. For example,
 $r(\omega)=\omega$ but $r(\{\omega\})=\omega+1$.
