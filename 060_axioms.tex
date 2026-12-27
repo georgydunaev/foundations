@@ -178,7 +178,7 @@ MKTD1 checks this direction as \texttt{thm\_intensionality}:
 \pedestalstmt{thm_intensionality}
 \]
 \end{footnotesize}
-The two kernel statements together are the theorem; the first of them holds for all classes.
+The two pedestal statements together are the theorem; the first of them holds for all classes.
 
 \subsection{Kleene star of Dunaev tuples and tuple pattern-matching notation}
 \label{subsec:kleene_star_dunaev_tuples}
@@ -584,7 +584,7 @@ NBG instance, unless the formula is separately shown equivalent to an
 admitted one. A sethood guard on the collected value does not remove
 quantification over arbitrary classes.
 \end{axiom}
-In MKTD1 the schema for one variable is a theorem, \texttt{thm\_class\_comprehension}, because the kernel postulates its two
+In MKTD1 the schema for one variable is a theorem, \texttt{thm\_class\_comprehension}, because the pedestal postulates its two
 directions separately:
 \[
 \pedestalstmt{thm_class_comprehension}
@@ -648,7 +648,7 @@ inner quantifier from accidentally capturing the comprehension variable.
 \textbf{Implementation principle.} A proved equality with a preferred
 direction can motivate a simplification rule in a proof assistant. Promoting
 it to definitional equality is a further design decision: the resulting
-conversion procedure must still have the properties required by the kernel.
+conversion procedure must still have the properties required by the pedestal.
 
 \iffalse
 
