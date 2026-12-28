@@ -51,7 +51,6 @@ checked merely by being written here.
 
 ```bash
 python3 run_tests.py                     # Python tests
-bash tests/check_preamble.sh             # LaTeX preamble checks
 bash tests/test_latex_syntax.sh          # one-pass syntax check of 001_foundations.tex
 ```
 
