@@ -478,15 +478,15 @@ bridge between their carriers.
 \end{enumerate}
 
 \paragraph{Family extensionality.} If $F$ and $G$ are families,
-$\dom(F)=\dom(G)$ and $F(x)=G(x)$ for every $x\in\dom(F)$, then $F=G$
-(kernel theorem \texttt{thm\_family\_ext}). At a point $a$ of the domain
+$\Dom(F)=\Dom(G)$ and $F(x)=G(x)$ for every $x\in\Dom(F)$, then $F=G$
+(kernel theorem \texttt{lem\_family\_ext}). At a point $a\in\Dom(F)$
 the value is a set or a proper class. If it is a set, concentration gives
 exactly one pair $\pair{a}{y}$ in $F$, and $F(a)=y$. If it is proper,
 flatness makes every second component a singleton $\{c\}$, and
 $F(a)=\bigcup\cc{s}{\pair{a}{s}\in F}$ gives $\pair{a}{\{c\}}\in F$
 exactly when $c\in F(a)$. Either way the pairs of $F$ at $a$ are determined
 by $F(a)$, and purity excludes all other members. The hypothesis
-$\dom(F)=\dom(G)$ cannot be dropped: outside its domain a family has the
+$\Dom(F)=\Dom(G)$ cannot be dropped: outside $\Dom(F)$ a family $F$ has the
 value $\V$, and the flat family $\cc{\pair{\emptyclass}{\{c\}}}{c\in\V}$
 has the value $\V$ at $\emptyclass$, like the empty family. Function and
 class-function extensionality are special cases.
@@ -494,7 +494,7 @@ class-function extensionality are special cases.
 \subsection{Explicit Predicate-Head Biconditionals for Semi-Singletons (\texttt{def\_semi\_singleton}, \texttt{def\_semi\_singleton\_subclass})}
 \label{subsec:semisingleton_export_heads}
 
-For any class $F$ and any $x\in\dom(F)$, evaluation takes the union of
+For any class $F$ and any $x\in\Dom(F)$, evaluation takes the union of
 the second components paired with $x$. MKTD1A proves this directly for
 $F$, without a family hypothesis:
 \[
