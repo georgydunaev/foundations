@@ -2190,12 +2190,13 @@ Let $F,G,A,g$ be classes. MKTD1A uses the following definitions.
 \forall \beta,\ \forall X,\ \bigl(((\beta \in \operatorname{Dom}(g)) \land (X = \operatorname{Restrict}(g, \beta))) \implies (g(\beta) = G(X))\bigr).
 \]
 Because $\operatorname{function}(g) \implies (g\ \set)$ by \texttt{def\_set\_function}
-(the predicate $\operatorname{function}$ is defined there as a class that is both a
-class-function and a set), the impredicative class comprehension of MKTD1A --- not the
-predicative comprehension of NBG, which does not apply to formulas quantifying over
-classes --- forms the class $\mathcal{A}(G) \eqdef \{g \mid \operatorname{TransfiniteApprox}(G, g)\}$ of all $G$-approximations: the displayed formula
-$\operatorname{TransfiniteApprox}(G, g)$ quantifies over all ordinals $\beta$ and all
-classes $X$, so its instance is an MK impredicative comprehension.
+(there $\operatorname{function}(g)$ says that $g$ is a class function and a set), comprehension forms the class
+$\mathcal{A}(G) \eqdef \{g \mid \operatorname{TransfiniteApprox}(G, g)\}$ of all $G$-approximations. MKTD1A uses its
+impredicative class comprehension, because the displayed formula has the class quantifier $\forall X$. The predicative
+comprehension of NBG is enough for the same class: the condition $X = \operatorname{Restrict}(g, \beta)$ determines $X$, so
+the formula is equivalent to
+$\forall \beta,\ (\beta \in \operatorname{Dom}(g)) \implies (g(\beta) = G(\operatorname{Restrict}(g, \beta)))$, in which no class
+is quantified.
 \item The \emph{canonical transfinite recursion graph} (\texttt{def\_transfinite\_recursion\_graph}) is the unary union of all $G$-approximations:
 \[
 \operatorname{TransfiniteRec}(G) \eqdef \bigcup \{g \mid \operatorname{TransfiniteApprox}(G, g)\} = \bigcup \mathcal{A}(G).
