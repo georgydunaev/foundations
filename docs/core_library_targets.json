@@ -56,7 +56,6 @@
       "def_set1",
       "def_set2",
       "def_successor",
-      "def_singleton",
       "def_inductive_class",
       "def_omega"
     ],
@@ -84,7 +83,8 @@
       "def_class_eq",
       "def_subclass",
       "def_is_set",
-      "def_unary_union"
+      "def_unary_union",
+      "def_class_conditional"
     ],
     "ticket": "local-2026-12-05-release-acceptance-manifest"
   },
@@ -232,11 +232,11 @@
       "def_binary_union",
       "def_unary_union",
       "def_set_valued_range",
-      "def_at_most_one",
+      "def_at_most_one_binder",
       "def_injective",
       "def_family",
       "def_has_concentrated_values",
-      "def_exists_unique",
+      "def_exists_unique_binder",
       "def_single_valued",
       "def_flat_values",
       "def_set2",
@@ -249,7 +249,6 @@
       "def_universe",
       "def_first_projection",
       "def_tagged_projection",
-      "def_singleton",
       "def_second_projection",
       "def_pure_graph",
       "def_recursion_solution",
@@ -267,7 +266,8 @@
       "def_graph_agreement",
       "def_cardinality",
       "def_unary_intersection",
-      "def_pairful_class"
+      "def_pairful_class",
+      "def_class_conditional"
     ],
     "ticket": "#8114"
   },
@@ -334,8 +334,8 @@
       "def_universe",
       "def_class_universe",
       "def_class_preuniverse",
-      "def_at_most_one",
-      "def_exists_unique",
+      "def_at_most_one_binder",
+      "def_exists_unique_binder",
       "def_has_concentrated_values",
       "def_value_at_arg",
       "def_is_proper_class",
@@ -357,10 +357,10 @@
       "def_family_equality_over",
       "def_is_singleton",
       "def_single_valued",
-      "def_singleton",
       "def_set_valued_domain",
       "def_set_valued_range",
-      "def_injective"
+      "def_injective",
+      "def_class_conditional"
     ],
     "ticket": "#8159"
   },
