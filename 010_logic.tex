@@ -2334,10 +2334,7 @@ assumption context $C = []$:
 holds vacuously when the undischarged context is empty and background axioms are
 closed), while \texttt{rul\_forall\_abstraction} and \texttt{rul\_exists\_abstraction} carry the formula freshness side condition
 $\operatorname{NFV}(X, x, \beta)$ ($x \notin \FV(\beta)$). By contrast, the
-context-indexed metatheoretic generalisation rule \texttt{axm\_meta\_generalisation}
-(\texttt{axm\_meta\_generalisation}, \texttt{generalisation\_def\_entry\_fm}),
-{\small \pedestalstmt{axm_meta_generalisation}}
-and the primitive sequent kernel
+primitive sequent kernel
 constructors \texttt{PForaR\_prf} and \texttt{PExisL\_prf} explicitly enforce the
 context freshness restriction $\neg\operatorname{Ctx.IFV}(v, C)$ ($v \notin \FV(C)$).
 These presentations agree when the Section~2 rules act on theorems with empty
@@ -6199,7 +6196,7 @@ gives completeness.
 \label{subsec:ctx_ifv_quantifier_hygiene}
 
 In the internalized sequent and Hilbert-style calculus of \textsf{MKTD1A-system}
-(Index Items \texttt{rul\_forall\_abstraction}, \texttt{rul\_exists\_abstraction}, \texttt{rul\_generalisation}, and \texttt{axm\_meta\_generalisation}),
+(Index Items \texttt{rul\_forall\_abstraction}, \texttt{rul\_exists\_abstraction}, and \texttt{rul\_generalisation}),
 derivations are parameterized by a finite hypothesis context $C$.
 The kernel compares these contexts as sets; list notation below is a
 presentation of those assumptions. MKTD3 instead checks terms in typed
@@ -6215,7 +6212,7 @@ but the sequent rules displayed here are not its primitive typing rules. When a 
 \label{prop:ctx_ifv_quantifier_hygiene}
 Let $\Wau$ be a theory, $C$ a context of formulas, $\phi(x)$ and $\psi$ formulas, and $x:\mathsf{Class}$ a variable.
 \begin{enumerate}
-  \item \textbf{Right Universal Rule ($\mathrm{ForaR}$, Items \texttt{rul\_forall\_abstraction}, \texttt{rul\_generalisation}, \texttt{axm\_meta\_generalisation})}:
+  \item \textbf{Right Universal Rule ($\mathrm{ForaR}$, Items \texttt{rul\_forall\_abstraction}, \texttt{rul\_generalisation})}:
   \[
   \big((\Wau, C \vdash \phi(x)) \land \neg \mathrm{Ctx.IFV}(x, C)\big)
   \implies
