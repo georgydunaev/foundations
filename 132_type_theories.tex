@@ -7,7 +7,8 @@ The preceding sections interpret single type formers by predicates on classes.
 Two systems of Obelisk are dependent type theories about the same classes.
 In both, a proof is a term and a proposition is the type of its proofs. They
 share one type checker, and every record of MKTD2 is also a record of MKTD3.
-They differ in what a type may be:
+(The present MKTD3 was called MKTD2 until 2026-12-09; the name MKTD2 now
+denotes the strict subsystem described below.) They differ in what a type may be:
 \begin{itemize}
 \item in MKTD2 every type is meant as a predicate on classes, so every element
 of every type is a class;
@@ -102,6 +103,17 @@ It needs no cardinal beyond a model of MKTD1A. The article reduces the
 soundness of the reading to a list of statements of MKTD1A. No machine has
 checked this list as a whole, so this book uses the reading as the
 intended meaning of MKTD2 and not as a theorem.
+
+\paragraph{Status of the kernel.}
+The shared checker is trusted code; its soundness is argued on paper, not
+proved by a machine. The external audit \texttt{obelisk-kernel-audit}
+reported findings for the version of 28 November 2026; according to the
+soundness reports at
+\href{https://obeliskproofassistant.github.io/soundness/index.html}{\emph{Soundness
+reports}}, the findings it calls ``active'' have since been fixed, but the
+audit does not describe the current version, and no machine-checked proof of
+kernel soundness exists. Claims below that a record is checked therefore mean
+checked by these programs, not that the programs are proved correct.
 
 \subsection{MKTD3: types beyond classes}
 MKTD3 drops the restriction. It has the types $\Class\to\Class$,
