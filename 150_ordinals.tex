@@ -2,7 +2,7 @@
 \input{BEGIN.tex}
 \section{Ordinals and induction principles}
 
-\paragraph{Uses and provides.} Uses: the axioms chapter and the class-theory overview. Provides: ordinal classes for an arbitrary relation and for membership, the properties of ordinals, cardinals, induction and recursion on set-like founded relations, Mostowski collapse, Hartogs' bound and the well-ordering theorem for sets, ordinal addition, Grothendieck--Tarski universes with the cumulative hierarchy, and transfinite recursion on $\On$.
+\paragraph{Uses and provides.} Uses: the axioms chapter; the class-theory overview, with its definition of a class-universe; the marker pair of the ordered-pairs chapter; and, for the results that construct a function by recursion, transfinite recursion with set-valued stages, which is proved in the induction and recursion chapter without any recursion result of this one. Provides: ordinal classes for an arbitrary relation and for membership, the properties of ordinals, cardinals, induction and recursion on set-like founded relations, Mostowski collapse, Hartogs' bound and the well-ordering theorem for sets, ordinal addition, Grothendieck--Tarski universes with the cumulative hierarchy, and transfinite recursion on $\On$ for graphs of marker pairs.
 
 This section organizes the ordinal constructions around an arbitrary
 relation, then specializes to membership. The aim is to make the assumptions
@@ -15,7 +15,7 @@ consequences of ordinal notation alone.
 \subsection{Ordinal classes in general setting}
 Let $A$ be a class, possibly proper, and let
 $R\subseteq\V\times\V$ be a relation on sets. Write $xRy$ for
-$(x,y)\in R$. Relational images use the orientation
+$(x,y)\in R$; this is false if $x$ or $y$ is a proper class. Relational images use the orientation
 $R[S]=\cc{y}{\exists x\in S,\ xRy}$, so $R^\top[\{y\}]$ is the class of
 predecessors of $y$. The experimental family-based notation immediately
 below is an alternative representation; subsequent relation proofs use
@@ -638,7 +638,7 @@ z\ceq a
 \begin{theorem}[criterion in the context of the regularity axiom]
 Under global regularity, ordinality has the following shorter characterization.
 \[
-(\E\mathrm{\ Fr\ }V)
+(\E\mathrm{\ Fr\ }\V)
 \implies
 \left(
 \Ord(X) \iff \Tr(X)\land (\forall Y\in X: \Tr(Y))
@@ -703,8 +703,9 @@ The following theorem explains why this last formulation suffices.
 \]
 \end{theorem*}
 \begin{proof}
-Put $C=\cc{a\in\On}{x\preccurlyeq a}$. If $C$ is nonempty, the
-infimum theorem identifies $|x|=\inf C$ with a member of $C$, hence an
+Put $C=\cc{a\in\On}{x\preccurlyeq a}$, where $\preccurlyeq$ is
+\myref{def:notstrongercard}; the next subsection defines $|x|=\inf C$. If $C$ is nonempty,
+\myref{thm:infordmin} makes $|x|$ a member of $C$, hence an
 ordinal set. If $C$ is empty, the definition gives $|x|=\On$, which is
 an ordinal class by \myref{thm:ordon}. Thus ordinality holds in either
 case; the additional set-size axiom excludes the second case for set
@@ -724,6 +725,15 @@ Sets are hereditary:
 
 \subsection{Implementation}
 The following definitions implement the proposed cardinality symbol.
+\begin{definition}[relation ``not stronger in cardinality'']
+Let $X$ and $Y$ be terms, then
+\[
+(X\preccurlyeq Y)
+\iff
+(\exists f,\ (f:X\to Y)\land (f \injective))
+\labeltagd{def}{notstrongercard}
+\]
+\end{definition}
 \begin{definition}[cardinality of a class]
 \[
 |K|\eqdef \On \cap \bigcap \cc{a\in\On}{K\preccurlyeq a}
@@ -733,15 +743,6 @@ or even
 |K|\eqdef \inf(\cc{a\in\On}{K\preccurlyeq a})
 \]
 in the sense of definition \ref{def:infimum}.
-\end{definition}
-\begin{definition}[relation ``not stronger in cardinality'']
-Let $X$ and $Y$ be terms, then
-\[
-(X\preccurlyeq Y)
-\iff
-(\exists f,\ (f:X\to Y)\land (f \injective))
-\labeltagd{def}{notstrongercard}
-\]
 \end{definition}
 \begin{proposition}[Elementary comprehension for ordinal-set bounds]
 Assume heredity, the set-image principle, and ordinary set-pair
@@ -783,14 +784,6 @@ Under the stated set-size assumption, this definition gives the cardinality of a
 %|A|\ceq \mbox{Ord}\cap\bigcap \cc{\alpha\in\mbox{Ord}}{\exists (f:A\to\alpha):%(f\mbox{ injective})}
 %\]
 %\end{definition}
-
-\begin{definition}[$X$ can be injected in $Y$] %sqsubseteq
-\[
-(X \preccurlyeq Y)
-\iff
-(\exists f,\ (f:X\to Y)\land (f \injective))
-\]
-\end{definition}
 
 \begin{theorem}[comparability of classes under the size assumptions]
 Assume the set well-ordering theorem and the class-size principle that
@@ -986,7 +979,7 @@ MKTD1A checks this equality as \texttt{thm\_cardinality\_of\_universal\_class}:
 \subsection{Properties}
 \begin{theorem}[$| \cdot |$ is a projection]
 \[
-(|\cdot|\text{ projection})
+(|\cdot|\text{ projection}),\quad\text{that is,}\quad \forall K,\ \bigl||K|\bigr|=|K|
 \labeltagd{thm}{cardproj}
 \]
 \end{theorem}
@@ -1151,7 +1144,7 @@ inclusion, hence $\omega=\bigcup\omega$ is a nonzero limit ordinal.
 Finally, if $\omega$ is a set, its already proved successor-inductiveness
 is itself a witness to Infinity.
 \end{proof}
-MKTD1A postulates that $\omega$ is a set and checks that it is a set ordinal as \texttt{thm\_omega\_in\_ordinals}:
+MKTD1A postulates that $\omega$ is a set (\texttt{axm\_omega\_is\_set}: \pedestalstmt{axm_omega_is_set}) and checks that it is a set ordinal as \texttt{thm\_omega\_in\_ordinals}:
 \[
 \pedestalstmt{thm_omega_in_ordinals}
 \]
@@ -1486,6 +1479,10 @@ $X$, a contradiction. In particular no smaller ordinal is equinumerous
 with $\kappa$. The identity makes $\kappa$ its own candidate bound,
 and the preceding exclusion of smaller bounds gives $|\kappa|=\kappa$.
 \end{proof}
+MKTD1A checks, for proper classes too, that $|X|$ injects into $X$ (\texttt{thm\_cardinality\_injects}):
+\[
+\pedestalstmt{thm_cardinality_injects}
+\]
 
 \begin{corollary}[Comparison of well-orderable sets]
 For well-orderable sets $X,Y$,
@@ -1583,8 +1580,8 @@ The theorem corresponds to two entries, \texttt{thm\_successor\_cardinal\_in\_on
 \[
 \pedestalstmt{thm_set_less_than_successor_cardinal}
 \]
-The kernel's proofs use neither global choice nor this argument with sets of well-orders; they use limitation of size and
-Tarski's axiom. That $H$ is the least such ordinal follows from its definition: every smaller ordinal is a member of $H$.
+The kernel's proofs do not use this argument with sets of well-orders. They use limitation of size, Tarski's axiom and, unlike the
+proof above, global choice, because they cite \texttt{thm\_cantor}, whose proof uses it. That $H$ is the least such ordinal follows from its definition: every smaller ordinal is a member of $H$.
 
 \begin{theorem}[Well-ordering from a choice function]
 If a set $X$ has a choice function $c$ on its nonempty subsets, then
@@ -1712,6 +1709,10 @@ and \texttt{thm\_ordinal\_sum\_limit}:
 \pedestalstmt{thm_ordinal_sum_limit}
 \end{flushleft}
 \end{footnotesize}
+The equation at the index $1$ is \texttt{thm\_ordinal\_sum\_one}:
+\[
+\pedestalstmt{thm_ordinal_sum_one}
+\]
 
 \begin{proposition}[Elementary addition identities]
 For every ordinal set $\beta$ and every finite ordinal $n$,
@@ -1773,9 +1774,10 @@ consequently need not repeat foundedness in each statement.
 The extra hypothesis in this chapter's general induction theorem records
 a different local setting, rather than a contradiction between the results.
 The predicate $\mathrm{Ord}$ of the index and of this chapter also
-admits ordinal classes. The set instances are collected in $\On$; the
+admits ordinal classes. The set instances are collected in $\On$
+(\texttt{def\_class\_of\_ordinals}: \pedestalstmt{def_class_of_ordinals}); the
 predicate itself must not be identified with membership in $\On$.
-\begin{definition} predicates on classes "is transitive" and "is ordinal"
+\begin{definition}[predicates ``is transitive'' and ``is ordinal'' on classes]
 \[
 \tr(X) \iff (\forall Z\in X,\ Z\subseteq X)
 \]
@@ -1784,10 +1786,10 @@ predicate itself must not be identified with membership in $\On$.
 \]
 the other possibilities are
 \[
-\ord(X) \iff \tr(X)\land (\mbox{E Wo }X)
+\ord(X) \iff \tr(X)\land (\E\mathrm{\ Or\ }X)
 \]
 \[
-\ord(X) \iff \tr(X)\land (\mbox{E Wo }X)\land (\mbox{E Fr }X)
+\ord(X) \iff \tr(X)\land (\E\mathrm{\ Or\ }X)\land (\E\mathrm{\ Fr\ }X)
 \]
 etc \dots
 \end{definition}
@@ -2099,9 +2101,9 @@ $Q=\{(x,\operatorname{rank}(x))_D:x\in\V\}$.
 The corrected membership comprehensions above denote $H$ and $Q$.
 Consequently, for a wellorderable set universe of \texttt{def\_class\_universe}, all
 premises of the ordinary interpretation of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} hold.
-The library derives the corresponding laws from \texttt{thm\_transfinite\_recursion}
-in \path{program/mktd1/library/von_neumann_stages.ML} and
-\path{program/mktd1/library/set_rank.ML}.
+The library derives the stage laws from \texttt{thm\_transfinite\_recursion}, by iterating $\power$ from $0$,
+in \path{program/mktd1/theories/stage_functions.mktd1}; the rank laws follow from them in
+\path{program/mktd1/theories/set_rank.mktd1}, where the rank of $x$ is the index of the least stage that includes $x$.
 \end{proposition}
 \begin{proof}
 The ordinary transfinite recursion construction below supplies each
@@ -2115,10 +2117,8 @@ monotonicity and continuity prove
 $\rho=\bigcup_{y\in x}(\operatorname{rank}(y)+1)$ and
 $x\in V_{\rho+1}$. These facts give the class graph $Q$ and its laws.
 
-Every ordinal class is either a set ordinal or $\On$. Indeed, if an
-ordinal class omits a set ordinal $\alpha$, ordinal comparability and
-transitivity place all its members below $\alpha$; it is a subset of
-that set and therefore a set. Thus the only additional stage-law
+Every ordinal class is either a set ordinal or $\On$, as shown in the proof of
+Proposition~\ref{prop:cardinality_proposals_agree}. Thus the only additional stage-law
 instance to check for $H$ is $\On$. Its total value is $\V$, since
 its graph has no pair with proper-class first component. Also
 $\bigcup_{\alpha\in\On}\power(V_\alpha)=\V$ by the preceding rank argument,
@@ -2309,7 +2309,7 @@ The exported step equation is
 
 \begin{theorem}[Ordinary transfinite recursion on $\On$]
 Let $G:\V\to\V$ be a specified total class function on sets, in ordinary
-NBG with Replacement and Foundation. There is a unique function graph
+NBG with Replacement. There is a unique function graph
 $F$ with domain exactly $\On$, containing only ordered pairs, such that
 \[
 \forall\alpha\in\On,\qquad
@@ -2321,42 +2321,24 @@ mathematical theorem; the corresponding kernel statement is
 \texttt{thm\_transfinite\_recursion}, not the conditional exports above.
 \end{theorem}
 \begin{proof}
-\emph{Coherence.} For two approximation graphs $g,h$, their ordinal
-domains are comparable. If they disagree on the common domain, take the
-least disagreement $\beta$. Their restrictions to $\beta$ are equal as
-graphs, so both values at $\beta$ equal $G(g\upharpoonright\beta)$,
-a contradiction. In particular any two approximations with the same
-domain are equal, and one with a smaller domain is a restriction of the
-other. This argument uses ordinary function graphs, which have no
-extraneous non-pair elements.
+This is the theorem on transfinite recursion with set-valued stages of the
+induction and recursion chapter, with the marker pair $(x,y)_D$ of MKTD1A in place of the
+Kuratowski pair. The proof given there needs only two properties of a pair of sets: it is a set,
+and it determines its components. The classes formed in that proof
+quantify only over sets, with $G$ as a parameter, so the comprehension of
+NBG is enough.
 
-\emph{Existence on each set ordinal.} Suppose there is a least set
-ordinal $\alpha$ with no approximation on $\alpha+1$. A nonempty class
-of counterexamples has a least element: choose one counterexample and
-minimize in its set of predecessors together with itself.
-For each $\beta<\alpha$ there is exactly one approximation $g_\beta$
-on $\beta+1$ by minimality and coherence. Replacement collects this
-family as a set; its union $g'$ is a function on $\alpha$. Coherence
-shows $g'\upharpoonright\beta=g_\beta\upharpoonright\beta$, so $g'$
-satisfies the recursion throughout its domain. The value $G(g')$ is a
-set by totality of $G$. Appending $(\alpha,G(g'))_D$ produces the
-missing approximation on $\alpha+1$, a contradiction. When $\alpha=0$,
-the empty union gives the empty function and the same extension works.
+\emph{Union of the approximations.} There $F$ is the class of the pairs that belong to
+some approximation. An ordinary function graph has no other elements, so $F$ is the union
+of the approximations and contains only ordered pairs.
 
-\emph{Global graph.} Elementary class comprehension forms the class
-of all these set approximation graphs, and its union is a pure function
-graph $F$ by coherence. Existence above makes its domain $\On$.
-For any $\alpha$, an approximation $g_\alpha$ on $\alpha+1$ has
-$F(\alpha)=g_\alpha(\alpha)$ and
-$F\upharpoonright\alpha=g_\alpha\upharpoonright\alpha$.
-The latter restriction is a set. Hence the recursion equation follows.
+\emph{Coverage.} For $\alpha\in\On$ let $h$ be the approximation on $\alpha+1$. Then
+$F(\alpha)=h(\alpha)$ and $F\upharpoonright\alpha=h\upharpoonright\alpha$.
 This proves the ordinary interpretation of $\mathsf{Cover}(G,F)$;
 it is a separate mathematical argument, not a consequence of \texttt{thm\_transfinite\_recursion\_equation}.
 
-\emph{Uniqueness.} For two pure graphs with domain $\On$, a least
-ordinal of disagreement would again have equal earlier restrictions,
-forcing equal current values. They agree pointwise, and pure-graph
-extensionality makes the graphs equal. The graph and domain conditions
+\emph{Uniqueness.} Two solutions agree at every $\alpha\in\On$ by the cited theorem. Both have
+the domain $\On$ and contain only pairs, so they are equal. The graph and domain conditions
 matter: equality on $\On$ alone does not identify arbitrary classes.
 For such pure set-valued graphs $F,H$, $\operatorname{GraphAgree}(F,H)$ follows. At a common
 defined argument equality of values determines pair membership; if

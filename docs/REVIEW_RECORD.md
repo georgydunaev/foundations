@@ -15,7 +15,7 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `140_setness.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | none |
 | `190_union_intersection.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | none |
 | `220_simpler_img_thms.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | none |
-| `150_ordinals.tex` | not yet | |
+| `150_ordinals.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | The citation of Takeuti and Zaring, Exercise 9.22, was not checked; the work is not in `references.bib` |
 | `120_induction_recursion.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
 | `170_paradoxes.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
 | `080_azriel_levi_union_thm.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
