@@ -26,9 +26,9 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `132_type_theories.tex` | 2026-12-30, agent `book-text`, `e3097f3`; read completely, compared with the rule and model articles of the prover | The article *Models of MKTD2* states its soundness as a list of obligations, not as a proof |
 | `160_some_order_theory.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | none |
 | `180_many-valued.tex` | not yet | |
-| `230_analysis.tex` | not yet | |
+| `230_analysis.tex` | 2026-12-30, agent `book-text`, `931423b`; read completely | Amann and Escher, *Analysis I--III*, is named as background but is not in `references.bib` |
 | `250_topology.tex` | not yet | |
-| `260_linear_algebra.tex` | not yet | |
+| `260_linear_algebra.tex` | 2026-12-30, agent `book-text`, `931423b`; read completely | none |
 | `270_measure_theory.tex` | not yet | |
 | `280_functional_analysis.tex` | not yet | |
 | `290_probability_theory.tex` | not yet | |

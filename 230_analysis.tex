@@ -2,7 +2,7 @@
 \input{BEGIN.tex}
 \section{Analysis}
 
-\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter): functions, bases of filters and limits are sets over a set of reals, and the arguments are classical. The real and complex numbers are taken as given sets; this book does not construct them from $\omega$. Every choice principle used below (it is named where it is used) is a consequence of the global choice of the core. It demonstrates that limits along bases, and their comparison with one-sided and $\varepsilon$--$\delta$ limits, need no class-sized object. Nothing in this chapter is formalised in Obelisk.
+\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter): the spaces, the functions between them and the bases of filters are sets, and the arguments are classical. General notions of topology are used in their usual sense; the topology section treats them. The real and complex numbers are taken as given sets; this book does not construct them from $\omega$. Every choice principle used below (it is named where it is used) is a consequence of the global choice of the core. It demonstrates that limits along bases, and their comparison with one-sided and $\varepsilon$--$\delta$ limits, need no class-sized object. Nothing in this chapter is formalised in Obelisk.
 
 This section develops topological limits along bases and their relation
 to one-sided limits such as $f(x+0)$ and the familiar
@@ -25,8 +25,10 @@ by the exploratory filter axioms in the topology section.
 Let $f:A\to Y$ be a function into a topological space. We write
 $f\to y$ along $\mathcal{B}$ when
 \[
-\forall U\in\mathcal{N}_Y(y),\ \exists B\in\mathcal{B},\ f[B]\subseteq U.
+\forall U\in\mathcal{N}_Y(y),\ \exists B\in\mathcal{B},\ f[B]\subseteq U,
 \]
+where $\mathcal{N}_Y(y)=\cc{U\subseteq Y}{\exists O\text{ open in }Y,\ y\in O\subseteq U}$
+is the set of neighbourhoods of $y$.
 The graph of $f$ supplies a value at every point of $A$. If a formula
 for $f$ originally denotes only a partial function, its domain must
 first be restricted accordingly; a default value outside the domain
@@ -121,7 +123,7 @@ condition for $h$.
 \Done
 
 \subsection{When sequences test a limit}
-A sequence $(B_n)$ of members of a filter base $\mathcal B$ is
+A sequence $(B_n)_{n\geq1}$ of members of a filter base $\mathcal B$ is
 \emph{cofinal} if every $B\in\mathcal B$ contains some $B_n$.
 If such a sequence exists, put $C_n=\bigcap_{i=1}^n B_i$.
 Finite induction using the refinement property shows that each $C_n$
@@ -162,8 +164,9 @@ $x_n\to x$ always implies $f(x_n)\to f(x)$.
 \end{corollary}
 \Proof
 Continuity gives the forward assertion directly by inverse images of
-neighbourhoods. For the converse, choose a decreasing neighbourhood
-base $C_n$ at $x$. Every sequence $x_n\in C_n$ converges to $x$.
+neighbourhoods. For the converse, enumerate a countable neighbourhood
+base at $x$ as $(B_n)_{n\geq1}$, with repetitions if it is finite. The sets
+$C_n=\bigcap_{i=1}^n B_i$ form a decreasing neighbourhood base at $x$. Every sequence $x_n\in C_n$ converges to $x$.
 The theorem therefore gives convergence of $f$ along that base to
 $f(x)$, which is precisely continuity at $x$.
 \Done
