@@ -18,7 +18,7 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `150_ordinals.tex` | not yet | |
 | `120_induction_recursion.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
 | `170_paradoxes.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
-| `080_azriel_levi_union_thm.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | The evaluation with the empty class as default contradicts a sentence of `060_axioms.tex` ("How to read the axioms") on where that default is used |
+| `080_azriel_levi_union_thm.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
 | `090_proving_limitation_of_size.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
 | `155_ordinal_cardinal_arithmetic.tex` | not yet | |
 | `130_classes_as_types.tex` | not yet | |
