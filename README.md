@@ -2,8 +2,8 @@
 
 The book *Class-Theoretic Foundations of Mathematics & Applications* is the human-readable side
 of the Obelisk proof assistant. It explains the class theory that Obelisk checks: Morse–Kelley
-class theory with global choice and Tarski's axiom of universes (the core) and the project's extensions of it
-(`set_theory_prover/docs/reference/extensions.txt`), and shows how ordinary mathematics is built on that
+class theory with global choice and Tarski's axiom of universes (the core), and the project's extensions of it
+(`set_theory_prover/docs/reference/extensions.txt`). It also shows how ordinary mathematics is built on the
 core. The prover checks; the book explains. The published PDF is `foundations.pdf` on the
 Obelisk website.
 
@@ -22,14 +22,14 @@ Obelisk website.
   cited result, sketch, open question).
 - **Separate books**, drafted by an automated assistant and not reviewed or checked in Obelisk:
   `category_theory_topics/`, `set_theory_topics/`.
-- The Schrödinger thesis and notes are no longer here: they are in the repository `thesis2027`,
+- **The Schrödinger thesis and notes** are no longer here, but in the repository `thesis2027`,
   folder `schrodinger_manuscript/`.
 - **Executable illustrations**, not proofs: the Python package `foundations/` and the SML files
   `examples/*.ML`. They compute finite examples; passing their tests does not establish any
   theorem. `presentation.ML` is a design note in SML comments (`PRESENTATION_ML_GUIDE.md`).
 - **Older experiments** in other proof assistants (`Coq/`, `code/`). They are not part of the
   book or of Obelisk.
-- Removed documents are listed in `docs/REMOVED_DOCUMENTS.md`.
+- **Removed documents** are listed in `docs/REMOVED_DOCUMENTS.md`.
 
 ## Approaches
 
@@ -42,7 +42,7 @@ are kept with their own assumptions and are not imported into the main line:
 
 ## Which statements are machine-checked
 
-Only statements proved in `set_theory_prover` by an Obelisk kernel are machine-checked. Their
+Only statements proved in `set_theory_prover` by an Obelisk pedestal are machine-checked. Their
 status is in the generated reports named in `set_theory_prover/PROJECT.dev.md` (for example
 `obeliskproofassistant.github.io/generated/theory_db.json`). Nothing in this repository is
 checked merely by being written here.
