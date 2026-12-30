@@ -9,7 +9,7 @@
 \newgeometry{left=1cm, right=3cm, top=3cm, bottom=3cm} 
 \section{Example of the proof assistant's output}
 
-\paragraph{Uses and provides.} Uses: nothing from later chapters. Provides: the classical first-order predicate calculus in which the theory is stated (syntax, the definitions of logical notions, semantics and useful metatheorems), a higher-order logical framework with dependent types, primitive definitions as conservative extensions, and remarks on incompleteness and provability logic. Some sections are marked unfinished in their titles.
+\paragraph{Uses and provides.} Uses: Theorem~\ref{thm:boolean_strong_normalization} of a later chapter, for one proposition on normalization; no other proof depends on later chapters. Provides: the sorts of MKTD1A and the coding of its syntax, the classical predicate calculus in which the theory is stated (syntax, axioms, rules and admissible rules), primitive definitions as conservative extensions, L\"ob's theorem and the incompleteness and completeness of the theories $\Tau$ and $\Fau$. Displays called proposed or intended are not proved.
 
 This chapter develops several related projects: a notation for manipulating
 syntax in a proof assistant, a classical predicate calculus, and a framework
@@ -196,7 +196,7 @@ The following examples connect the typed notation of the implementation with ord
 
 The comparison begins with representability in arithmetic, then records the proposed encoding in the notation of this book:
 \begin{definition*}[representability in the traditional notation]
-Let $\mathbb{N}$ be the set of natural numbers. A %first--order
+Let $\mathbb{N}$ be the set of natural numbers and $\mathsf{Q}$ Robinson arithmetic. A %first--order
 theory $T$ in the language of arithmetic containing $\mathsf{Q}$ ``represents'' the $k$--ary recursive function $f: \mathbb{N}^k\rightarrow\mathbb{N}$ if there is a formula $\varphi_f(x_1, \dots, x_k, y)$ in the language of $T$ s.t. for all $m_1, \dots, m_k \in \mathbb{N}$, if $f(m_1, \dots, m_k) =  n$ then \[
 T \vdash \forall y (\varphi_f (\overline{m_1}, \dots, \overline{m_k}, y) \iff y = \overline{n} ).
 \]
@@ -1701,6 +1701,7 @@ and a \emph{quoted code template} is a finite list $\mathrm{Code}(\alpha) := \ma
 The syntactic categories of class expressions ($\ClassTerm$), formula expressions ($\Fm$), and variable-bound expressions ($\BddExpr$) are defined by mutual structural induction, using only default $\Class$ variables for all binders (quantifiers $\forall, \exists, \exists!$, class comprehension $\kappa$, definite description $\iota$, and Hilbert/choice descriptors $\tau, \varepsilon$):
 \begin{enumerate}
 \item \textbf{Variable terms:} For every $x \in \Var$, $\mathrm{VarClass}(x) \in \ClassTerm$.
+\item \textbf{Variable-bound expressions:} If $x \in \Var$ and $\varphi \in \Fm$, then $(x, \varphi) \in \BddExpr$. Each binder below is applied to such an expression.
 \item \textbf{Binder expressions (Class comprehension and descriptors):} If $x \in \Var$ and $\varphi \in \Fm$, then:
   \begin{itemize}
   \item $\mathrm{Comprehension}(x, \varphi) = \cc{x}{\varphi} \in \ClassTerm$ (class comprehension binder $\kappa$),
@@ -1723,7 +1724,8 @@ The free-variable operator $\FV : \mathrm{Syntax} \to \mathcal{P}_{\mathrm{fin}}
 \FV(s \in t) = \FV(s = t) &= \FV(s) \cup \FV(t), \\
 \FV(\lnot \varphi) &= \FV(\varphi), \qquad \FV(\varphi \circ \psi) = \FV(\varphi) \cup \FV(\psi) \quad (\circ \in \{\land, \lor, \implies, \iff\}).
 \end{align*}
-The constants $\bot$ and $\top$ have empty free-variable sets.
+The constants $\bot$ and $\top$ have empty free-variable sets. Here and in the
+substitution below, $(x,\varphi)\in\BddExpr$ is treated like $(\mathcal{B} x,\ \varphi)$.
 For finite $S\subseteq\Var$, choose $\mathrm{fresh}(S)$ at the required
 binder level by taking the first name in its enumeration whose identifier
 lies outside $S$. One of the first $|S|+1$ identifiers qualifies, including
@@ -2035,7 +2037,6 @@ For any variable $x$, for any type $X$, for any term $t$ of that type, for any f
 \exists (\mantiquote{v}:\mantiquote{X}),\NOmantiquote{\phi})
 )
 %}
-)
 }
 )
 )
@@ -2062,7 +2063,6 @@ For any variable $x$, for any type $X$, for any term $t$ of that type, for any f
 \pmb{\implies}
 (
 \exists (\meta{v}:\meta{X}),{\phi})
-)
 \pmb{)}
 }
 )
@@ -2337,7 +2337,7 @@ $\operatorname{NFV}(X, x, \beta)$ ($x \notin \FV(\beta)$). By contrast, the
 primitive sequent kernel
 constructors \texttt{PForaR\_prf} and \texttt{PExisL\_prf} explicitly enforce the
 context freshness restriction $\neg\operatorname{Ctx.IFV}(v, C)$ ($v \notin \FV(C)$).
-These presentations agree when the Section~2 rules act on theorems with empty
+These presentations agree when the three displayed rules act on theorems with empty
 undischarged context $[]$ and closed background axioms. They do not justify an
 unrestricted rule from an arbitrary open assumption $\varphi$ to $\forall x\,\varphi$.
 For example, on $\{0,1\}$ with $P=\{0\}$, the context $P(x)$ is true
@@ -2583,10 +2583,12 @@ binders or quotations.
 The interaction between provable equivalence and encoding is a separate
 design question. The draft records the possibility that
 \[
-(\vec{\exists})((t_1 \sim t_2)
-\not\implies
-(\encode(t_1) \sim_\Tau \encode(t_2))),
+\exists (t_1,t_2:\ClassTerm),\
+((t_1 \sim t_2)
+\land
+\neg(\encode(t_1) \sim_\Tau \encode(t_2))),
 \]
+where $(t_1\sim_{\Wau}t_2)\iffdef(\Wau\vdash(t_1=t_2))$, so that $\sim$ is $\sim_\Fau$.
 A proposed encoding that identifies equivalent terms would need a precise
 construction. Searching for a least equivalent code need not be an effective
 procedure. The use of de Bruijn notation addresses variable binding, but does
@@ -2599,7 +2601,9 @@ For $\Fau$, the intended additional compatibility principle is
 (\encode(t_1) \sim_\Fau \encode(t_2)).
 \]
 Its justification depends on the chosen encoding and equivalence relation;
-the corresponding principle for $\Tau$ is a separate question.%(sure?)
+the corresponding principle for $\Tau$ is a separate question.
+The principle for $\Fau$ fails for a coding as in Theorem~\ref{thm:decode_encode}: $\cc{x}{\bot}\sim\cc{x}{\neg\top}$, but the
+codes of these two different expressions are different, and $\Fau$ proves no false equation between codes.%(sure?)
 \iffalse
 \begin{definition}[meta-definition]
 \[
@@ -5072,28 +5076,30 @@ and the language interpreted by $\operatorname{eval}_M$.
 
 The second and third statements decouple \emph{semantic completeness}
 (\emph{omniscience}) from \emph{syntactic negation-completeness} for the full
-theory $\Fau$ into two separate entries with distinct formulas, constructors,
-and specification comments:
+theory $\Fau$ into two separate entries. In both, $\phi$ ranges over formulas without
+free variables. The prover states this condition as a premise; a display without
+it is from an older export. The condition is needed: $x=\emptyclass$ is true under some
+assignments and false under others, so $\Fau$ proves neither it nor its negation.
 \begin{enumerate}
   \item \textbf{Semantic Completeness / Omniscience} (\texttt{stm\_semantic\_completeness\_of\_full\_theory},
-  Entry \texttt{stm\_semantic\_completeness\_of\_full\_theory}, a metatheorem (not a kernel rule), formula defined in
-  \path{program/mktd1/library/foundations.ML} by \texttt{semantic\_completeness\_of\_F\_axm\_entry\_fm}):
+  a metatheorem (not a kernel rule), formula defined in
+  \path{program/mktd1/library/judgement_formulas.ML} by \texttt{semantic\_completeness\_of\_F\_axm\_entry\_fm}):
   \[
   \pedestalstmt{stm_semantic_completeness_of_full_theory}
   \]
   This semantic principle relates truth under the evaluation operator
-  $\operatorname{eval}_M$ (\texttt{EEval}) to derivability in $\Fau$ with empty
+  $\operatorname{eval}_M$ to derivability in $\Fau$ with empty
   undischarged context $[]$.
   \item \textbf{Syntactic Negation-Completeness} (\texttt{stm\_negation\_completeness\_of\_full\_theory},
-  Entry \texttt{stm\_negation\_completeness\_of\_full\_theory}, a metatheorem (not a kernel rule), formula defined in
-  \path{program/mktd1/library/foundations.ML} by \texttt{negation\_completeness\_of\_F\_axm\_entry\_fm}):
+  a metatheorem (not a kernel rule), formula defined in
+  \path{program/mktd1/library/judgement_formulas.ML} by \texttt{negation\_completeness\_of\_F\_axm\_entry\_fm}):
   \[
   \pedestalstmt{stm_negation_completeness_of_full_theory}
   \]
   This purely syntactic principle states that if the negation $\neg\phi$ is not
   derivable in $\Fau$ from the empty context $[]$, then $\phi$ itself is derivable
   in $\Fau$ from $[]$ (classically equivalent to the disjunctive form
-  $(\Fau, [] \vdash \phi) \lor (\Fau, [] \vdash \neg\phi)$ of Definition~complete theory below).
+  $(\Fau, [] \vdash \phi) \lor (\Fau, [] \vdash \neg\phi)$ of the definition of a complete theory below).
 \end{enumerate}
 In a fixed classical interpretation $M$, soundness of $\Fau$
 ($(\Fau, [] \vdash \psi) \implies \operatorname{eval}_M(\psi)$, Entry \texttt{rul\_soundness\_of\_full\_theory}) together with
@@ -5151,7 +5157,6 @@ It is called \textit{complete}, if for every formula, either its negation is der
 (\Wau \vdash \phi)
 \lor
 (\Wau \vdash \neg\phi))
-)
 )
 \]
 \end{definition}
@@ -5236,7 +5241,7 @@ Therefore, it follows by Modus Ponens from the assumption, that
 (\Wau \vdash \phi)
 \lor 
 (\Wau \vdash \neg\phi)
-))
+)
 \]
 \end{proof}
 \begin{definition*}[foundational theory $\mathcal{F}$]%\ \\
@@ -5372,7 +5377,8 @@ Fix a theory $T$ and write
 \]
 Here $\square\phi$ is a sentence of arithmetic, whereas $T\vdash\phi$
 is the external assertion that a derivation exists. The notation
-$\square_n$ uses $T=\Tau_n$. In the intended arithmetic interpretation,
+$\square_n$ uses $T=\Tau_n$, the stage $\Theta_n$ of the proposed standardisation above
+for $\Theta=\Tau$. In the intended arithmetic interpretation,
 the chosen predicate represents finite $T$-proofs; its internal reasoning
 properties must also be verified, not inferred from the name ``provability''.
 \end{definition}
@@ -5538,6 +5544,13 @@ A proof of $\operatorname{Con}(T)$ is a proof of
 $\square\bot\implies\bot$. L\"ob's theorem with $\phi=\bot$ would
 then give $T\vdash\bot$, contrary to consistency.
 \Done
+
+% no-pedestalstmt: thm_loeb -- generated/latex still has the statement of an earlier, unchecked version
+% no-pedestalstmt: thm_second_incompleteness -- generated/latex still has the statement of an earlier, unchecked version
+MKTD1A has checked theorems of this kind about codes of formulas, \texttt{thm\_loeb} and
+\texttt{thm\_second\_incompleteness}, for provability from a list of formulas. They
+too have a premise, \texttt{DerivesLoebSteps}: the instances of the derivability conditions and of
+the diagonal lemma that the proof uses are provable from the list.
 
 \begin{corollary}[Internal reflection is not an unrestricted axiom]
 Under the same hypotheses and consistency, $T$ cannot prove
@@ -6049,7 +6062,8 @@ it does not apply a rule reserved for $\Fau$ to an arbitrary theory.
 
 \begin{remark}[co-necessitation and the two contexts]
 % no-pedestalstmt: axm_meta_conecessitation -- The inference display below distinguishes the quoted and outer contexts.
-The companion rule \texttt{axm\_meta\_conecessitation} retains a context inside the quoted sequent:
+The companion axiom \texttt{axm\_meta\_conecessitation}, which the kernel does not derive, retains a context
+inside the quoted sequent. As a rule it reads:
 \[
 \frac{
 \Fau,[]\vdash\langle\Fau,C\vdash\phi\rangle
@@ -6111,6 +6125,11 @@ must be stated for its particular proof predicate.
 \labeltagd{axm}{MetaOmniscience}
 \]
 \end{inferencerule}
+In MKTD1A the rules Credo and Omniscience are the kernel rules \texttt{rul\_soundness\_of\_full\_theory},
+shown above, and \texttt{rul\_omnis}, shown here for the empty context:
+\[
+\pedestalstmt{rul_omnis}
+\]
 \begin{lemma}[credibility and omniscience imply the disjunction property]
 \[
 (
@@ -6225,9 +6244,18 @@ Let $\Wau$ be a theory, $C$ a context of formulas, $\phi(x)$ and $\psi$ formulas
   \implies
   (\Wau, (\exists x,\ \phi(x)) :: C \vdash \psi).
   \]
-  Omitting $\neg \mathrm{Ctx.IFV}(x, C)$ is unsound even when $\neg \mathrm{Fm.IFV}(x, \psi)$ holds: taking $C = [x = a]$, $\phi(x) \equiv (x = b)$ with $\Wau \vdash a \neq b$, and $\psi \equiv \bot$, the premise $(\Wau, [x = b, x = a] \vdash \bot)$ holds, whereas $(\Wau, [\exists x,\ x = b,\ x = a] \vdash \bot)$ fails in every model of $\Wau$ under a valuation assigning to $x$ the value of $a$, since $\exists x,\ x = b$ is true there.
+  Omitting $\neg \mathrm{Ctx.IFV}(x, C)$ is unsound even when $\neg \mathrm{Fm.IFV}(x, \psi)$ holds: taking $C = [x = a]$, $\phi(x) \equiv (x = b)$ with $\Wau \vdash a \neq b$, and $\psi \equiv \bot$, the premise $(\Wau, [x = b, x = a] \vdash \bot)$ holds, whereas $(\Wau, [(\exists x,\ x = b),\ x = a] \vdash \bot)$ fails in every model of $\Wau$ under a valuation assigning to $x$ the value of $a$, since $\exists x,\ x = b$ is true there.
 \end{enumerate}
 \end{proposition}
+\begin{proof}
+The counterexamples are checked in the statement. Item 1 is generalisation in the context $C$.
+For item 2, Proposition~\ref{prop:local_deduction} gives
+$(\Wau, C \vdash \phi(x)\implies\psi)$. Since $x\notin\FV(\psi::C)$, rule B2 gives
+\[
+(\Wau, C \vdash (\exists x,\ \phi(x))\implies\psi).
+\]
+Now add $\exists x,\ \phi(x)$ to the context and apply modus ponens.
+\end{proof}
 
 \subsection{Semantic Adequacy and Syntactic Negation-Completeness}
 \label{subsec:semantic_vs_negation_completeness}
@@ -6236,9 +6264,9 @@ To avoid conflating distinct notions of completeness across the theory hierarchy
 \begin{enumerate}
   \item \textbf{Semantic Adequacy / Omniscience in the Canonical Model $\mathcal{M}_{\Wau}$ (Index Item \texttt{stm\_semantic\_completeness\_of\_full\_theory})}:
   \[
-  \mathrm{SemComplete}(\Wau, \mathcal{M}_{\Wau}) \iff \forall (\phi:\Fm),\ \big(\mathrm{eval}_{\mathcal{M}_{\Wau}}(\phi) \implies (\Wau, [] \vdash \phi)\big),
+  \mathrm{SemComplete}(\Wau, \mathcal{M}_{\Wau}) \iff \forall (\phi:\Fm)\text{ closed},\ \big(\mathrm{eval}_{\mathcal{M}_{\Wau}}(\phi) \implies (\Wau, [] \vdash \phi)\big),
   \]
-  which for $\Wau = \Fau$ states the truth-to-provability implication $\forall (\phi:\Fm),\ \mathrm{eval}_M(\phi) \implies (\Fau, [] \vdash \phi)$.
+  which for $\Wau = \Fau$ is truth-to-provability: $\forall (\phi:\Fm)\text{ closed},\ \mathrm{eval}_M(\phi) \implies (\Fau, [] \vdash \phi)$.
   \item \textbf{Syntactic Negation-Completeness on Closed Sentences (Index Item \texttt{stm\_negation\_completeness\_of\_full\_theory})}:
   \[
   \mathrm{NegComplete}(\Wau) \iff \forall (\phi:\Fm)\text{ closed},\ \big(\neg(\Wau, [] \vdash \neg \phi) \implies (\Wau, [] \vdash \phi)\big),
@@ -6258,6 +6286,17 @@ Under these assumptions:
   \item The full foundational theory $\Fau$ is the theory of the intended model $M$: the set of all sentences true in $M$. It is a non-recursively-enumerable complete extension of $\Tau$, and both $\mathrm{NegComplete}(\Fau)$ and $\mathrm{eval}_{M}(\phi) \iff (\Fau, [] \vdash \phi)$ hold by this definition. Here $M$ is one admissible structure in the sense of the Obelisk model article \texttt{mktd1\_model.tex}, fixed but arbitrary: the axioms about classes are true in $M$, and $\mathrm{Holds}$, quotation and evaluation have their literal meaning. That such a structure exists is assumed, not proved; it is expected to follow from the consistency of ZFC with an inaccessible cardinal that is a limit of inaccessible cardinals, so any consistency obtained this way is relative to that theory. An arbitrary Lindenbaum--Henkin completion of $\Tau$ would not do: by G\"odel's second theorem some consistent completion contains the sentence $\mathrm{Holds}(\Tau,[\,]\vdash\bot)$, and the rule Credo would then derive $(\Tau,[\,]\vdash\bot)$.
 \end{enumerate}
 \end{proposition}
+\begin{proof}
+\emph{Item 1.} $\Tau$ is effectively axiomatized, hence recursively enumerable. It is consistent, because
+$\bot$ is false in $M$ and $\Tau$ is sound in $M$. G\"odel's first theorem gives a sentence $\phi$ with
+$\Tau\nvdash\phi$ and $\Tau\nvdash\neg\phi$. One of $\phi$, $\neg\phi$ is true in $M$, so truth in $M$ does not
+imply provability in $\Tau$.
+
+\emph{Item 2.} The equivalence $\mathrm{eval}_{M}(\phi) \iff (\Fau, [] \vdash \phi)$ is the definition of $\Fau$.
+One of $\phi$, $\neg\phi$ is true in $M$, which gives $\mathrm{NegComplete}(\Fau)$, and $\Tau\subseteq\Fau$ because
+$\Tau$ is sound in $M$. If $\Fau$ were recursively enumerable, the argument of item 1 would apply to $\Fau$
+and contradict $\mathrm{NegComplete}(\Fau)$.
+\end{proof}
 
 
 %\begin{conjecture}

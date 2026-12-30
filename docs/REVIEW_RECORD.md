@@ -8,23 +8,23 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 
 | Chapter | Reviewed (date, reader, commit read) | Open |
 |---|---|---|
-| `010_logic.tex` | not yet | |
+| `010_logic.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | Undefined: the canonical model $\mathcal M_{\Wau}$ for $\Wau\ne\Fau$; two readings of "large types" in the note on sizes of types; the intended compatibility of $\sim$ with the encoding for $\Fau$ fails for injective codings; the axioms `axm_prop_*` and the rules of modus ponens and instantiation are not shown; the tree of theories at the end of the chapter (`MYTREECOPY.tex`) has no caption or explanation |
 | `060_axioms.tex` | 2026-12-30, agent `book-text`, `eb6ff21`; read completely | For a variable $n\in\omega$ the text does not say what a sequence $A_1,\dots,A_n$ of classes is (definition of Dunaev $n$-tuples) |
 | `070_ordered_pair.tex` | 2026-12-30, agent `book-text`, `eb6ff21`; read completely, the Coq excerpt not compiled | Morse's pair: no source, and its injectivity is not stated or proved |
 | `100_class_theory.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | The source of the relative consistency of set choice without global choice (Hamkins, MathOverflow 301017) was not reachable, so not checked |
 | `140_setness.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | none |
 | `190_union_intersection.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | none |
 | `220_simpler_img_thms.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | none |
-| `150_ordinals.tex` | not yet | |
+| `150_ordinals.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | The citation of Takeuti and Zaring, Exercise 9.22, was not checked; the work is not in `references.bib` |
 | `120_induction_recursion.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
 | `170_paradoxes.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
 | `080_azriel_levi_union_thm.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
 | `090_proving_limitation_of_size.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
-| `155_ordinal_cardinal_arithmetic.tex` | not yet | |
+| `155_ordinal_cardinal_arithmetic.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | Six entries on cofinality have no statement file in `generated/latex/` yet, so the text only names them |
 | `130_classes_as_types.tex` | not yet | |
 | `131_class_polynomial_trees.tex` | not yet | |
 | `132_type_theories.tex` | not yet | |
-| `160_some_order_theory.tex` | not yet | |
+| `160_some_order_theory.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | none |
 | `180_many-valued.tex` | not yet | |
 | `230_analysis.tex` | not yet | |
 | `250_topology.tex` | not yet | |
