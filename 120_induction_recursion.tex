@@ -2,7 +2,7 @@
 \input{BEGIN.tex}
 \section{Well-founded sets and a reformulation of regularity}
 
-\paragraph{Uses and provides.} Uses: ordered pairs and the ordinals chapter. Provides: the class of well-founded sets, regularity restated as ``every set is well founded'', a transfinite recursion theorem through set images, and the height and rank of a set.
+\paragraph{Uses and provides.} Uses: the axioms chapter, with set-image and the union axiom; Kuratowski pairs; and the ordinals chapter. Provides: transfinite recursion on $\On$, the class $\W$ of well-founded sets with induction and membership recursion on it, regularity restated as ``every set is well founded'', and the height and rank of a set.
 
 The first construction identifies the least class closed under forming set
 subclasses. It uses MK comprehension, since the defining predicate
@@ -362,6 +362,8 @@ then equal values at $x$. This proves uniqueness.
 (\V\subclass \W)
 \]
 \end{axiom}
+It is equivalent to \myref{axm:epsilon induction}. If $\V\subseteq\W$ and $\power Q\subseteq Q$, then
+$\V\subseteq\W\subseteq Q$ by minimality of $\W$. Conversely, take $\Psi=\W$ in that axiom, since $\power\W\subseteq\W$.
 \section{Height of a set}
 Two related measures occur in this investigation. The first records finite
 membership depth, with $\omega$ representing unbounded finite depth. The
@@ -426,6 +428,6 @@ $r(\emptyclass)=0$. For example,
 $r(\omega)=\omega$ but $r(\{\omega\})=\omega+1$.
 The displayed infimum requires the set of member-ranks to have an ordinal
 bound. Under the assumptions stated at the start of this section, recursion
-and the boundedness of sets of ordinals provide that bound.
+and the boundedness of sets of ordinals (by the union axiom, or by Lemma \myref{lem:ssOnBdd}) provide that bound.
 
 \input{END.tex}

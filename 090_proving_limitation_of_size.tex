@@ -69,7 +69,8 @@ With these cardinality and comparison conventions, the target can also be writte
 \iff
 (|K| \neq |V|)
 \]
-because $|V|=\On$.
+The last two are equivalent because $|K|\subseteq\On=|V|$. That they are equivalent to the first, with
+$\prec$ for $<$, is shown in the remark ``Agreement with the kernel axiom'' below.
 
 
 \subsection{Proof of the Limitation of Size via Other Axioms}
@@ -161,7 +162,7 @@ $\beth_\omega$, every class with at least $\beth_\omega$ members has the
 cardinal $\On$, and the set of all $\beth_n$ has no union. The first statement of the
 proposition below is stronger: with pairing and heredity alone it gives unions
 % no-pedestalstmt: thm_tightness_implies_union -- cited in a remark; the linked paper states and proves it.
-(\texttt{thm\_tightness\_implies\_union}, checked by the kernel of MKTD1A).
+(\texttt{thm\_tightness\_implies\_union}, checked by the kernel of MKTD1A, whose proof also uses $\in$-induction).
 Levy's argument in the previous chapter starts from a surjective-image axiom, which is
 also stronger than the cardinal form. The details are in the paper
 \href{https://obeliskproofassistant.github.io/papers/math/union_and_size.pdf}{\emph{The
@@ -196,8 +197,16 @@ It checks that this is the first statement of the proposition (\texttt{thm\_univ
 \pedestalstmt{thm_universal_tightness_iff_proper_class_injections}
 \]
 The kernel's proof uses heredity, but not set-image. The bijections of the second statement have no entry.
+In MKTD1A the first statement is a theorem, proved with global choice and Tarski's axiom:
+\[
+\pedestalstmt{thm_universal_class_is_tight}
+\]
+Without Tarski's axiom, the other axioms of the core prove that it is equivalent to the union axiom:
+\[
+\pedestalstmt{thm_union_iff_tightness}
+\]
 
-The union argument of the preceding section uses only the case $K=\On$ of the first statement: from
+Besides set-image, the union argument of the preceding section uses only the case $K=\On$ of the first statement: from
 $\V\preccurlyeq\On$, which it derives from the surjective-image axiom, it obtains an ordinal enumeration of
 all sets; the ordinal-valued default convention alone cannot supply such an enumeration. Conversely, the present two elementary
 cardinality lemmas do not use the union theorem as an intermediate step:
