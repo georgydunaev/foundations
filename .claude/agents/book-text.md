@@ -26,7 +26,7 @@ chapter, and the places it refers to, before you change anything. Only text that
    and limit ordinals. Compute every example and table again. Look for a use of choice, regularity or replacement that is
    not named, and for circles: a proof that uses a later result which rests on this one.
 2. **Compare with the prover.** An entry that the text names must exist, and its generated statement
-   (`generated/latex/NAME.tex`) must say what the text says about it. Look into the source in
+   (in `generated/latex/`, one file for each entry) must say what the text says about it. Look into the source in
    `../set_theory_prover/program/` when in doubt. If there is an entry for a result and the book does not show it, add
    `\pedestalstmt{NAME}` with one sentence on how the two relate.
 3. **Correct what is wrong.** The smallest correction that makes it right.
