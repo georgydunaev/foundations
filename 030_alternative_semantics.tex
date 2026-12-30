@@ -1,6 +1,7 @@
 \def\topic{Alternative Semantics}
 \input{BEGIN.tex}
 \section{[OUTDATED]Alternative semantics}
+\label{sec:alternative_semantics}
 
 This historical proposal interprets a term by a collection of possible
 classes rather than by a single class. It investigates how membership,
@@ -168,10 +169,12 @@ Furthermore, formulas with the same witness collection under $a$ have
 equal descriptor values under $a$.
 \end{lemma}
 \Proof
-Use simultaneous structural induction on terms and formulas. Variables,
+Use simultaneous induction on the length of terms and formulas. Variables,
 constants, predicates, Boolean connectives, and quantifiers obey the
 usual assignment-update clauses. At a descriptor $\varepsilon x,\psi$,
-rename its binder so that $x\ne z$ and $x$ is not free in $t$.
+rename its binder so that $x\ne z$ and $x$ is not free in $t$. Renaming
+to a fresh variable preserves the length of $\psi$, and the hypothesis for
+$\psi$ shows that it preserves the witness collection.
 For each candidate set $S$, the induction hypothesis identifies the
 truth of $\psi[t/z]$ under $a[x\mapsto S]$ with the truth of $\psi$
 under $a[z\mapsto\llbracket t\rrbracket_a][x\mapsto S]$.
@@ -430,7 +433,7 @@ interpretations even when every underlying object in $D$ is a set.
 None is selected by the word ``set'' alone in the original proposal.
 
 \paragraph{Why descriptors and comprehension remain separate.}
-The lemma deliberately contains no descriptor term. To extend it, one
+Proposition~\ref{prop:candidate_quantifier_relativization} deliberately covers no descriptor terms. To extend it, one
 must decide whether an $\varepsilon$ binder also restricts its witnesses
 to $E$, and what happens when there is no such witness. The previous
 finite choice model returns the empty candidate set for
@@ -443,7 +446,7 @@ policy; those are additional choices, not consequences of relativization.
 
 Likewise, the chapter supplies no semantic clause for a comprehension
 term $\cc{x}{\varphi}$ and no calculus for its presence assertions.
-The proved translation lemma therefore does not establish either
+That proposition therefore does not establish either
 direction of the proposed provability characterization of
 $\mathrm{setify}[\mathrm{Fm}]$. It identifies a binder mechanism that
 can be adopted once the intended range, parameter policy, and term

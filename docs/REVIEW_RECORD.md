@@ -25,7 +25,7 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `131_class_polynomial_trees.tex` | 2026-12-30, agent `book-text`, `e3097f3`; read completely | none |
 | `132_type_theories.tex` | 2026-12-30, agent `book-text`, `e3097f3`; read completely, compared with the rule and model articles of the prover | The article *Models of MKTD2* states its soundness as a list of obligations, not as a proof |
 | `160_some_order_theory.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | none |
-| `180_many-valued.tex` | not yet | |
+| `180_many-valued.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
 | `230_analysis.tex` | 2026-12-30, agent `book-text`, `931423b`; read completely | Amann and Escher, *Analysis I--III*, is named as background but is not in `references.bib` |
 | `250_topology.tex` | 2026-12-30, agent `book-text`, `4247ad8`; read completely | Section 1.6 of May and Pishevar was not reachable, so not checked; "hereditary" and "weakly hereditary" are undefined, as the text says |
 | `260_linear_algebra.tex` | 2026-12-30, agent `book-text`, `931423b`; read completely | none |
@@ -36,11 +36,11 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `310_differential_geometry.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
 | `198_debruijn_substitution.tex` | not yet | |
 | `199_languages.tex` | not yet | |
-| `200_uniqueness.tex` | not yet | |
-| `210_partial_functions_semantics.tex` | not yet | |
-| `110_family_evaluation.tex` | not yet | |
-| `020_descriptors.tex` | not yet | |
-| `030_alternative_semantics.tex` | not yet | |
+| `200_uniqueness.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
+| `210_partial_functions_semantics.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The paper of Farmer and Guttman was not reachable, so the numbers PFOL7, PFOL8, PFOL10, PFOL11 and the section numbers were not checked against it; it is cited in a footnote and not in `references.bib` |
+| `110_family_evaluation.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The branch "exception \_ else undef" in the first definition (value) is not explained; in the outdated family constructor the remark that "term $s$ can contain $x$ as a free variable" contradicts that $s$ is a variable different from $x$; `lem_family_ext` and `def_pure_graph` have no statement file in `generated/latex/`, so the text only names them |
+| `020_descriptors.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none beyond the design questions that the text itself calls open |
+| `030_alternative_semantics.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none beyond the operation `setify`, which the text itself says is not defined |
 | `040_old_variant_of_iota_defs.tex` | not yet | |
 | `050_prooftrees.tex` | not yet | |
 | `330_restricted_quantifiers.tex` | not yet | |
