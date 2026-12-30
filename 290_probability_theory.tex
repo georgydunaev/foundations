@@ -2,7 +2,7 @@
 \input{BEGIN.tex}
 \section{Probability theory}
 
-\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter) and the measure-theory chapter: a probability space is a measure space of total mass one, and random variables are measurable set functions. The real and complex numbers are taken as given sets; this book does not construct them from $\omega$. Every choice principle used below (it is named where it is used) is a consequence of the global choice of the core. It demonstrates that probability theory is measure theory on sets, with nothing class-sized. Nothing in this chapter is formalised in Obelisk.
+\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter), the measure-theory chapter and the functional-analysis chapter: a probability space is a measure space of total mass one, and random variables are measurable functions between sets. The real numbers are taken as a given set; this book does not construct them from $\omega$. Lebesgue measure, which occurs only in the examples, is also taken as given. The proofs below use countable choice, to select measurable representatives of a sequence of almost-everywhere classes (Theorem~\ref{thm:scheffe_density} and the corollary after it). The theorems that they cite use countable choice for the completeness of $L^1$ and $L^2$, and in the functional-analysis chapter also dependent choice, Zorn's lemma and the existence of ultrafilters, where that chapter names them. All these principles are consequences of the global choice of the core. The chapter demonstrates that probability theory is measure theory on sets, with nothing class-sized. Nothing in this chapter is formalised in Obelisk.
 
 For the measure-theoretic setting, a probability space is a measure
 space $(\Omega,\mathcal{A},\mathbb{P})$ with
@@ -15,13 +15,23 @@ In $L^1(\mathbb{P})$, random variables are identified when they agree
 almost surely. The finite-measure conventions of the functional-analysis
 section therefore apply directly. In particular, uniform integrability
 controls more than boundedness of the expectations of absolute values.
+Convergence $X_n\to X$ \emph{in probability} is convergence in measure for
+$\mathbb{P}$:
+\[
+\mathbb{P}(|X_n-X|>a)\longrightarrow0\qquad(a>0).
+\]
+The \emph{law} of $X$ is the probability measure
+$\mathbb{P}_X(B)=\mathbb{P}(X^{-1}(B))$ on the Borel sets
+$B\subseteq\mathbb{R}$.
 
 Two uses of ``weak convergence'' should be distinguished. Weak convergence
-in the Banach space $L^1(\mathbb{P})$ tests
-$\mathbb{E}(ZX_n)$ against each fixed $Z\in L^\infty(\mathbb{P})$.
-Convergence in distribution of real random variables instead tests
-$\mathbb{E}(h(X_n))$ against bounded continuous functions
-$h:\mathbb{R}\to\mathbb{R}$. The latter concerns their laws; it does
+in the Banach space $L^1(\mathbb{P})$, written $X_n\rightharpoonup X$, means
+$\mathbb{E}(ZX_n)\to\mathbb{E}(ZX)$ for each fixed
+$Z\in L^\infty(\mathbb{P})$ (Theorem~\ref{thm:L1_dual_finite}).
+Convergence in distribution of real random variables instead means
+$\mathbb{E}(h(X_n))\to\mathbb{E}(h(X))$ for each bounded continuous function
+$h:\mathbb{R}\to\mathbb{R}$. The latter concerns only their laws, since
+$\mathbb{E}(h(X))=\int_{\mathbb{R}}h\,d\mathbb{P}_X$; it does
 not even require the random variables to be defined on a common
 probability space. A later theorem comparing these notions must state
 its assumptions rather than identifying them by terminology.
@@ -185,7 +195,8 @@ spaces then consists of its zero class.
 
 \begin{example}[Conditioning on a finite partition]
 Let $A_1,\ldots,A_m$ be a finite measurable partition of $\Omega$,
-and let $\mathcal G$ consist of its unions of atoms. For $f\in L^1(\mu)$,
+and let $\mathcal G$ consist of all unions of the sets $A_j$, called its
+\emph{atoms}. For $f\in L^1(\mu)$,
 \[
 P_{\mathcal G}f
 =\sum_{\substack{1\leq j\leq m\\\mu(A_j)>0}}
@@ -239,8 +250,8 @@ most $\|u-s\|_\infty(\|P_{\mathcal G}f\|_1+\|f\|_1)$,
 which tends to zero. This proves the bounded-test identity.
 
 The product $uP_{\mathcal G}f$ belongs to $L^1(\mathcal G)$.
-Apply the first identity to $u\mathbf1_A$ for $A\in\mathcal G$:
-its integral on $A$ equals $\int_A uf\,d\mu$. Uniqueness of
+The first identity for $u\mathbf1_A$ with $A\in\mathcal G$ is
+$\int_A uP_{\mathcal G}f\,d\mu=\int_A uf\,d\mu$. Uniqueness of
 conditional expectation proves pullout.
 
 For the first tower identity, take $A\in\mathcal G$. It also belongs
@@ -670,7 +681,7 @@ therefore do not suffice without the uniform-integrability condition.
 \end{example}
 
 \subsection{Total variation of probability densities}
-\begin{theorem}[Total variation and Scheffe's lemma]
+\begin{theorem}[Total variation and Scheff\'e's lemma]
 \label{thm:scheffe_density}
 For probability densities $f,g$, define the total variation distance by
 \[
@@ -683,7 +694,8 @@ density $f$, then $\|f_n-f\|_1\to0$, hence their measures converge in
 this distance. The assumption that the limit has integral one is essential.
 \end{theorem}
 \Proof
-Choose nonnegative measurable representatives of the densities; changing
+Choose nonnegative measurable representatives of the densities, by countable
+choice for the sequence $(f_n)$; changing
 them on their measurable null sets does not change any conclusion.
 Put $h=f-g$ and $h^+=\max(h,0)$, $h^-=\max(-h,0)$.
 Since $\int h=0$, their integrals agree and each is
@@ -723,13 +735,13 @@ Norm convergence implies convergence in measure by
 and the total variation identity proves the last equivalence.
 Suppose now that convergence in measure holds but norm convergence does
 not. Choose $\varepsilon>0$ and a subsequence with
-$\|f_{n_k}-f\|_1\geq\varepsilon$ for all $k$. The almost-everywhere
-subsequence lemma supplies a further subsequence converging to $f$
-almost everywhere. Scheffe's lemma, Theorem~\ref{thm:scheffe_density},
+$\|f_{n_k}-f\|_1\geq\varepsilon$ for all $k$. After a countable choice
+of representatives, Lemma~\ref{lem:measure_subsequence} supplies a further
+subsequence converging to $f$ almost everywhere. Scheff\'e's lemma, Theorem~\ref{thm:scheffe_density},
 makes its $L^1$ distances tend to zero, a contradiction.
 Finally, the converse Vitali implication proved in the functional-analysis
 section says that an $L^1$-convergent sequence is uniformly integrable.
-Both positivity and preservation of total mass enter through Scheffe's
+Both positivity and preservation of total mass enter through Scheff\'e's
 lemma; convergence in measure of arbitrary integrable functions alone
 does not give this conclusion.
 \Done
