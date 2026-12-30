@@ -1,0 +1,46 @@
+# Review record of the book
+
+Which chapters somebody other than their author has read for the mathematics (goal 2 of `GOALS_DETAILED.txt`), in the order
+of the book. The agent `.claude/agents/book-text.md` works through this list and keeps it. A review by an agent is recorded as
+one; it does not replace the outside reader of goal 3.
+
+The main line (`010` to `160` in this table) comes before the applications, and the alternatives come last.
+
+| Chapter | Reviewed (date, reader, commit read) | Open |
+|---|---|---|
+| `010_logic.tex` | not yet | |
+| `060_axioms.tex` | 2026-12-30, agent `book-text`, `eb6ff21`; read completely | For a variable $n\in\omega$ the text does not say what a sequence $A_1,\dots,A_n$ of classes is (definition of Dunaev $n$-tuples) |
+| `070_ordered_pair.tex` | 2026-12-30, agent `book-text`, `eb6ff21`; read completely, the Coq excerpt not compiled | Morse's pair: no source, and its injectivity is not stated or proved |
+| `100_class_theory.tex` | not yet | |
+| `140_setness.tex` | not yet | |
+| `190_union_intersection.tex` | not yet | |
+| `220_simpler_img_thms.tex` | not yet | |
+| `150_ordinals.tex` | not yet | |
+| `120_induction_recursion.tex` | not yet | |
+| `170_paradoxes.tex` | not yet | |
+| `080_azriel_levi_union_thm.tex` | not yet | |
+| `090_proving_limitation_of_size.tex` | not yet | |
+| `155_ordinal_cardinal_arithmetic.tex` | not yet | |
+| `130_classes_as_types.tex` | not yet | |
+| `131_class_polynomial_trees.tex` | not yet | |
+| `132_type_theories.tex` | not yet | |
+| `160_some_order_theory.tex` | not yet | |
+| `180_many-valued.tex` | not yet | |
+| `230_analysis.tex` | not yet | |
+| `250_topology.tex` | not yet | |
+| `260_linear_algebra.tex` | not yet | |
+| `270_measure_theory.tex` | not yet | |
+| `280_functional_analysis.tex` | not yet | |
+| `290_probability_theory.tex` | not yet | |
+| `300_category_theory.tex` | not yet | |
+| `310_differential_geometry.tex` | not yet | |
+| `198_debruijn_substitution.tex` | not yet | |
+| `199_languages.tex` | not yet | |
+| `200_uniqueness.tex` | not yet | |
+| `210_partial_functions_semantics.tex` | not yet | |
+| `110_family_evaluation.tex` | not yet | |
+| `020_descriptors.tex` | not yet | |
+| `030_alternative_semantics.tex` | not yet | |
+| `040_old_variant_of_iota_defs.tex` | not yet | |
+| `050_prooftrees.tex` | not yet | |
+| `330_restricted_quantifiers.tex` | not yet | |

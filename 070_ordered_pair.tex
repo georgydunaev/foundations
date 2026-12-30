@@ -3,7 +3,7 @@
 \section{Ordered pairs of sets and classes}
 \label{sec:ordered_pairs_foundations}
 
-\paragraph{Uses and provides.} Uses: sets, classes, comprehension and extensionality from the axioms chapter; the recursive Dunaev pair also uses membership recursion on sets (chapter on induction and recursion). Provides: the properties an ordered pair must have; the Kuratowski, Metamath and Morse pairs of sets; the recursive Dunaev tagged pair, which also pairs proper classes and is an extension of the core; projections and Cartesian products.
+\paragraph{Uses and provides.} Uses: sets, classes, comprehension and extensionality from the axioms chapter; the recursive Dunaev pair also uses membership recursion on sets (chapter on induction and recursion). Provides: the properties an ordered pair must have; the Kuratowski and Metamath pairs of sets; Morse's pair of classes; the recursive Dunaev tagged pair, which also pairs proper classes and is defined within the core; projections and Cartesian products.
 
 \subsection{Introduction}
 An ordered-pair construction must recover both components from the result.
@@ -39,7 +39,7 @@ For sets $a$ and $b$, the usual Kuratowski construction is
 (a,b)_K\ceq \{\{a,a\},\{a,b\}\}.
 \]
 \end{definition}
-For sets $a,b$, the kernel proves both that $\{a,b\}$ is a set and that
+For sets $a,b$, MKTD1A proves both that $\{a,b\}$ is a set and that
 $x\in\{a,b\}$ holds exactly when $x=a$ or $x=b$.
 \[
 \resizebox{\linewidth}{!}{\pedestalstmt{thm_unordered_set_pair}}
@@ -63,7 +63,11 @@ components. The equal-component case is included: then $p=\{\{a\}\}$.
 \stackrel{\mathrm{def}}{\IFF}
 (\exists y\in Q,\ \psi)
 \&
-(! y\in Q,\ \psi)
+(! y\in Q,\ \psi),
+\]
+where $(! y\in Q,\ \psi)$ says that at most one $y\in Q$ satisfies $\psi$:
+\[
+\forall y_1\in Q,\ \forall y_2\in Q,\ (\psi[y_1/y]\land\psi[y_2/y]\implies y_1=y_2).
 \]
 %\[
 %\exists! y\in p ,\ x \in y
@@ -122,7 +126,7 @@ The next construction extends pairing to class arguments by first coding their e
 \[
 (x, y) = (\{0\} \times s(x)) \cup (\{1\} \times s(y))
 \]
-and also defines 3--tuple:
+The 3--tuple is defined in the same way:
 \[
 (x, y, z) = (\{0\} \times s(x)) \cup (\{1\} \times s(y)) \cup (\{2\} \times s(z))
 \]
@@ -137,7 +141,7 @@ The following proposal instead seeks a uniform recursive definition for sets and
 The Obelisk index's entry \texttt{def\_dunaev\_ordered\_pair} uses a
 separate marker-based encoding. Writing it as $D$ to avoid ambiguity,
 \[
-S_3(a)=\{\{\{a\}\}\},\qquad M(A,n)=\{\{0,n\}\}\cup\cc{\{S_3(a),n\}}{a\in A},
+S_3(a)=\{\{\{a\}\}\},\quad M(A,n)=\{\{0,n\}\}\cup\cc{\{S_3(a),n\}}{a\in A},\quad
 D(A,B)=M(A,1)\cup M(B,2).
 \]
 The exported index statement is
@@ -149,7 +153,7 @@ $D(0,0)=\{\{0,1\},\{0,2\}\}$. For $D$, MKTD1A verifies \texttt{thm\_dunaev\_firs
 \texttt{thm\_dunaev\_second\_projection}
 ($\pedestalstmt{thm_dunaev_second_projection}$).
 The theorem \texttt{thm\_dunaev\_opair\_injective}, proved in
-\path{program/mktd1/library/universe_definitions.ML}, also concerns $D$:
+\path{program/mktd1/theories/dunaev_pair_parts.mktd1}, also concerns $D$:
 {\small \pedestalstmt{thm_dunaev_opair_injective}}
 The recursive construction $P$ has its own proofs below.
 \end{remark}
@@ -231,7 +235,7 @@ $u=v$, proving $y\subseteq x$. Extensionality yields $x=y$ and completes
 the induction. No induction hypothesis about the possibly unrelated set
 $y$ was needed.
 
-If $L(x)=L(y)$, adjoining $\{0\}$ to both sides gives $R(x)=R(y)$,
+If $L(x)=L(y)$, then $R(x)=\{0\}\cup L(x)=\{0\}\cup L(y)=R(y)$,
 hence $x=y$. The reverse implications follow by substitution of equals.
 \end{proof}
 
@@ -452,8 +456,8 @@ images are uniquely determined, so choice is not needed.
 The recursive definition uses well-founded set recursion, and its injectivity
 uses membership induction. Both are explicit assumptions of this local
 construction. There is no need to assign a new numerical height to the pair
-codes. In particular, the bounded depth measure discussed in the height
-section need not be substituted for ordinal rank: its failure to decrease
+codes. In particular, the bounded depth measure of
+Definition~\ref{height} need not be substituted for ordinal rank: its failure to decrease
 strictly at limit values has no bearing on the tag-injectivity proof above.
 In a setting without regularity, the same argument applies to its
 well-founded part when the required recursion and replacement principles

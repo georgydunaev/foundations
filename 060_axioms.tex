@@ -2,7 +2,7 @@
 \input{BEGIN.tex}
 \section{Setting}
 
-\paragraph{Uses and provides.} Uses: the classical first-order logic of the logic chapter. Provides: the axioms of the core in the form used by this book (extensionality, class comprehension, the empty and universal classes, unions, intersections, powerclass, heredity, powerset, $\in$-induction, limitation of size and set images), functions and families with their evaluation convention, and Dunaev tuples (an extension of the core).
+\paragraph{Uses and provides.} Uses: the classical first-order logic of the logic chapter. Provides: axioms and definitions of class theory in the form used by this book (extensionality, class comprehension, the empty and universal classes, unions, intersections, powerclass, heredity, powerset, $\in$-induction, limitation of size and set images), functions and families with their evaluation convention, and Dunaev tuples (defined within the core).
 
 In the author's motivating picture, sets are ``terminal'' objects: they
 are the objects on which class membership is grounded. Classes are properties of sets.
@@ -138,7 +138,7 @@ quantified variable $Y$ occupies:
   ($A \in \V$ and $B \in \V$). Because proper classes are never members of any
   class ($\forall Y,\ P \notin Y$ whenever $P \notin \V$), leaving $A$ and $B$
   unrestricted in $\forall Y,\ (A \in Y \iff B \in Y)$ would vacuously equate all
-  proper classes ($\V = \On = R$). Decoupling the unrestricted extensional
+  proper classes, for example $\V$ and the class $\On$ of ordinals. Decoupling the unrestricted extensional
   definition from the set-restricted membership-profile equivalence eliminates
   this conflation.
 \end{enumerate}
@@ -236,7 +236,14 @@ with its coordinate:
   \[
   X^{\times_D n} \eqdef \cc{(a_1, \dots, a_n)_D}{a_1 \in X \land \dots \land a_n \in X}
   \]
-  (with $X^{\times_D 0} \eqdef \{()_D\} = \{\emptyclass\}$), and define the
+  (with $X^{\times_D 0} \eqdef \{()_D\} = \{\emptyclass\}$). No tuple is lost
+  here, because a tuple of sets is a set: with
+  $c \eqdef a_1 \cup \dots \cup a_n$, each $S_3(a)$ with $a \in c$ is in
+  $\power\power\power c$, so
+  \[
+  (a_1, \dots, a_n)_D \subseteq \power\big(\power\power\power c \cup \omega\big),
+  \]
+  which is a set by pairing, union, infinity, powerset and heredity. Define the
   \emph{Kleene star} $X^*$ as the plain union over all finite lengths $n \in \omega$:
   \[
   X^* \eqdef \bigcup_{n \in \omega} X^{\times_D n},\qquad
@@ -251,7 +258,7 @@ with its coordinate:
 Dunaev's marker-tuples $(A_1, \dots, A_m)_D$ can be united directly over all
 $m \in \omega$ without confusion between different tuple lengths:
 \begin{enumerate}
-  \item For every set $a \in \V$ and every ordinal $n \in \omega$, $S_3(a) \notin \omega$.
+  \item For every set $a \in \V$, $S_3(a) \notin \omega$.
   \item For all $a, b \in \V$ and all $i, j, r \in \omega \setminus \{0\}$,
   \[
   \{0, r\} \neq \{S_3(a), i\},\qquad
@@ -288,7 +295,7 @@ $\{0, r\} \in \operatorname{mark}(A_i, i)$ for some $1 \le i \le m$. By (2),
 $\{0, r\}$ cannot equal any payload element $\{S_3(a), i\}$, so $\{0, r\} = \{0, i\}$.
 Since $r \neq 0$ and $i \neq 0$, this holds if and only if $r = i \in \{1, \dots, m\}$.
 Thus $\operatorname{Idx}_D((A_1, \dots, A_m)_D) = \{1, \dots, m\}$, which uniquely
-determines the length $m = \operatorname{card}(\operatorname{Idx}_D(T))$.
+determines the length $m = \bigcup\{1, \dots, m\} = \operatorname{len}_D(T)$.
 Moreover, for each $1 \le i \le m$, (2) ensures that $\{S_3(a), i\} \in T$
 if and only if $a \in A_i$, so $\pr_i((A_1, \dots, A_m)_D) = A_i$.
 Therefore $(A_1, \dots, A_m)_D = (B_1, \dots, B_k)_D$ implies $m = k$ and
@@ -348,6 +355,13 @@ Equivalently, classes are equal exactly when they have the same members. The var
 \labeltagd{axm}{extensionality2}
 \]
 \end{axiom*}
+With the definitions \myref{def:equality} and \myref{def:subclass} both formulas are provable by logic alone.
+What must then be assumed about equality is that equal classes are elements of the same classes. MKTD1A has this
+as the axiom \texttt{axm\_equal\_elements}, from which the first statement in the proof of
+\myref{thm:set_leibniz_equality} follows:
+\[
+\pedestalstmt{axm_equal_elements}
+\]
 
 
 \begin{constructor}[setness predicate]
@@ -748,6 +762,7 @@ The empty set symbol $\emptyclass$ is a constant closed term.
 \labeltagd{axm}{emptyset}
 \]
 \end{axiom}
+In the core this is a consequence of infinity and heredity: $\emptyclass\subseteq\omega$ and $(\omega\set)$.
 
 \subsection{Universal class}
 \begin{metadefinition}[constant]
@@ -802,8 +817,9 @@ For this subsection, fix an injective ordered-pair encoding on sets with
 set-valued pairs and definable projections; ordinary Kuratowski pairs
 suffice. Every stored record has two set coordinates. The off-domain
 value \textnormal{nonset} is one fixed proper class, for example $\V$.
-We use the set-image principle and union when proving that a small family
-has only set values.
+We use the set-image principle (Theorem~\ref{thm:set_image_from_surjective_size}, whose proof
+needs none of the theorems of this subsection) and union (\myref{thm:unionisset}) when proving
+that a small family has only set values.
 
 \begin{definition}[big domain ``Dom'' including proper values]
 For any set-record relation $F\subseteq\V\times\V$, define its
@@ -958,9 +974,10 @@ nonrecord members now reconstruct $f$ from these fibers.
 
 If all values are sets, the first formula says precisely that the records
 are $(x,f(x))$ for $x\in\Dom(f)=\dom(f)$, hence $f=\Gamma(f)$.
-Conversely, the graph $\Gamma(f)$ stores only the set values at the
-arguments in $\dom(f)$; equality with $f$ therefore leaves no represented
-proper-class value. This also verifies agreement between the two local
+Conversely, let $f$ be any class with $f=\Gamma(f)$. Its members are the
+pairs $(x,f(x))$ with $x\in\dom(f)$, so $f\subseteq\V\times\V$ and
+$f[\{x\}]=\{f(x)\}$ for every $x\in\Dom(f)=\dom(f)$. Hence $f$ is a
+family and all its values are sets. This also verifies agreement between the two local
 definitions of class function.
 \end{proof}
 \begin{definition}[set--valued]
@@ -1019,12 +1036,13 @@ Every function is a class--function(but not vice versa).
 Project the second coordinates of the set of records $f$. The projection
 is a class function, so its range $D$ is a set by the set-image principle.
 For $x\in\Dom(f)$, the fiber $f[\{x\}]\subseteq D$ is a set by heredity.
-Its union is a set by the union axiom, and that union is $f(x)$.
+Its union is a set by \myref{thm:unionisset}, and that union is $f(x)$.
 Thus every represented value is a set, so $f$ is a class function.
 The conclusion that represented values are sets holds for every set
 relation under union evaluation; concluding that the original records
 form a class function also uses the canonical-family hypothesis.
-Neither conclusion here requires limitation of size.
+Neither conclusion uses limitation of size, except through the set-image
+principle and the theorem on unions.
 
 The converse fails: the identity graph on $\V$ is a class function.
 If it were a set, projecting its first coordinates would make $\V$ a
@@ -1157,6 +1175,9 @@ The following additional pairing assumption is recorded as an option for this lo
 )
 \]
 \end{axiom}
+It depends on the pair. For proper classes $A$ and $B$ the Kuratowski formula gives
+$\{\{A\},\{A,B\}\}=\{\emptyclass\}$, a set, so the assumption fails for it. For the recursive
+Dunaev pair it is a theorem (Theorem~\ref{thm:recursive_pair_sethood}).
 \subsection{Unions}
 In the unary union and intersection formulas below, auxiliary variables
 $x,a,y$ are chosen distinct and fresh for the argument class term $A$.
@@ -1473,7 +1494,7 @@ MKTD1A checks a statement of the same form as \texttt{thm\_set\_image}:
 \pedestalstmt{thm_set_image}
 \]
 It differs in three ways: $F$ is any class; $F[D]$ is the image by evaluation, the class of the sets $F(a)$ with $a\in D$; and it is
-proved from the cardinal form of limitation of size together with Tarski's axiom and global choice, not from the axiom used here.
+proved from the cardinal form of limitation of size together with Tarski's axiom, without global choice, and not from the axiom used here.
 For a class function the two images are equal.
 
 \begin{corollary}[A set domain gives a set graph]
