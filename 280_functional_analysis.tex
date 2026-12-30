@@ -3,7 +3,7 @@
 \section{Functional analysis}
 \label{sec:functional_analysis}
 
-\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter): every space has a set-sized carrier, and families indexed by a proper class are avoided. The real and complex numbers are taken as given sets; this book does not construct them from $\omega$. Zorn's lemma, dependent choice and the existence of ultrafilters, used below where named, are consequences of the global choice of the core. It demonstrates that the classical results needed for Dunford--Pettis compactness are available in the core without leaving it. Nothing in this chapter is formalised in Obelisk.
+\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter): every space has a set-sized carrier, and families indexed by a proper class are avoided. The real and complex numbers are taken as given sets; this book does not construct them from $\omega$. Zorn's lemma (proved below as Lemma~\ref{lem:zorn}), dependent choice, countable choice and the existence of ultrafilters, used below, are consequences of the global choice of the core. The examples on $[0,1)$, $[0,1]$ and $\mathbb R$ use Lebesgue measure, which this book does not construct. The chapter demonstrates that the classical results needed for Dunford--Pettis compactness are available in the core without leaving it. No theorem of this chapter is displayed from the prover, and no formal proof of the Dunford--Pettis criteria is claimed. For some of the classical prerequisites the prover has separate theory files over the rules of MKTD3 (\texttt{texts/functional\_analysis} in its repository): the theorems of Baire, Hahn--Banach and Riesz, uniform boundedness, the open mapping theorem and the closed graph theorem. They use their own definitions, of normed spaces over a complete ordered field for instance, and take excluded middle and the choice principles that they need, Zorn's lemma among them, as named premises; the proofs below do not depend on them.
 
 This section specifies a setting for the intended applications to
 Dunford--Pettis compactness. The spaces here have set-sized carriers and
@@ -13,7 +13,9 @@ partial descriptors do not alter the analytic definitions by default.
 For Hahn--Banach and the subsequent analytic development, we work in
 classical set theory with Choice. Zorn's lemma is used in the extension
 argument; the nested constructions in Baire's theorem and the open
-mapping theorem use dependent choice. Some individual results need
+mapping theorem use dependent choice. Countable choice is used wherever a
+proof chooses a sequence of vectors, functions, sets or functionals with
+stated properties. Some individual results need
 less, as their proofs indicate. This convention does not strengthen
 the assumptions of the separate countable-choice metric theorem.
 
@@ -21,7 +23,7 @@ The companion manuscript on the Dunford--Pettis theorem is not included
 in this checkout. The development below proves the finite-measure criterion
 in both sequential and topological forms, together with its analytic
 prerequisites. It does not
-reconstruct that missing manuscript or assert a formalization in Obelisk.
+reconstruct that missing manuscript or assert a formalization of the criterion in Obelisk.
 
 \subsection{Linear structure and topology}
 Fix the scalar field $\mathbb{K}=\mathbb{R}$ or $\mathbb{C}$. A
@@ -78,7 +80,7 @@ These are distinct definitions; a compactness statement must identify
 which topology it uses.
 
 \subsection{Dual completeness and what weak convergence detects}
-The operator norm on $E'$ is
+In this subsection $E$ is a normed space. The operator norm on $E'$ is
 \[
 \|\ell\|=\sup_{\|x\|\leqslant1}|\ell(x)|.
 \]
@@ -106,6 +108,33 @@ Letting $m$ tend to infinity gives
 $|\ell_n(x)-\ell(x)|\leqslant\varepsilon\|x\|$ for every $x$ and
 $n\geqslant N$. Taking the supremum on the unit ball proves
 $\|\ell_n-\ell\|\leqslant\varepsilon$, hence norm convergence.
+\Done
+
+\begin{lemma}[Zorn's lemma]
+\label{lem:zorn}
+Let $(P,\leq)$ be a partially ordered set in which every chain
+$C\subseteq P$, the empty chain included, has an upper bound. Then $P$ has
+a maximal element.
+\end{lemma}
+\Proof
+Suppose that $P$ has no maximal element. Then every chain $C$ has a strict
+upper bound in $P$: an upper bound $u$ of $C$ is not maximal, so there is
+$v\in P$ with $u<v$, and $c<v$ for all $c\in C$. By choice there is a
+function $s$ such that $s(C)$ is a strict upper bound of $C$ for every
+chain $C\subseteq P$. Transfinite recursion gives a class function
+$F:\On\to\V$ with
+\[
+F(\alpha)=\begin{cases}
+s(F[\alpha]),&F[\alpha]\text{ is a chain in }P,\\
+\emptyclass,&\text{otherwise.}
+\end{cases}
+\]
+By induction on $\alpha$, $F(\alpha)\in P$ and $F(\gamma)<F(\alpha)$
+for all $\gamma<\alpha$: if this holds for all $\beta<\alpha$, then
+$F[\alpha]$ is a chain in $P$, and $F(\alpha)=s(F[\alpha])$ is a strict
+upper bound of it. So $F$ is injective and $F[\On]\subseteq P$ is a set.
+Then $\On$, the image of this set under $F^{-1}$, is a set as well. But
+$\On\notin\V$, a contradiction.
 \Done
 
 \begin{theorem}[Norm-preserving Hahn--Banach extension]
@@ -140,7 +169,7 @@ graphs. This is a set, since each graph is a subset of $E\times\mathbb R$.
 A nonempty chain has an upper bound obtained by union: its domains form
 an increasing family of subspaces, and compatibility makes the union a
 linear dominated extension. For the empty chain, the original $f$ is
-an upper bound. Zorn's lemma gives a maximal extension.
+an upper bound. Zorn's lemma (Lemma~\ref{lem:zorn}) gives a maximal extension.
 The one-dimensional construction shows its domain is all of $E$.
 Taking $p(x)=\|f\|\,\|x\|$ and applying domination to $x$ and $-x$
 gives $|g(x)|\leq\|f\|\,\|x\|$. Restriction to $D$ gives the reverse
@@ -250,8 +279,8 @@ Completeness gives a limit $x$. Each $B_n$ is closed and contains all
 later centres, so $x\in B_n$ for every $n$. Thus
 $x\in U\cap\bigcap_nG_n$. For the last
 statement, the complements of the closed sets are dense and open, so their
-intersection is dense and hence nonempty. The successive choices are made in the classical
-set-theoretic setting of this chapter.
+intersection is dense and hence nonempty. The successive choices of the
+balls $B_n$ use dependent choice.
 \Done
 
 \begin{theorem}[Uniform boundedness principle]
@@ -319,7 +348,8 @@ one unit vector in the resulting common kernel. This is a single
 existence argument for each pair of indices, not a choice function.
 
 Define $x_{(F,n,u)}=nu$. Given $\ell\in E'$, an index with
-$F=\{\ell\}$ exists, and every later index annihilates $\ell$.
+$F=\{\ell\}$ exists, and $\ell(x_{(G,m,v)})=m\,\ell(v)=0$ at every later
+index $(G,m,v)$, since $\ell\in G$.
 Thus the net converges weakly to zero. Above a fixed $(F,n,u)$ lie
 all $(F,m,u)$ with $m>n$, whose vectors have norm $m$. Every tail
 is therefore unbounded. The construction is a function on the explicit
@@ -367,6 +397,7 @@ terms has norm less than $\delta2^{-k}$, choose $x_k$ with
 \|x_k\|\leq2^{-k},\qquad
 \left\|y-T\sum_{j=1}^k x_j\right\|<\delta2^{-(k+1)}.
 \]
+These successive choices use dependent choice.
 Completeness of $E$ makes the series converge to $x$ with $\|x\|\leq1$.
 Continuity of $T$ and the residual estimate give $Tx=y$. Hence
 $B_F(0,\delta/2)\subseteq T(\overline B_E)$. Scaling once more yields
@@ -1512,9 +1543,12 @@ is the product of the two real weak topologies. Composing functionals
 with $J$ and $J^{-1}$ and using the lemma shows that $J$ is a
 homeomorphism from complex weak $L^1$ onto this weak product.
 
-In particular, a net converges weakly in complex $L^1$ precisely when
-its real and imaginary parts converge weakly in real $L^1$. Equivalently,
-all integrals $\int gf\,d\mu$ converge for $g\in L^\infty(\mu;\mathbb C)$.
+In particular, a net $(f_i)$ converges weakly to $f$ in complex $L^1$ precisely when
+its real and imaginary parts converge weakly in real $L^1$ to those of $f$. Equivalently,
+\[
+\int gf_i\,d\mu\longrightarrow\int gf\,d\mu
+\qquad\text{for every }g\in L^\infty(\mu;\mathbb C).
+\]
 For the converse in this last assertion it suffices to take real bounded
 $g$: the real and imaginary parts of these integrals test both real
 coordinates, whose duals were identified above. For the forward direction,

@@ -26,12 +26,12 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `132_type_theories.tex` | 2026-12-30, agent `book-text`, `e3097f3`; read completely, compared with the rule and model articles of the prover | The article *Models of MKTD2* states its soundness as a list of obligations, not as a proof |
 | `160_some_order_theory.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | none |
 | `180_many-valued.tex` | not yet | |
-| `230_analysis.tex` | not yet | |
-| `250_topology.tex` | not yet | |
-| `260_linear_algebra.tex` | not yet | |
-| `270_measure_theory.tex` | not yet | |
-| `280_functional_analysis.tex` | not yet | |
-| `290_probability_theory.tex` | not yet | |
+| `230_analysis.tex` | 2026-12-30, agent `book-text`, `931423b`; read completely | Amann and Escher, *Analysis I--III*, is named as background but is not in `references.bib` |
+| `250_topology.tex` | 2026-12-30, agent `book-text`, `4247ad8`; read completely | Section 1.6 of May and Pishevar was not reachable, so not checked; "hereditary" and "weakly hereditary" are undefined, as the text says |
+| `260_linear_algebra.tex` | 2026-12-30, agent `book-text`, `931423b`; read completely | none |
+| `270_measure_theory.tex` | 2026-12-30, agent `book-text`, `4247ad8`; read completely | Lebesgue measure on $\mathbb R$ is not constructed in the book, but examples in `280_functional_analysis.tex` and `290_probability_theory.tex` use it without a citation |
+| `280_functional_analysis.tex` | 2026-12-30, agent `book-text`, `6752d98`; read completely | Lebesgue measure is used in examples and not constructed in the book; the two linked lecture notes (Driver, Theorem 11.31, and the Rutgers notes on Dunford--Pettis) were not reachable, so not checked, and are not in `references.bib` |
+| `290_probability_theory.tex` | 2026-12-30, agent `book-text`, `6752d98`; read completely | Lebesgue measure in the examples is taken as given, without a citation |
 | `300_category_theory.tex` | not yet | |
 | `310_differential_geometry.tex` | not yet | |
 | `198_debruijn_substitution.tex` | not yet | |

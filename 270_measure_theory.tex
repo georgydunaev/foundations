@@ -2,14 +2,15 @@
 \input{BEGIN.tex}
 \section{Measure theory}
 
-\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter): a measure space is a set, a $\sigma$-algebra of its subsets and a function on that $\sigma$-algebra, and $L^p$ spaces are sets of equivalence classes of set functions. The real and complex numbers are taken as given sets; this book does not construct them from $\omega$. Every choice principle used below (it is named where it is used) is a consequence of the global choice of the core. It demonstrates that the Lebesgue integral, its convergence theorems and the completeness of $L^1$ are built from sets alone. Nothing in this chapter is formalised in Obelisk.
+\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter): a measure space is a set, a $\sigma$-algebra of its subsets and a function on that $\sigma$-algebra, and the spaces $L^1$, $L^2$ and $L^\infty$ are sets of equivalence classes of set functions. The real and complex numbers are taken as given sets; this book does not construct them from $\omega$. The only choice principle used below is countable choice, in the proofs that $L^1$, $L^\infty$ and $L^2$ are complete; it is a consequence of the global choice of the core. The chapter demonstrates that the Lebesgue integral for a given measure, its convergence theorems and the completeness of these three spaces are built from sets alone. It does not construct Lebesgue measure on $\mathbb R$. Nothing in this chapter is formalised in Obelisk.
 
 The functional-analytic applications require a specified measure space,
 not merely a collection called a sigma-algebra. The following conventions
 connect the earlier closure axioms with spaces of integrable functions.
 The Lebesgue integral is constructed below from nonnegative simple
-functions. Its convergence theorems then support the completeness,
-duality, and compactness arguments here and in the following chapter.
+functions. Its convergence theorems then support the completeness
+arguments here and the duality and compactness arguments in the
+following chapter.
 
 \subsection{Carrier and measure}
 Fix a set $\Omega$ and a sigma-algebra $\mathcal{A}\subseteq\power\Omega$
@@ -29,9 +30,14 @@ The measure is finite when $\mu(\Omega)<\infty$.
 Finiteness is an additional hypothesis, not a consequence of the carrier
 being a set.
 
-A statement holds \emph{almost everywhere} if it fails only on a subset
-of a measurable set of measure zero. When the measure is not complete,
-that subset need not itself belong to $\mathcal{A}$. Measurability
+A statement $\varphi(\omega)$ holds \emph{almost everywhere} if
+\[
+\exists N\in\mathcal A\;\bigl(\mu(N)=0\ \land\
+\forall\omega\in\Omega\setminus N\;\varphi(\omega)\bigr).
+\]
+The measure is \emph{complete} if every subset of a set $N\in\mathcal A$
+with $\mu(N)=0$ belongs to $\mathcal A$. When it is not complete, the set
+$\{\omega:\lnot\varphi(\omega)\}\subseteq N$ need not belong to $\mathcal{A}$. Measurability
 requirements must therefore still be stated separately.
 
 \subsection{Generating classes and uniqueness of finite measures}
@@ -190,8 +196,9 @@ real line or its subspace $[0,\infty]$, measurability is equivalent to
 \]
 Here the extended line has its order topology. Rational rays generate
 its Borel sigma-algebra: complements and countable unions give both
-open rays and open intervals, including neighbourhoods of the infinite
-endpoints; these intervals have a countable base. For complex-valued
+open rays and, by intersection, open intervals; the rays and intervals
+with rational endpoints form a countable base, which includes
+neighbourhoods of the infinite endpoints. For complex-valued
 functions, measurability is equivalent to measurability of the real
 and imaginary parts, since rational open rectangles form a countable
 base for $\mathbb R^2$.
@@ -273,8 +280,9 @@ $\mu(\bigcup_nA_n)=\sum_n\mu(B_n)\leq\sum_n\mu(A_n)$.
 
 For a measurable set $A$, its indicator $\mathbf1_A$ equals one on
 $A$ and zero on its complement. A nonnegative simple function is a
-measurable function with finitely many finite nonnegative values. For a disjoint measurable partition and
-$s=\sum_{j=1}^m a_j\mathbf1_{A_j}$, define
+measurable function with finitely many finite nonnegative values. For a
+partition of $\Omega$ into disjoint measurable sets $A_1,\dots,A_m$ and
+$s=\sum_{j=1}^m a_j\mathbf1_{A_j}$ with $a_j\in[0,\infty)$, define
 \[
 \int s\,d\mu=\sum_{j=1}^m a_j\mu(A_j),\qquad 0\cdot\infty=0.
 \]
@@ -373,15 +381,16 @@ f^++g^++(f+g)^-=f^-+g^-+(f+g)^+
 and rearranging finite quantities; homogeneity follows by positive scaling
 and interchange of positive and negative parts. Define the complex
 integral by real and imaginary parts. In either case,
-$|\int f|\leq\int|f|$: in the complex case choose a unit scalar making
-$\int f$ real nonnegative and use $\operatorname{Re}(\lambda f)\leq|f|$.
+$|\int f|\leq\int|f|$: in the complex case choose $\lambda\in\mathbb C$ with $|\lambda|=1$ and
+$\lambda\int f=|\int f|$; then
+$|\int f|=\int\operatorname{Re}(\lambda f)\leq\int|f|$.
 The real case is the same estimate with a sign.
 
 \begin{theorem}[Dominated convergence in norm]
 \label{thm:dominated_convergence}
 Let $f_n,f$ be measurable real or complex functions, with $f_n\to f$
 almost everywhere and $|f_n|\leq g$ almost everywhere for some
-nonnegative $g$ with $\int g<\infty$. Then $f$ and every $f_n$ are
+measurable $g:\Omega\to[0,\infty]$ with $\int g<\infty$. Then $f$ and every $f_n$ are
 integrable and
 \[
 \int|f_n-f|\,d\mu\longrightarrow0,
@@ -422,6 +431,9 @@ everywhere. Its norm is
 \|[f]\|_1=\int_\Omega |f|\,d\mu.
 \]
 The integral is unchanged by changing the representative on a null set.
+This is a norm: $\|[f]\|_1=0$ implies $f=0$ almost everywhere by the lemma
+on null sets, and the triangle inequality and homogeneity follow by
+integrating $|f+g|\leq|f|+|g|$ and $|cf|=|c|\,|f|$.
 Point evaluation $[f]\mapsto f(\omega)$, however, generally is not
 well-defined on the quotient. This is a different issue from the book's
 choice of a default value for an unevaluated class expression.
@@ -453,7 +465,7 @@ $g\in L^\infty(\mu)$ and $f\in L^1(\mu)$, the pairing
 is independent of representatives and satisfies
 $|\langle g,f\rangle|\leqslant\|g\|_\infty\|f\|_1$.
 It is this pairing, rather than pointwise evaluation, that enters the
-weak-convergence statements below. The following arguments derive
+weak-convergence statements of the following chapter. The arguments below derive
 completeness from the convergence theorems just proved.
 
 \subsection{Convergence and completeness}
@@ -467,9 +479,11 @@ The completeness arguments below use countable choice to select
 measurable representatives of a sequence of almost-everywhere equivalence
 classes. Subsequence indices can be chosen as the least suitable natural
 numbers, so their recursive selection needs no additional dependent-choice
-principle. These assumptions concern the quotient-space proofs; the
-preceding monotone and dominated convergence arguments concern already
-given measurable functions.
+principle. No other step of this chapter uses a choice principle. In
+particular, the exceptional sets that belong to given measurable functions
+need not be chosen: they are explicit measurable sets, such as
+$\{|f_n|>g\}$ and $\{\limsup_n|f_n-f|>0\}$ in the proof of
+Theorem~\ref{thm:dominated_convergence}.
 
 \begin{lemma}[Tail integrals and small sets]
 For $f\in L^1(\mu)$ on any positive measure space,

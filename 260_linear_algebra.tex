@@ -13,8 +13,8 @@ A matrix $A$ over a set $S$ is a function
 A:\{1,\ldots,m\}\times\{1,\ldots,n\}\longrightarrow S
 \]
 for specified nonnegative integer dimensions $m,n$. Its entry in row $i$ and column $j$ is
-$A(i,j)$. If zero dimensions are allowed, the corresponding index set is
-empty. Addition and multiplication of matrices require further structure
+$A(i,j)$. If $m=0$ or $n=0$, then $A=\emptyclass$, so $A$ alone does not
+determine $m$ and $n$. Addition and multiplication of matrices require further structure
 on $S$.
 \end{definition}
 
@@ -28,8 +28,12 @@ For functions $f_1$ and $f_2$, define
 \end{definition}
 This relation combines two graph entries with the same input $m$ into a
 single entry with paired output $(k,v)$. When $f_1:M\to K$ and
-$f_2:M\to L$, it records the graph-level construction of the map
-$m\mapsto(f_1(m),f_2(m))$ into $K\times L$. This is the pairing of maps
+$f_2:M\to L$, its range is the graph of the map
+$m\mapsto(f_1(m),f_2(m))$ into $K\times L$:
+\[
+\ran(\mbox{combine}(f_1,f_2))=\cc{(m,(f_1(m),f_2(m)))}{m\in M}.
+\]
+This is the pairing of maps
 with a common domain in the category of sets and functions.
 
 \subsection{Finite-dimensional normed spaces}
@@ -120,7 +124,8 @@ In a finite-dimensional normed space, every closed bounded set is compact,
 and the weak topology agrees with the norm topology.
 \end{corollary}
 \Proof
-The coordinate estimates carry bounded sets into bounded coordinate boxes
+In the zero-dimensional case the space is a single point with only one
+topology, and both assertions are clear. Otherwise the coordinate estimates carry bounded sets into bounded coordinate boxes
 and carry finite coordinate nets back to finite norm nets. Hence a bounded
 set is totally bounded. A closed set is complete by the preceding
 corollary, so closed bounded sets are compact by the metric criterion.
@@ -135,14 +140,13 @@ is contained in the norm ball of radius $\varepsilon$ by the upper
 estimate. Translations give the same conclusion at any centre, so every
 norm-open set is weakly open. Conversely every continuous linear
 functional is norm-continuous by definition, so the weak topology is
-coarser than the norm topology. They are equal. In the zero-dimensional
-case there is only one topology.
+coarser than the norm topology. They are equal.
 \Done
 
 \begin{corollary}[Linear maps and finite-dimensional range]
 Every linear map from a finite-dimensional normed space $E$ into a
-normed space $F$ is bounded. More generally, if a linear map $T:E\to F$
-is bounded and its range is finite-dimensional, then the image of the
+normed space $F$ is bounded. If $E$ is an arbitrary normed space and
+$T:E\to F$ is a bounded linear map with finite-dimensional range, then the image of the
 closed unit ball has compact closure in $F$. Neither space needs to be
 complete in this latter assertion.
 \end{corollary}
