@@ -22,8 +22,7 @@ The proofs in MKTD1A are built on common lemmas, so their axioms are not always 
 proofs of the entries displayed in this chapter use only
 \texttt{axm\_equal\_elements}, \texttt{axm\_heredity}, \texttt{axm\_pair\_set}, \texttt{axm\_exponent} (powerset), \texttt{axm\_omega\_is\_set}, \texttt{axm\_regularity},
 \texttt{axm\_tarski\_universes}, \texttt{axm\_size\_limitation\_intro}, \texttt{axm\_size\_limitation\_elim} and \texttt{axm\_global\_choice}. The following entries do not use
-\texttt{axm\_global\_choice}: those of Section~\ref{sec:ordinal_operations_laws}, \texttt{thm\_omega\_closed\_under\_sum}, \texttt{thm\_omega\_closed\_under\_product},
-\texttt{thm\_aleph\_sequence\_exists} and \texttt{thm\_aleph\_strictly\_increasing}. Neither limitation of size nor choice is used by \texttt{thm\_omega\_cardinal} and the entries
+\texttt{axm\_global\_choice}: those of Section~\ref{sec:ordinal_operations_laws}, \texttt{thm\_omega\_closed\_under\_sum} and \texttt{thm\_omega\_closed\_under\_product}. Neither limitation of size nor choice is used by \texttt{thm\_omega\_cardinal} and the entries
 of Proposition~\ref{prop:class_arithmetic_laws} marked there.
 The page of each entry on the site lists the axioms of its proof.
 % no-pedestalstmt: axm_equal_elements -- Named only as an axiom that the proofs use.
@@ -361,7 +360,7 @@ All these classes receive an injection from $X$. For the converse, $X\times Y\pr
 Let $\omega\preccurlyeq X$ and $I\preccurlyeq X$, and let $x\preccurlyeq X$ for every $x\in I$. Then $\bigcup I\preccurlyeq X$. In particular a countable union of countable sets is countable.
 \end{theorem}
 \begin{proof}
-For $x\in I$ choose an injection $g_x:x\to X$; it is a set because $x$ is one. For $y\in\bigcup I$ choose $x(y)\in I$ with $y\in x(y)$. Both choices use global choice, or choice for sets if $I$ is a set. Then $y\mapsto(x(y),g_{x(y)}(y))$ is an injection
+For $x\in I$ choose an injection $g_x:x\to X$; it is a set because $x$ is one. For $y\in\bigcup I$ choose $x(y)\in I$ with $y\in x(y)$. Both choices use global choice, or choice for sets if $I$ and $X$ are sets. Then $y\mapsto(x(y),g_{x(y)}(y))$ is an injection
 $\bigcup I\to I\times X$, and $I\times X\preccurlyeq X\times X\preccurlyeq X$.
 \end{proof}
 \begin{footnotesize}
@@ -483,14 +482,15 @@ $e(f)\in A\subseteq\bigcup S$ lies in some $s\in S$. So $f(s)\in D_s$, a contrad
 \end{flushleft}
 \end{footnotesize}
 
-MKTD1A defines the cofinality of an ordinal $a$ by functions: $\operatorname{Cofinality}(a)$ is the least ordinal $b$ with a function $g:b\to a$ such that every $x\in a$ is contained in some $g(y)$, $y\in b$. For infinite cardinals this is the following definition by subsets: $\operatorname{Cofinality}(a)\subseteq|S|$ for every $S\subseteq a$ such that every $x\in a$ is contained in a member of $S$ (\texttt{thm\_cofinality\_least}), and some such $S$ has $|S|=\operatorname{Cofinality}(a)$ (\texttt{thm\_cofinal\_subclass\_exists}).
+MKTD1A defines the cofinality of an ordinal $a$ by functions: $\operatorname{Cofinality}(a)$ is the least ordinal $b$ with a function $g:b\to a$ such that $\forall x\in a\,\exists y\in b,\ x\subseteq g(y)$. For infinite cardinals this is the following definition by subsets: $\operatorname{Cofinality}(a)\subseteq|S|$ for every $S\subseteq a$ with $\forall x\in a\,\exists s\in S,\ x\subseteq s$ (\texttt{thm\_cofinality\_least}), and some such $S$ has $|S|=\operatorname{Cofinality}(a)$ (\texttt{thm\_cofinal\_subclass\_exists}).
 % no-pedestalstmt: thm_cofinality_least -- New on 2026-12-28; the statement file comes with the next site run.
 % no-pedestalstmt: thm_cofinal_subclass_exists -- New on 2026-12-28; the statement file comes with the next site run.
 \begin{definition}[Cofinality]
 \label{def:cofinality}
 Let $\kappa$ be an infinite cardinal. Its cofinality $\operatorname{cf}(\kappa)$ is the least of the cardinals $|S|$ with $S\subseteq\kappa$ and $\bigcup S=\kappa$. The cardinal $\kappa$ is \emph{regular} if $\operatorname{cf}(\kappa)=\kappa$.
 \end{definition}
-The set $S=\kappa$ is allowed because $\kappa$ is a limit ordinal, so $\operatorname{cf}(\kappa)\leq\kappa$.
+The set $S=\kappa$ is allowed because $\kappa$ is a limit ordinal, so $\operatorname{cf}(\kappa)\leq\kappa$. For the same reason $\bigcup S=\kappa$ says the same as
+$\forall x\in\kappa\,\exists s\in S,\ x\subseteq s$, for $S\subseteq\kappa$: if $x+1\subseteq s$, then $x\in s$, and if $x\in s$, then $x\subseteq s$.
 \begin{corollary}[Consequences for cofinality]
 \label{cor:cofinality}
 Let $\kappa$ be an infinite cardinal. Then
