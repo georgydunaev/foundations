@@ -21,12 +21,64 @@ statements about membership and inclusion respectively.
 \]
 \end{theorem}
 \begin{proof}
-A class is nonempty exactly when it has a member. By comprehension,
+A class is nonempty exactly when it has a member (the nonemptiness
+criterion, proved below from the definitions alone). By comprehension,
 $z\in\cc{y}{\psi}$ holds exactly when $z$ is a set and $\psi[z/y]$ holds.
 Thus a member of the comprehension supplies the required witness, and any
 such set witness is a member of the comprehension.
 \end{proof}
 \fi
+
+\begin{theorem}[membership in a subclass]
+Any element of a subclass is in the class.
+\[
+(x\in A)\land(A\subseteq B)\implies(x\in B)
+\label{thm:element of subclass}
+\]
+\end{theorem}
+\ProofNoPar
+\[
+(A\subseteq B)
+\IMPLIES
+(\forall x\in A,\ x\in B)
+\tag{by def of subclass \myref{def:subclass}}
+\]
+\[
+(x\in A)
+\LAND
+(\forall x\in A,\ x\in B)
+\IMPLIES
+(x\in B)
+\tag{by restricted specification elimination}
+\]
+\Done
+
+\begin{theorem}[is in class then is set]
+For any terms $A$ and $B$,
+%\[A\set \land B\in A \rightarrow B\set\]
+\[
+(B\in A)
+\implies
+(B\set)
+\]
+\label{thm:in class then set}
+\end{theorem}
+\Proof
+Assume $(B\in A)$. To show: $(B\set)$. Choose a variable $Y$
+not free in either term $A$ or $B$.
+\[
+(B\in A)
+\IMPLIES
+(\exists Y,\  B\in Y)
+\tag{by right--exists--intro}.
+\]
+\[
+(\exists Y,\  B\in Y)
+\IMPLIES
+(B\set)
+\tag{introduced by set's definition}.
+\]
+\Done
 
 \begin{theorem}[V is maximal]
 Every class is a subclass of the class of all sets.
@@ -126,7 +178,7 @@ The claim has been proven.
 (\forall x,\ x\in A \iff x\in B)
 \IMPLIES
 (A=B)
-\tag{by \myref{axm:extensionality}}
+\tag{by \myref{axm:extensionality2}}
 \]
 \Done
 MKTD1A checks the last step as \texttt{thm\_extensionality}; there the hypothesis is the equivalence of the memberships, not the two inclusions:
@@ -250,57 +302,6 @@ criterion for $A\isempty$.
 Negate the emptiness criterion and use classical double-negation
 elimination. Thus $A\ne\emptyclass$ holds exactly when
 $\exists w\,(w\in A)$.
-\Done
-
-\begin{theorem}[membership in a subclass]
-Any element of a subclass is in the class.
-\[
-(x\in A)\land(A\subseteq B)\implies(x\in B)
-\label{thm:element of subclass}
-\]
-\end{theorem}
-\ProofNoPar
-\[
-(A\subseteq B)
-\IMPLIES
-(\forall x\in A,\ x\in B)
-\tag{by def of subclass \myref{def:subclass}}
-\]
-\[
-(x\in A)
-\LAND
-(\forall x\in A,\ x\in B)
-\IMPLIES
-(x\in B)
-\tag{by restricted specification elimination}
-\]
-\Done
-
-\begin{theorem}[is in class then is set]
-For any terms $A$ and $B$,
-%\[A\set \land B\in A \rightarrow B\set\]
-\[
-(B\in A)
-\implies
-(B\set)
-\]
-\label{thm:in class then set}
-\end{theorem}
-\Proof
-Assume $(B\in A)$. To show: $(B\set)$. Choose a variable $Y$
-not free in either term $A$ or $B$.
-\[
-(B\in A)
-\IMPLIES
-(\exists Y,\  B\in Y)
-\tag{by right--exists--intro}.
-\]
-\[
-(\exists Y,\  B\in Y)
-\IMPLIES
-(B\set)
-\tag{introduced by set's definition}.
-\]
 \Done
 
 \begin{theorem}[a class with exactly one member]

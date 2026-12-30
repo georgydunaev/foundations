@@ -3,7 +3,7 @@
 %(Previous implementation)
 \section{Relational image and glare}
 
-\paragraph{Uses and provides.} Uses: relations as classes of ordered pairs of sets (ordered-pair chapter) and unions. Provides: the relational image and its universal counterpart, glare, with their order structure and identities, and a choice function with the epsilon operator.
+\paragraph{Uses and provides.} Uses: relations as classes of ordered pairs of sets (ordered-pair chapter) and unions; the last section also uses ordinals, and an injection $\V\to\On$ that the L\'evy chapter obtains from limitation of size. Provides: the relational image and its universal counterpart, glare, with their order structure and identities, and a choice function with the epsilon operator.
 
 In this section, relations have set arguments: $F\subseteq\V\times\V$.
 The image uses an existential condition; the author's term \emph{glare}
@@ -412,6 +412,14 @@ In that case its membership conclusion and comprehension give
 $\varphi$ of the selected member. The substitution assertion uses the
 ordinary total class-language semantics and its freshness conditions.
 \Done
+
+MKTD1A postulates the witness property for its own operator $\varepsilon$ as
+\texttt{axm\_global\_choice}, also when $\{x:\varphi\}$ is a proper class:
+\[
+\pedestalstmt{axm_global_choice}
+\]
+This axiom does not fix the value for an empty $\{x:\varphi\}$, so it gives only the
+direction from right to left of the displayed equivalence.
 
 \begin{corollary}[Preserving an already chosen set selector]
 If $c$ is the global choice function originally fixed on nonempty sets,

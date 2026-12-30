@@ -308,6 +308,9 @@ Assume $(x\in\union A)$. To show:$(x\in A)$.
 (x\in A)
 \]
 \Done
+A class $A$ is called transitive when $A\subseteq\power A$, that is, when every
+member of $A$ is a subclass of $A$; the ordinals chapter writes this as $\Tr(A)$
+(\myref{def:transitiveClass}).
 \begin{theorem}[transitive through union]
 \[
 \left(A \transitive\middle)\iff \middle(\union A\subseteq A\right)
@@ -315,7 +318,7 @@ Assume $(x\in\union A)$. To show:$(x\in A)$.
 \label{thm:transitive through union}
 \end{theorem}
 \Proof
-By \myref{thm:UACA=ACPA}.
+By the definition of transitivity and \myref{thm:UACA=ACPA}.
 \Done
 In MKTD1A transitivity is defined by the inclusion of every member,
 \texttt{def\_transitive\_class}:
