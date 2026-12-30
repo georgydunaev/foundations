@@ -11,10 +11,10 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `010_logic.tex` | not yet | |
 | `060_axioms.tex` | 2026-12-30, agent `book-text`, `eb6ff21`; read completely | For a variable $n\in\omega$ the text does not say what a sequence $A_1,\dots,A_n$ of classes is (definition of Dunaev $n$-tuples) |
 | `070_ordered_pair.tex` | 2026-12-30, agent `book-text`, `eb6ff21`; read completely, the Coq excerpt not compiled | Morse's pair: no source, and its injectivity is not stated or proved |
-| `100_class_theory.tex` | not yet | |
-| `140_setness.tex` | not yet | |
-| `190_union_intersection.tex` | not yet | |
-| `220_simpler_img_thms.tex` | not yet | |
+| `100_class_theory.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | The source of the relative consistency of set choice without global choice (Hamkins, MathOverflow 301017) was not reachable, so not checked |
+| `140_setness.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | none |
+| `190_union_intersection.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | none |
+| `220_simpler_img_thms.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | none |
 | `150_ordinals.tex` | not yet | |
 | `120_induction_recursion.tex` | not yet | |
 | `170_paradoxes.tex` | not yet | |

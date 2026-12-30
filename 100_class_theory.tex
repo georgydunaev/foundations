@@ -6,7 +6,7 @@
 \section{Class Theory Overview}
 \label{sec:class_theory_overview}
 
-\paragraph{Uses and provides.} Uses: the axioms chapter and the ordered-pair chapter. Provides: an overview of Morse--Kelley and NBG comprehension, what the minimal comprehension principles do not imply, the comparison of Dunaev and Kuratowski pairs of classes, binders, finite class-lists over Dunaev pairs (defined within the core), and indexed unions in set universes.
+\paragraph{Uses and provides.} Uses: the axioms chapter and the ordered-pair chapter; the last subsection also uses ordinals, cardinality and the diagonal argument of the limitation-of-size chapter, none of which rests on it. Provides: an overview of Morse--Kelley and NBG comprehension, what the minimal comprehension principles do not imply, the comparison of Dunaev and Kuratowski pairs of classes, binders, finite class-lists over Dunaev pairs (defined within the core), and indexed unions in set universes.
 
 This section summarizes the Morse--Kelley (MK) and
 von Neumann--Bernays--G\"odel (NBG) principles used in the classical
@@ -209,7 +209,8 @@ $X$ is a member of $\cc{x}{\phi(x)}$ only when $X \in V$. Consequently, the
 singleton $\{A\} = \cc{x}{x = A}$ equals the empty class $\emptyclass$ whenever
 $A \notin V$ is a proper class, and the Kuratowski pair
 $\kuratowskipair{A}{B} = \{\{A\}, \{A, B\}\}$ collapses to $\{\emptyclass\}$
-whenever $A$ and $B$ are proper classes, destroying injectivity of projections.
+whenever $A$ and $B$ are proper classes, so the pair no longer determines its
+components.
 Therefore, Kuratowski pairs must never be used for proper classes or general
 class-level pairing. A pair of classes instead tags the members of its
 components. The simplest pair of this kind uses Kuratowski pairs of sets as tags:
@@ -226,9 +227,11 @@ uniquely for all classes $A, B$.
 
 The Dunaev tagged pairs of Sections~\ref{sec:ordered_pairs_foundations}
 and~\ref{sec:dunaev_tagged_ordered_pair} follow the same idea with other tags,
-and the three constructions are different classes: $T(\emptyclass,\emptyclass)$
-is empty, whereas the marker pair of \texttt{def\_dunaev\_ordered\_pair} is
-never empty. In the rest of this section $\pair{A}{B}$ denotes the marker pair.
+and the three constructions are different. The marker pair of
+\texttt{def\_dunaev\_ordered\_pair} is never empty, whereas $T$ and the recursive
+pair $P$ are empty at $(\emptyclass,\emptyclass)$. With $0=\emptyclass$ and
+$1=\{0\}$, the latter two differ at $(0,1)$: $T(0,1)=\{\kuratowskipair{1}{0}\}$
+and $P(0,1)=\{1\}$, where $0\in 1$ but $0\notin\kuratowskipair{1}{0}$. In the rest of this section $\pair{A}{B}$ denotes the marker pair.
 
 \subsection{Binders: Quantifiers, Class Comprehension, and Descriptors}
 \label{subsec:binders_overview}
@@ -321,7 +324,7 @@ The exported index statements of \texttt{def\_class\_preuniverse}, \texttt{def\_
 \pedestalstmt{def_tight_class}
 \]
 For classes $A,B$, MKTD1A writes $G:A\to B$ when $G$ is a class
-function with domain $A$ and $G[A]\subseteq B$.
+function with domain $A$ and $\ran(G)\subseteq B$.
 \[
 \resizebox{\linewidth}{!}{\pedestalstmt{def_class_map}}
 \]
@@ -443,9 +446,8 @@ Taking $B=\On$ in the forward direction gives
 \pedestalstmt{thm_universal_tightness_implies_ordinal_injection}
 \]
 An injection $j:\V\to\On$ supplies global choice: select from each
-nonempty set its unique member of least $j$-value. The release target
-permits global choice, because the cardinal-valued size-limitation axiom alone
-is not enough. With choice for sets,
+nonempty set its unique member of least $j$-value. The cardinal-valued
+size-limitation axiom alone is not enough for this. With choice for sets,
 that axiom holds even when global choice fails: each set has a set ordinal
 as its cardinal, and each proper class has the default cardinal $\On$.
 Thus it cannot supply the required class injection. The full MKTD1A system
@@ -466,8 +468,9 @@ The wellordering argument above is not used for arbitrary proper classes; the la
 % no-pedestalstmt: thm_class_universe_indexed_union_closed -- The text states it in words; the ordinal chapter lists it with the stage laws.
 Entry \texttt{thm\_class\_universe\_indexed\_union\_closed} states indexed-union
 closure for every class-universe $U$, set or proper class. Its proof is a variant
-of the diagonal argument above that needs no wellordering of $U$. Suppose
-$e$ is an injection of $U$ into the union $Y$ of the classes $X_i$, $i\in J$.
+of the diagonal argument above that needs no wellordering of $U$. Let
+$J\in U$ and $X_i\in U$ for $i\in J$, and suppose
+$e$ is an injection of $U$ into the union $Y$ of the $X_i$.
 Let $D_i$ be the class of those $x\in U$ for which some $g\in U$ satisfies
 $e(g)\in X_i$, $(i,x)\in g$, and $(i,y)\in g$ only for $y=x$. Here $(i,x)$ is the
 Kuratowski pair. Global choice selects such a $g_x$ for each $x\in D_i$, and
