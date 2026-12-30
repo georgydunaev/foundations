@@ -8,7 +8,7 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 
 | Chapter | Reviewed (date, reader, commit read) | Open |
 |---|---|---|
-| `010_logic.tex` | not yet | |
+| `010_logic.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | Undefined: the canonical model $\mathcal M_{\Wau}$ for $\Wau\ne\Fau$; two readings of "large types" in the note on sizes of types; the intended compatibility of $\sim$ with the encoding for $\Fau$ fails for injective codings; the axioms `axm_prop_*` and the rules of modus ponens and instantiation are not shown; the tree of theories at the end of the chapter (`MYTREECOPY.tex`) has no caption or explanation |
 | `060_axioms.tex` | 2026-12-30, agent `book-text`, `eb6ff21`; read completely | For a variable $n\in\omega$ the text does not say what a sequence $A_1,\dots,A_n$ of classes is (definition of Dunaev $n$-tuples) |
 | `070_ordered_pair.tex` | 2026-12-30, agent `book-text`, `eb6ff21`; read completely, the Coq excerpt not compiled | Morse's pair: no source, and its injectivity is not stated or proved |
 | `100_class_theory.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | The source of the relative consistency of set choice without global choice (Hamkins, MathOverflow 301017) was not reachable, so not checked |
