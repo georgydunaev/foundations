@@ -2,14 +2,23 @@
 \input{BEGIN.tex}
 \section{Local Euclidean structure and connectedness}
 
-\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter) and the topology chapter: a manifold is a topological space with set-sized carrier, and charts are set functions into $\mathbb R^n$. The real and complex numbers are taken as given sets; this book does not construct them from $\omega$. It demonstrates that local Euclidean structure and connectedness are statements about sets. Nothing in this chapter is formalised in Obelisk.
+\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter) and the topology chapter: a manifold is a topological space with set-sized carrier, and charts are set functions into $\mathbb R^n$. The real numbers are taken as a given set; this book does not construct them from $\omega$. No choice principle is used. It demonstrates that local Euclidean structure and connectedness are statements about sets. The results on components are not formalised in Obelisk. The prover has theory files over the rules of MKTD3 on other parts of differential geometry (\texttt{texts/differential\_geometry} in its repository). One of them, \texttt{topological\_manifold.obt}, contains the discreteness used in the last remark below: a space in which every point has a chart to a one-point space is discrete, with the equality of any two proofs of a proposition as a named premise. The proofs below do not depend on these files.
 
 Here a manifold is a topological space locally homeomorphic to open
-subsets of $\mathbb R^n$, for a fixed finite $n\geq0$. The results below
+subsets of $\mathbb R^n$, for a fixed finite $n\geq0$: every point lies
+in the domain of a \emph{chart}, a homeomorphism $\varphi:U\to V$ from
+an open $U\subseteq M$ onto an open $V\subseteq\mathbb R^n$. The results below
 use only this local Euclidean property: neither differentiability nor
 the usual additional Hausdorff and second-countability axioms enter
 their proofs. Connectedness is a property of the manifold's topology
 and does not depend on the choice of charts.
+
+A \emph{path} from $p$ to $q$ in $M$ is a continuous map
+$\gamma:[0,1]\to M$ with $\gamma(0)=p$ and $\gamma(1)=q$. A subset
+$S\subseteq M$ is \emph{path connected} if any two points of $S$ are
+joined by a path in $S$. The \emph{path components} of $M$ are the classes
+of the relation ``there is a path from $p$ to $q$'', and its
+\emph{connected components} are the maximal nonempty connected subsets.
 
 \begin{lemma}[Small path-connected coordinate neighbourhoods]
 Every point of a manifold has a base of open path-connected
@@ -42,7 +51,8 @@ also makes every path component closed, as its complement is the
 union of the others.
 
 A path-connected set is connected: a separation would pull back
-along a path joining its two sides to a separation of $[0,1]$.
+along a path joining its two sides to a separation of $[0,1]$, which
+is connected (proved in the topology chapter).
 Conversely, any connected subset meeting $C$ must lie in $C$, since
 the relatively open sets obtained from $C$ and its complement would
 otherwise separate it. Hence $C$ is precisely the maximal connected
@@ -51,8 +61,8 @@ components, which proves both assertions.
 \end{proof}
 
 \begin{corollary}[Locally constant data on a connected manifold]
-If $M$ is nonempty and connected and $f:M\to D$ is locally constant,
-then $f$ is constant. Equivalently, every continuous map from $M$ to
+If $M$ is nonempty and connected and $f:M\to D$ is locally constant
+(every point has a neighbourhood on which $f$ is constant), then $f$ is constant. Equivalently, every continuous map from $M$ to
 a discrete space has one-point image.
 \end{corollary}
 \begin{proof}

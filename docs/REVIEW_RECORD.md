@@ -25,22 +25,22 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `131_class_polynomial_trees.tex` | 2026-12-30, agent `book-text`, `e3097f3`; read completely | none |
 | `132_type_theories.tex` | 2026-12-30, agent `book-text`, `e3097f3`; read completely, compared with the rule and model articles of the prover | The article *Models of MKTD2* states its soundness as a list of obligations, not as a proof |
 | `160_some_order_theory.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | none |
-| `180_many-valued.tex` | not yet | |
+| `180_many-valued.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
 | `230_analysis.tex` | 2026-12-30, agent `book-text`, `931423b`; read completely | Amann and Escher, *Analysis I--III*, is named as background but is not in `references.bib` |
 | `250_topology.tex` | 2026-12-30, agent `book-text`, `4247ad8`; read completely | Section 1.6 of May and Pishevar was not reachable, so not checked; "hereditary" and "weakly hereditary" are undefined, as the text says |
 | `260_linear_algebra.tex` | 2026-12-30, agent `book-text`, `931423b`; read completely | none |
 | `270_measure_theory.tex` | 2026-12-30, agent `book-text`, `4247ad8`; read completely | Lebesgue measure on $\mathbb R$ is not constructed in the book, but examples in `280_functional_analysis.tex` and `290_probability_theory.tex` use it without a citation |
 | `280_functional_analysis.tex` | 2026-12-30, agent `book-text`, `6752d98`; read completely | Lebesgue measure is used in examples and not constructed in the book; the two linked lecture notes (Driver, Theorem 11.31, and the Rutgers notes on Dunford--Pettis) were not reachable, so not checked, and are not in `references.bib` |
 | `290_probability_theory.tex` | 2026-12-30, agent `book-text`, `6752d98`; read completely | Lebesgue measure in the examples is taken as given, without a citation |
-| `300_category_theory.tex` | not yet | |
-| `310_differential_geometry.tex` | not yet | |
-| `198_debruijn_substitution.tex` | not yet | |
-| `199_languages.tex` | not yet | |
-| `200_uniqueness.tex` | not yet | |
-| `210_partial_functions_semantics.tex` | not yet | |
-| `110_family_evaluation.tex` | not yet | |
-| `020_descriptors.tex` | not yet | |
-| `030_alternative_semantics.tex` | not yet | |
-| `040_old_variant_of_iota_defs.tex` | not yet | |
-| `050_prooftrees.tex` | not yet | |
-| `330_restricted_quantifiers.tex` | not yet | |
+| `300_category_theory.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | If $\Set$ is the category of all sets and $C$ is large, $[C^{op},\Set]$ is not a class of the core; the text assumes a larger framework and does not write the statements out for this case |
+| `310_differential_geometry.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
+| `198_debruijn_substitution.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
+| `199_languages.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The linked lecture notes (Carnegie Mellon, lecture 21) were not reachable, so not checked, and are not in `references.bib` |
+| `200_uniqueness.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
+| `210_partial_functions_semantics.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The paper of Farmer and Guttman was not reachable, so the numbers PFOL7, PFOL8, PFOL10, PFOL11 and the section numbers were not checked against it; it is cited in a footnote and not in `references.bib` |
+| `110_family_evaluation.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The branch "exception \_ else undef" in the first definition (value) is not explained; in the outdated family constructor the remark that "term $s$ can contain $x$ as a free variable" contradicts that $s$ is a variable different from $x$; `lem_family_ext` and `def_pure_graph` have no statement file in `generated/latex/`, so the text only names them |
+| `020_descriptors.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none beyond the design questions that the text itself calls open |
+| `030_alternative_semantics.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none beyond the operation `setify`, which the text itself says is not defined |
+| `040_old_variant_of_iota_defs.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The notation $F(x)$ has three local meanings in the first subsection, as the text announces |
+| `050_prooftrees.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The printed listing `presentation.ML` was not compared with the prover |
+| `330_restricted_quantifiers.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |

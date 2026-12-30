@@ -2,7 +2,7 @@
 \input{BEGIN.tex}
 \section{Category theory}
 
-\paragraph{Foundations used.} This chapter uses the core (the paragraph ``The core'' of the axioms chapter), and in particular Tarski's axiom: every set is an element of a set-sized universe, so a category that is small relative to a universe $U$ has its functor category inside a larger universe that contains $U$. Every choice principle used below (it is named where it is used) is a consequence of the global choice of the core. It demonstrates that large categories such as the category of all sets of a universe, and their functor categories, are objects of the theory, not informal collections. Nothing in this chapter is formalised in Obelisk.
+\paragraph{Foundations used.} This chapter uses the core (the paragraph ``The core'' of the axioms chapter), and in particular Tarski's axiom: every set is an element of a set-sized universe, so for a category $C$ that is small relative to a universe $U$, and for the category $\Set$ of the elements of $U$, the functor category $[C^\op,\Set]$ lies in every larger universe $U'$ with $U\in U'$. No choice principle is used below: every object and arrow that a proof takes is given or uniquely determined. It demonstrates that large categories such as the category of all sets of a universe, and their functor categories, are objects of the theory, not informal collections. The general theory of this chapter is not formalised in Obelisk. Two special cases are: the theorem \texttt{yoneda} of the theory file of SimplexTT proves $\Psi_x(f)=G(f)(\Psi_A(1_A))$, the second half of the proof of the Yoneda lemma, for the presheaves on the category of simplexes (\href{https://obeliskproofassistant.github.io/rules/simplextt_rules.pdf}{\emph{Rules of SimplexTT}}, section ``The model''); and MKTD1A proves recursion into every algebra and corecursion from every coalgebra for its W-types and for its M-types with set-sized arities (Section~\ref{sec:WM_MKTD1A}).
 
 This section develops the author's Hom-functor construction and its
 Yoneda correspondence. The essential distinction is between
@@ -15,12 +15,15 @@ if $g:X\to Y$ and $f:Y\to Z$, then $f\circ g:X\to Z$. Thus its typed form is
 \[
 \circ:\Hom_C(Y,Z)\times\Hom_C(X,Y)\longrightarrow\Hom_C(X,Z).
 \]
+Composition is associative, and $1_X\in\Hom_C(X,X)$ is the identity of $X$:
+$1_Y\circ g=g=g\circ1_X$ for $g:X\to Y$.
 The opposite category has the same objects and
 $\Hom_{C^\op}(X,Y)=\Hom_C(Y,X)$, with composition reversed.
 
-We assume that $C$ is locally small: each $\Hom_C(X,Y)$ is a set.
 The notation $\Set$ denotes the category of sets in the chosen size
-convention. Functors and natural transformations are considered in an
+convention: of all sets, or of the elements of a universe. We assume that
+$C$ is locally small in the same convention:
+$\Hom_C(X,Y)\in\Ob_\Set$ for all $X,Y\in\Ob_C$. Functors and natural transformations are considered in an
 ambient framework large enough to contain them; local smallness alone
 does not make the collection of all functors a set. One may, for example,
 work with a small $C$ relative to a chosen universe and use a larger
@@ -28,10 +31,10 @@ ambient universe for the functor category. The calculations below are
 componentwise and do not depend on this particular choice of framework.
 
 \begin{note}[Comparison with the Obelisk Yoneda summary]
-The newer portal's \texttt{yoneda\_ai.html} gives the same correspondence
+The page \href{https://obeliskproofassistant.github.io/yoneda_ai.html}{\texttt{yoneda\_ai.html}} gives the same correspondence
 $\eta\mapsto\eta_A(1_A)$ and inverse $u\mapsto(f\mapsto G(f)(u))$
-proved below. Its discussion of ``functor classes'' needs a size
-interpretation: an individual functor may have a class-sized graph,
+proved below. It distinguishes the same sizes as the text above:
+an individual functor may have a class-sized graph,
 while a collection of all such graphs can lie at a higher level.
 Impredicative class comprehension still has sets as members, so it does
 not by itself turn proper-class graphs into members of a class.
@@ -336,7 +339,9 @@ for every $X$ the map
 \Hom_C(X,P)\longrightarrow\Hom_C(X,B)\times\Hom_C(X,D),
 \qquad u\longmapsto(p\circ u,q\circ u)
 \]
-is bijective. If $e:E\to B$ is an equalizer of $f,g:B\to D$, then
+is bijective. If $e:E\to B$ is an equalizer of $f,g:B\to D$, that is,
+if $f\circ e=g\circ e$ and each $u:X\to B$ with $f\circ u=g\circ u$ has
+exactly one factorization $u=e\circ v$, then
 postcomposition with $e$ gives a bijection
 \[
 \Hom_C(X,E)\longrightarrow
