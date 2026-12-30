@@ -9,8 +9,8 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | Chapter | Reviewed (date, reader, commit read) | Open |
 |---|---|---|
 | `010_logic.tex` | not yet | |
-| `060_axioms.tex` | not yet | |
-| `070_ordered_pair.tex` | not yet | |
+| `060_axioms.tex` | 2026-12-30, agent `book-text`, `eb6ff21`; read completely | For a variable $n\in\omega$ the text does not say what a sequence $A_1,\dots,A_n$ of classes is (definition of Dunaev $n$-tuples) |
+| `070_ordered_pair.tex` | 2026-12-30, agent `book-text`, `eb6ff21`; read completely, the Coq excerpt not compiled | Morse's pair: no source, and its injectivity is not stated or proved |
 | `100_class_theory.tex` | not yet | |
 | `140_setness.tex` | not yet | |
 | `190_union_intersection.tex` | not yet | |
