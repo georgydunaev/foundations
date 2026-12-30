@@ -34,13 +34,13 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `290_probability_theory.tex` | 2026-12-30, agent `book-text`, `6752d98`; read completely | Lebesgue measure in the examples is taken as given, without a citation |
 | `300_category_theory.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | If $\Set$ is the category of all sets and $C$ is large, $[C^{op},\Set]$ is not a class of the core; the text assumes a larger framework and does not write the statements out for this case |
 | `310_differential_geometry.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
-| `198_debruijn_substitution.tex` | not yet | |
-| `199_languages.tex` | not yet | |
+| `198_debruijn_substitution.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
+| `199_languages.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The linked lecture notes (Carnegie Mellon, lecture 21) were not reachable, so not checked, and are not in `references.bib` |
 | `200_uniqueness.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
 | `210_partial_functions_semantics.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The paper of Farmer and Guttman was not reachable, so the numbers PFOL7, PFOL8, PFOL10, PFOL11 and the section numbers were not checked against it; it is cited in a footnote and not in `references.bib` |
 | `110_family_evaluation.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The branch "exception \_ else undef" in the first definition (value) is not explained; in the outdated family constructor the remark that "term $s$ can contain $x$ as a free variable" contradicts that $s$ is a variable different from $x$; `lem_family_ext` and `def_pure_graph` have no statement file in `generated/latex/`, so the text only names them |
 | `020_descriptors.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none beyond the design questions that the text itself calls open |
 | `030_alternative_semantics.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none beyond the operation `setify`, which the text itself says is not defined |
-| `040_old_variant_of_iota_defs.tex` | not yet | |
-| `050_prooftrees.tex` | not yet | |
-| `330_restricted_quantifiers.tex` | not yet | |
+| `040_old_variant_of_iota_defs.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The notation $F(x)$ has three local meanings in the first subsection, as the text announces |
+| `050_prooftrees.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The printed listing `presentation.ML` was not compared with the prover |
+| `330_restricted_quantifiers.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |

@@ -98,6 +98,9 @@ occurrences an introduction or elimination rule discharges. Two leaves
 bearing the same formula need not have the same discharge label.
 An occurrence is \emph{open} if no rule between it and the conclusion of the
 tree discharges it.
+An axiom of $\Wau$, taken in universally closed form, may also stand at a
+leaf. It is not counted as an assumption, and since it has no free variables
+the renamings below do not change it.
 
 We use the parameter form of the quantifier rules. Universal introduction
 passes from $\phi(a)$ to $\forall x\,\phi(x)$, with the parameter $a$
@@ -165,7 +168,7 @@ introduction or existential elimination, any newly open assumptions
 come from inserted proofs. The original eigenparameter is absent from
 all their formulas by freshening. Its other freshness requirements,
 including absence from the rule conclusion, are unchanged. Thus these
-quantifier rules also remain valid. Quantifier eliminations and
+quantifier rules also remain valid. Universal eliminations and
 existential introductions retain their original terms and formulas,
 so their substitution side conditions are unchanged. This checks every
 rule of the chosen calculus, and the stated description of open leaves
