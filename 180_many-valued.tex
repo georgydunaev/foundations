@@ -27,8 +27,8 @@ E_R^-(J)&\iff J\neq\emptyclass\ \land\ J\cap R=\emptyclass.
 \end{split}
 \]
 These are assertions of uniform positive and uniform negative evidence.
-For $J=S\times T$, positive evidence is precisely the guarded universal relation
-from the alternative-semantics section. The second uses the complement
+For $J=S\times T$, positive evidence is precisely the guarded lift $R^+(S,T)$
+of Section~\ref{sec:alternative_semantics}. The second uses the complement
 of $R$ on the same candidate domain. It is \emph{not} the classical
 negation of the first.
 
@@ -173,8 +173,11 @@ equals $\Omega$, giving the last assertion.
 For example, with implication expanded as $\neg p\lor q$, the
 classical weakening axiom $p\implies(q\implies p)$ has strict truth
 set $H_p\cap H_q$. It is absent when $p$ is true and $q$ is absent.
-The companion index's classical axiom A01 and its excluded-middle
-axiom use a different, total truth interpretation. They agree with
+The Obelisk axioms \texttt{axm\_prop\_weakening} (A01),
+{\small \pedestalstmt{axm_prop_weakening}}, and
+\texttt{axm\_prop\_excluded\_middle},
+{\small \pedestalstmt{axm_prop_excluded_middle}},
+use a different, total truth interpretation. They agree with
 these clauses on the common region where the relevant atoms are
 present. Thus their validity in the classical calculus and their
 failure at absent assignments here describe different local settings;

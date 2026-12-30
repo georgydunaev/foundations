@@ -84,6 +84,11 @@ one exists; if there is none, every value satisfies $\varphi$, including the
 default. This explanation assumes a nonempty domain and ordinary two-valued
 predicates under the fixed selection. Extending these clauses to predicates
 that themselves take the value $U$ requires further semantic clauses.
+In the total setting MKTD1A proves both clauses for the choice of a set. There
+the sign $\varepsilon$ denotes a total operator, unlike the partial
+$\varepsilon$ of this section:
+{\small \pedestalstmt{thm_exists_via_epsilon}} (\texttt{thm\_exists\_via\_epsilon}) and
+{\small \pedestalstmt{thm_forall_via_epsilon}} (\texttt{thm\_forall\_via\_epsilon}).
 
 The corresponding notation for universal satisfaction is
 \[
@@ -250,7 +255,7 @@ Their marginal sets agree, but their joint values with $c$ do not.
 \Done
 
 This does not invalidate equality of candidate sets in the alternative
-powerset-domain model: there a candidate set is itself the semantic object,
+powerset-domain model of Section~\ref{sec:alternative_semantics}: there a candidate set is itself the semantic object,
 and no further selection correlation is retained. In a shared-selection
 model, a sufficient condition for replacement is pointwise agreement
 $s(v)=t(v)$ at every admitted assignment (together with the ordinary
@@ -314,6 +319,9 @@ with the witness property
 \implies
 (\iota (x\set): \varphi) \in \cc{x}{\varphi}.
 \]
+Both follow from the two axioms on $\iota$ if a true membership statement
+has defined sides, that is, if
+$t\in A\implies t\ldefined$ for every term $t$ and class term $A$.
 For example, if $x$ is a set satisfying $\varphi$ and there is at most one set
 witness, the description is defined:
 \[
