@@ -125,23 +125,23 @@ with the purest and kindest heart.
 This book develops class-theoretic foundations of mathematics alongside a
 prototype proof assistant. Its central aim is to make familiar mathematical
 reasoning explicit enough to support both readable proofs and mechanized
-checking. A second aim is exploratory: descriptors, class-valued families,
+checking. A second aim is exploratory: descriptors (expressions for
+``the $x$ such that $\varphi$'' or ``some $x$ such that $\varphi$''), class-valued families,
 and types offer several ways to express constructions that ordinary notation
 leaves implicit.
 
 The chapters record more than one foundational approach. Each section should
 be read with its own stated language, assumptions, and interpretation of
 terms. In particular, a change from total evaluation to partial descriptors,
-or from classes to conglomerates, changes the context in which formulas are
+or from classes to conglomerates, changes how formulas are to be
 understood. The guide that follows the contents identifies these approaches
-and suggests a route through them. The implementation's chosen semantics is
-one thread of the book; the other threads retain their own mathematical
-purpose.
+and suggests a route through them. The implementation uses one of the semantics in
+the book; the others are studied for their own sake.
 
 This is a developing manuscript. Some sections contain detailed arguments;
-others formulate proposals or record proof sketches. Local notes identify
-these differences so that an unfinished argument can be studied without
-being mistaken for an established result.
+others formulate proposals or record proof sketches. Local notes say
+which is which, so that an unfinished argument is not mistaken for an
+established result.
 
 One motivating proposal concerns the relation between ZFC and a system
 consisting of the logical axioms, class extensionality, unbounded class
@@ -150,13 +150,12 @@ construction, and the assertion that at least one set exists:
 If ZFC is contradictory, then this class-theoretic system is contradictory.
 \end{quote}
 The direction of this proposed implication matters: it would transfer
-consistency from the class-theoretic system to ZFC. Its justification requires
+consistency from the class-theoretic system to ZFC. To justify it, one needs
 precise versions of the listed axioms and a derivation or interpretation;
-the formulation here introduces the question rather than supplying that
-argument. Theorem~\ref{thm:minimal_class_countermodel} gives a two-object
+that argument is not given here. Theorem~\ref{thm:minimal_class_countermodel} gives a two-object
 model of the bare relational comprehension principles just listed. That
 model has no infinite set, so a direct derivation of the usual set axioms
-needs additional principles. It does not address a richer language with
+needs additional principles. The model says nothing about a richer language with
 extra constructors or reflection rules. Identifying those extra principles
 is part of making the motivating proposal precise.
 
@@ -189,7 +188,7 @@ The accompanying work has three strands:
 \item experiments with interpretable dependent types for Poly/ML, intended
   to explore a more expressive metatheory.
 \end{enumerate}
-The files in this repository document the available work. Code excerpts in
+Code excerpts in
 the book are identified as prototypes where their implementation is
 incomplete.
 

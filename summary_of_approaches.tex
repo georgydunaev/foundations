@@ -5,11 +5,11 @@
 \addcontentsline{toc}{chapter}{Guide to the Five Foundational Approaches}
 
 The book explores several ways to express classes, choice, partiality, and
-types. This guide locates those approaches and distinguishes their local
-assumptions. The term \emph{active} describes the proof-compiler development;
-it is not a ranking of the mathematical value of the other sections.
-Inclusion in one book does not assert a common semantics or a proved
-translation between approaches.
+types. This guide says where in the book each approach is and what it
+assumes. The word \emph{active} marks the approaches of the proof-compiler development;
+it does not rank the mathematical value of the other sections.
+That the approaches stand in one book does not mean that they have a common
+semantics or that a translation between them is proved.
 
 \paragraph{How to read a section.}
 First identify what its variables and terms denote, which quantifiers it
@@ -26,8 +26,8 @@ not a reason to dismiss the idea it investigates.
 \item $X\set$ is the assertion that $X$ is a set. Every class is a
 subclass of $\V$, but only sets are members of $\V$.
 \item $!x,\varphi$ means that at most one $x$ satisfies $\varphi$;
-$\exists!x,\varphi$ additionally asserts existence. A semisingleton
-may therefore be empty.
+$\exists!x,\varphi$ additionally asserts existence. A semisingleton,
+a class with at most one member, may therefore be empty.
 \item In the class-axiom chapter, $\Dom(F)$ records represented
 arguments, including those with proper-class values; $\dom(F)$ selects
 arguments whose guarded evaluations are sets. In ordinary graph
@@ -37,9 +37,9 @@ Check the local definition when moving between these settings.
 An image formed from evaluated values is a different operation for
 families encoding proper-class values. The image chapter states which
 one it uses.
-\item Pair notation and descriptor notation are interfaces, not a
-guarantee that two sections use identical codes or off-domain values.
-The corresponding local definitions determine their interpretation.
+\item That two sections use the same notation for pairs or descriptors does not
+mean that they use identical codes or off-domain values.
+The definitions in each section determine what the notation means.
 \end{itemize}
 
 \section{Active Mainline: Approaches 1 and 2}
@@ -79,10 +79,11 @@ V,&\text{otherwise}.
 The subscript here distinguishes conventions for the reader. Unconditional
 union evaluation returns $\emptyclass$ on an absent fibre; guarded evaluation
 returns $V$. Both are total and agree when a fibre is represented. Neither
-is the partial description used in PFOL. The newer export also displays a
+is the partial description used in Farmer's Partial First-Order Logic
+(PFOL, Alternative~4 below). The newer export also displays a
 family-evaluation theorem with the required domain premise. The former
-unguarded statement is corrected in the source and current generated report;
-this repair does not identify the two off-domain conventions.
+statement without this premise is corrected in the source and in the current generated report;
+the two off-domain conventions remain different.
 
 The principal sources are
 \texttt{presentation.ML}, \texttt{060\_\allowbreak axioms.tex}, and
@@ -241,10 +242,8 @@ The chapter \texttt{020\_\allowbreak descriptors.tex} supplies the descriptor co
 its finite selection model.
 The historical iota and family constructions introduce further local variants.
 A heading marked as an outline or a proof sketch indicates the extent of the
-current development. The Alexandrov section now proves the correspondence
+current development. The Alexandrov section proves the correspondence
 between preorders and topologies closed under arbitrary intersections,
-including its continuity and separation criteria. The unspecified Strang
-placeholder is retained as source but excluded from the assembled book. Changing a
-\verb|\topic| title does not and cannot switch foundations.
+including its continuity and separation criteria.
 
 \input{END.tex}
