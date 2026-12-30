@@ -21,7 +21,7 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `080_azriel_levi_union_thm.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
 | `090_proving_limitation_of_size.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
 | `155_ordinal_cardinal_arithmetic.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | Six entries on cofinality have no statement file in `generated/latex/` yet, so the text only names them |
-| `130_classes_as_types.tex` | not yet | |
+| `130_classes_as_types.tex` | 2026-12-30, agent `book-text`, `e3097f3`; read completely | "Small" and "tiny" type are used in two ways (the subsection on lists of values of a small type, and the subsection on further models of $\Pi$--types); the "axioms" on concatenation of class lists give only its type; the subsection on ordered pairs only refers to `070_ordered_pair.tex` |
 | `131_class_polynomial_trees.tex` | not yet | |
 | `132_type_theories.tex` | not yet | |
 | `160_some_order_theory.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | none |

@@ -5,6 +5,8 @@
 %\section{[OUTDATED] Classes--as--types, sets--as--expressions approach}
 
 %\subsection{Classes--as--Types semantics}
+\paragraph{Uses and provides.} Uses: class comprehension, extensionality and replacement, ordered pairs of sets, families with their domain $\Dom$ and evaluation (Section~\ref{sec:axioms}), union and power class, recursion on $\omega$, and Theorem~\ref{thm:setlike_class_recursion} for W--types with infinite arities. Provides: types as predicates on classes, and models of the Boolean, option, list, $\Sigma$--, $\Pi$--, W-- and M--types, each with proofs of its rules in the stated model. The proofs are given here; only the displayed entries are statements of the prover.
+
 This section investigates interpretations of dependent sums, dependent
 products, and inductive and coinductive types using classes. Its central
 idea is that a type specifies a unary predicate on possible term values.
@@ -57,11 +59,13 @@ the relevant constructors has been proved. That preservation is an
 obligation of the model, not a consequence of the map's displayed type.
 % no-pedestalstmt: def_class_universe -- shown in 100_class_theory.tex (subsec:tight_universe_indexed_union)
 % no-pedestalstmt: def_tight_class -- shown in 100_class_theory.tex (subsec:tight_universe_indexed_union)
-The companion index's symbol page for
-$\mu_A$ instead uses $A$ for an assignment and describes semantic
-valuation. This is a different local signature; the notation here is
-the book's convention, not a claim that the export or an uninspected
-kernel implementation already realize this same map.
+The companion index's symbol page for $\mu$ describes this translation
+and also the semantic valuation indexed by an assignment $\rho$,
+\[
+\mu_\rho(e)=\operatorname{Val}_\rho(\mu_A(e)).
+\]
+The notation here is the book's convention, not a claim that the kernel
+implements this map.
 
 \begin{note}[advanced semantic setting: terms as classes, conglomerates (= predicates on classes) as types]
 Unlike the standard set-theoretic setting where terms are interpreted as sets and classes are interpreted as types, we work in a one-level-higher setting:
@@ -229,9 +233,9 @@ These are related constructions: a Boolean value is an element of a
 two-element set, whereas a proposition is a formula.
 
 \subsubsection{Model of boolean type}
-\underline{Formation of boolean type:}\\
-\underline{Introduction of terms of boolean type:}\\
-\underline{Elimination of terms of boolean type:}\\
+\underline{Formation of boolean type:} $\mathrm{Bool}=\{0,1\}$, defined below.\\
+\underline{Introduction of terms of boolean type:} $0\in\mathrm{Bool}$ and $1\in\mathrm{Bool}$.\\
+\underline{Elimination of terms of boolean type:} the conditional.
 \begin{definition}[conditional operator if--then--else / $\lifdep$]
 \[
 (\lif\ \varphi\ \lthen\ t_1\ \lelse\ t_2) \eqdef \lifdep(\varphi, t_1, t_2) \eqdef (\cc{z}{((z\in t_1)\land\varphi)\lor((z\in t_2)\land\neg\varphi)})
@@ -265,8 +269,14 @@ they are theorems of the core (Morse--Kelley with Tarski's axiom), by the
 argument just given (\href{https://obeliskproofassistant.github.io/rules/mktd1_rules.pdf}{\emph{Derivation
 Rules of MKTD1A}}, lemma ``Eliminability of the class conditional in the core''). The rule
 \texttt{IfDef} of the MKTD1A kernel defines the class conditional as the comprehension class
-above, and the library derives the two laws from it.
-
+above, and the library derives the two laws from it. The index shows them for the
+formulas $\top$ and $\bot$:
+\[
+\pedestalstmt{thm_simple_conditional_true}
+\]
+\[
+\pedestalstmt{thm_simple_conditional_false}
+\]
 
 
 \begin{definition}[The two-element set model]
@@ -588,21 +598,29 @@ class-axiom chapter, a set value has a single concentrated record;
 the semisingleton encoding instead retains an empty record and all
 singleton member-records. Thus the latter's cons operation need not
 preserve the former family predicate. We now specify a local model
-using the canonicalization $C_1$ from the historical family chapter,
-with the same ordinary injective set-pair coding throughout this model.
+with one canonical fibre for each value,
+and with the same ordinary injective set-pair coding throughout this model.
 This makes the representation choice explicit while retaining arbitrary
 classes as possible entries.
 
 For a class relation $F\subseteq\V\times\V$, write
 \[
-U_F(i)=\bigcup\{s:(i,s)\in F\},\qquad N(F)=C_1(F).
+U_F(i)=\bigcup\{s:(i,s)\in F\}
 \]
-By the canonicalization theorem, $N$ preserves the represented domain
-and every union value, is idempotent, and satisfies
+and
 \[
 N(F)=\{(i,\emptyclass):i\in\Dom(F)\}
  \cup\{(i,\{q\}):i\in\Dom(F),\ q\in U_F(i)\}.
 \]
+The fibre of $N(F)$ at $i\in\Dom(F)$ is
+$\{\emptyclass\}\cup\{\{q\}:q\in U_F(i)\}$, and its union is $U_F(i)$. Hence
+$\Dom(N(F))=\Dom(F)$ and $U_{N(F)}=U_F$. Since $\Dom(F)$ and $U_F$
+determine $N(F)$, this gives $N(N(F))=N(F)$ and
+\[
+N(F)=N(G)\iff\Dom(F)=\Dom(G)\text{ and }U_F(i)=U_G(i)\text{ for every }i\in\Dom(F).
+\]
+This $N$ is the map $C_1$ of the outdated chapter on variants of iota
+definitions, in the part on alternatives.
 Define the canonical class-list predicate by
 \[
 \operatorname{CL}(F)\iff
@@ -613,8 +631,8 @@ $n=\Dom(F)$. Every relation with finite ordinal domain can be converted
 to this model by $N$, preserving its entries and length. In particular
 this applies to the historical family proposal, even though the resulting
 records can differ. Equal lengths and equal values at every represented
-index determine equal canonical lists, by the complete-normal-form
-theorem for $C_1$.
+index determine equal canonical lists, by the last equivalence. We call this
+\emph{canonical extensionality}.
 
 \begin{definition}[Class-parameter cons and concatenation]
 For any class $H$ and canonical class lists $F,G$, put
@@ -815,7 +833,7 @@ maximum $n$; hence it determines $n$ uniquely.
 
 If two encodings are equal, their marker sets give equal lengths and
 the decoding formulas give equal entries at every represented index.
-The $C_1$ normal-form theorem then gives $F=G$. Conversely equal
+Canonical extensionality then gives $F=G$. Conversely equal
 canonical lists give equal marker comprehensions. Finally nil has no
 indices; the one-entry cons list has domain $1$ and value $H$ at zero;
 the two-entry cons list has domain $2$ and values $H,K$ at zero and
@@ -823,9 +841,13 @@ one. Substituting these domain and value equations into $\mathcal M$
 gives the three displayed identities.
 \Done
 
-The last two identities give precisely the index's singleton-list and
-two-entry-list formulas, and $D_1,D_2$ give its stated projections on
-their represented indices. They concern a translation of representations,
+The last right-hand side is the pair $(H,K)$ of
+\texttt{def\_dunaev\_ordered\_pair}, and $D_k(L)$ is $\pr(k)(L)$ of
+\texttt{def\_tagged\_projection}:
+\[
+\pedestalstmt{def_tagged_projection}
+\]
+The identities concern a translation of representations,
 not equality of a semisingleton-record list with its marker encoding.
 The proof allows proper-class entries but only finite natural tags;
 it does not verify any unstated kernel conversion rules or an extension
@@ -1084,7 +1106,9 @@ This subsection records class operations and compares two canonical family
 encodings. A relation is a class of encoded set pairs. A family may use
 several entries in a fiber to represent a proper-class value, so relational
 composition and family evaluation must not be interchanged without checking
-the representation. The historical conversion laws below explicitly return
+the representation. In a comprehension $\cc{(x,y)}{\dots}$ or
+$\ccc{x,y}{(x,y)}{\dots}$ the variables $x,y$ range over sets, here and in the
+subsections on $\Sigma$-- and $\Pi$--types. The historical conversion laws below explicitly return
 to semisingleton fibers and total union evaluation.
 
 %\subsection{Relational basics}
@@ -1135,7 +1159,8 @@ F\restriction A\eqdef\cc{(a,s)\in F}{a\in A}
 %5
 \begin{definition}[image]%relational image]
 \[
-\image_R(A)\eqdef\ran(R\restriction A)
+\image_R(A)\eqdef\ran(R\restriction A),\qquad
+\ran(R)=\cc{b}{\exists a,\ (a,b)\in R}.
 \]
 \end{definition}
 \iffalse
@@ -1191,7 +1216,7 @@ R^\top\eqdef\cc{(y,x)}{(x,y)\in R}
 \fi %OUTDATED
 \begin{notation}[containment relation]
 \[
-\invE \eqdef \E^\top
+\invE \eqdef \E^\top=\cc{(y,x)}{x\in y}
 \]
 \end{notation}
 \begin{definition}[transposition]%functional transposition]
@@ -1202,8 +1227,9 @@ F^\intercal\eqdef\cc{(F(x),x)}{x\in \dom(F)}
 
 \subsubsection{Family}
 A family combines its domain with the chosen fibre representation.
-The preceding family-evaluation section describes the two encodings
-compared here.
+Section~\ref{sec:axioms} defines the encoding with a set value stored
+directly, and the section on evaluation in the part on alternatives compares
+it with the semisingleton encoding.
 \iffalse %OUTDATED
 \begin{definition}[family]
 Def is ommited!
@@ -1333,19 +1359,9 @@ This follows from the corresponding renaming property for class
 comprehension.
 
 \subsubsection{Beta--conversion}
-\begin{definition}[conditional operator]
-For a formula $\phi$ and class terms $t_1$ and $t_2$, define the
-conditional operator by
-\[
-(\lif\ \phi\ \lthen\ t_1\ \lelse\ t_2\ \lfi)
-\eqdef
-\cc{w}{((\phi)\land(w\in t_1))\lor((\neg\phi)\land(w\in t_2))}
-\]
-\underline{Side conditions:}\\
-1) $w$ is not free in $\phi$,\\
-2) $w$ is not free in $t_1$,\\
-3) $w$ is not free in $t_2$.
-\end{definition}
+In this and the next calculation
+$(\lif\ \phi\ \lthen\ t_1\ \lelse\ t_2\ \lfi)$ is the conditional
+$\lifdep(\phi,t_1,t_2)$ defined with the Boolean type.
 
 
 \begin{theorem}[OUTDATED $\beta$--conversion]
@@ -1403,8 +1419,13 @@ outside $A$ belongs to this local unguarded union convention.
 
 \subsubsection{Eta--conversion}
 \begin{theorem}[OUTDATED $\eta$--conversion]
-Assume that $F$ uses canonical semisingleton fibers on its represented
-domain $A$, and in this local notation write $\dom(F)=A$. Choose the
+Assume that $F\subseteq\V\times\V$ uses canonical semisingleton fibers on
+its represented domain $A$, that is,
+\[
+(x,b)\in F\iff x\in A\land b\sss F(x)
+\qquad\text{for all sets }x,b,
+\]
+and in this local notation write $\dom(F)=A$. Choose the
 abstraction variable $x$ fresh for the class expressions $F$ and $A$;
 choose the fibre variables $b,c$ distinct from $x$ and fresh for those
 expressions. Thus $F$ remains a fixed family when the binder is introduced.
@@ -1973,7 +1994,7 @@ Thus
 ).
 \]
 Let $B\eqdef\mantiquoteleft \pmb{B} \mantiquoteright^{\Family}_v$.
-Class comprehension suffices to collect the set-valued sections into a
+Class comprehension suffices to collect the sections that are sets into a
 class. For the displayed interpretation as a set, assume additionally
 that $B$ is a set-indexed family of sets. Its dependent sum and the
 relevant function space are then sets, and we put
@@ -2157,7 +2178,7 @@ Under these assumptions the rules are sound in the model. The
 equations alone do not establish normalization or decidability of
 judgmental conversion for a dependent checker. Likewise, sethood
 of $\Pi B$ does not imply membership in an arbitrary chosen universe
-$\Un$; interpreting the small formation rule requires that universe
+$\Un$; interpreting the rule $\Pi$--form(tiny) requires that universe
 to be closed under these dependent products. For a proper-class
 domain the predicate model remains available, but its proper-class
 function graphs cannot be members of this class of set graphs.
@@ -2186,8 +2207,8 @@ Suppose $D=\Dom(G)$ is a set, $F$ is a class function with
 $D\subseteq\Dom(F)$, and $\operatorname{FamInOver}(F,G,D)$ holds.
 Then \texttt{thm\_dependent\_product\_abstraction} gives a unique
 $f\in\Pi G$ with $\operatorname{FamEqOver}(f,F,D)$.
-The proofs of the size and abstraction theorems are in
-\texttt{set\_theory\_prover/program/mktd1/library/set\_images.ML}.
+The proofs of the size, characterization, extensionality and abstraction theorems are in
+\texttt{set\_theory\_prover/program/mktd1/theories/dependent\_products.mktd1}.
 % no-pedestalstmt: thm_dependent_product_abstraction -- the quantified sequent exceeds the print width.
 \pagebreak
 \subsection{Polynomial functors, W--types and M--types}
@@ -2245,8 +2266,9 @@ case is the dual argument.
 \Done
 
 Both carriers are therefore fixed points, $P_B(X)\cong X$. Being a
-fixed point does not determine them: in Example~\ref{ex:streams} the
-initial algebra is empty while the final coalgebra is not. The
+fixed point does not determine them: in Example~\ref{ex:streams}, for
+$S\neq\emptyclass$, the initial algebra is empty while the final coalgebra
+is not. The
 defining property of a W-type is initiality, that of an M-type
 finality.
 
@@ -2551,9 +2573,6 @@ $h:X\to M_B$ satisfying
 Thus $(M_B,\delta)$ is a final coalgebra for $P_B$ on sets.
 For a coalgebra $\gamma(x)=(\ell(x),\,b\mapsto n(x,b))$ this interprets
 M--corec and M--comp by $\mathrm{corec}(\ell,n,x)=h(x)$.
-Here $P_B$ is a functor: postcomposition preserves identities and
-composition, so $P_B(\operatorname{id})=\operatorname{id}$ and
-$P_B(k\circ h)=P_B(k)\circ P_B(h)$.
 \end{theorem}
 \Proof
 Write $\gamma(x)=(a_x,s_x)$, where $s_x:B(a_x)\to X$.
