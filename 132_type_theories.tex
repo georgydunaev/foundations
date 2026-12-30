@@ -35,8 +35,8 @@ as in Morse--Kelley class theory.
 
 The \emph{postulates} are the assumptions about logic and types. Those of
 MKTD2 are in Figure~\ref{fig:mktd2_postulates}: classical logic, the equality of
-any two proofs of a proposition, and extensionality of functions on a small
-type. MKTD3 has the same postulates and in addition extensionality of functions on every type $A$ of
+any two proofs of a proposition, and extensionality of functions on a type of
+$\mathrm{SmallType}_0$. MKTD3 has the same postulates and in addition extensionality of functions on every type $A$ of
 $\mathrm{LargeType}_0$, that is, the last statement of the figure with $A:\mathrm{LargeType}_0$. In MKTD2
 $A$ and $B$ are parameters of a schema: every use names a particular type and family, and $\mathrm{LargeType}_0$ is not
 a type of MKTD2.
@@ -57,11 +57,19 @@ $\Nat$ & $z\in\omega$\\
 $\Prop$ & $z\in\{\emptyclass,\{\emptyclass\}\}$\\
 a proposition $P$ & $z=\emptyclass$, and $P$ is true\\
 $\mathrm{SmallType}_n$ & $z\in U_n$, the $n$-th universe\\
-$\Sigma(x:A),B$ & $z=(a,b)$ for some $a$ with $A(a)$ and $b$ with $B[a/x](b)$\\
+$\Sigma(x:A),B$ & $z=\langle a,b\rangle$ for some $a$ with $A(a)$ and $b$ with $B[a/x](b)$\\
 \end{tabular}
 \end{center}
-The pair in the last line is the Dunaev pair, which also exists for proper
-classes. A function is a class too, and this restricts its domain.
+The pair in the last line is
+\[
+\langle a,b\rangle=\{(\emptyclass,x):x\in a\}\cup\{(\{\emptyclass\},y):y\in b\}.
+\]
+It exists for proper classes too, and its components are
+$a=\{x:(\emptyclass,x)\in\langle a,b\rangle\}$ and $b=\{y:(\{\emptyclass\},y)\in\langle a,b\rangle\}$.
+It is not the Dunaev pair of $a$ and $b$, which is never empty: when $A$ and $B$ are
+propositions, $\Sigma(x:A),B$ is a proposition, and
+$\langle\emptyclass,\emptyclass\rangle=\emptyclass$ is what the line for propositions requires.
+A function is a class too, and this restricts its domain.
 
 \begin{proposition}[Which functions are classes]
 \label{thm:functions_as_classes}
@@ -155,7 +163,17 @@ book, the first half of $(\mathrm H)$ implies the second. So it suffices to add 
 \]
 a true proposition by $\{\emptyclass\}$ and a false one by $\emptyclass$, a
 $\Pi$-type with values in $\Prop$ by the truth value of the universal statement, and every
-other $\Pi$-type by the set of all dependent functions.
+other $\Pi$-type by the set of all dependent functions. A function $a\mapsto b(a)$ on $A$ and a pair
+are coded by
+\[
+\{(a,y):a\in A,\ y\in b(a)\},\qquad
+\langle a,b\rangle=(\{0\}\times a)\cup(\{1\}\times b).
+\]
+The value of a function $f$ at $a\in A$ is then $\{y:(a,y)\in f\}$. Graphs would not do: a
+proposition is also a small type, so a true proposition may replace the variable $X:\mathrm{SmallType}_0$ in
+$\Pi(n:\Nat),X$. The value of this $\Pi$-type must then be $\{\emptyclass\}$, but the only function
+$\omega\to\{\emptyclass\}$ has the graph $\omega\times\{\emptyclass\}\neq\emptyclass$, while its code is
+$\emptyclass$. In the same way $\langle\emptyclass,\emptyclass\rangle=\emptyclass$.
 
 \emph{Universes.} If $\lambda$ is inaccessible, $A\in V_\lambda$ and
 $B(a)\in V_\lambda$ for all $a\in A$, then the ranks of the $B(a)$ are bounded
@@ -170,14 +188,14 @@ of $V_\kappa$ is a class, which gives comprehension, and extensionality is
 that of sets. $V_\kappa$ is closed under subsets, pairs, unions and power
 sets and contains $\omega$. An element of $V_\kappa$ outside $X$ of least rank
 refutes $\mathcal P(X)\subseteq X$, which gives regularity. For
-$X\subseteq V_\kappa$, if $|X|<\kappa$ then $X\in V_\kappa$ by regularity of
+$X\subseteq V_\kappa$, if $|X|<|V_\kappa|=\kappa$ then $X\in V_\kappa$ by regularity of
 $\kappa$, which is limitation of size. A set $x\in V_\kappa$ belongs to $V_\mu$ for an
 inaccessible $\mu<\kappa$, because $\kappa$ is a limit of such $\mu$; this is
 Tarski's axiom. A choice function on the non-empty
 subsets of $V_\kappa$ interprets $\mathrm{choice}$.
 
 \emph{Postulates.} There are two truth values, all proofs denote $\emptyclass$,
-and two functions with the same values are the same set.
+and two functions on $A$ with the same values have the same code.
 
 \emph{Rules.} By induction on derivations every derivable $t:A$ holds in the model for all
 values of its free variables. The cases of all rules, with the inductive types and

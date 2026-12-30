@@ -296,8 +296,8 @@ representation and recursion principles.
 
 The finite address words over $C=\sum_{a\in A}B(a)$ admit the
 finite-list encoding of Subsection~\ref{subsec:class_lists_dunaev}.
-The empty word is coded by $\emptyset$ and prepending $c$ to a word
-with code $w$ gives $\pair{c}{w}$. This is a mathematical construction
+The code $E(w)$ of a word $w$ is given by $E(\epsilon)=\emptyset$ and
+$E(cw)=\pair{c}{E(w)}$ for $c\in C$. This is a mathematical construction
 using the coordinate marker of \texttt{def\_mark} and the pair of
 % no-pedestalstmt: def_dunaev_ordered_pair -- The ordered-pair chapter displays the tagged-pair definition.
 \texttt{def\_dunaev\_ordered\_pair}.
@@ -342,7 +342,7 @@ membership. This argument uses the actual marker formula, not just
 abstract pair injectivity.
 
 The preceding universe proposition gives $C\in U$ and
-$T=C^{<\omega}\in U$. Encode a word by the finite recursion $E$ above.
+$T=C^{<\omega}\in U$. Encode a word by the recursion defining $E$.
 Induction on its length, using pair closure, gives $E(w)\in U$ for
 every $w\in T$. Image closure gives $L=E[T]\in U$.
 Every ordinary graph pair $(w,E(w))$ belongs to $U$; image closure on
@@ -368,7 +368,7 @@ shows that decoding after encoding and encoding after decoding are
 identities. Address prefix order and labels are preserved; consequently
 so are the child conditions, subtrees, and well-foundedness.
 
-For empty words $E(())=\emptyset\in U$, and nonempty codes cannot equal
+For the empty word, $E(\epsilon)=\emptyset\in U$, and nonempty codes cannot equal
 this sentinel because of the headers. Nullary fibres simply contribute
 no outgoing addresses; no choice of a branch is made. If $A=\emptyset$,
 there is no root-labelled tree, so both carriers and both transport
@@ -431,12 +431,21 @@ terms in \texttt{set\_theory\_prover/program/mktd1/library/type\_former\_models.
 Existence and uniqueness of the homomorphism to an algebra are the MKTD1A
 theorems \texttt{thm\_w\_type\_recursion} and
 \texttt{thm\_w\_type\_recursion\_unique}.
+In their statements $\mathrm{WAlgHom}(F,X,a,H)$ says that
+$H(w)\in X$ for every $w\in\mathrm W(F)$ and that
+\[
+H(\langle x,f\rangle)=a(\langle x,k\rangle)
+\]
+for all $x\in\Dom(F)$, $f\in\mathrm{Arrow}(F(x),\mathrm W(F))$ and
+$k\in\mathrm{Arrow}(F(x),X)$ with $k(b)=H(f(b))$ for every $b\in F(x)$.
+Uniqueness is stated with
+$\mathrm{FamEqOver}(H,G,A)\iff\forall x\in A,\ H(x)=G(x)$.
 \par\smallskip\noindent{\small \pedestalstmt{thm_w_type_recursion}\par}\smallskip
 \par\smallskip\noindent{\small \pedestalstmt{thm_w_type_recursion_unique}\par}\smallskip
 
 \begin{proposition}[The kernel W-type is the initial algebra]
 \label{prop:MKTD1A_W_initial}
-Put $\sigma(a,s)=\langle a,f\rangle$ where $\langle a,f\rangle=\rho(a,s)$.
+Put $\sigma(a,s)=\rho_X(a,s)$ with $X=\mathrm W(B)$; below $\rho$ is this $\rho_X$.
 Then $\sigma:P_B(\mathrm W(B))\to\mathrm W(B)$ is a class bijection,
 the relation
 \[
@@ -611,10 +620,17 @@ related trees $t,u$, then $t\mathrel R u$ implies $t=u$. Its proof is the
 induction over $\mathrm{MPaths}$ used in the \emph{Onto} step above.
 \par\smallskip\noindent{\small \pedestalstmt{thm_m_bisimulation}\par}\smallskip
 Uniqueness of corecursion is the MKTD1A theorem
-\texttt{thm\_m\_corecursion\_unique}. If $H$ and $G$ are coalgebra
-morphisms for the same data $(F,X,a,s)$, then
-$\operatorname{FamEqOver}(H,G,X)$: for every state $x\in X$, the two maps
-produce the same tree. Its proof applies \texttt{thm\_m\_bisimulation} to
+\texttt{thm\_m\_corecursion\_unique}. Here $\mathrm{MCoalgHom}(F,X,a,s,H)$
+says that for every state $x\in X$
+\[
+\begin{gathered}
+H(x)\in\mathrm M(F),\qquad H(x)(\emptyclass)=a(x),\\
+\forall b\in F(a(x)),\quad s(x)(b)\in X\ \land\
+\mathrm{MTail}(H(x),\langle a(x),b\rangle)=H(s(x)(b)).
+\end{gathered}
+\]
+If $H$ and $G$ are such morphisms for the same data $(F,X,a,s)$, then
+$\mathrm{FamEqOver}(H,G,X)$, that is, $H(x)=G(x)$ for every $x\in X$. Its proof applies \texttt{thm\_m\_bisimulation} to
 $R=\{(H(x),G(x)) : x\in X\}$.
 \par\smallskip\noindent{\small \pedestalstmt{thm_m_corecursion_unique}\par}\smallskip
 Existence is the MKTD1A theorem \texttt{thm\_m\_corecursion}: it assumes that every
