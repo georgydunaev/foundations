@@ -16,6 +16,8 @@ Workspace rules: `/botworkspace/AGENTS.md`. Definitions used by the book's Obeli
 - **Schrödinger material** (the thesis `thesis_schrodinger.tex`, the notes `schrodinger_notes.tex`,
   chapters 293 to 296, their plan, figure and scripts) moved on 2026-12-04 to the repository
   `thesis2027`, folder `schrodinger_manuscript/`. It is not part of this book; do not add it back.
+- **Review of the chapters**: the agent `.claude/agents/book-text.md` works on the content, chapter by
+  chapter; `docs/REVIEW_RECORD.md` says what has been read and what is open.
 - **Python package** `foundations/`: finite executable illustrations, not proofs (see its
   docstring). Tests are in `tests/`.
 - **SML** `presentation.ML` and `examples/*.ML`.
