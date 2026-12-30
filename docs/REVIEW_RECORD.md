@@ -34,13 +34,13 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `290_probability_theory.tex` | 2026-12-30, agent `book-text`, `6752d98`; read completely | Lebesgue measure in the examples is taken as given, without a citation |
 | `300_category_theory.tex` | not yet | |
 | `310_differential_geometry.tex` | not yet | |
-| `198_debruijn_substitution.tex` | not yet | |
-| `199_languages.tex` | not yet | |
+| `198_debruijn_substitution.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
+| `199_languages.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The linked lecture notes (Carnegie Mellon, lecture 21) were not reachable, so not checked, and are not in `references.bib` |
 | `200_uniqueness.tex` | not yet | |
 | `210_partial_functions_semantics.tex` | not yet | |
 | `110_family_evaluation.tex` | not yet | |
 | `020_descriptors.tex` | not yet | |
 | `030_alternative_semantics.tex` | not yet | |
-| `040_old_variant_of_iota_defs.tex` | not yet | |
-| `050_prooftrees.tex` | not yet | |
-| `330_restricted_quantifiers.tex` | not yet | |
+| `040_old_variant_of_iota_defs.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The notation $F(x)$ has three local meanings in the first subsection, as the text announces |
+| `050_prooftrees.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The printed listing `presentation.ML` was not compared with the prover |
+| `330_restricted_quantifiers.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |

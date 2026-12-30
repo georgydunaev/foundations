@@ -107,6 +107,10 @@ Inductive definition of expressions:
 \item $(\alpha::\Type)\ ;\ (\beta::\Type)\CImplies (\pr^{\alpha\times\beta}_2 :: \Expr)$.
 \item $(a::\Expr)\ ;\ (b::\Expr)\CImplies ((a,b) :: \Expr)$.
 \end{enumerate}
+These rules give no kind to a variable name $x:\Var(\alpha)$ itself, so they
+do not derive $(\var^\alpha(x)::\Expr)$, an expression which the first clause
+of Definition~\ref{def:TypeOf} uses. The list needs the further rule
+$(\alpha::\Type)\ ;\ (x:\Var(\alpha))\CImplies(\var^\alpha(x)::\Expr)$.
 \end{definition}
 
 \subsection{Definitions related to lambda--calculus}
@@ -274,7 +278,7 @@ $\alpha\to\beta$ and $t$ has a different type $\gamma$, it still returns
 $\Some(\beta)$. Thus it recognizes a codomain, not a well-typed
 application. We now complete this part of the proposal under an explicit
 syntax convention. The result concerns simple types, not the dependent
-type library mentioned at the start of the section.
+type checker named in the preceding section.
 
 Take atomic types, arrow types, and product types as freely generated
 finite syntax trees, with syntactic equality of types and decidable equality
@@ -866,7 +870,7 @@ Both branches must have the same type, including when the guard is a
 literal. Thus $\mathsf{if}(\mathsf{true};s;t)$ is not admitted merely
 because $s$ has the desired type while $t$ fails to type check.
 This is a simply typed conditional, not the dependent Boolean eliminator
-of the set-model chapter.
+of the chapter on types as predicates on classes.
 
 \begin{proposition}[The extended checker and substitution]
 Extend $T_C$ by returning $\mathsf{Bool}$ for either Boolean
