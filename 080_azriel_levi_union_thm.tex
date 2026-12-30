@@ -49,12 +49,12 @@ next section); here the hypothesis is that every proper class has a class-functi
 \begin{theorem}[The ordinal-enumeration form of the union argument]
 Suppose there is a class surjection $F:\On\to\V$. Assume heredity,
 set-image, ordinary set pairing, and the following ordinal facts:
-$\On$ is proper, is transitively strictly well-ordered by membership,
+$\On$ is proper, transitive, and strictly well-ordered by membership,
 every nonempty subclass of $\On$ has a least member, and every ordinal
 set has a set successor. Then the union of every set is a set.
 \end{theorem}
 The boundedness and covering proofs below prove this statement directly.
-Full limitation of size is used only to obtain the displayed surjection;
+Full limitation of size is used only to obtain set-image and the displayed surjection;
 powerset is used below to ensure successors are sets without using union.
 In particular, neither transfinite recursion nor the later membership
 recursion theorem is invoked. Those later proofs assume union and hence
@@ -92,7 +92,7 @@ justifies every use of \myref{thm:infordmin} below.
 % [WHY] Importing membership recursion (120, thm:membership_recursion_on_W),
 % the recursive pair construction (070), or the union-evaluation sethood
 % argument (060) would reintroduce union. No such import is made here.
-The ordinal cardinal convention in the next chapter does not replace the
+The ordinal-valued convention for $|K|$ in the cardinals section does not replace the
 surjective-image size axiom: assigning $\On$ as a default cardinal to
 proper classes supplies no enumeration of $\V$.
 
@@ -127,7 +127,7 @@ surjection $\On\to\V$ used in the diagonal argument.
 
 \begin{lemma}[an injection admits a surjective inverse extension]
 \[
-(\exists T: B \to C \text{ injective}),
+(\exists T: B \to C \text{ injective})
 \implies
 (
 (\exists F: C \to B \text{ surjective})

@@ -3,7 +3,7 @@
 
 \section{``Paradoxes'' of mathematics}
 
-\paragraph{Uses and provides.} Uses: classical and intuitionistic logic, regularity in the form of $\in$-induction, and the ordinals chapter. Provides: the paradoxes with the way the theory avoids each: no formula is equivalent to its negation, no class contains all irreflexive classes, the powerclass of a set is not its subclass, the conglomerate of all classes is not a class, and the class of all ordinals is not a set.
+\paragraph{Uses and provides.} Uses: classical and intuitionistic logic, class comprehension and heredity (separation), regularity in the form of $\in$-induction, and the ordinals chapter. Provides: the paradoxes with the way the theory avoids each: no formula is equivalent to its negation, no class contains all irreflexive classes, the powerclass of a set is not its subclass, the conglomerate of all classes is not a class, and the class of all ordinals is not a set.
 
 The arguments below separate inconsistent unrestricted comprehension from
 valid class constructions. Each result states the logical or set-theoretic
@@ -88,6 +88,13 @@ implication now gives $P$, hence a contradiction. No case distinction
 between $P$ and $\neg P$ is needed.
 \Done
 \end{theorem}
+The theorem excludes a class whose members are exactly the irreflexive classes. With class comprehension,
+no class contains all of them:
+\[
+\neg (\exists W \forall Q,\ Q\notin Q \implies Q\in W).
+\]
+Indeed, let $R=\cc{x}{x\notin x}$, so that $R\in R\iff(R\set)\land(R\notin R)$. Hence $R\notin R$. If $R\in W$ for
+a class $W$, then $R$ is a set, so $R\in R$, a contradiction. This argument is intuitionistic, too.
 \begin{theorem}[The universal class is proper without regularity]
 \label{thm:V_proper_separation}
 Assume class comprehension and separation for subclasses of a set.
@@ -272,8 +279,9 @@ A conglomerate of all classes is not a class. (In the sense, that it ``does not 
 For any class $W$, take $Q=\V$. Theorem~\ref{thm:V_proper_separation}
 shows that $Q$ is a proper class; since membership in any class implies
 sethood, $Q\notin W$. Thus the same witness works for every $W$.
-This strengthens the earlier regularity-based argument: separation
-suffices, even in the presence of non-well-founded sets.
+Regularity is not used, so the theorem also holds in the presence of
+non-well-founded sets. The class $R$ used after Russell's theorem is
+another witness, and it needs no separation.
 \Done
 \end{theorem}
 
@@ -320,10 +328,10 @@ By theorem \myref{thm:ordon}, $\Ord(\On)$. The rest is done as in the previous l
 \[
 \Ord(\On)
 \IMPLIES
-(E\Irr\On);
+(\E\Irr\On);
 \]
 \[
-(E\Irr\On)
+(\E\Irr\On)
 \IMPLIES
 (\On\notin\On);
 \]
