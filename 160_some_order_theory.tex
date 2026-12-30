@@ -3,6 +3,11 @@
 
 %Some order theory.
 \section{Suprema and infima}
+
+\paragraph{Uses and provides.} Uses: classes, images, intersections and powersets, and ordered pairs of sets. The essential supremum and the theorem on monotone
+sequences also use the real numbers and, the former, a measure space; they serve as examples, and nothing later in this chapter rests on them. Provides: classes of upper and
+lower bounds, suprema and infima; the Knaster--Tarski theorem; and the least subset that contains given data and is closed under a monotone operation.
+
 The first construction retains the inherited order on the class of bounds.
 This allows it to describe preorders, where a least element need not be
 unique as an object, as well as partial orders, where it is unique when it
@@ -114,16 +119,24 @@ earlier image-based sketches.
 
 Context and notation:\\
 All classes $A,B,S$ in the following bound comparisons are subclasses of
-the fixed carrier $P$. In the real-number examples take $P=\real$.
-Here by $\leq$ we denote the standard relation "less or equal to" on real numbers.\\
-$\leq$ for inequalities of numbers;\\
-$\leqslant$ for inequalities of sets of numbers;\\
+the fixed carrier $P$, and $\leq$ is its order. In the real-number examples take $P=\real$ with the usual order.\\
+$\leq$ for inequalities of elements of $P$;\\
+$\leqslant$ for inequalities of subclasses of $P$;\\
 $R \ceq \leq$\\
 $\leq = \geq^{-1}$\\
 $\geq = \leq^{-1}$
 
+\begin{definition}[all-to-all comparison]
+\[
+(A \leqslant B)
+\iffdef
+(\forall a\in A \forall b\in B,\ a\leq b)
+\]
+\end{definition}
+In the same way $A<B$ means $\forall a\in A\,\forall b\in B,\ a<b$.
+
 \begin{remark}[why the middle class must be nonempty]
-Define $A\leqslant B$ to mean that every element of $A$ is at most every element of $B$. If $A\leqslant B$ and $B\leqslant C$, transitivity of $\leq$ gives $A\leqslant C$ provided the middle class $B$ is nonempty. Without that hypothesis, both premises can hold vacuously.
+If $A\leqslant B$ and $B\leqslant C$, transitivity of $\leq$ gives $A\leqslant C$ provided the middle class $B$ is nonempty. Without that hypothesis, both premises can hold vacuously.
 \end{remark}
 \Proof
 Choose $b\in B$. For arbitrary $a\in A$ and $c\in C$, we have $a\leq b\leq c$, hence $a\leq c$. For the failure with an empty middle class, take $S<H$. The familiar wordplay illustrates the two vacuous premises:
@@ -136,13 +149,6 @@ We obtained $H<S$ (by definition of an order on sets). The statement together wi
 \Done
 \noindent
 
-\begin{definition}[all-to-all comparison]
-\[
-(A \leqslant B)
-\iffdef
-(\forall a\in A \forall b\in B,\ a\leq b)
-\]
-\end{definition}
 \begin{definition}[bound classes]
 \[
 \UB(S) \ceq \UB_{\leq}(S)
