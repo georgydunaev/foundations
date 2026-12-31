@@ -336,8 +336,12 @@ A witness $F$ on a larger domain yields the graph of $x\mapsto F(x)$
 on $A$. This graph has domain exactly $A$, including when $A$ is empty,
 and it inherits injectivity. Conversely, an exact-domain witness is
 already defined throughout $A$. MKTD1A checks both directions in
-\texttt{thm\_card\_less\_eq\_iff\_injection\_on\_superdomain}.
-% no-pedestalstmt: thm_card_less_eq_iff_injection_on_superdomain -- Both directions are given above.
+\texttt{thm\_card\_less\_eq\_iff\_injection\_on\_superdomain}:
+\begin{footnotesize}
+\begin{flushleft}
+\pedestalstmt{thm_card_less_eq_iff_injection_on_superdomain}
+\end{flushleft}
+\end{footnotesize}
 % no-pedestalstmt: def_card_less -- The limitation-of-size chapter displays the strict comparison.
 The strict comparison $A\prec B$ means $\neg(B\preccurlyeq A)$.
 On wellorderable sets this is strict cardinal inequality. Tightness is the equivalence in
@@ -452,8 +456,10 @@ that axiom holds even when global choice fails: each set has a set ordinal
 as its cardinal, and each proper class has the default cardinal $\On$.
 Thus it cannot supply the required class injection. The full MKTD1A system
 also has global choice, from which \texttt{thm\_universal\_class\_is\_tight}
-derives tightness.
-% no-pedestalstmt: thm_universal_class_is_tight -- The text states it in words.
+derives tightness:
+\[
+\pedestalstmt{thm_universal_class_is_tight}
+\]
 For the relative consistency of set choice
 with failure of global choice in Kelley--Morse class theory, see
 \href{https://mathoverflow.net/questions/301017/tarskis-axiom-a-mk-set-theory-and-the-global-choice-axiom}{Hamkins's model construction}.
@@ -465,9 +471,12 @@ for $\V$. Replacement and Limitation of Size are distinct principles.
 The wellordering argument above is not used for arbitrary proper classes; the last paragraph of this section treats them with global choice.
 
 \paragraph{Indexed unions for every class-universe.}
-% no-pedestalstmt: thm_class_universe_indexed_union_closed -- The text states it in words; the ordinal chapter lists it with the stage laws.
 Entry \texttt{thm\_class\_universe\_indexed\_union\_closed} states indexed-union
-closure for every class-universe $U$, set or proper class. Its proof is a variant
+closure for every class-universe $U$, set or proper class:
+\[
+\pedestalstmt{thm_class_universe_indexed_union_closed}
+\]
+Its proof is a variant
 of the diagonal argument above that needs no wellordering of $U$. Let
 $J\in U$ and $X_i\in U$ for $i\in J$, and suppose
 $e$ is an injection of $U$ into the union $Y$ of the $X_i$.
@@ -481,5 +490,13 @@ $t(i)\in U\setminus D_i$. The class $T=\{(i,t(i)):i\in J\}$ is a subclass
 of $U$ that injects into $J$, so $T\in U$ by tightness. Now $e(T)\in X_j$ for
 some $j\in J$, and $T$ itself shows $t(j)\in D_j$, a contradiction.
 Hence no such injection exists, and tightness gives $Y\in U$.
+
+Together with this closure MKTD1A checks that the class-universes are the transitive classes that contain $\omega$ and are
+closed under pairs, powersets and indexed unions, that is, the Grothendieck universes with $\omega$:
+\begin{footnotesize}
+\begin{flushleft}
+\pedestalstmt{thm_class_universe_iff_grothendieck}
+\end{flushleft}
+\end{footnotesize}
 
 \input{END.tex}

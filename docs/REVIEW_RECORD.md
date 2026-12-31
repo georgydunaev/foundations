@@ -20,7 +20,7 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `170_paradoxes.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
 | `080_azriel_levi_union_thm.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
 | `090_proving_limitation_of_size.tex` | 2026-12-30, agent `book-text`, `c59b220`; read completely | |
-| `155_ordinal_cardinal_arithmetic.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | Six entries on cofinality have no statement file in `generated/latex/` yet, so the text only names them |
+| `155_ordinal_cardinal_arithmetic.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | none (the entries on cofinality are shown since 2026-12-31) |
 | `130_classes_as_types.tex` | 2026-12-30, agent `book-text`, `e3097f3`; read completely | "Small" and "tiny" type are used in two ways (the subsection on lists of values of a small type, and the subsection on further models of $\Pi$--types); the "axioms" on concatenation of class lists give only its type; the subsection on ordered pairs only refers to `070_ordered_pair.tex` |
 | `131_class_polynomial_trees.tex` | 2026-12-30, agent `book-text`, `e3097f3`; read completely | none |
 | `132_type_theories.tex` | 2026-12-30, agent `book-text`, `e3097f3`; read completely, compared with the rule and model articles of the prover | The article *Models of MKTD2* states its soundness as a list of obligations, not as a proof (since 2026-12-31 it has a proof on paper; hypothesis (E) stays open) |
@@ -44,3 +44,20 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `040_old_variant_of_iota_defs.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The notation $F(x)$ has three local meanings in the first subsection, as the text announces |
 | `050_prooftrees.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | The printed listing `presentation.ML` was not compared with the prover |
 | `330_restricted_quantifiers.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
+
+## Second reading of the main line, 2026-12-31
+
+Claude read the statements and proofs of the main line again, from beginning to end (the files `010` to `160` of the table
+above, and `180`), at the state of commit `262a66c`. Claude also works on the text of this book, so this reading is not the
+"second reader" of goal 2 and does not replace the outside reader of goal 3. The prose between the statements was read only
+where a proof depends on it.
+
+- **Changed:** the paragraph on the size axiom in `060_axioms.tex`, which now says that both directions of the axiom are
+  used. No proof had to be repaired or labelled as a sketch.
+- **No unfinished proof:** every printed theorem of the main line has a proof or an argument in the text. The passages of
+  `010_logic.tex` marked "todo", and three proofs that end in dots, are in blocks that are not printed.
+- **Statements of the prover:** 51 more entries of MKTD1A are shown with `\pedestalstmt` beside the theorem that they
+  belong to, each with a sentence on the difference. A theorem of the main line without such a statement has no entry in
+  MKTD1A, or the source says why it is left out (`% no-pedestalstmt: NAME -- reason`).
+- **Open:** the points in the last column of the table above. Only the one on cofinality in
+  `155_ordinal_cardinal_arithmetic.tex` is settled, because those entries are shown now.

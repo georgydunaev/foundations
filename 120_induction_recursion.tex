@@ -61,7 +61,6 @@ on their common ordinal domain. Entry \texttt{thm\_recursion\_graph\_unique} pro
 with domain $\On$ satisfying the displayed recursion equation are equal.
 Graph membership agreement follows from the definition of a class
 function, including the convention that evaluation outside the domain
-% no-pedestalstmt: thm_empty_recursion_approximation -- Cited for the base case of the recursion construction.
 returns the proper class $\V$. Entry \texttt{thm\_empty\_recursion\_approximation} provides the empty approximation.
 Entry \texttt{thm\_successor\_recursion\_approximation} extends a set approximation $g$ on $A$ to an approximation
 $h$ on $A\cup\{A\}$, with $h\restriction A=g$ and $h(A)=G(g)$.
@@ -88,8 +87,16 @@ The kernel states the approximation theorem for set ordinals as
 \begin{center}
 \small\pedestalstmt{thm_ordinal_recursion_approximation}.
 \end{center}
-% no-pedestalstmt: thm_limit_recursion_approximation -- the quantified sequent exceeds the print width.
-% no-pedestalstmt: thm_successor_recursion_approximation -- the quantified sequent exceeds the print width.
+The auxiliary theorems named above are
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_approx\_coherence\_on\_overlap}: \pedestalstmt{thm_approx_coherence_on_overlap}
+\par \texttt{thm\_recursion\_graph\_unique}: \pedestalstmt{thm_recursion_graph_unique}
+\par \texttt{thm\_empty\_recursion\_approximation}: \pedestalstmt{thm_empty_recursion_approximation}
+\par \texttt{thm\_successor\_recursion\_approximation}: \pedestalstmt{thm_successor_recursion_approximation}
+\par \texttt{thm\_limit\_recursion\_approximation}: \pedestalstmt{thm_limit_recursion_approximation}
+\end{flushleft}
+\end{footnotesize}
 
 The statement applies to the kernel's marker-pair graphs. The paper
 construction above uses Kuratowski graphs. This distinction matters for
@@ -103,15 +110,12 @@ next values are respectively one and zero. To compare the outputs for
 an arbitrary paper generator, decode the marker history to its
 Kuratowski graph before applying that generator. Generators invariant
 under this recoding already give the same values.
-% no-pedestalstmt: thm_approx_coherence_on_overlap -- the quantified sequent exceeds the print width.
-% no-pedestalstmt: thm_recursion_graph_unique -- The text above states the uniqueness of the recursion solution.
 
 The set-image theorem used at limits is entry \texttt{thm\_set\_image}.
 \[
 \pedestalstmt{thm_set_image}
 \]
 Here is the size argument. If $D$ is a set and every set ordinal admitting
-% no-pedestalstmt: thm_set_by_ordinal_injection_bounds -- The surrounding sentence spells out the implication about injections.
 an injection from $D$ also admits one from $X$, then $X$ is a set (\texttt{thm\_set\_by\_ordinal\_injection\_bounds}).
 The intersection defining $|X|$ is contained in the one defining $|D|$.
 An injection from $|\V|$ into $|X|$ would therefore also inject into $|D|$,
@@ -119,10 +123,16 @@ contradicting limitation of size for $D$. For $X=F[D]$, let $j:D\to a$ be
 the given injection into an ordinal $a$. Send each value to the least $j(d)$
 among its preimages $d\in D$; this selection needs no choice principle.
 Different values have different preimages, and $j$ is injective. This constructs the required
-% no-pedestalstmt: thm_set_domain -- Cited for the set-domain step in the injection argument.
-% no-pedestalstmt: thm_set_restriction -- Cited for the set-restriction step in the injection argument.
 injection. Entries \texttt{thm\_set\_restriction} and \texttt{thm\_set\_domain} establish sethood of a restriction to a
 set and of the domain of a set graph.
+The three auxiliary statements of this argument are
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_set\_by\_ordinal\_injection\_bounds}: \pedestalstmt{thm_set_by_ordinal_injection_bounds}
+\par \texttt{thm\_set\_restriction}: \pedestalstmt{thm_set_restriction}
+\par \texttt{thm\_set\_domain}: \pedestalstmt{thm_set_domain}
+\end{flushleft}
+\end{footnotesize}
 \paragraph{Syntax and interpretation.}
 A variable is a syntactic symbol, while its assigned value belongs to the
 semantic domain. Similarly, a functional symbol belongs to the language;

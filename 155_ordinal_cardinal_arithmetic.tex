@@ -220,7 +220,11 @@ the ordinals of which $|X|$ is the least. The last claim follows by extensionali
 \end{flushleft}
 \end{footnotesize}
 So $X\prec Y$ holds exactly when $|X|\in|Y|$ (\texttt{thm\_class\_less\_iff\_cardinality\_member}), and the relation $\prec$ is transitive and compatible with $\preccurlyeq$. A bijection $X\approx Y$ gives $|X|=|Y|$ without choice, because $X$ and $Y$ then inject into the same ordinals.
-% no-pedestalstmt: thm_class_less_iff_cardinality_member -- The sentence above states the equivalence.
+\begin{footnotesize}
+\begin{flushleft}
+\pedestalstmt{thm_class_less_iff_cardinality_member}
+\end{flushleft}
+\end{footnotesize}
 
 \begin{definition}[Sum, product and function class]
 \label{def:class_arithmetic}
@@ -337,8 +341,12 @@ If $X$ is proper, so is $X\times X$, which contains a copy of $X$, and all prope
 \par \texttt{thm\_infinite\_class\_square}: \pedestalstmt{thm_infinite_class_square}
 \end{flushleft}
 \end{footnotesize}
-MKTD1A orders the pairs only by the larger coordinate and concludes with \texttt{thm\_exhaustion\_by\_rank} instead of an ordinal type.
-% no-pedestalstmt: thm_exhaustion_by_rank -- Named only to compare the two proofs.
+MKTD1A orders the pairs only by the larger coordinate and concludes with \texttt{thm\_exhaustion\_by\_rank} instead of an ordinal type:
+\begin{footnotesize}
+\begin{flushleft}
+\pedestalstmt{thm_exhaustion_by_rank}
+\end{flushleft}
+\end{footnotesize}
 
 \begin{corollary}[Sums, products and unions]
 \label{cor:infinite_sum_product}
@@ -483,8 +491,12 @@ $e(f)\in A\subseteq\bigcup S$ lies in some $s\in S$. So $f(s)\in D_s$, a contrad
 \end{footnotesize}
 
 MKTD1A defines the cofinality of an ordinal $a$ by functions: $\operatorname{Cofinality}(a)$ is the least ordinal $b$ with a function $g:b\to a$ such that $\forall x\in a\,\exists y\in b,\ x\subseteq g(y)$. For infinite cardinals this is the following definition by subsets: $\operatorname{Cofinality}(a)\subseteq|S|$ for every $S\subseteq a$ with $\forall x\in a\,\exists s\in S,\ x\subseteq s$ (\texttt{thm\_cofinality\_least}), and some such $S$ has $|S|=\operatorname{Cofinality}(a)$ (\texttt{thm\_cofinal\_subclass\_exists}).
-% no-pedestalstmt: thm_cofinality_least -- New on 2026-12-28; the statement file comes with the next site run.
-% no-pedestalstmt: thm_cofinal_subclass_exists -- New on 2026-12-28; the statement file comes with the next site run.
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_cofinality\_least}: \pedestalstmt{thm_cofinality_least}
+\par \texttt{thm\_cofinal\_subclass\_exists}: \pedestalstmt{thm_cofinal_subclass_exists}
+\end{flushleft}
+\end{footnotesize}
 \begin{definition}[Cofinality]
 \label{def:cofinality}
 Let $\kappa$ be an infinite cardinal. Its cofinality $\operatorname{cf}(\kappa)$ is the least of the cardinals $|S|$ with $S\subseteq\kappa$ and $\bigcup S=\kappa$. The cardinal $\kappa$ is \emph{regular} if $\operatorname{cf}(\kappa)=\kappa$.
@@ -508,12 +520,21 @@ Let $\lambda=|\power(\kappa)|$ and suppose that $S\subseteq\lambda$, $\bigcup S=
 If $S\subseteq\kappa^+$ and $|S|<\kappa^+$, then $\bigcup S\in\kappa^+$ by Theorem~\ref{thm:successor_regular}, so $\bigcup S\ne\kappa^+$.
 \end{proof}
 The three statements are the MKTD1A theorems \texttt{thm\_cardinal\_less\_cofinal\_power}, \texttt{thm\_cofinality\_of\_power\_class} and \texttt{thm\_cofinality\_of\_successor\_cardinal}.
-% no-pedestalstmt: thm_cardinal_less_cofinal_power -- New on 2026-12-28; the statement file comes with the next site run.
-% no-pedestalstmt: thm_cofinality_of_power_class -- New on 2026-12-28; the statement file comes with the next site run.
-% no-pedestalstmt: thm_cofinality_of_successor_cardinal -- New on 2026-12-28; the statement file comes with the next site run.
+The second and the third are there about an infinite set $X$ in place of $\kappa$:
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_cardinal\_less\_cofinal\_power}: \pedestalstmt{thm_cardinal_less_cofinal_power}
+\par \texttt{thm\_cofinality\_of\_power\_class}: \pedestalstmt{thm_cofinality_of_power_class}
+\par \texttt{thm\_cofinality\_of\_successor\_cardinal}: \pedestalstmt{thm_cofinality_of_successor_cardinal}
+\end{flushleft}
+\end{footnotesize}
 
-For example, $|\power(\omega)|$ is not $\aleph_\omega$: the set $\{\aleph_n\mid n<\omega\}$ shows $\operatorname{cf}(\aleph_\omega)\leq\omega$, but $\operatorname{cf}(|\power(\omega)|)>\omega$. In MKTD1A this is \texttt{thm\_power\_of\_omega\_is\_not\_aleph\_omega}.
-% no-pedestalstmt: thm_power_of_omega_is_not_aleph_omega -- New on 2026-12-28; the statement file comes with the next site run.
+For example, $|\power(\omega)|$ is not $\aleph_\omega$: the set $\{\aleph_n\mid n<\omega\}$ shows $\operatorname{cf}(\aleph_\omega)\leq\omega$, but $\operatorname{cf}(|\power(\omega)|)>\omega$. In MKTD1A this is \texttt{thm\_power\_of\_omega\_is\_not\_aleph\_omega}:
+\begin{footnotesize}
+\begin{flushleft}
+\pedestalstmt{thm_power_of_omega_is_not_aleph_omega}
+\end{flushleft}
+\end{footnotesize}
 
 \subsection{Hausdorff's formula}
 \begin{lemma}[Functions into a successor cardinal]

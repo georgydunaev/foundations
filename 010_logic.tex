@@ -5545,12 +5545,20 @@ $\square\bot\implies\bot$. L\"ob's theorem with $\phi=\bot$ would
 then give $T\vdash\bot$, contrary to consistency.
 \Done
 
-% no-pedestalstmt: thm_loeb -- generated/latex still has the statement of an earlier, unchecked version
-% no-pedestalstmt: thm_second_incompleteness -- generated/latex still has the statement of an earlier, unchecked version
 MKTD1A has checked theorems of this kind about codes of formulas, \texttt{thm\_loeb} and
 \texttt{thm\_second\_incompleteness}, for provability from a list of formulas. They
 too have a premise, \texttt{DerivesLoebSteps}: the instances of the derivability conditions and of
 the diagonal lemma that the proof uses are provable from the list.
+In the statements $l$ is the list, $k$ is the name of the list inside the coded language, and $t$ is the name of the code of the formula in question:
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_loeb}: \pedestalstmt{thm_loeb}
+\par \texttt{thm\_second\_incompleteness}: \pedestalstmt{thm_second_incompleteness}
+\end{flushleft}
+\end{footnotesize}
+The first differs from Theorem~\ref{thm:local_Lob} in one more point: the formula with the code $p$ must not contain two
+fixed variables free. The second says that a list that proves its own consistency proves $\bot$, which is the corollary
+in the contrapositive form.
 
 \begin{corollary}[Internal reflection is not an unrestricted axiom]
 Under the same hypotheses and consistency, $T$ cannot prove
