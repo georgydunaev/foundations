@@ -124,6 +124,11 @@ choice function. The subsequent inverse-extension lemma supplies the
 surjection $\On\to\V$ used in the diagonal argument.
 \Done
 \end{theorem}
+MKTD1A checks the same statement (\texttt{thm\_universe\_injects\_into\_ordinals}), but by another proof. It uses global choice
+and Tarski's axiom, which are not available here:
+\[
+\pedestalstmt{thm_universe_injects_into_ordinals}
+\]
 
 \begin{lemma}[an injection admits a surjective inverse extension]
 \[
@@ -268,6 +273,10 @@ Since $(\G[S]\subclass\On)$ and $(\G[S]\neq\emptyclass)$, we have $((\G[S]\inter
 Therefore, by Theorem \myref{thm:infordmin}, $(\inf(\G[S])\in \G[S])$. Choose $s\in S$ with $\G(s)=\inf(\G[S])$. Then $c(S)=\F(\G(s))=s\in S$.
 \Done
 \end{lemma}
+In MKTD1A the corresponding statement is an axiom, \texttt{axm\_global\_choice}, about a choice term for each formula:
+\[
+\pedestalstmt{axm_global_choice}
+\]
 
 
 \begin{definition}[tilde]

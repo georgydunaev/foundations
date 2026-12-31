@@ -277,6 +277,13 @@ formulas $\top$ and $\bot$:
 \[
 \pedestalstmt{thm_simple_conditional_false}
 \]
+Two more entries say that the conditional has the type that the same conditional selects from two types:
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_dependent\_conditional\_true}: \pedestalstmt{thm_dependent_conditional_true}
+\par \texttt{thm\_dependent\_conditional\_false}: \pedestalstmt{thm_dependent_conditional_false}
+\end{flushleft}
+\end{footnotesize}
 
 
 \begin{definition}[The two-element set model]
@@ -2206,10 +2213,14 @@ function with a larger domain is not contained in $\Sigma B$.
 Suppose $D=\Dom(G)$ is a set, $F$ is a class function with
 $D\subseteq\Dom(F)$, and $\operatorname{FamInOver}(F,G,D)$ holds.
 Then \texttt{thm\_dependent\_product\_abstraction} gives a unique
-$f\in\Pi G$ with $\operatorname{FamEqOver}(f,F,D)$.
+$f\in\Pi G$ with $\operatorname{FamEqOver}(f,F,D)$:
+\begin{footnotesize}
+\begin{flushleft}
+\pedestalstmt{thm_dependent_product_abstraction}
+\end{flushleft}
+\end{footnotesize}
 The proofs of the size, characterization, extensionality and abstraction theorems are in
 \texttt{set\_theory\_prover/program/mktd1/theories/dependent\_products.mktd1}.
-% no-pedestalstmt: thm_dependent_product_abstraction -- the quantified sequent exceeds the print width.
 \pagebreak
 \subsection{Polynomial functors, W--types and M--types}
 \label{sec:polynomial_WM}

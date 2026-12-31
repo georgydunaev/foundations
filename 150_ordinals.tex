@@ -507,6 +507,10 @@ Extensionality yields $B=m\in A$.
 An ordinal class is transitive, and membership on it is irreflexive,
 linear, and founded. Apply the preceding two lemmas.
 \end{proof}
+MKTD1A checks the direction from inclusion to membership for two ordinal sets, as \texttt{thm\_ordinal\_subclass\_cases}:
+\[
+\pedestalstmt{thm_ordinal_subclass_cases}
+\]
 \begin{theorem}[transitive subclass of ordinal numbers iff it is an ordinal class]
 \[
 (
@@ -578,6 +582,10 @@ MKTD1A checks this as \texttt{thm\_ordinals\_is\_ordinal}, for its shorter
 definition of an ordinal class, which relies on regularity:
 \[
 \pedestalstmt{thm_ordinals_is_ordinal}
+\]
+The comparison in the first part of the proof is, for ordinal sets, \texttt{thm\_ordinal\_member\_or\_includes}:
+\[
+\pedestalstmt{thm_ordinal_member_or_includes}
 \]
 
 \begin{lemma}[union of subclass of ordinals is transitive class]
@@ -1204,6 +1212,9 @@ all membership predecessors of $x$ lie in $A$ exactly when $x\subseteq A$,
 which is the condition $x\in\power A$. Thus the relational induction
 hypothesis becomes precisely the displayed hypothesis.
 \end{proof}
+MKTD1A checks this induction for every transitive class $K$ (\texttt{thm\_transitive\_class\_induction}, displayed below with the ordinals).
+There regularity supplies the foundedness, so it is not a hypothesis. The two corollaries below on $\On$ and on an ordinal class
+$\beta$ are its cases $K=\On$ and $K=\beta$.
 \begin{corollary}[Epsilon induction and foundedness]
 Membership is founded on $\V$ if and only if, for every class $A$,
 \[
@@ -1483,6 +1494,8 @@ MKTD1A checks, for proper classes too, that $|X|$ injects into $X$ (\texttt{thm\
 \[
 \pedestalstmt{thm_cardinality_injects}
 \]
+The last sentence of the theorem is there \texttt{thm\_cardinality\_idempotent}, for every class; it is displayed above with
+the projection property.
 
 \begin{corollary}[Comparison of well-orderable sets]
 For well-orderable sets $X,Y$,
@@ -1498,6 +1511,14 @@ Conversely, ordinal inclusion gives an injection whenever
 $|X|\leq|Y|$. Equal representatives give a bijection by composition;
 a bijection gives injections in both directions and hence equality.
 \end{proof}
+MKTD1A checks both statements for all classes, with global choice in place of the well-orders. The second is there about
+injections in both directions instead of a bijection:
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_class\_le\_iff\_cardinality\_sub}: \pedestalstmt{thm_class_le_iff_cardinality_sub}
+\par \texttt{thm\_cardinality\_eq\_iff}: \pedestalstmt{thm_cardinality_eq_iff}
+\end{flushleft}
+\end{footnotesize}
 
 \begin{remark}[The comparison convention needs its hypotheses]
 The earlier notation $X\prec Y$ was defined by
@@ -2006,11 +2027,15 @@ This proves successor closure of the trace for every class-universe.
 \[
 \resizebox{.80\linewidth}{!}{\pedestalstmt{thm_universe_inter_on_is_limit_ordinal}}
 \]
-% no-pedestalstmt: thm_von_neumann_stage_sub_universe -- One inclusion in the equality displayed above.
-% no-pedestalstmt: thm_universe_sub_von_neumann_stage -- The reverse inclusion in the same equality.
 The two inclusions in the equality are
 \texttt{thm\_von\_neumann\_stage\_sub\_universe} and
-\texttt{thm\_universe\_sub\_von\_neumann\_stage}.
+\texttt{thm\_universe\_sub\_von\_neumann\_stage}:
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_von\_neumann\_stage\_sub\_universe}: \pedestalstmt{thm_von_neumann_stage_sub_universe}
+\par \texttt{thm\_universe\_sub\_von\_neumann\_stage}: \pedestalstmt{thm_universe_sub_von_neumann_stage}
+\end{flushleft}
+\end{footnotesize}
 
 \paragraph{Ordinary mathematical characterization and proof.}
 In ordinary set theory with Foundation and Replacement, let $U$ be a
@@ -2047,19 +2072,7 @@ Neither successor is a continuity stage.
 The hypotheses of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on}
 are discharged by separate library theorems about the two
 membership-comprehension constants.
-% no-pedestalstmt: thm_von_neumann_stage_graph_is_class_function -- Stated in words in the list below.
-% no-pedestalstmt: thm_von_neumann_stage_graph_laws -- Stated in the notation of this section in the list below.
-% no-pedestalstmt: thm_every_set_in_von_neumann_stage -- Stated in words in the list below.
-% no-pedestalstmt: thm_set_rank_graph_is_class_function -- Stated in words in the list below.
-% no-pedestalstmt: thm_set_rank_is_least_stage -- Stated in words in the list below.
-% no-pedestalstmt: thm_set_rank_graph_laws -- Stated in the notation of this section in the list below.
-% no-pedestalstmt: thm_set_rank_emptyset -- Stated in words in the list below.
-% no-pedestalstmt: thm_set_rank_singleton -- Stated in words in the list below.
-% no-pedestalstmt: thm_set_rank_one -- Stated in words in the list below.
-% no-pedestalstmt: thm_set_rank_two -- Stated in words in the list below.
-% no-pedestalstmt: thm_class_universe_indexed_union_closed -- Stated in words in the list below.
-% no-pedestalstmt: thm_class_universe_eq_von_neumann_stage -- Stated in the notation of this section in the list below.
-% no-pedestalstmt: thm_hf_not_class_universe -- Stated in words in the list below.
+% no-pedestalstmt: thm_class_universe_indexed_union_closed -- The class-theory chapter displays it.
 \begin{itemize}
 \item \texttt{thm\_von\_neumann\_stage\_graph\_is\_class\_function}:
 $\operatorname{VStageGraph}$ is a class function with domain $\On$.
@@ -2085,6 +2098,23 @@ $U=\operatorname{VStageGraph}(U\cap\On)$ for every class-universe $U$.
 \item \texttt{thm\_hf\_not\_class\_universe}: the stage at $\omega$ is not a
 class-universe, because $\omega$ is not a member of it.
 \end{itemize}
+The statements in the kernel's notation are the following; the closure under indexed unions is displayed in Subsection~\ref{subsec:tight_universe_indexed_union}.
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_von\_neumann\_stage\_graph\_is\_class\_function}: \pedestalstmt{thm_von_neumann_stage_graph_is_class_function}
+\par \texttt{thm\_von\_neumann\_stage\_graph\_laws}: \pedestalstmt{thm_von_neumann_stage_graph_laws}
+\par \texttt{thm\_every\_set\_in\_von\_neumann\_stage}: \pedestalstmt{thm_every_set_in_von_neumann_stage}
+\par \texttt{thm\_set\_rank\_graph\_is\_class\_function}: \pedestalstmt{thm_set_rank_graph_is_class_function}
+\par \texttt{thm\_set\_rank\_is\_least\_stage}: \pedestalstmt{thm_set_rank_is_least_stage}
+\par \texttt{thm\_set\_rank\_graph\_laws}: \pedestalstmt{thm_set_rank_graph_laws}
+\par \texttt{thm\_set\_rank\_emptyset}: \pedestalstmt{thm_set_rank_emptyset}
+\par \texttt{thm\_set\_rank\_singleton}: \pedestalstmt{thm_set_rank_singleton}
+\par \texttt{thm\_set\_rank\_one}: \pedestalstmt{thm_set_rank_one}
+\par \texttt{thm\_set\_rank\_two}: \pedestalstmt{thm_set_rank_two}
+\par \texttt{thm\_class\_universe\_eq\_von\_neumann\_stage}: \pedestalstmt{thm_class_universe_eq_von_neumann_stage}
+\par \texttt{thm\_hf\_not\_class\_universe}: \pedestalstmt{thm_hf_not_class_universe}
+\end{flushleft}
+\end{footnotesize}
 A class-universe $U$ may be a proper class. Then $U\cap\On=\On$, which is
 not in the domain of the stage graph, so $\operatorname{VStageGraph}(\On)$ is
 the default value $\V$. The stage law at $\On$ holds because
@@ -2345,11 +2375,15 @@ defined argument equality of values determines pair membership; if
 exactly one graph is defined its set value differs from the other's
 default $\V$; if neither is defined neither contains a pair there.
 Non-pair objects belong to neither graph. MKTD1A now derives this
-% no-pedestalstmt: thm_approx_coherence_on_overlap -- Cited to identify the agreement theorem used in the ordinary construction.
-% no-pedestalstmt: thm_class_function_agreement -- Cited for the agreement law used by the recursion results.
-% no-pedestalstmt: thm_recursion_graph_unique -- Cited to distinguish the uniqueness result from existence of the graph.
+% no-pedestalstmt: thm_approx_coherence_on_overlap -- The induction and recursion chapter displays it.
+% no-pedestalstmt: thm_recursion_graph_unique -- The induction and recursion chapter displays it.
 agreement law in entry \texttt{thm\_class\_function\_agreement}. Entries \texttt{thm\_approx\_coherence\_on\_overlap} and \texttt{thm\_recursion\_graph\_unique} apply it to
-approximation coherence and uniqueness of a solution graph, respectively.
+approximation coherence and uniqueness of a solution graph, respectively. The agreement law is
+\begin{footnotesize}
+\begin{flushleft}
+\pedestalstmt{thm_class_function_agreement}
+\end{flushleft}
+\end{footnotesize}
 \end{proof}
 
 \paragraph{Mathematical application to the hierarchy.}
@@ -2373,7 +2407,7 @@ At a nonzero limit, the indices $\beta+1$ are cofinal, giving
 $V_\lambda=\bigcup_{\beta<\lambda}V_\beta$. In particular
 $V_0=\emptyset$, $V_1=\{\emptyset\}$ and
 $V_2=\{\emptyset,\{\emptyset\}\}$.
-% no-pedestalstmt: thm_empty_recursion_approximation -- Cited for the base case of the recursion construction.
+% no-pedestalstmt: thm_empty_recursion_approximation -- The induction and recursion chapter displays it.
 Entry \texttt{thm\_empty\_recursion\_approximation} supplies the empty approximation. The existence proof extends approximations at successors and assembles compatible earlier stages at limits. The global theorem \texttt{thm\_transfinite\_recursion} then supplies the solution once the chosen step generator is a total class function on $\V$.
 
 \input{END.tex}

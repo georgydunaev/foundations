@@ -1027,6 +1027,12 @@ Assume the opposite: $(f(x)\proper)$ and $(x\in\dom(f))$.
 \]
 The contradiction is obtained, so $(f(x)\proper)\implies(x\notin\dom(f))$.
 \end{proof}
+For a class function MKTD1A checks the contrapositive, with $\Dom$ in place of $\dom$ (the two are equal there):
+\begin{footnotesize}
+\begin{flushleft}
+\pedestalstmt{thm_class_function_value_is_set}
+\end{flushleft}
+\end{footnotesize}
 \begin{theorem}[small implies locally small]
 Every function is a class--function(but not vice versa).
 \[
@@ -1049,6 +1055,13 @@ The converse fails: the identity graph on $\V$ is a class function.
 If it were a set, projecting its first coordinates would make $\V$ a
 set, a contradiction.
 \end{proof}
+In MKTD1A the theorem is part of a definition: a function is there a class function that is a set. By the theorem,
+the definition of this section describes the same classes.
+\begin{footnotesize}
+\begin{flushleft}
+\pedestalstmt{def_set_function}
+\end{flushleft}
+\end{footnotesize}
 
 \begin{theorem}[family extensionality]
 \[
@@ -1120,6 +1133,13 @@ evaluation is a set; the fixed proper-class default excludes every other
 argument. Equality of all evaluations therefore implies equality of the
 domains, and family extensionality applies.
 \end{proof}
+MKTD1A checks one of the two inclusions, for class functions with a common domain $X$; exchanging $f$ and $g$ gives the other.
+Its hypothesis is agreement on $X$ only, so it needs no convention for the values outside the domain:
+\begin{footnotesize}
+\begin{flushleft}
+\pedestalstmt{thm_functions_agreeing_sub}
+\end{flushleft}
+\end{footnotesize}
 \begin{theorem}[function extensionality]
 \[
 \forall (f_1 \text{ function}),\ %
@@ -1458,8 +1478,8 @@ This terminology distinguishes two roles an axiom can play in the proposed devel
 
 \subsection{Set images under the surjective-image size axiom}
 The following consequences use precisely the limitation-of-size axiom
-just stated: a proper class admits a class-function image containing
-$\V$. They are not inferred from assigning the same default ordinal
+just stated: a class is proper exactly when it admits a class-function image containing
+$\V$. Both directions are used. They are not inferred from assigning the same default ordinal
 cardinality to proper classes. Use the earlier graph-image convention,
 class comprehension, and injective set-pair coding with set-valued pairs.
 In particular, a class function may be defined on only some members
@@ -1515,6 +1535,12 @@ to $G$ to conclude that $F$ is a set. This also covers $D=\emptyclass$:
 both graph and range are empty. Uniqueness of the values, rather than
 an axiom of choice, supplies the assignment used in the graph construction.
 \end{proof}
+MKTD1A checks that the restriction of a class function to a set is a set. For $D=\Dom(F)$ this is the sethood of the graph:
+\begin{footnotesize}
+\begin{flushleft}
+\pedestalstmt{thm_set_restriction}
+\end{flushleft}
+\end{footnotesize}
 
 These results justify the set-image and graph-collection steps used in
 the local small type models when the present strong size axiom is part
