@@ -31,12 +31,13 @@ is checked by a kernel, and claims nothing more.
 Where we are. The kernel statements are generated as LaTeX (generated/latex/, macro
 \pedestalstmt), and the site run of set_theory_prover refreshes them. The chapters on classes, pairs,
 ordinals, recursion, types and paradoxes show the statements of the entries they cite; chapter 140 shows
-those that exist, and most theorems of chapter 190 have no entry in MKTD1A. The arithmetic of cardinals in MKTD1A has no chapter in the book. The bot-written
+those that exist, and most theorems of chapter 190 have no entry in MKTD1A. Since 2026-12-31 every
+theorem of the main line that has an index entry shows its statement, with a sentence on the difference,
+or the source says why not ("% no-pedestalstmt: NAME -- reason"). The bot-written
 chapters were moved into separate draft books on 2026-11-28, and the unfounded "formalised in
 MKTD" wording was removed.
 
-Next steps. Match each theorem of the main line with its index entry and show the kernel
-statement next to it (foundations #8548).
+Next steps. Repeat the matching (foundations #8548) when MKTD1A gets new entries for the main line.
 
 How to tell it is achieved.
   - python3 tools/check_references.py (in set_theory_prover) reports 0 issues for the book after
@@ -70,9 +71,11 @@ inconsistent) and says that it is not yet a precise statement. Since 2026-12-08 
 that for exactly the listed system the implication is equivalent, in Peano arithmetic, to
 Con(ZFC) (the system has a finite model, theorem thm:minimal_class_countermodel), so ZFC cannot
 prove it unless ZFC is inconsistent; the version for a stronger system is labelled "Open
-question".
+question". Every chapter of the main line has been read twice by Claude (docs/REVIEW_RECORD.md);
+no proof is known to be wrong or incomplete.
 
-Next steps. The reviews, in the order of foundations #8549. Make the motivating question precise,
+Next steps. A reading by a person who did not write the text (goal 3). The open points that
+docs/REVIEW_RECORD.md lists. Make the motivating question precise,
 or label it "open" with the
 exact systems named.
 
