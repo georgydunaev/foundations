@@ -63,7 +63,7 @@ where a proof depends on it.
 - **Open:** the points in the last column of the table above. Only the one on cofinality in
   `155_ordinal_cardinal_arithmetic.tex` is settled, because those entries are shown now.
 
-## Repetitions removed from the applications, 2027-01-02
+## Repetitions removed, 2027-01-02
 
 Claude wrote the following parts. Nobody else has read them yet.
 
@@ -73,5 +73,7 @@ Claude wrote the following parts. Nobody else has read them yet.
 - **Intersections:** one theorem on closure rules in `250_topology.tex` replaces seven theorems "intersection of ...".
 - **Normed spaces:** the definition, bounded linear maps and the criterion by absolutely convergent series are in
   `260_linear_algebra.tex`. One proof now gives the completeness of $L^1$, $L^2$ and $L^\infty$.
+- **Recursion:** membership recursion on $\W$ in `120_induction_recursion.tex` is now a case of set-valued recursion on a founded
+  class, and the closure $T_a$ is constructed in one lemma of `150_ordinals.tex` instead of in three proofs.
 - **Lebesgue measure** is constructed in `270_measure_theory.tex`.
 - **Uniform integrability:** one approximation lemma in `280_functional_analysis.tex` serves three proofs.

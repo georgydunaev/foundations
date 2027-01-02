@@ -1167,19 +1167,9 @@ nonempty class has a membership-minimal element.
 \end{proposition}
 \begin{proof}
 Only the forward implication needs proof. Let $S$ be a nonempty class
-and choose $a\in S$. We first build a transitive set containing $a$
-as an element, without assuming that $a$ already belongs to $\W$.
-By recursion on the set $\omega$, form
-\[
-B_0=\{a\},\qquad B_{n+1}=\bigcup B_n,\qquad
-T=\bigcup\{B_n:n\in\omega\}.
-\]
-Pairing and union make each $B_n$ a set. Set-image on $\omega$ and
-union make $T$ a set, with $a\in T$. If $z\in T$, then
-$z\in B_n$ for some $n$, and every member of $z$ belongs to
-$B_{n+1}\subseteq T$. Thus $T$ is transitive. This construction uses
-only ordinal recursion and the stated set-formation axioms, not
-membership induction or the regularity conclusion being established.
+and choose $a\in S$. By Lemma~\ref{lem:predecessor_closure} for membership on $\V$ there is
+a transitive set $T$ with $a\in T$. That lemma uses only recursion on $\omega$ and the stated
+set-formation axioms, not membership induction or the regularity conclusion being established.
 
 The class $D=S\cap T$ is a nonempty set by heredity, since $a\in D$.
 Set regularity supplies $m\in D$ with $m\cap D=\emptyclass$.
@@ -1295,6 +1285,25 @@ The relation is set-like on $A$ when each $P_a$ is a set. A subclass $D$
 of $A$ is predecessor-closed when $a\in D$ implies $P_a\subseteq D$.
 \end{definition}
 
+\begin{lemma}[Predecessor closure of an element]
+\label{lem:predecessor_closure}
+Let $R$ be set-like on $A$. For every $a\in A$ there is a least predecessor-closed class
+$T_a\subseteq A$ with $a\in T_a$, and $T_a$ is a set.
+\end{lemma}
+\begin{proof}
+By recursion on $\omega$ put
+\[
+B_0=\{a\},\qquad B_{n+1}=\bigcup\{P_b:b\in B_n\},\qquad
+T_a=\bigcup\{B_n:n<\omega\}.
+\]
+This uses recursion on $\omega$ only, not recursion on $R$, and no foundedness.
+Since $R$ is set-like, set-image and union make each $B_n$ a set, and then also $T_a$.
+The predecessors of a member of $B_n$ belong to $B_{n+1}$, so $T_a$ is predecessor-closed.
+A predecessor-closed class that contains $a$ contains every $B_n$, by induction on $n$, and hence $T_a$.
+\end{proof}
+For membership on $\V$ we have $P_x=x$, and ``predecessor-closed'' means ``transitive''. So
+every set $x$ is an element of a least transitive set $T_x$.
+
 \begin{theorem}[Set-valued recursion on a founded class]
 \label{thm:setlike_class_recursion}
 Let $R$ be founded and set-like on $A$, and let
@@ -1305,17 +1314,8 @@ F(a)=H(a,F\restriction P_a)\qquad(a\in A).
 \]
 \end{theorem}
 \begin{proof}
-First form the least predecessor-closed set $T_a$ containing $a$.
-Starting with $B_0=\{a\}$, put
-\[
-B_{n+1}=\bigcup\{P_b:b\in B_n\},\qquad
-T_a=\bigcup\{B_n:n<\omega\}.
-\]
-Recursion on $\omega$ constructs this sequence independently of recursion
-on $R$. Set-likeness and set-image make the family of predecessor sets
-at each step a set; union and set-image then make $T_a$ a set.
-It is predecessor-closed because the predecessors of a member of $B_n$
-belong to $B_{n+1}$. Induction on $n$ proves minimality.
+Let $T_a$ be the least predecessor-closed set that contains $a$
+(Lemma~\ref{lem:predecessor_closure}).
 
 An approximation is a set function $p$ on a predecessor-closed set
 $D\subseteq A$ satisfying $p(t)=H(t,p\restriction P_t)$ for $t\in D$.
