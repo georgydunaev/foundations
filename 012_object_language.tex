@@ -1,0 +1,1095 @@
+\def\topic{Predicate calculus as an object language}
+\input{BEGIN.tex}
+\section{Predicate calculus as an object language}
+\label{subsec:object_language_predicate_calculus}
+
+In the foundational development, both the object theory and the metatheory operate over classes. To reason rigorously about syntax, substitution, and derivability without conflating object-level formulas and metalevel propositions, we formalize the object language of class theory as an inductive algebraic data type. This aligns directly with the typed abstract syntax tree architecture of the \texttt{MKTD1A-framework} (\texttt{MKTD1A-system} / \texttt{MKTD1A-prover} / \texttt{MKTD1A-theory}) and the proof-term interpretation of the \texttt{MKTD3-framework} (\texttt{MKTD3-system} / \texttt{MKTD3-prover} / \texttt{MKTD3-theory}).
+
+\begin{definition}[Object-language alphabet, variables, and antiquotation fragments]
+\label{def:object_language_alphabet}
+Fix a finite nonempty ordered alphabet. A variable in
+$\Var=\mathrm{Alphabet}^+\times\mathbb N$ has a nonempty name and a level.
+At each level enumerate the names by length, breaking ties lexicographically.
+\begin{enumerate}
+\item A \emph{dotted string} is a finite sequence $\mathrm{DottedString} = \mathrm{List}(\mathrm{Alphabet} \times \mathbb{N})$.
+\item For any syntactic category $\alpha$, an \emph{antiquotation fragment} over $\alpha$ is an element of the sum type
+\[
+\mathrm{Fragment}(\alpha) := \mathrm{QUOTE}(\mathrm{DottedString}) \sqcup \mathrm{ANTIQUOTE}(\alpha),
+\]
+and a \emph{quoted code template} is a finite list $\mathrm{Code}(\alpha) := \mathrm{List}(\mathrm{Fragment}(\alpha))$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Simultaneous inductive definition of object-language terms and formulas]
+\label{def:mutual_ast_terms_formulas}
+The syntactic categories of class expressions ($\ClassTerm$), formula expressions ($\Fm$), and variable-bound expressions ($\BddExpr$) are defined by mutual structural induction, using only default $\Class$ variables for all binders (quantifiers $\forall, \exists, \exists!$, class comprehension $\kappa$, definite description $\iota$, and Hilbert/choice descriptors $\tau, \varepsilon$):
+\begin{enumerate}
+\item \textbf{Variable terms:} For every $x \in \Var$, $\mathrm{VarClass}(x) \in \ClassTerm$.
+\item \textbf{Variable-bound expressions:} If $x \in \Var$ and $\varphi \in \Fm$, then $(x, \varphi) \in \BddExpr$. Each binder below is applied to such an expression.
+\item \textbf{Binder expressions (Class comprehension and descriptors):} If $x \in \Var$ and $\varphi \in \Fm$, then:
+  \begin{itemize}
+  \item $\mathrm{Comprehension}(x, \varphi) = \cc{x}{\varphi} \in \ClassTerm$ (class comprehension binder $\kappa$),
+  \item $\mathrm{Iota}(x, \varphi) = (\iota x,\ \varphi) \in \ClassTerm$ (definite description binder $\iota$),
+  \item $\mathrm{Tau}(x, \varphi) = (\tau x,\ \varphi) \in \ClassTerm$ and $\mathrm{Epsilon}(x, \varphi) = (\varepsilon x,\ \varphi) \in \ClassTerm$ (choice descriptor binders).
+  \end{itemize}
+\item \textbf{Atomic formulas:} If $s, t \in \ClassTerm$, then $\mathrm{Mem}(s, t) = (s \in t) \in \Fm$ and $\mathrm{Eq}(s, t) = (s = t) \in \Fm$.
+\item \textbf{Propositional connectives:} If $\varphi, \psi \in \Fm$, then $\bot \in \Fm$, $\top \in \Fm$, $(\lnot \varphi) \in \Fm$, $(\varphi \land \psi) \in \Fm$, $(\varphi \lor \psi) \in \Fm$, $(\varphi \implies \psi) \in \Fm$, and $(\varphi \iff \psi) \in \Fm$.
+\item \textbf{Quantified formulas:} If $x \in \Var$ and $\varphi \in \Fm$, then $(\forall x,\ \varphi) \in \Fm$, $(\exists x,\ \varphi) \in \Fm$, and $(\exists! x,\ \varphi) \in \Fm$.
+\end{enumerate}
+The disjoint union of all syntactic sorts is denoted $\mathrm{Syntax} := \ClassTerm \sqcup \Fm \sqcup \BddExpr$.
+\end{definition}
+
+\begin{definition}[Free variables, fresh variable selection, and capture-avoiding substitution]
+\label{def:free_vars_and_substitution}
+The free-variable operator $\FV : \mathrm{Syntax} \to \mathcal{P}_{\mathrm{fin}}(\Var)$ is defined recursively by:
+\begin{align*}
+\FV(\mathrm{VarClass}(x)) &= \{x\}, \\
+\FV(\mathcal{B} x,\ \varphi) &= \FV(\varphi) \setminus \{x\} \quad \text{for every binder } \mathcal{B} \in \{\kappa, \iota, \tau, \varepsilon, \forall, \exists, \exists!\}, \\
+\FV(s \in t) = \FV(s = t) &= \FV(s) \cup \FV(t), \\
+\FV(\lnot \varphi) &= \FV(\varphi), \qquad \FV(\varphi \circ \psi) = \FV(\varphi) \cup \FV(\psi) \quad (\circ \in \{\land, \lor, \implies, \iff\}).
+\end{align*}
+The constants $\bot$ and $\top$ have empty free-variable sets. Here and in the
+substitution below, $(x,\varphi)\in\BddExpr$ is treated like $(\mathcal{B} x,\ \varphi)$.
+For finite $S\subseteq\Var$, choose $\mathrm{fresh}(S)$ at the required
+binder level by taking the first name in its enumeration whose identifier
+lies outside $S$. One of the first $|S|+1$ identifiers qualifies, including
+when $S$ is empty.
+Capture-avoiding substitution $e[t/x]$ of a class term $t \in \ClassTerm$ for $x \in \Var$ in $e \in \mathrm{Syntax}$ is total and defined on any binder expression $(\mathcal{B} y,\ \varphi)$ by:
+\[
+(\mathcal{B} y,\ \varphi)[t/x] :=
+\begin{cases}
+\mathcal{B} y,\ \varphi & \text{if } y = x, \\
+\mathcal{B} y,\ (\varphi[t/x]) & \text{if } y \ne x \text{ and } y \notin \FV(t), \\
+\mathcal{B} z,\ \big((\varphi[\mathrm{VarClass}(z)/y])[t/x]\big) & \text{if } y \ne x \text{ and } y \in \FV(t).
+\end{cases}
+\]
+In the last case take $z$ fresh at the level of $y$, avoiding every identifier
+in $\varphi$ and $t$ as well as $x,y$. Renaming the occurrences bound by $y$
+therefore preserves the size of the body and introduces no capture.
+The recursive substitution then acts on a body smaller than the original
+binder expression.
+\end{definition}
+
+\begin{theorem}[Structural encoding and unique parsing of object-language fragments]
+\label{thm:structural_encoding_unambiguous}
+Encode each named syntax tree by a fully parenthesized constructor tag and
+its arguments, with one distinct tag per constructor and a self-delimiting
+encoding of variable identifiers. The structural parser recovers the original
+tree from this canonical token sequence. A well-formed template with typed
+antiquotation holes also has a unique parse once each hole has been filled.
+\end{theorem}
+
+\begin{proof}
+A variable token determines its identifier. At any other node its tag fixes
+the number and sorts of its arguments. The balanced delimiters and atomic
+variable tokens determine the end of each argument. Induction on the tree
+now gives $\mathrm{parse}(\mathrm{encode}(e))=e$, hence injectivity of the
+canonical encoding. Distinct templates can yield the same tree: interpolating
+a variable tree and writing its variable token literally give the same result.
+
+For simultaneous substitution by a map $\sigma$, put a hole at each free
+variable occurrence $x$ and fill it with the tree $\sigma(x)$. First rename
+binders fresh for the free variables of the finitely many trees being
+inserted, avoiding the identifiers already in the template. Bound occurrences
+follow their renamed binders. Induction on the template gives $e[\sigma]$
+up to $\alpha$-equivalence: the variable cases implement replacement or retain
+the bound occurrence, constructor cases rebuild their children, and the fresh
+binder prevents capture in the inductive step.
+\end{proof}
+
+
+\pagebreak
+%\sub
+\subsection{Axioms for the predicate calculus}
+%\sub
+This subsection specifies the classical calculus used locally. A theory
+$\Wau$ includes the logical axiom schemes and is closed under the stated
+inference rules. A displayed scheme stands for its well-formed instances;
+where axioms are required to be closed, take their universal closures.\\
+%, the following must hold:\\
+%In this subsection, the a theory $\Wau$ with all purely logical predicate calculus axioms is defined. Later, two $\Tau$ and $\Fau$ are defined, as certain extensions of $\Wau$. In particular, it holds that
+Both $\Tau$ and $\Fau$ are assumed to satisfy these requirements. Their
+additional principles are introduced separately below.
+%\[
+%\Wau \subsetneq \Tau \subsetneq \Fau.
+%\]
+\subsubsection{Propositional part}
+\begin{metaaxiom}[classical propositional axiom schemes]%$\Tau$ and $\Fau$
+For all formulas $A$, $B$, $C$, for all contexts,
+%(and additionally for LEM "such that all terms they contain are defined(i.e. exists and unique)")
+the following formulas %axiom schemes %and%xor
+%\ a rule scheme 
+are derivable in $\Wau$:
+%For all atomic formulas $A$, $B$, $C$.
+\[
+(A \implies (B \implies A)) \labeltagd{axm}{A1}
+\]
+\[
+((A \implies (B \implies C))\implies ((A \implies B) \implies (A \implies C))) \labeltagd{axm}{A2}
+\]
+\[
+((A\land B) \implies A) \labeltagd{axm}{A3}
+\]
+\[
+((A\land B) \implies B)  \labeltagd{axm}{A4}
+\]
+\[
+(A \implies (B\implies (A\land B))) \labeltagd{axm}{A5}
+\]
+\[
+(A \implies (A\lor B)) \labeltagd{axm}{A6}
+\]
+\[
+(B \implies (A\lor B)) \labeltagd{axm}{A7}
+\]
+\[
+((A \implies C)\implies ((B \implies C) \implies ((A\lor B)\implies C)))
+\labeltagd{axm}{A8}
+\]
+\[
+(\neg A \implies (A\implies \bot)) \labeltagd{axm}{A9}
+\]
+\[
+((A\implies B)\implies ((A \implies \neg B) \implies \neg A) )
+\labeltagd{axm}{A10}
+\]
+\[
+(\bot \implies B) \labeltagd{axm}{exfalso}
+\]
+\[
+(A\lor \neg A) \labeltagd{axm}{LEM}
+\]
+\end{metaaxiom}
+The formulas of Definition~\ref{def:mutual_ast_terms_formulas} also contain
+$\top$, $\iff$, $\exists!$ and $=$ as primitive constructors. For them $\Wau$
+includes the following schemes, where $y$ is distinct from $x$ and not free in
+$\varphi$, and $s,t$ are class terms:
+\begin{gather*}
+\top,\qquad
+(A\iff B)\implies(A\implies B),\qquad
+(A\iff B)\implies(B\implies A),\\
+(A\implies B)\implies((B\implies A)\implies(A\iff B)),\\
+(\exists! x,\ \varphi)\iff
+ (\exists y,\ \forall x,\ (\varphi\iff x=y)),\\
+t=t,\qquad
+s=t\implies(\varphi[s/x]\implies\varphi[t/x]).
+\end{gather*}
+\begin{metaaxiom}[Modus Ponens]
+%All mentioned theories $\Wau$, $\Tau$ and $\Fau$ are
+The theory $\Wau$ must be closed w.r.t. the \textit{modus ponens} inference rule:
+\[
+\frac{
+A \implies B\quad\quad\quad A
+}{
+B
+}
+\labeltag{rule:MP}
+\]
+\end{metaaxiom}
+%\labeltagd{axm}{MP} %todo delete it
+%\sub
+%\star
+%Meta:
+\subsubsection{Propositional part expressed via metastatements.}
+\begin{notation}[``antiquotation'' of a term]%metation
+The bullet above a variable $\meta{A}$ (or $A_{(1)}$) indicates that the variable belongs to the metalevel; $\mmeta{A}$ (or $A_{(2)}$) belongs to the metametalevel, and so on. An antiquoted term $t$ of any type can be written as ``Antiquote($t$)'', without the surrounding quotation marks.
+\end{notation}
+\begin{note}[requirement for the implementation]
+\underline{For a formula $\phi$ to be well--formed, all antiquotations in it must be quoted.}\\
+\iffalse
+$n$--times--metavariables must be contained inside $n$--times--nested double quotation marks\ ``$\cdot$''. Of course, the upper corner--brackets($\ulcorner\cdot\urcorner$) and constructors defined above are also counted as a quotation, since they contain the quotation marks by their very definitions.\\
+\fi
+(A free antiquotation would instead describe a template that still needs an argument.)\\
+The proof assistant needs a term that is ground at the metalevel, with no free antiquotations, to check syntactic side conditions such as ``is free in'' and ``is free for substitution''.\\ %\underline{
+\fbox{This agreement makes the side conditions decidable.}\\
+The check computes a Boolean answer at the formula's highest metalevel. If unbound metavariables prevent that check, it raises an exception.
+%They are done by the implementented core functions on the highest meta--level of the formula.
+\end{note}
+
+
+The axiom schemes are expressed on the metalevel in this way:
+\[
+\forall (A,B : \Fm),\ %
+(\Tau \vdash (A \implies (B \implies A)))
+\]
+or, equivalently:
+\[
+\forall (A,B : \Fm),\ %
+(\Tau \vdash 
+\llcorner
+\pmb{(}\meta{\pmb{A}} \pmb{\implies} \pmb{(}\meta{\pmb{B}} \pmb{\implies} \meta{\pmb{A}}\pmb{)}\pmb{)}
+\lrcorner
+)%\ulcorner \urcorner
+\]
+\[
+\text{\dots\ (other axioms are transformed similarly)\ \dots}
+\]
+\[
+\forall (A : \Fm),\ %
+(\Tau \vdash 
+\llcorner
+\pmb{(}\meta{\pmb{A}} \pmb{\lor} \pmb{\neg} \meta{\pmb{A}}\pmb{)}
+\lrcorner
+)
+\]
+%\ulcorner(\meta{A}\lor \neg \meta{A})\urcorner
+
+
+Everything that is derivable in $\Tau$ is also derivable in $\Fau$:
+\[
+\forall (\phi:\Fm),\ ((\Tau \vdash \phi) \implies (\Fau \vdash \phi))
+\]
+Modus ponens is required for each derivability relation separately: inclusion
+of the theorems of $\Tau$ in those of $\Fau$ does not itself specify how
+derivations with arbitrary contexts behave.
+\iffalse WRONG,
+\[
+\forall A,B \in \Fm,
+(\Tau \vdash \ulcorner(\meta{A} \implies \meta{B})\urcorner)
+\land 
+(\Tau \vdash \ulcorner\meta{A}\urcorner)
+\implies
+(\Tau \vdash \ulcorner\meta{B}\urcorner)
+\]
+\[
+\forall (A,B : \Fm),
+(\Fau \vdash \ulcorner(\meta{A} \implies \meta{B})\urcorner)
+\land 
+(\Fau \vdash \ulcorner\meta{A}\urcorner)
+\implies
+(\Fau \vdash \ulcorner\meta{B}\urcorner)
+\]
+\fi
+%\myquote{
+
+\[
+\forall (A,B : \Fm),\ %
+\forall (C : \Ctx),\ %
+(
+(
+(\Tau,C \vdash (A \implies B))
+\land 
+(\Tau,C \vdash A )
+)
+\implies
+(\Tau,C \vdash B)
+)
+\]
+\[
+\forall (A,B : \Fm),\ %
+\forall (C : \Ctx),\ %
+(
+(
+(\Fau,C \vdash (A \implies B))
+\land 
+(\Fau,C \vdash A)
+)
+\implies
+(\Fau,C \vdash B)
+)
+\]
+
+\iffalse
+\[
+\forall A\in \Fm,\ A \equiv \ulcorner\meta{\pmb{A}}\urcorner
+\]
+\fi
+
+
+(The symbol $\equiv$ is an unnecessary informal notation for $=$, for a single purpose of giving a hint, that equality is not only propositional, but also computational. For the purpose of this book, their difference can be safely ignored by the reader.)
+
+%_{(1)}
+\subsubsection{Quantifier rules}
+The variable and the substituting term in each rule have the same type.
+Contexts are denoted by $C$. Freshness conditions apply to all undischarged
+assumptions, not merely to the displayed conclusion.
+%% maybe use $.\sqdot\sqcdot$
+
+%In chapters devoted to logic, set/class-theoretics symbos
+
+% and $\psi$, 
+%the following holds in case the substitution $\phi[t/x]$ doesn't return error, the following holds.\\
+%in $\mathcal{F}$
+%
+
+\underline{Specification axiom scheme:}\\
+For any variable $x$, for any type $X$, for any term $t$ of that type, for any formula $\phi$ such that term $t$ is free for [the substitution of it instead of the free occurrences of the variable] $x$ in $\phi$, the following formulas are derivable in $\Wau$:
+\[
+(\forall (x:X),\phi) \implies \phi[t/x]
+\labeltagd{axm}{S1}
+\]
+\[
+\phi[t/x] \implies (\exists (x:X),\phi)
+\labeltagd{axm}{S2}
+\]
+\[
+\forall (\Wau:\Theory),\ %
+``\forall (v:\Var),"\ %
+\forall (t:X),\ %\Class
+\forall (\phi:\Fm),\ %
+\]
+\[
+(
+(\text{$t$ free for $v$ in $\phi$})
+\implies
+(\Wau \vdash ((\forall (\text{var}(v):X),\phi) \implies \phi[t/v]))
+)
+\clabeltagd{axm}{MetaS1}
+\]
+\[
+\forall (X:\text{T}(\TType)),\ %\Types
+\Tau \vdash 
+%\mquoteleft
+\forall (\Wau:\Theory),\ %
+\forall (v:\Var(\TClass)),\ %
+\forall (t:\mantiquote{X}),\ %\Class
+\forall (\phi:\Fm),\ %
+\]%\guilsinglleft hi! \guilsinglright
+\[
+(
+(\text{$t$ free for $\mantiquote{v}$ in $\phi$})
+\implies
+(
+\Wau \vdash \NOmquote{
+(\NOmantiquote{\phi[t/v]}
+\implies
+%(\exists (\text{var}(v):\mantiquote{X}),\phi))
+(%\exists
+%\mantiquote{
+%(\text{var}(v):X),\phi)
+%Exis(X,Bind(v,\phi)
+\exists (\mantiquote{v}:\mantiquote{X}),\NOmantiquote{\phi})
+)
+%}
+}
+)
+)
+%\mquoteright
+\clabeltagd{axm}{MetaMetaS2}
+\]%%%%%%%%%%%%
+\[
+\forall (X:\Types(\Type)),\ %
+\Tau \vdash
+%\mquoteleft
+\forall (\Wau:\Theory),\ %
+\forall (v:\Var(\Class)),\ %
+\forall (t:\meta{X}),\ %\Class
+\forall (\phi:\Fm),\ %
+\]%
+\[
+(
+(\text{$t$ free for $\meta{v}$ in $\phi$})
+\implies
+(
+\Wau \vdash \mquote{
+\pmb{(}
+\NOmantiquote{\phi[t/v]}
+\pmb{\implies}
+(
+\exists (\meta{v}:\meta{X}),{\phi})
+\pmb{)}
+}
+)
+)
+%\mquoteright
+\clabeltagd{axm}{MetaMetaS2Bold}
+\]%%%%%%%%%%%%%%
+%
+%
+\iffalse
+\[
+\forall (\Wau:\Theory),\ %
+\forall (v:\Var),\ %
+\forall (t:{\Types(\Type)}),\ %\Class %\mantiquote
+\forall (\phi:\Fm),\ %
+\]%-
+\[
+(
+(\text{$t$ free for $v$ in $\phi$})
+\implies
+(
+\Wau \vdash \mquote{
+(\mantiquote{\phi[t/v]}
+\implies
+(%\exists
+\exists (\mantiquote{v}:\mantiquote{\Type\Term}),\mantiquote{\phi})
+)
+)
+}
+)
+)
+\clabeltagd{axm}{MetaMetaS2}
+\]
+\fi
+The signatures of the functions implementing the predicates 
+\[\text{
+``($\cdot$~free for~$\cdot$~in~$\cdot$)'' 
+}\]
+and 
+\[\text{
+``($\cdot$~occurs~free~in~$\cdot$)''
+}\]
+are given in the listing below:
+\begin{lstlisting}
+FFI : Value * Variable * Value -> bool
+isFree : Variable * Value -> bool
+\end{lstlisting}
+(For simplicity, ``for any type $X$'' is metatheoretic quantification here. It could be included in the object language if dependent types were implemented.)\\
+\underline{Epsilon calculus axiom scheme:}\\%(experimental)
+For any type $X$, for any variable $x$ and the formula $\phi$ such that the term $(\Henkin (x:X),\varphi)$ is free for [the substitution of it instead of the free occurrences of the variable] $x$ in $\phi$, the following formula is derivable in $\Fau$:
+\[
+(\exists (x:X),\varphi)
+\implies
+(\varphi[(\Henkin (x:X),\varphi)/x])
+\labeltagd{axm}{H}
+\]
+\[
+``\forall (X:\SmallType),"\ %
+\forall (x:\Var),\ %
+\forall (\phi:\Fm),\ %
+\Fau\vdash
+(
+(\exists (x:X),\varphi)
+\implies
+(\varphi[(\Henkin (x:X),\varphi)/x])
+)
+\labeltagd{axm}{MetaH}
+\]
+
+The Henkin property defined later supplies closed witnesses for provable
+existential sentences. It does not by itself specify a uniform descriptor
+for formulas with parameters. Moreover, in total semantics a descriptor
+of type $X$ must denote even when its defining predicate has no witness;
+therefore an empty interpretation of $X$ is not permitted by this scheme.
+The following result gives a precise local justification for nonempty
+set-sized sorts. The proposed class-sized and higher-order instances
+require their own interpretation and are not consequences of this result.
+
+\begin{theorem}[A conservative total witness extension]
+\label{thm:total_witness_extension}
+Work in classical set metatheory with Choice. Let $T$ be a theory in an
+ordinary one-sorted first-order language, with total function symbols and
+nonempty set-sized domains. Extend its finite term and formula syntax by
+the binding constructor $\epsilon x\,\varphi$, with capture-avoiding
+substitution, and add all instances of the witness scheme
+\[
+(\exists x\,\varphi)\implies\varphi[\epsilon x\,\varphi/x].
+\]
+Retain the original nonlogical axioms of $T$, without extending their
+schemata to new formulas, and the classical logical axioms with their
+usual context and freshness conditions. Every model of $T$ expands to a model of this extended
+calculus. Consequently, if an old-language sentence is derivable in the
+extension, it is a semantic consequence of $T$. If the original calculus
+is complete for these structures, the extension is also conservative for
+old-language derivability.
+\end{theorem}
+\Proof
+Fix a model $M$ of $T$ with nonempty domain $D$. Choose $d_0\in D$
+and a choice function $c$ on the nonempty subsets of $D$, and put
+\[
+\widehat c(S)=
+\begin{cases}
+c(S),&S\ne\emptyclass,\\
+d_0,&S=\emptyclass.
+\end{cases}
+\]
+Interpret the new terms and formulas together by induction on their
+finite syntax trees. Keep every old interpretation clause, and define
+\[
+\llbracket\epsilon x\,\varphi\rrbracket_s
+=\widehat c\bigl(\{a\in D:M,s[x:=a]\models\varphi\}\bigr).
+\]
+The formula inside this clause is a proper subexpression of the term,
+so mutual recursion is well founded even with nested descriptors.
+Its truth set is a subset of $D$ in the metatheory. The same fixed
+$\widehat c$ is used for every assignment and every descriptor.
+
+We check the new binder case needed for the logical substitution rules.
+First, coincidence of assignments extends by mutual induction: assignments
+agreeing on the free variables of $\epsilon x\,\varphi$ give, after
+updating $x$ to each $a$, assignments agreeing on the free variables of
+$\varphi$. The induction hypothesis makes the two truth sets equal,
+so the selected values agree. The other clauses are the ordinary
+first-order clauses.
+
+For substitution of a term $t$ for a variable $z$, consider
+$e=\epsilon x\,\varphi$. If $x=z$, substitution does not enter this
+binder and coincidence gives
+$\llbracket e\rrbracket_s=
+\llbracket e\rrbracket_{s[z:=\llbracket t\rrbracket_s]}$.
+Otherwise rename $x$ fresh for $t$ and distinct from $z$. For each
+$a\in D$, the induction hypothesis for $\varphi$ gives
+\[
+M,s[x:=a]\models\varphi[t/z]
+\iff
+M,s[x:=a][z:=\llbracket t\rrbracket_{s[x:=a]}]\models\varphi.
+\]
+Coincidence and freshness give
+$\llbracket t\rrbracket_{s[x:=a]}=\llbracket t\rrbracket_s$;
+the two updates commute. Thus the set selected when evaluating $e[t/z]$
+at $s$ equals the set selected when evaluating $e$ at
+$s[z:=\llbracket t\rrbracket_s]$. Applying $\widehat c$ proves the
+term substitution clause. The formula clauses follow by the same mutual
+induction, with bound variables renamed fresh for $t$. Renaming a bound
+identifier itself preserves the truth set, since both versions range
+over the same $a\in D$; hence these choices of fresh names do not
+change the interpretation.
+
+If $M,s\models\exists x\,\varphi$, the set in the descriptor clause
+is nonempty. Its selected element satisfies $\varphi$ by the definition
+of $c$, and the substitution clause just proved identifies this with
+truth of $\varphi[\epsilon x\,\varphi/x]$ at $s$. If the existential
+is false, the witness implication is true by classical logic. All
+instances of the new scheme are therefore valid. Totality, substitution,
+and coincidence give the ordinary soundness checks for the logical
+axioms and inference rules, including the freshness condition for
+generalisation. The old axioms remain true because their interpretations
+have not changed. This proves the expansion assertion.
+
+An old-language countermodel to a proposed semantic consequence of $T$
+therefore expands to a countermodel in which every extended derivation
+is sound. No old-language sentence derivable in the extension can have
+such a countermodel. Completeness of the original calculus, when assumed,
+converts this semantic consequence into an original derivation.
+\Done
+
+The construction fixes a choice operation as semantic data; it does not
+claim that the expansion is unique or that the choice is definable in
+$M$. For finitely or set-many sorts the same argument works with
+nonempty set carriers and specified choice operations for those carriers.
+It cannot be applied to an empty carrier: even
+$\epsilon x\,(x\ne x)$ would have to denote an element of that carrier.
+For descriptors intended to range over classes, the separate ranked
+class-parameter construction in the relational-image chapter supplies a
+different, explicitly stronger setting.
+
+%\underline{Bernays' rules:}%if $x$ is not free in formula $\psi$ then
+\underline{Abstraction rules:}\\%if $x$ is not free in formula $\psi$ then
+For a variable $x$ of type $X$ and formulas $\psi,\varphi$, assume that
+$x$ is free in neither $\psi$ nor the context $C$. The first rule moves
+a universal quantifier into the consequent; the second moves an existential
+quantifier into the antecedent. Notice the different order of $\psi$ and
+$\varphi$ in their premises.
+% following formulas are derivable $\Tau$($\Fau$)
+\[
+\frac{
+\psi \implies \varphi
+}{
+\psi \implies (\forall (x:X),\varphi)
+}
+\quad\quad(\mbox{where }x\notin\FV(\psi::C))
+\labeltagd{axm}{B1}
+\]
+\[
+\frac{
+\varphi \implies \psi
+}{
+(\exists (x:X),\varphi)\implies \psi
+}
+\quad\quad(\mbox{where }x\notin\FV(\psi::C))
+\labeltagd{axm}{B2}
+\]
+%_{\text{meta}}
+(The sign $\notin$ inside the side conditions is always used on the metalevel in the sense ``not in the list'', because they are metatheoretical statements about terms, formulas, and other syntactic entities, not the statements within the object theory.)
+
+
+\subsubsection{Simplification of rules B1 and B2}
+In the classical setting, the intended presentation uses generalisation and
+the dual definition of the existential quantifier. The type-size conventions
+below belong to this particular proposed typed calculus.%For the case of classical predicate logic, it is enough to have
+\begin{note}[sizes of types terminology]
+This local proposal distinguishes three sizes of types:
+\begin{enumerate}
+\item ``small'': types interpreted as sets.
+\item ``medium'': types interpreted as classes.
+\item ``large'': all mentioned types, extended by types ``Class'' and ``Type'', which is interpreted as a conglomerate of all classes.
+\end{enumerate}
+\end{note}
+\begin{note}[judgements]
+The following typing conventions are assumed in this proposal:
+\begin{itemize}
+\item All small terms have small types.
+\item All small types are also small terms, but not vice versa.
+\item Thus each small type has a small type of its own.\\
+The type of a small type is required to be a universe. Consequently, the type of a universe is also a universe. All these universes are small types.
+\item All medium types have the large type ``Type''.
+\item Large types have no types. There are only two of them: ``Type'' and ``Class''. 
+\end{itemize}
+\end{note}
+
+\begin{note}[on quantifications over all types]
+To avoid assuming a type of all types, the proposal separates a scheme over
+medium types from explicitly stated instances for the two large types,
+``Class'' and ``Type''. This is the intended reading of ``for any type''
+in the generalisation rule below.
+\end{note}
+\begin{definition}[generalisation rule(s)]%underline
+%It is not possible to write a generalisation rule for every large type
+For $\Wau$ to be a theory, the following rule must hold for any type $X$:\\
+``
+For any variable $x$, for any formula $\phi$ such that the variable $x$ is not free in the context, then
+the derivability of $\varphi$  implies the derivability of $(\forall (x:X),\varphi)$ in $\Wau$.
+''
+%$\Tau$($\Fau$)
+\[
+\frac{
+\varphi
+}{
+(\forall (x:X),\varphi)
+}
+\quad\quad(\mbox{where }x\notin\FV(C))
+\labeltag{Gen}
+\]
+\end{definition}
+\begin{note}[Theorem rules and rules under assumptions]
+Among the entries of MKTD1A, \path{program/mktd1/library/entries.ML},
+the quantifier inference rules---\texttt{rul\_forall\_abstraction}
+(\texttt{FA\_rul}, rule B1), \texttt{rul\_exists\_abstraction} (\texttt{EA\_rul},
+rule B2), and \texttt{rul\_generalisation} (\texttt{Generalisation\_rul})---are
+presented as theorem-level displays specialized to the empty undischarged
+assumption context $C = []$:
+\[
+\pedestalstmt{rul_forall_abstraction}\qquad
+\pedestalstmt{rul_exists_abstraction}\qquad
+\pedestalstmt{rul_generalisation}
+\]
+(their freshness side conditions are listed separately in the index). Accordingly, the short generalisation display
+(\texttt{rul\_generalisation}) lists no object-level context freshness condition (as $\neg\operatorname{Ctx.IFV}(x,[])$
+holds vacuously when the undischarged context is empty and background axioms are
+closed), while \texttt{rul\_forall\_abstraction} and \texttt{rul\_exists\_abstraction} carry the formula freshness side condition
+$\operatorname{NFV}(X, x, \beta)$ ($x \notin \FV(\beta)$). By contrast, the
+primitive sequent kernel
+constructors \texttt{PForaR\_prf} and \texttt{PExisL\_prf} explicitly enforce the
+context freshness restriction $\neg\operatorname{Ctx.IFV}(v, C)$ ($v \notin \FV(C)$).
+These presentations agree when the three displayed rules act on theorems with empty
+undischarged context $[]$ and closed background axioms. They do not justify an
+unrestricted rule from an arbitrary open assumption $\varphi$ to $\forall x\,\varphi$.
+For example, on $\{0,1\}$ with $P=\{0\}$, the context $P(x)$ is true
+at $x=0$, but $\forall x\,P(x)$ is false. The abstraction rules B1 (\texttt{rul\_forall\_abstraction}) and
+B2 (\texttt{rul\_exists\_abstraction}) likewise require the context freshness restriction
+$\neg\operatorname{Ctx.IFV}(x, C)$ whenever applied under a non-empty
+assumption context $C$, in addition to formula freshness $\operatorname{NFV}(X, x, \beta)$
+for the unchanged formula $\beta$. The proof of
+Proposition~\ref{prop:local_deduction} retains these restrictions explicitly.
+\end{note}
+\begin{definition}[generalisation rule, written on the meta--level]
+\[
+\forall (X::\Type),\ %
+\forall (v:\Var),\ %
+\forall (\phi:\Fm),\ %
+\forall (C : \Ctx),\ %
+\]\[
+(v\notin\FV(C))
+\implies
+(
+(\Fau,C\vdash \phi)
+\implies
+(\Fau,C\vdash
+\mquote{
+(\forall (
+\antiquote{
+v
+}
+:X),
+\mantiquote{
+\phi
+}
+)
+}
+)
+)
+\clabeltag{MetaGen}
+\]
+%\meta{x}
+Specialising the metatheoretic variable $v$ supplies an object-language
+identifier, including at the binder position. This is different from
+substituting a term for a free occurrence in the resulting object formula.
+The following distinction explains the relevant freshness checks.
+\begin{remark}[Metatheoretic variables ($v_x, v_y, v_C, v_s$) vs.\ metatheoretic constants ($c_x, c_y, c_C$) and capture avoidance]
+In metalevel rules such as \eqref{MetaGen}, symbols $v, v_x, v_y, v_C, v_s : \Var$ are \emph{metatheoretic variables} universally quantified over the datatype $\Var$ of object-language variable identifiers. Fixed identifiers (such as the literal identifier for ``$x$'') are instead \emph{metatheoretic constants}, denoted $c_x, c_y, c_C : \Var$.
+
+Inside a quoted formula $\mquote{(\forall (\antiquote{v}:X),\,\mantiquote{\phi})}$, the antiquotation $\antiquote{v}$ splices the variable identifier denoted by $v$ into the binder position. Decidable Boolean checks on the syntax trees enforce the following freshness and capture-avoidance conditions:
+\begin{enumerate}
+\item In \eqref{MetaGen}, the side condition $(v \notin \FV(C))$ (checked by $\mathrm{NFV}(v, \gamma) = \True$ for every $\gamma \in C$) guarantees that the generalized variable identifier $v$ does not occur free in any assumption of $C$.
+\item In universal instantiation and existential elimination, the decidable predicate
+\[
+\mathrm{FFI}(t, v_x, \phi) = \True
+\]
+(``term expression $t$ is free for metavariable $v_x$ in $\phi$'') recursively verifies that no free variable identifier occurring in $t : \Class.\Expr$ becomes bound by an inner quantifier when $t$ is substituted for free occurrences of $v_x$ in $\phi : \Fm$.
+\end{enumerate}
+\end{remark}
+\end{definition}
+% DecFm := ((f:Class) |-> Dec (Fm, f))
+% DecFm | Class -> Fm
+
+\begin{definition}[classical existence]
+\[
+(\exists (x:X), \phi) \iffdef (\neg \forall (x:X),\ (\neg\phi))
+\]
+\end{definition}
+
+
+
+\iffalse
+\begin{constructor}[Global order]
+We have proven existence of such
+\end{constructor}
+
+Extension by new constant and function names
+% https://en.wikipedia.org/wiki/Prenex_normal_form
+\begin{constructor}[Henkin constructor]
+For any proven(sic!) formula $\psi$ of the following form
+\[
+(\forall\vec{x}\exists\vec{y},\varphi),
+\]
+there exists a functional symbol $c_\psi$, and it's type is
+\[
+(\text{length}(\vec{x})\to\Class)\to\Class
+\]
+So the type depends a bit on the type of $\vec{x}$.
+Moreover, since only for proven $\psi$ such constant can be obtained, therefore it will not be possible via constructor of the type which is independent of the value(i.e. of $\psi$).
+
+Not necessary! We can have advanced axiom! (premise is the stat)
+I.e. there is a default value, e.g. the empty set, in case if $\psi$ is not a valid formula.
+\end{constructor}
+\begin{notation}
+\[
+\const:\Fm\to\Class
+\]
+\end{notation}
+\fi
+
+\iffalse %GOOOOD
+\begin{axiom}[Henkin axiom schema]%\ \\
+\labeltagd{axm}{Henkin}
+
+\iffalse
+variant1:
+\[
+(\forall\vec{x}\exists y,\varphi)
+\implies
+(\forall\vec{x}\varphi[f(\vec{x})/y])
+\]
+variant2:
+\fi
+\[
+(\exists y.\varphi)
+\implies
+(\varphi[h_{(y.\varphi)}/y])
+\labeltagd{axm}{H1}
+\]
+\iffalse
+%GOOD, BUT UGLY
+\[
+(\exists \kappa)
+\implies
+(\varphi[h_\kappa/\fst(\kappa)])
+\]
+\[
+(\exists (y.\varphi))
+\implies
+((y.\varphi)(h_{(y.\varphi)}))
+\]
+\fi
+
+
+\[
+\FV(c_{(y.\varphi)}):=\FV((y.\varphi))
+\]
+Semantics: if the assumption is true, then $c_{(y.\varphi)}$ is one of such objects $y$, that $\varphi$ holds(in our case classes are objects);  if the assumption is not true, then $c_{(y.\varphi)}$ is interpreted as some default class. The empty class is chosen to be default. Note, that the implementation of the interpretation of this symbol may require meta-theoretical choice on the domain (i.e. on the conglomerate of all classes) as well, or something like that.
+\end{axiom}
+\fi %GOOOOD
+\begin{definition}[a global choice function]%\ \\%, variant 1
+If $x\notin \FV(S)$ then
+\[
+c(S)\ceq (\Henkin (x:\Class),\ (x\in S))
+\]
+\end{definition}
+This is a class-parameter choice operation under the proposed
+class-valued witness scheme. When $S$ is nonempty, that scheme gives
+$c(S)\in S$, so the selected value is a set. When $S$ is empty, the
+witness scheme prescribes no value; a total interpretation still needs
+a default. An ordinary global-choice \emph{class graph} has nonempty
+sets as its arguments, not arbitrary proper classes. Collecting this
+operation's restriction into such a graph additionally requires the
+corresponding comprehension instance in its expanded language. The
+set-domain conservativity theorem does not establish that additional
+class-theoretic assertion. A concrete class-parameter construction with
+its own hypotheses is given in the relational-image chapter.
+
+The following schemes describe \textit{provable equivalence} of syntactic
+objects. The term ``effective'' would require a separate decision procedure;
+the definitions themselves only refer to derivability in $\Fau$. Every
+substitution below is subject to the same typing and capture-avoidance
+conditions as the quantifier rules.
+The equality-congruence statements apply to the ordinary total fragment
+with equality substitutivity and extensional term constructors. They do
+not assert congruence through a constructor that inspects raw syntax,
+such as quotation or an injective coding of expressions. Such a
+constructor may distinguish terms with equal denotations.
+%\[\]
+\[
+(t_1 \sim t_2)
+\iffdef
+(\Fau\vdash (t_1=t_2))
+\]
+
+\[
+(\phi_1 \sim \phi_2)
+\iffdef
+(\Fau\vdash (\phi_1\iff\phi_2))
+\]
+
+
+\[
+(y \sim x)
+\implies
+(\phi[y/x] \sim \phi)
+\]
+
+\[
+\forall (y:\Var),\ %
+(
+(y\notin\FV(\phi))
+\implies
+((y,\phi[y/x]) \equiv_\alpha (x,\phi))
+)
+\]
+Here $(x,\phi)$ denotes a binding expression and $\equiv_\alpha$
+means capture-avoiding renaming of its bound identifier, not equality of
+the two raw ordered syntax pairs. The variable $y$ has the same sort as
+$x$; inner binders are renamed before substitution when necessary. The
+renaming changes exactly the occurrences bound by the displayed binder.
+If syntax is stored modulo alpha-equivalence, these expressions have
+the same stored representative under a canonical coding. An injective
+coding of raw named trees need not assign them the same code.
+
+\[
+\forall (x:\Var),\ %
+(x\notin (\FV(t_1)\cup \FV(t_2)))
+\land
+(t_1 \sim t_2)
+\implies
+(q[t_1/x] \sim q[t_2/x])
+\]
+\[
+\forall (x:\Var),\ %
+(x\notin (\FV(t_1)\cup \FV(t_2)))
+\land
+(t_1 \sim t_2)
+\implies
+(\phi[t_1/x]\sim\phi[t_2/x])
+\]
+
+\[
+(\phi_1 \sim \phi_2)
+\implies
+\bigl((\Fau, C\vdash\phi_1) \iff (\Fau, C\vdash\phi_2)\bigr)
+\]
+This last implication is a metatheorem, with both turnstiles read
+externally. Indeed, a theorem $\phi_1\iff\phi_2$ supplies both
+implications; weaken either into $C$ and apply modus ponens to a
+derivation of its antecedent. This transforms derivations in both
+directions. It does not by itself prove inside $\Fau$ a formula about
+the equivalence of two quoted sequents. That internal version requires
+specified representations and a proof that the two transformations are
+represented correctly.
+
+The preceding equality-congruence displays similarly use the equality
+axioms: from a theorem $t_1=t_2$, substitution of equals proves the
+equation between $q[t_1/x]$ and $q[t_2/x]$, and the biconditional between
+$\phi[t_1/x]$ and $\phi[t_2/x]$. The first display follows directly
+from equality substitution applied to $y=x$; it does not instantiate
+the later display's extra condition that its placeholder be absent from
+both replacement terms. These conclusions concern the stated
+extensional fragment and do not erase the distinctions just made for
+binders or quotations.
+The interaction between provable equivalence and encoding is a separate
+design question. The draft records the possibility that
+\[
+\exists (t_1,t_2:\ClassTerm),\
+((t_1 \sim t_2)
+\land
+\neg(\encode(t_1) \sim_\Tau \encode(t_2))),
+\]
+where $(t_1\sim_{\Wau}t_2)\iffdef(\Wau\vdash(t_1=t_2))$, so that $\sim$ is $\sim_\Fau$.
+A proposed encoding that identifies equivalent terms would need a precise
+construction. Searching for a least equivalent code need not be an effective
+procedure. The use of de Bruijn notation addresses variable binding, but does
+not by itself decide provable equivalence.
+
+For $\Fau$, the intended additional compatibility principle is
+\[
+(t_1 \sim t_2)
+\implies
+(\encode(t_1) \sim_\Fau \encode(t_2)).
+\]
+Its justification depends on the chosen encoding and equivalence relation;
+the corresponding principle for $\Tau$ is a separate question.
+The principle for $\Fau$ fails for a coding as in Theorem~\ref{thm:decode_encode}: $\cc{x}{\bot}\sim\cc{x}{\neg\top}$, but the
+codes of these two different expressions are different, and $\Fau$ proves no false equation between codes.%(sure?)
+\iffalse
+\begin{definition}[meta-definition]
+\[
+\text{T} \eqdef h_{(T,(T:\V\to\On\text{ injective}))}.
+\]
+
+%Let $\text{T}$ be a new constant, ...
+
+Choose once any $T$, such that $T:\V\to\On\text{ injective}$,
+\[
+\text{T}:=T.
+\]
+\[
+\text{T}:\V\to\On\text{ injective}.
+\]
+\end{definition}
+\fi
+
+
+%% instead of $\not{\raisebox{0.5pt}{:}}$. The sign of typing (:) should be used in a way, which guarantees that an expression has only one type.
+%\pagebreak
+%\sub
+
+%enumerable
+% [WHY] An unprinted draft was here; it is kept in drafts/logic_drafts.tex.
+
+\subsection{Admissible rules}
+An admissibility claim says that every derivation of the premises can be
+transformed into a derivation of the conclusion. The context and the
+substitution side conditions are therefore part of the claim.
+%An axiom is a statement which is valid consensually.
+%A theorem is a statement with a proof of it.\\
+%An axiom is a theorem which proof is both consensual.
+% consensual statement.\\ noumenal
+Inference rules are metaaxioms.\\
+Admissible rules are metatheorems.
+\begin{metatheorem}[simultaneous substitution]%\ \\
+Work in the ordinary total first-order fragment. Assume its nonlogical
+axiom schemes and inference rules are stable under substitution. Terms denote
+values of their sorts and universal instantiation is available for them.
+Let $x_1,\dots,x_n$ be distinct variables and let $t_1,\dots,t_n$ be
+terms of their respective types, free for simultaneous substitution in
+$\phi$. With no undischarged assumptions, the following rule
+\begin{prooftree}
+\AxiomC{$\phi$}
+\RightLabel{SimSubst}
+\UnaryInfC{$
+\phi[t_1, \dots, t_n/x_1, \dots, x_n]
+$}
+\end{prooftree}
+is admissible. With a nonempty context, the same substitution must also be
+applied to that context.
+\end{metatheorem}
+\begin{proof}
+For an empty context, generalise over the free variables to be replaced,
+using fresh bound identifiers if necessary. Instantiate the resulting
+universal quantifiers with the specified terms. Freshness and the free-for
+conditions ensure that the result is the simultaneous substitution rather
+than a sequence that changes an earlier replacement. For a derivation
+from assumptions, first rename generalisation variables fresh for the
+substitution terms, then substitute throughout the derivation. Axiom
+stability and the substitution-compatible rule schemes preserve every
+step and transform the assumptions to the substituted context.
+\end{proof}
+This does not assert unrestricted substitution for a partial or uncertain
+language. For example, a denoting variable satisfies $x\ldefined$, but
+replacing it by an undefined term makes that assertion false. A term with
+several candidates similarly need not preserve a variable's uniqueness.
+Such languages require their own guarded rules and semantic substitution
+lemmas, as discussed in the evaluation sections.
+
+\begin{metatheorem}[substitution property / Leibniz's law]%\ \\
+Assume equality has its substitutivity axioms, and that both substitutions
+below are well-typed and capture-avoiding. Informally:\\
+``If $a = b$, then, for any well--formed formula $\phi$, $\phi (a)\IMPLIES \phi (b)$.''\\
+Formally:
+\[
+\forall (a,b:\ClassTerm), 
+(\Fau\vdash \mquote{(\mantiquote{a}=\mantiquote{b})})
+\implies
+(\forall (x:\Class\Var),\ \Fau\vdash (\phi[a/x] \implies \phi[b/x]))
+\]
+
+\end{metatheorem}
+\begin{proof}
+Apply the assumed equality-substitution scheme to $a$, $b$, and $\phi$.
+It gives $(a=b)\implies(\phi[a/x]\implies\phi[b/x])$. Modus ponens
+with the given derivation of $a=b$ yields the required implication.
+\end{proof}
+
+% https://en.wikipedia.org/wiki/Substitution_(logic)
+% Proof of substitution in ZFC
+%=========================END=========================
+
+
+\section{Primitive definitions and conservative extensions}
+\label{subsec:primitive_definitions_completed}
+
+To extend the foundational language conservatively by new predicate symbols (such as $\subseteq$) or class-term constructors (via binders $\kappa, \iota, \tau, \varepsilon$), we state the exact syntactic rules that prevent bound-variable collisions when a definition containing internal bound variables is instantiated with arbitrary class terms.
+
+\begin{definition}[Well-formed predicate and operator definitions]
+\label{def:conservative_extension_by_definition}
+Let $\Fau$ be a theory in the language $\mathcal{L}$.
+\begin{enumerate}
+\item \textbf{Predicate definition schema:} Let $\varphi(v_1, \dots, v_n)$ be an $\mathcal{L}$-formula whose free variables are contained in the distinct variables $v_1, \dots, v_n \in \Var$. Extending $\mathcal{L}$ by a fresh $n$-ary predicate symbol $P$ adds the closed defining axiom
+\[
+\forall v_1 \dots \forall v_n,\ \big( P(v_1, \dots, v_n) \iff \varphi(v_1, \dots, v_n) \big).
+\]
+For any $\mathcal{L}$-terms $t_1, \dots, t_n \in \ClassTerm$, the instantiated expansion
+\[
+P(t_1, \dots, t_n) \iff \varphi[t_1/v_1, \dots, t_n/v_n]
+\]
+uses the capture-avoiding substitution of Definition~\ref{def:free_vars_and_substitution}, which automatically $\alpha$-renames all bound variables of $\varphi$ away from $\bigcup_{i=1}^n \FV(t_i)$.
+\item \textbf{Function/operator definition via descriptors:} Let $\psi(v_1, \dots, v_n, y)$ be an $\mathcal{L}$-formula with $\FV(\psi) \subseteq \{v_1, \dots, v_n, y\}$. Extending $\mathcal{L}$ by a fresh $n$-ary class-term constructor $F(v_1, \dots, v_n)$ via a binder descriptor $\mathcal{D} \in \{\kappa, \iota, \tau, \varepsilon\}$ adds the closed defining equation
+\[
+\forall v_1 \dots \forall v_n,\ F(v_1, \dots, v_n) = (\mathcal{D} y,\ \psi(v_1, \dots, v_n, y)),
+\]
+where for $\mathcal{D} = \iota$ (definite description), $\Fau$ additionally proves uniqueness
+\[
+\forall v_1 \dots \forall v_n,\ \exists! y,\ \psi(v_1, \dots, v_n, y)
+\]
+(or supplies a fixed default class when uniqueness fails).
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Resolution of the bound-variable collision in $A \subseteq B$]
+\label{prop:subclass_bound_variable_resolution}
+Define the binary predicate $\subseteq$ by the closed axiom
+\[
+\forall A,\ \forall B,\ \big( (A \subseteq B) \iff (\forall w,\ (w \in A \implies w \in B)) \big),
+\]
+where $A, B, w \in \Var$ are three distinct variables. Then for any two class terms $t_1, t_2 \in \ClassTerm$ (including $t_1 = x$ and $t_2 = y$), choosing $z$ at the level of $w$ outside $\FV(t_1)\cup\FV(t_2)\cup\{A,B,w\}$ yields the provable equivalence in $\Fau$:
+\[
+\Fau \vdash (t_1 \subseteq t_2) \iff (\forall z,\ (z \in t_1 \implies z \in t_2)).
+\]
+In particular, when $t_1 = x$ and $t_2 = y$, the bound variable $w$ is renamed to $z \notin \{x, y\}$, yielding $(x \subseteq y) \iff (\forall z \in x,\ z \in y)$ without variable capture.
+\end{proposition}
+
+\begin{proof}
+Rename the three binders of the closed defining axiom before instantiation:
+use $z$ for the inner binder and two further distinct fresh variables for
+the outer binders, avoiding $z$ and the free variables of both terms.
+Two universal eliminations with $t_1,t_2$ now yield the displayed formula.
+The first term stays free of the second binder, and neither term is captured
+by $z$. Other choices of fresh binders give $\alpha$-equivalent instances.
+\end{proof}
+
+\begin{theorem}[Conservativity and eliminability of primitive definitions]
+\label{thm:conservativity_of_definitions}
+Let $\Fau'$ be obtained from $\Fau$ by adding finitely many predicate and descriptor-based operator definitions as in Definition~\ref{def:conservative_extension_by_definition}. If the axiom schemes of $\Fau$ are also used for $\mathcal{L}'$-formulas in $\Fau'$, assume that the translation below sends each such instance to a theorem of $\Fau$. For item 2 assume also that each term binder $\mathcal{D}\in\{\kappa,\iota,\tau,\varepsilon\}$ respects provable equivalence: if $\Fau'\vdash\varphi\iff\chi$, then $\Fau'\vdash(\mathcal{D}x,\ \varphi)=(\mathcal{D}x,\ \chi)$. Then there exists a computable translation $(\cdot)^\star : \Fm(\mathcal{L}') \to \Fm(\mathcal{L})$ such that:
+\begin{enumerate}
+\item For every $\mathcal{L}$-formula $\chi$, $\chi^\star = \chi$.
+\item For every $\mathcal{L}'$-formula $\psi$, $\Fau' \vdash (\psi \iff \psi^\star)$.
+\item $\Fau'$ is a conservative extension of $\Fau$: for every $\mathcal{L}$-formula $\chi$, $\Fau' \vdash \chi$ if and only if $\Fau \vdash \chi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Order the definitions by stage $k = 1, \dots, m$. At a single stage extending $\mathcal{L}$ by $P(v_1, \dots, v_n) \iff \varphi(v_1, \dots, v_n)$, define $\psi^\star$ by recursively replacing every atomic subformula $P(t_1, \dots, t_n)$ with the capture-avoiding substitution $\varphi[t_1^\star/v_1, \dots, t_n^\star/v_n]$ (and for a descriptor definition $F(\vec{v}) = (\mathcal{D} y,\ \psi(\vec{v}, y))$, replacing $F(t_1, \dots, t_n)$ by $(\mathcal{D} z,\ \psi^\star[t_1^\star/v_1, \dots, t_n^\star/v_n, z/y])$ with $z$ fresh). The recursion also enters the bodies of the binders inside class terms, so terms and formulas are translated together. The translation introduces no new free variables, $\FV(\psi^\star)\subseteq\FV(\psi)$, and commutes with capture-avoiding substitution up to $\alpha$-equivalence; hence it preserves the freshness conditions and the instances of the quantifier rules.
+
+A simultaneous induction on terms and formulas shows $\Fau' \vdash t=t^\star$ and $\Fau' \vdash (\psi \iff \psi^\star)$: new symbols use their defining axioms, the other constructors use substitutivity of equality and equivalence, and a term binder uses the assumption that it respects provable equivalence. This assumption does not follow from the other axioms for a choice binder whose value may depend on the form of its body.
+
+For item 3, a defining axiom of a predicate translates to $\forall \vec{v},\ (\varphi(\vec{v}) \iff \varphi(\vec{v}))$ and that of an operator to an instance of reflexivity of equality, both theorems of $\Fau$. The instances of axiom schemes translate to theorems of $\Fau$ by assumption. Thus any $\Fau'$-derivation of an $\mathcal{L}$-formula $\chi$ translates line-by-line into an $\Fau$-derivation of $\chi^\star = \chi$.
+\end{proof}
+\input{END.tex}

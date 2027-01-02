@@ -1,0 +1,682 @@
+\def\topic{Dependent sums and products}
+\input{BEGIN.tex}
+\section{Dependent sums and products}
+\label{sec:sigma_pi}
+This section models $\Sigma$--types and $\Pi$--types, with a proof of their rules in each model.
+
+\subsection{Implementing \texorpdfstring{$\Sigma$}{Sigma}--types}
+\subsubsection{Axioms of $\Sigma$--types}
+The formation rule for a dependent sum is:
+\begin{prooftree}
+\AxiomC{%
+$(A:\Type)$\quad\quad$(x:A\vdash B(x):\Type)$%
+}
+\RightLabel{$\Sigma$--form}
+\UnaryInfC{$
+\vdash \Sigma_{(x:A)}B(x):\Type
+$}
+\end{prooftree}
+
+\subsubsection{Model of $\Sigma$--types}
+Throughout this subsection, $B$ is a family. The dependent sum consists
+of pairs containing an index in its domain and a member of the
+corresponding value. The explicit domain guard prevents an out-of-domain
+default from contributing extra pairs.
+\iffalse
+\begin{definition}[dependent sum]
+\iffalse %OUTDATED: functional transposition vs relational transposition
+\[
+\Sigma B \eqdef \mbox{E}^{\top} \circ B
+\]
+\fi
+\[
+\Sigma B \eqdef \cc{(a,b)}{(a\in\Dom(B))\land (b\in B(a)) }
+\]
+\end{definition}
+\fi
+\begin{definition}[dependent sum of a family]
+\[
+\Sigma B\eqdef\cc{(x,y)}{(x\in\Dom(B))\land(y\in B(x))}
+\]
+\end{definition}
+%10,11
+\begin{definition}[ordered pair projections]
+\[
+\pr_1 \eqdef \ccc{a,b}{((a,b),a)}{\ a\any,b\any}
+\]
+\[
+\pr_2 \eqdef \ccc{a,b}{((a,b),b)}{\ a\any,b\any}
+\]
+\end{definition}
+
+
+
+
+\subsubsection{Soundness of $\Sigma$--types}
+\begin{theorem}[Soundness of $\Sigma B$ Formation, Introduction, Projections, and $\beta$/$\eta$ Rules]
+\label{thm:sigma_carrier_model}
+Work with guarded class comprehension and injective set-pair coding.
+Let $B$ be a specified family of classes over the class
+$A=\Dom(B)$, and let
+\[
+\Sigma B \eqdef \cc{p}{\exists (x \in \Dom(B)),\ \exists (y \in B(x)),\ (p = (x, y))}.
+\]
+This defines a class carrier. If $A$ and every $B(x)$ are sets,
+replacement and union additionally make this carrier a set.
+Its pairing and projections satisfy:
+\begin{enumerate}
+\item \textbf{Introduction (Pairing):} If $(x \in \Dom(B))$ and $(y \in B(x))$, then $((x, y) \in \Sigma B)$.
+\item \textbf{Elimination (Projections):} If $p\in\Sigma B$, then
+$\pr_1(p)\in A$ and $\pr_2(p)\in B(\pr_1(p))$.
+\item \textbf{$\beta$- and $\eta$-Computation:} For $x\in A$ and
+$y\in B(x)$, one has $\pr_1((x,y))=x$ and $\pr_2((x,y))=y$.
+For every $p\in\Sigma B$, one has $(\pr_1(p),\pr_2(p))=p$.
+\end{enumerate}
+\end{theorem}
+\Proof
+The displayed predicate is an admitted class-comprehension instance.
+If $x\in A$ and $y\in B(x)$, both $x$ and $y$ are sets, so their
+pair code is a set. These two witnesses therefore put that pair in
+the guarded comprehension, proving introduction. Conversely, every
+$p\in\Sigma B$ has such a decomposition. Injectivity of the chosen
+pairing makes its two coordinates unique. The projection graphs
+restricted to these pair codes thus return precisely $x$ and $y$,
+which have the asserted memberships. Returning a pair's coordinates
+proves the two beta equations, and reconstructing the unique
+decomposition of $p$ proves eta.
+
+For the additional set assertion, replacement over the set $B(x)$
+forms the set $S_x=\{(x,y):y\in B(x)\}$ for each $x\in A$.
+The family $x\mapsto S_x$ is uniquely specified; replacement over
+the set $A$ collects its values, and union gives
+$\Sigma B=\bigcup_{x\in A}S_x$ as a set. When $A$ is empty the
+union is empty and the conclusion still holds. No member of a fibre
+has been selected in this argument, so no choice axiom is used.
+\Done
+
+The newer index records the dependent-sum membership interface as
+\texttt{thm\_sigma\_model}:
+{\small \pedestalstmt{thm_sigma_model}}
+Projection and computation additionally
+use the selected pairing model, as the proof shows. This carrier model
+has set-valued coordinates even when $A$ or a fibre is proper: membership
+in a class implies sethood. A predicate model allowing proper-class
+coordinates needs its own pairing interpretation; it is not obtained
+by treating those coordinates as members of this carrier.
+
+\paragraph{Formal counterpart in MKTD1A.}
+The class $\Sigma B$ is the index definition \texttt{def\_dependent\_sum},
+\pedestalstmt{def_dependent_sum}
+for an arbitrary class $B$ (no family hypothesis). Pairing is
+\texttt{thm\_dependent\_sum\_pairs}: \pedestalstmt{thm_dependent_sum_pairs}
+projections and $\eta$ are \texttt{thm\_dependent\_sum\_projections}:
+\pedestalstmt{thm_dependent_sum_projections}
+and $\beta$ is \texttt{thm\_projections\_of\_pair}: \pedestalstmt{thm_projections_of_pair}
+with $\pr_1,\pr_2$ obtained by specializing the tag in $\pr(s)(L)$ to $1$ and $2$, respectively, as in
+\texttt{def\_first\_projection}: \pedestalstmt{def_first_projection}
+and \texttt{def\_second\_projection}: \pedestalstmt{def_second_projection}.
+These are theorems of
+MKTD1A (core: MK and Tarski's axiom; no added axiom). Their proof terms are in
+\texttt{set\_theory\_prover/program/mktd1/library/type\_former\_models.ML} and are checked by
+the MKTD1A kernel (\texttt{DefGen.verify}) during the full kernel load. Entry \texttt{thm\_dependent\_type\_sizes} proves the size assertion of
+Theorem~\ref{thm:sigma_carrier_model}. If the domain and each fibre are sets,
+the dependent sum and product are both sets. The proof collects the sets of
+pairs in each fibre, takes their union, and bounds the product by the power
+set of the sum.
+\[
+\resizebox{\linewidth}{!}{\pedestalstmt{thm_dependent_type_sizes}}
+\]
+
+\begin{theorem}[Dependent elimination for the set sum]
+\label{thm:sigma_dependent_elimination}
+Let $A$ and every $B(a)$ be sets, put $S=\Sigma B$, and let
+$(E(p))_{p\in S}$ be a specified family of sets. Suppose a specified
+operation supplies $d(a,b)\in E((a,b))$ for every $a\in A$ and
+$b\in B(a)$. Then there is a unique function $r$ on $S$ with
+\[
+r(p)\in E(p),\qquad r((a,b))=d(a,b).
+\]
+Taking $d(a,b)=q((a,b))$ for a given dependent section $q$ returns
+$r=q$. A predicate on $S$ holds everywhere if it holds at every
+such pair $(a,b)$.
+\end{theorem}
+\Proof
+For $p\in S$, define
+$r(p)=d(\pr_1(p),\pr_2(p))$.
+The projection theorem makes this application legitimate, and the
+reconstruction equation identifies its type
+$E((\pr_1(p),\pr_2(p)))$ with $E(p)$. In particular the value is
+a set, so replacement on the set $S$ forms the graph of $r$.
+The two projection equations give the displayed computation rule.
+Every $p$ is its coordinate pair, so any other solution has the same
+value there; function extensionality proves uniqueness. The given $q$
+satisfies the same computation equations, proving the eta assertion.
+Finally the coordinate decomposition substitutes directly into the
+assumed pair instances of a predicate, proving its assertion on all of
+$S$. The empty sum gives the empty function and a vacuous predicate
+assertion. The supplied operation $d$ is data, not a choice from
+merely nonempty fibres.
+\Done
+
+These are semantic equations for the fixed model. To read them as
+soundness of contextual typing rules, one must also supply a
+context interpretation and the corresponding substitution lemma. At
+an environment $\rho$ satisfying a context, the value of $B[t/x]$
+must be the fibre of $B$ at the value of $t$; interpretations of term
+substitution must likewise agree with the updated environment.
+Under those assumptions the preceding membership checks apply at
+each environment. They do not establish that lemma for every proposed
+dependent syntax, or turn semantic beta and eta into judgmental
+conversion rules of an unspecified checker.
+
+\subsubsection{Rules for small $\Sigma$--types}
+For these rules, $\Un$ denotes a chosen universe closed under the dependent
+sum construction. That closure is an assumption on this local universe.
+\underline{Formation of terms of $\Sigma$--type:}
+\[
+\Sigma : \Pi((A:\Un)\mapsto((A\to \Un)\to \Un))
+\]
+\underline{Introduction of terms of $\Sigma$--type:}
+\[
+\textrm{pair} : \Pi((A:\Un)\mapsto\Pi((B:A\to \Un)\mapsto\Pi((x:A)\mapsto(B\ x\to\Sigma\ A\ B))))
+\]
+\underline{Elimination of terms of $\Sigma$--type:}
+\[
+\textrm{pr}_1 : \Pi((A:\Un)\mapsto\Pi((B:A\to \Un)\mapsto ((\Sigma\ A\ B) \to A)))
+\]
+\[
+\textrm{pr}_2 : \Pi((A:\Un)\mapsto\Pi((B:A\to \Un)\mapsto \Pi((p:\Sigma\ A\ B)\mapsto B\ (\pr_1\ p))))
+\]
+\underline{Computation of terms of $\Sigma$--type:}
+\[
+\pr_1\ (\textrm{pair}\ A\ B\ x\ y) \equiv x
+\]
+\[
+\pr_2\ (\textrm{pair}\ A\ B\ x\ y) \equiv y
+\]
+\[
+\textrm{pair}\ A\ B\ (\pr_1\ p)\ (\pr_2\ p) \equiv p
+\]
+\subsubsection{The membership expansion of a family}
+For an ordinary set-valued class function $B$, the dependent sum has
+records $(x,y)$ with $x\in\dom(B)$ and $y\in B(x)$. Hence
+\[
+\Sigma B=\invE\circ B.
+\]
+Indeed, a record in the composite supplies a set $z$ with $(x,z)\in B$
+and $y\in z$; functionality identifies $z=B(x)$, and the converse
+uses that same witness. In particular, for the identity class function
+$I=\{(x,x):x\in\V\}$, this gives $\Sigma I=\invE$.
+These equalities concern ordinary set-valued graphs; applying the same
+notation to a proper-class-valued encoded family requires its separately
+specified expansion convention.
+\pagebreak
+\subsection{Implementing \texorpdfstring{$\Pi$}{Pi}--types}
+\begin{notation}[Fm]
+The terms for propositions are called \textit{formulas}.
+\[
+\Fm\equivdef\Prop\Term
+\]
+\end{notation}
+\begin{notation}[typecong]
+There are no conglomerate--level terms except conglomerate--level types and virtualisations of them.
+That is the reason why ``typecong'' is a keyword, that makes a judgment out of class--level term and conglomerate--level type.
+There are exactly two variants of judgements: it is either a typing $(a:A)$ or declaring a conglomerate--level type.
+\end{notation}
+\begin{notation}[conglomerate--level types]
+Any formula (e.g. $\mquote{(x \set)}:\Prop\Term$), which is constructed out of a unary predicate symbol is semantically written like this:
+\[
+(x \set),
+\]
+while a typing judgement and variable's binding are syntactically written like this:
+\[
+(x:\Set).
+\]
+The former is the valuation of the latter. To be precise, specifically, it holds under one special assignment which maps all letters to corresponding variables of the current context.
+\end{notation}
+%\[
+%\forall (B\family),
+%\]
+\subsubsection{Axioms of $\Pi$--types}
+\underline{Formation of terms of $\Pi$--type:}\\
+The draft describes this type-formation discipline as predicative.
+Its separation of class carriers from predicates on classes does not
+assert predicativity of the ambient comprehension schema: the local MK
+or admitted-NBG assumptions stated above still apply.
+In class--level type theory, the formation rule for a $\Pi$--type is
+\begin{prooftree}
+\AxiomC{%
+$(B \family)$%
+}
+\RightLabel{$\Pi$--form}
+\UnaryInfC{$
+(\Pi B)\text{ typecong}
+$}
+\end{prooftree}
+In particular,
+\begin{prooftree}
+\AxiomC{%
+$(B \text{ class--function})$%
+}
+\RightLabel{$\Pi$--form}
+\UnaryInfC{$
+(\Pi B)\text{ typecong}% sic! it's not a mistake!
+$}
+\end{prooftree}
+\begin{prooftree}
+\AxiomC{%
+$(B \text{ family})\quad\quad(\Dom(B)\set)$%
+}
+\RightLabel{$\Pi$--form}
+\UnaryInfC{$
+((\Pi B)\text{ class})$%% COOL!
+}
+\end{prooftree}%In particular,
+\begin{prooftree}
+\AxiomC{%
+$(B \text{ function})$%
+}
+\RightLabel{$\Pi$--form}
+\UnaryInfC{$
+((\Pi B)\text{ set})
+$}
+\end{prooftree}
+In set--level type theory, the formation rules for a $\Pi$--type are
+\begin{prooftree}
+\AxiomC{%
+$\Wau \vdash (A:\text{Class})$\quad\quad$\Wau, (x:A)\vdash (B(x):\text{Class})$%
+}
+\RightLabel{$\Pi$--form(large)}
+\UnaryInfC{$
+\Wau \vdash \Pi_{(x:A)}B(x)\text{ typecong}%:\text{Class}
+$}
+\end{prooftree}
+\begin{prooftree}
+\AxiomC{%
+$\Wau \vdash (A:\text{Set})$\quad\quad$\Wau, [(x:A)]\vdash (B(x):\text{Set})$%
+}
+\RightLabel{$\Pi$--form(small)}
+\UnaryInfC{$
+\Wau \vdash (\Pi_{(x:A)}B(x)):\text{Set}
+$}
+\end{prooftree}
+For the tiny formation rule, assume additionally that the chosen universe
+$\Un$ is closed under dependent products: if $A\in\Un$ and a specified
+family has $B(a)\in\Un$ for all $a\in A$, then its dependent product
+belongs to $\Un$. The dependent-sum closure assumed earlier does not by
+itself supply this requirement.
+\begin{prooftree}
+\AxiomC{%
+$\Wau \vdash (A:\Un)$\quad\quad$\Wau, [(x:A)]\vdash (B(x):\Un)$%
+}
+\RightLabel{$\Pi$--form(tiny)}
+\UnaryInfC{$
+\Wau \vdash \Pi_{(x:A)}B(x):\Un
+$}
+\end{prooftree}
+The following implementation proposal permits the two-sort inclusion
+from Set to Class and omits general subtyping. This is a local design
+choice for these rules.
+\begin{prooftree}
+\AxiomC{%
+$(A:\text{Set})$%
+}
+\RightLabel{(Set is a subsort of Class)}
+\UnaryInfC{$
+(A:\text{Class})
+$}
+\end{prooftree}
+In the contextual rules below, $x$ is fresh for $C$, all displayed
+contexts and types are well formed, and substitutions avoid capture.
+The bound name in the eta rule is chosen fresh for $f$ as well as for
+$C$. These conventions permit alpha-renaming of local binders.
+\underline{Introduction of terms of $\Pi$--type:}
+\begin{prooftree}
+\AxiomC{%
+$C, x:A\vdash b:B$%
+}
+\RightLabel{$\Pi$-intro}
+\UnaryInfC{%
+$C \vdash (\lambda ((x:A)\mapsto b)):\Pi_{(x:A)}B$%
+%$\vdash \Pi_{(x:A)}B(x):\Type$
+}
+\end{prooftree}
+\underline{Elimination of terms of $\Pi$--type:}
+\begin{prooftree}
+\AxiomC{%
+$C \vdash(f:\Pi_{(x:A)}B)$\quad\quad$C\vdash(a:A)$%
+}
+\RightLabel{$\Pi$-elim}
+\UnaryInfC{%
+$C \vdash f(a):B[a/x]$%
+}
+\end{prooftree}
+\underline{Computation of terms of $\Pi$--type:}
+\begin{prooftree}
+\AxiomC{%
+$C, x:A\vdash b:B$
+\quad\quad
+$C\vdash(a:A)$%
+}
+\RightLabel{$\Pi$-comp}
+\UnaryInfC{%
+$C \vdash (\lambda ((x:A)\mapsto b))(a) \equiv b[a/x] : B[a/x]$%
+}
+\end{prooftree}
+\underline{Uniqueness of terms of $\Pi$--type:}
+\begin{prooftree}
+\AxiomC{%
+$C \vdash f:\Pi_{(x:A)}B$%
+}
+\RightLabel{$\Pi$-uniq}
+\UnaryInfC{%
+$C \vdash f\equiv (\lambda ((x:A)\mapsto f(x))):\Pi_{(x:A)}B$%
+}
+\end{prooftree}
+
+\subsubsection{The first model of $\Pi$--types as predicates on classes}
+\begin{remark}[a section needs more than a common domain]
+Two families with the same domain need not form a section. For example,
+take $B=f=\{(0,\emptyclass)\}$. Both domains are $\{0\}$, but
+$f(0)=B(0)=\emptyclass$, and $\emptyclass\notin\emptyclass$. The pointwise
+membership condition must therefore be part of the section predicate. The
+MKTD1A theorem \texttt{thm\_dependent\_product\_characterization} says that
+membership in $\Pi B$ is equivalent to being a set function with domain
+$\Dom(B)$ and values in the corresponding fibres:
+\pedestalstmt{thm_dependent_product_characterization}.
+The predicate defined below retains the same condition.
+\end{remark}
+
+Let $B$ be a family term. Its interpretation
+$B\eqdef\mantiquoteleft \pmb{B} \mantiquoteright^{\Family}_v$ is a family of classes.
+%Let $B$ be a family of classes.\\
+
+In this model, the judgement ``$\pmb{(f:\Pi B)}$'' is interpreted as
+the proposition ``$(f:\Pi B)$''.
+\begin{definition}[judgement as a proposition]
+\[
+\mantiquoteleft
+\pmb{(f:\Pi B)}
+\mantiquoteright^{\Prop}_v
+\iffdef
+(
+\mantiquoteleft
+\pmb{f}
+\mantiquoteright^{\Class}_v
+:\Pi
+\mantiquoteleft
+\pmb{B}
+\mantiquoteright^{\Class}_v
+),
+\]
+\end{definition}
+Here the predicate is defined as follows:
+\begin{definition}[class--function $f$ respects a family $B$]
+\[
+(f:\Pi B)
+\iffdef
+\]
+\[
+\iff
+(
+(
+f\text{ class--function})
+\land
+\]
+\[
+\land
+(\dom(f)=\Dom(B))
+\land
+\]
+\[
+\land
+(\forall (x\in\dom(f)), (f(x)\in B(x)) )
+)
+\]
+\end{definition}
+This predicate presentation allows the domain of $B$ to be a proper
+class. Any function with that domain must itself be proper and therefore
+cannot be a member of a class. Keeping $(f:\Pi B)$ as a predicate
+avoids imposing an unintended sethood condition on $f$.
+
+
+\subsubsection{The second model of $\Pi$--types as sets}
+%Assume that $B$ is a function. NO
+Assume a well-formed family term $\pmb{B}$ is interpreted as a
+specified family $B$, and that interpretation respects the domain
+constructor. This is an assumption on the interpretation of family
+syntax; the carrier construction below does not itself prove it.
+Thus
+\[
+\mantiquoteleft
+\pmb{\Dom(B)}
+\mantiquoteright^{\Class}_v
+=
+\Dom(
+\mantiquoteleft
+\pmb{B}
+\mantiquoteright^{\Family}_v
+).
+\]
+Let $B\eqdef\mantiquoteleft \pmb{B} \mantiquoteright^{\Family}_v$.
+Class comprehension suffices to collect the sections that are sets into a
+class. For the displayed interpretation as a set, assume additionally
+that $B$ is a set-indexed family of sets. Its dependent sum and the
+relevant function space are then sets, and we put
+\[
+\mantiquoteleft
+\pmb{\Pi B}
+\mantiquoteright^{\Set}_v
+\eqdef
+\cc{f}{(f:\Pi B)}
+\]
+
+
+\subsubsection{Further class-valued models of $\Pi$--types}
+The following variants collect set-sized sections. On a proper-class domain,
+they need not represent all instances of the predicate model. The size
+terminology in this proposal is local: it distinguishes syntax-level types,
+predicates admitting proper classes, classes of set instances, and sets of
+instances.
+Here $\Type$ is interpreted as $\TClass$.\\
+Large types serve to prevent primitive typing errors.\\
+Medium types express properties of proper classes.\\
+Small types are represented by proper classes containing the
+interpretations of their terms as set members.\\
+%(Another level may be here for expressing the proper classes, which contain only sets. It can be called "Small" while "Small" ones are renamed to "Tiny")\\
+%Medium1 types are for expressing the properties of proper classes.
+%Small(Maybe better call it "Tiny"?)
+Tiny types are interpreted as sets containing the interpretations of
+all their terms as members.
+
+One class-valued candidate is:
+\begin{definition}[dependent product, variant A]
+\[
+\Pi B = \cc{f\in \power \Sigma B }{ (f\functional) \land (\dom(f)=\Dom(B)) }
+\]
+Using $\Dom(B)$ includes the case where $B$ is a proper family,
+rather than a function.
+\end{definition}
+\begin{definition}[dependent product, variant B]
+For sets, the following is another definition:
+\[
+\Pi B = \cc{f\in \left(\union\ran(B)\right)^{\Dom(B)}}{\forall (x\in\dom(f)) ,\ (f(x) \in B(x))},
+\]
+This variant is intended for set-indexed, set-valued families. Extending
+it to class families requires a separate argument.
+\end{definition}
+
+\begin{definition}[dependent product, variant C]
+Let $w$ be a specified family. Its collected set-sized sections are
+\[
+\prod w \eqdef \cc{f}{(f\text{ class--function})
+ \land (\dom(f)=\Dom(w))
+ \land (\forall x\in\Dom(w),\ f(x)\in w(x))}.
+\]
+Guarded comprehension retains only set graphs. The represented domain
+$\Dom(w)$ includes indices with proper-class fibres; the smaller
+$\dom(w)$ includes only indices whose values are sets.
+\end{definition}
+For example, in the canonical family convention take
+$w=\{(0,\{q\}):q\in\V\}$. Then $\Dom(w)=\{0\}$ and
+$w(0)=\V$, whereas $\dom(w)=\emptyclass$. Using $\dom(w)$ in
+the section condition would incorrectly admit the empty function,
+which has no value at the represented index $0$. The definition above
+retains that index. On a proper represented domain it collects no
+sections, since a set graph has a set domain; the earlier predicate
+model still describes proper-class function sections on such domains.
+
+\begin{definition}[sections of a family]
+\[
+\Gamma B\eqdef\cc{s:\Dom(B)\to\Sigma B}{(\pr_1\circ s) \subseteq \I}
+\]
+\end{definition}
+%13
+\begin{definition}[dependent product of a family]
+\[
+\Pi B \eqdef \cc{\pr_2\circ s}{s\in \Gamma B}
+\]
+\end{definition}
+
+\begin{theorem}[Sections and dependent function graphs]
+Let $A$ be a set and let $B(a)$ be a set for every $a\in A$.
+Use injective set-pair coding, and put
+\[
+S=\{(a,b):a\in A,\ b\in B(a)\}.
+\]
+Then $S$ is a set, and there is a bijection between the set of functions
+$f$ on $A$ with $f(a)\in B(a)$ and the set of sections
+$s:A\to S$ of the projection $\pr_1:S\to A$. The mutually inverse maps are
+\[
+f\longmapsto(a\mapsto(a,f(a))),\qquad
+s\longmapsto\pr_2\circ s.
+\]
+In particular the product is the set
+\[
+\{f\in\power S:f\text{ is functional and }\dom(f)=A\}.
+\]
+\end{theorem}
+\Proof
+Replacement collects the sets $\{a\}\times B(a)$, and union gives $S$.
+A function graph contained in $S$ has exactly the required pointwise
+values when its domain is $A$. Separation inside $\power S$ therefore
+forms the product set. For such an $f$, replacement forms the graph of
+$s(a)=(a,f(a))$, and $\pr_1\circ s=\operatorname{id}_A$.
+Conversely, for a section $s$, write $s(a)=(c,b)\in S$.
+The section equation gives $c=a$, hence $b\in B(a)$. Thus
+$\pr_2\circ s$ is a member of the product. Applying the two constructions
+in either order preserves every value, by the two projection equations
+and injectivity of pairing. Function extensionality proves they are inverse.
+\Done
+
+This correspondence uses no choice axiom: it transforms supplied sections
+and functions. It does not assert that the product is inhabited merely
+because every $B(a)$ is nonempty. For arbitrary set-indexed families that
+assertion is precisely the set axiom of choice. When $A=\emptyclass$,
+both the product and the set of sections contain exactly the empty
+function, so the correspondence includes the empty-index case.
+
+\subsubsection{Soundness of $\Pi$--types}
+\begin{theorem}[Soundness of $\Pi B$ Formation, Abstraction, Application, and $\beta$/$\eta$ Rules]
+\label{thm:pi_carrier_model}
+Use guarded class comprehension, injective set-pair coding, and
+replacement for the specified operations below. Let $B$ be a family
+of classes over a set domain $A=\Dom(B)$. Let
+\[
+\Pi B = \cc{f \in \power \Sigma B}{(f\functional) \land (\dom(f) = \Dom(B)) \land (\forall (x \in \Dom(B)),\ (f(x) \in B(x)))}.
+\]
+This is a class of set graphs. If every $B(x)$ is a set, the power-set
+axiom and separation additionally make $\Pi B$ a set. Then:
+\begin{enumerate}
+\item \textbf{Introduction ($\lambda$-Abstraction):} If for every $(x \in \Dom(B))$ the term $t(x)$ is a set satisfying $(t(x) \in B(x))$, then the functional graph
+\[
+(\lambda (x \in \Dom(B)),\, t(x)) = \cc{(x, t(x))}{x \in \Dom(B)}
+\]
+is a functional subclass of $\Sigma B$ with domain $\Dom(B)$, hence $((\lambda (x \in \Dom(B)),\, t(x)) \in \Pi B)$.
+\item \textbf{Elimination (Dependent Application):} If $(f \in \Pi B)$ and $(a \in \Dom(B))$, then the singleton fiber $\cc{y}{(a, y) \in f} = \{f(a)\}$ has unique element $f(a) = \mathrm{Value}(\cc{y}{(a, y) \in f}) = \bigcap\cc{y}{(a, y) \in f}$ satisfying $(f(a) \in B(a))$.
+\item \textbf{$\beta$- and $\eta$-Computation:} For all $(a \in \Dom(B))$, $(((\lambda (x \in \Dom(B)),\, t(x)))(a) = t(a))$, and for every $(f \in \Pi B)$, $((\lambda (x \in \Dom(B)),\, f(x)) = f)$ by functional extensionality.
+\end{enumerate}
+For this carrier, the functionality, domain, and fibre conditions above are the ones in \texttt{thm\_dependent\_product\_characterization}.
+\end{theorem}
+\Proof
+For a specified operation $t$, replacement on $A$ forms the set
+$g=\{(x,t(x)):x\in A\}$. Each pair lies in $\Sigma B$ by
+Theorem~\ref{thm:sigma_carrier_model}, and injectivity of pairing
+shows that $g$ is functional with domain exactly $A$. Thus $g$ is
+a set subclass of $\Sigma B$, and it satisfies every clause of the
+displayed product predicate. This proves introduction even when
+some fibres are proper classes; it does not require collecting all
+their members into a set.
+
+Conversely, $f\in\Pi B$ is a functional graph with domain $A$.
+For $a\in A$, the domain clause supplies a pair $(a,y)\in f$,
+and functionality makes $y$ unique. The pointwise membership clause
+gives $y\in B(a)$. Therefore the displayed fibre is the singleton
+$\{y\}$. The unique-value operation on this singleton returns $y$,
+as does its intersection: for every set $z$, membership in that
+intersection is exactly membership in $y$. No default value on
+empty or nonsingleton classes is involved.
+
+For $g$ constructed from $t$, the pair $(a,t(a))$ belongs to $g$;
+the preceding uniqueness proves $g(a)=t(a)$, which is beta.
+For a given $f\in\Pi B$, replacement also forms
+$h=\{(a,f(a)):a\in A\}$. Every pair of $h$ lies in $f$ by the
+definition of application. Every pair of $f$ has first coordinate
+in $A$ and second coordinate its unique value, so lies in $h$.
+Extensionality gives $h=f$, proving eta.
+
+Finally, when all fibres are sets, the sum theorem makes
+$S=\Sigma B$ a set. The displayed product is then a subclass of
+the set $\power S$ and is a set by separation. Its construction
+uses no choice axiom. In particular introduction requires a supplied
+operation $t$, rather than asserting a section exists whenever all
+fibres are nonempty. For $A=\emptyclass$ the sole graph is the
+empty function, and both computation assertions remain valid.
+\Done
+
+For contextual abstraction, the interpretation of the body at
+$\rho[x\mapsto a]$ supplies the operation $t(a)$ in this proof.
+The environment and substitution assumptions stated after
+Theorem~\ref{thm:sigma_dependent_elimination} identify application
+and syntactic substitution with the fibre and value just computed.
+Under these assumptions the rules are sound in the model. The
+equations alone do not establish normalization or decidability of
+judgmental conversion for a dependent checker. Likewise, sethood
+of $\Pi B$ does not imply membership in an arbitrary chosen universe
+$\Un$; interpreting the rule $\Pi$--form(tiny) requires that universe
+to be closed under these dependent products. For a proper-class
+domain the predicate model remains available, but its proper-class
+function graphs cannot be members of this class of set graphs.
+
+\paragraph{Formal counterpart in MKTD1A.}
+The index states the product of Theorem~\ref{thm:pi_carrier_model} in an equivalent
+form, \texttt{def\_dependent\_product}: \pedestalstmt{def_dependent_product}
+that is, sets $f\subseteq\Sigma B$ that give every $x\in\Dom(B)$ exactly one value.
+The rules are theorems of MKTD1A:
+application \texttt{thm\_dependent\_product\_application} \pedestalstmt{thm_dependent_product_application},
+abstraction with $\beta$ \texttt{thm\_dependent\_product\_lambda}
+\pedestalstmt{thm_dependent_product_lambda}
+and extensionality ($\eta$) \texttt{thm\_dependent\_product\_extensionality}
+\pedestalstmt{thm_dependent_product_extensionality}.
+For abstraction, let $t$ be a single-valued set graph. If $t\cap\Sigma B$
+is total on $\Dom(B)$, then it belongs to $\Pi B$ and agrees with $t$ at
+every index in $\Dom(B)$.
+For a specified class $A$, $\operatorname{FamEqOver}(F,G,A)$ means
+$F(x)=G(x)$ for every $x\in A$, and $\operatorname{FamInOver}(F,G,A)$
+means $F(x)\in G(x)$ at those indices. The binary forms
+$\operatorname{FamEq}(F,G)$ and $\operatorname{FamIn}(F,G)$ also require
+$\Dom(F)=\Dom(G)$, and compare the values on this common domain. Without the
+equality of domains the characterization of $\Pi B$ above would fail: a set
+function with a larger domain is not contained in $\Sigma B$.
+Suppose $D=\Dom(G)$ is a set, $F$ is a class function with
+$D\subseteq\Dom(F)$, and $\operatorname{FamInOver}(F,G,D)$ holds.
+Then \texttt{thm\_dependent\_product\_abstraction} gives a unique
+$f\in\Pi G$ with $\operatorname{FamEqOver}(f,F,D)$:
+\begin{footnotesize}
+\begin{flushleft}
+\pedestalstmt{thm_dependent_product_abstraction}
+\end{flushleft}
+\end{footnotesize}
+The proofs of the size, characterization, extensionality and abstraction theorems are in
+\texttt{set\_theory\_prover/program/mktd1/theories/dependent\_products.mktd1}.
+\input{END.tex}

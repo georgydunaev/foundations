@@ -1,0 +1,497 @@
+\def\topic{Completeness of the theory F}
+\input{BEGIN.tex}
+% no-pedestalstmt: rul_soundness_of_full_theory -- Displayed in 014_incompleteness.tex.
+% no-pedestalstmt: rul_exists_abstraction -- Displayed in 012_object_language.tex.
+% no-pedestalstmt: rul_forall_abstraction -- Displayed in 012_object_language.tex.
+% no-pedestalstmt: rul_generalisation -- Displayed in 012_object_language.tex.
+% no-pedestalstmt: stm_semantic_completeness_of_full_theory -- Displayed in 014_incompleteness.tex.
+% no-pedestalstmt: stm_negation_completeness_of_full_theory -- Displayed in 014_incompleteness.tex.
+\section{\texorpdfstring{Completeness of the theory $\Fau$}{Completeness of the theory F}}
+We return to the intended interpretation for $\Fau$. In this section, ``validity'' means
+truth in the fixed intended interpretation, not truth in every structure.
+When a formula $\phi$ appears on the truth side of an implication, read it as
+its metatheoretic assertion of truth. Quantification over $\Fm$ is restricted
+to sentences, as above. This convention explains the compact displays; a
+fully internal truth predicate would require its own language, typing, and
+consistency analysis.
+
+The iterated displays below record the author's proposed treatment of
+metalevels. Their internal readings are additional principles to be justified
+for that treatment; they do not follow merely by suppressing quotation marks
+in an external semantic equivalence.
+
+\begin{proposition}[The obstruction to unrestricted internal truth]
+\label{prop:internal_truth_obstruction}
+Let $T$ be a classical theory in a language containing a unary predicate
+$\operatorname{Tr}$ and the sentence codes needed for the diagonal
+construction proved above. Assume that construction applies also to
+formulas containing $\operatorname{Tr}$. If, for every sentence $\theta$
+of this same language,
+\[
+T\vdash\operatorname{Tr}(\overline{\#\theta})\iff\theta,
+\]
+then $T$ is inconsistent. No effective enumeration of the axioms of $T$
+is required for this conclusion.
+\end{proposition}
+\Proof
+Apply the diagonal construction to
+$\psi(y)=\neg\operatorname{Tr}(y)$. It gives a sentence $L$ with
+\[
+T\vdash L\iff\neg\operatorname{Tr}(\overline{\#L}).
+\]
+The truth biconditional for $L$ gives
+$T\vdash\operatorname{Tr}(\overline{\#L})\iff L$.
+Substitution of these propositional equivalents yields
+$T\vdash L\iff\neg L$. Its forward implication gives
+$T\vdash\neg L$ by propositional reasoning: an assumption $L$
+would yield both $L$ and $\neg L$. Its reverse implication then gives
+$T\vdash L$, hence $T\vdash\bot$.
+\Done
+
+The proposition concerns an internal predicate that applies to its own
+full language and the specified diagonal coding. It does not apply to
+truth asserted externally for a fixed object language, or to a
+higher-level truth predicate restricted to a lower-level language. In
+those settings the self-referential sentence used in the proof is outside
+the domain of the relevant truth scheme. Non-enumerability of $\Fau$
+alone does not resolve this particular obstruction; the interpretation
+and metalevel of each evaluation and quotation must supply the boundary.
+
+\begin{definition}[credible theory]
+Let $\Wau$ be a theory. It is called \textit{credible}, if the derivability of any formula in it implies the validity of the formula.
+\[
+(\Wau\text{ credible})
+\iffdef
+(\forall (\phi:\Fm),\ ((\Wau\vdash \phi) \implies \phi))
+\]
+\end{definition}
+\begin{definition}[omniscient theory]
+Let $\Wau$ be a theory. It is \textit{omniscient} if every sentence true
+in the intended interpretation is derivable in $\Wau$.
+\[
+(\Wau\text{ omniscient})
+\iffdef
+(\forall (\phi:\Fm),\ (\phi \implies (\Wau\vdash \phi)))
+\]
+\end{definition}
+\begin{definition}[reflexive theory]
+Let $\Wau$ be a theory. It is called \textit{reflexive}, if the derivability of any formula in it is equivalent to the validity of the formula.
+\[
+(\Wau\text{ reflexive})
+\iffdef
+(\forall (\phi:\Fm),\ ((\Wau\vdash \phi) \iff \phi))
+\]
+\end{definition}
+The definitions immediately give:
+\[
+(\Wau\text{ reflexive})
+\iff
+(
+(\Wau\text{ credible})
+\land
+(\Wau\text{ omniscient})
+).
+\]
+\begin{axiom}[$\Fau$ is reflexive]
+\[
+(\Fau\text{ reflexive})
+\]
+\end{axiom}
+\indent The following statement holds because of the properties of $\Fau$:
+\[
+((\Fau\vdash \phi) \iff \phi)
+\labeltagd{axm}{reflexivity}
+\]
+%\iffalse
+%Is this senseless? since $\phi$ here is an object!.. yes/no? 
+\[
+\forall (\phi:\Fm),\ %
+((\Fau\vdash \phi) \iff \phi)
+\labeltagd{axm}{metareflexivityorig}
+\]
+%\fi
+\[
+\forall (\phi:\Fm),\ %
+(
+\Fau\vdash 
+((\Fau\vdash \phi) \iff \phi)
+\labeltagd{axm}{metareflexivity1}
+)
+\]
+\[
+\Fau \vdash 
+(
+\forall (\phi:\Fm),\ %
+((\Fau\vdash \phi) \iff \phi)
+\labeltagd{axm}{metareflexivity2}
+)
+\]
+
+\begin{note}[a nonstandard writing convention]
+% either 
+The author's predicate $\vdash$ differs from the traditional notation: it is higher-order, taking a theory (a set of formulas), a context (a list of formulas), and a formula as arguments.
+\[
+\text{Der} : \text{Theory} \times \text{Ctx} \times \Fm \to \Fm
+\]
+The function isFree treats quotation specially: when checking whether a variable occurs free, it increases the variable's metalevel as it enters a quotation. %arguments of this constructor of formulas.
+This convention avoids writing the encoding and decoding of syntactic objects explicitly and simplifies the implementation.% is special or \ulcorner \urcorner
+\end{note}
+
+Under the stated reflexivity convention, provability in $\Fau$ and truth
+coincide for the sentences in question. The notation $(\Fau\vdash\dots)$
+still records a syntactic assertion about derivability and makes the
+metalevel explicit. This distinction remains useful even when the intended
+semantics validates their equivalence. %This is done for clarity in implementation and to avoid unnecessary circular reasoning. It is not possible to get rid of it completely, because the reasoning itself needs a starting point of accepting something.
+
+% \Tau = \mathcal{T}
+\iffalse
+\begin{inferencerule}[conecessitation]
+\label{rule:conecessitation}
+\[
+\frac{
+\Tau_0 \vdash \square_n(\bigwedge C\implies\phi)
+}{
+\Tau_{\max(n+1,1)},C\vdash \phi
+}
+\labeltagd{rule}{CoNec}
+\]
+%,\Con(\Tau)
+\[
+\frac{
+\Tau_m \vdash \square_n(\bigwedge C\implies\phi)
+}{
+\Tau_{1+\max(n,m)},C\vdash \phi
+}
+\labeltagd{rule}{CoNec}
+\]
+\end{inferencerule}
+\fi
+
+\begin{inferencerule}[creed]%\ \\
+The context must be empty: only ``$\mathcal{F}$'' appears on the left-hand side of ``$\vdash$''. The rule applies only to the constant ``$\mathcal{F}$''.
+\label{rule:creed}
+%\emptyclass
+\iffalse % rejected2
+\[
+\frac{
+\Tau_0 \vdash \square_n \psi
+}{
+\Tau_{n} \vdash \psi
+}
+\labeltagd{rule}{Credo}
+\]
+\[
+\frac{
+\Tau \vdash \square \psi
+}{
+\Tau \vdash \psi
+}
+\labeltagd{rule}{Credo2}
+\]
+\[
+\frac{
+\square \square\psi
+}{
+\square \psi
+}
+\tag{Credo}
+\]
+\[
+\frac{
+\square\psi
+}{
+\psi
+}
+\tag{Credo}
+\]
+\fi % rejected2
+\[
+\frac{
+\mathcal{F}\vdash\psi
+}{
+\psi
+}
+\labeltagd{rule}{Credo}
+\]
+\[
+\forall (\psi:\Fm),\ %
+(
+(\mathcal{F}\vdash\psi)
+\implies
+\psi
+)
+\labeltagd{axm}{Credo}
+\]
+\[
+\forall (\psi:\Fm),\ %
+(\mathcal{F}\vdash(\mathcal{F}\vdash\psi))
+\implies
+(\mathcal{F}\vdash\psi)
+\labeltagd{rule}{MetaCredo}
+\]
+
+\end{inferencerule}
+
+\begin{theorem}[credibility implies consistency]
+\[
+(\Wau\text{ credible})
+\implies
+(\Wau\text{ consistent}).
+\]
+\end{theorem}
+\begin{proof}
+Assume that $\Wau$ is credible. If $\Wau\vdash\bot$, credibility applied to
+the sentence $\bot$ would make $\bot$ true in the intended interpretation.
+Since $\bot$ is false there, $\Wau\not\vdash\bot$. This is precisely the
+definition of consistency. The argument uses credibility of $\Wau$ itself;
+it does not apply a rule reserved for $\Fau$ to an arbitrary theory.
+\end{proof}
+
+\begin{remark}[co-necessitation and the two contexts]
+% no-pedestalstmt: stm_meta_conecessitation -- The inference display below distinguishes the quoted and outer contexts.
+The companion statement \texttt{stm\_meta\_conecessitation}, which the kernel does not derive, retains a context
+inside the quoted sequent. As a rule it reads:
+\[
+\frac{
+\Fau,[]\vdash\langle\Fau,C\vdash\phi\rangle
+}{
+\Fau,C\vdash\phi
+}.
+\]
+Here $\langle\Fau,C\vdash\phi\rangle$ denotes the formula representing
+that particular sequent. The \emph{outer} derivation has empty context;
+$C$ is the \emph{inner} context being represented. Consequently this
+rule does not remove the empty-context restriction on creed and does not
+assert $\phi$ independently of $C$.
+
+Its intended justification is to instantiate soundness of $\Fau$ at the
+quoted sequent, then use the specified evaluation law
+\[
+\operatorname{eval}_M(\langle\Fau,C\vdash\phi\rangle)
+\iff (\Fau,C\vdash\phi).
+\]
+This argument is conditional on the quotation being in the domain of the
+chosen valuation, with all parameters interpreted. In a stratified language,
+soundness of a lower-level language cannot automatically be applied to a
+new formula about its own truth or provability.
+
+For an arbitrary effective theory, admissibility of an external rule that
+extracts a derivation must be distinguished from an implication proved
+inside that theory. Under the usual derivability conditions, an unrestricted
+internal self-reflection scheme has the familiar L\"ob obstruction; this
+observation does not forbid the syntactic representation of a theory's own
+proofs. Soundness assumptions sufficient for an external extraction argument
+must be stated for its particular proof predicate.
+\end{remark}
+
+\begin{inferencerule}[omniscience]%\ \\
+\[
+\frac{
+\psi
+}{
+\Fau \vdash \psi
+}
+\labeltagd{rule}{Omniscience}
+\]%%\square \psi
+\[
+\forall (\psi:\Fm),\ %
+(
+\psi
+\implies
+(\mathcal{F}\vdash\psi)
+)
+\labeltagd{axm}{Omniscience}
+\]
+\[
+\forall (\psi:\Fm),\ %
+(
+(\mathcal{F}\vdash\psi)
+\implies
+(\mathcal{F}\vdash(\mathcal{F}\vdash\psi))
+)
+\labeltagd{axm}{MetaOmniscience}
+\]
+\end{inferencerule}
+In MKTD1A the rules Credo and Omniscience are the kernel rules \texttt{rul\_soundness\_of\_full\_theory},
+shown above, and \texttt{rul\_omnis}, shown here for the empty context:
+\[
+\pedestalstmt{rul_omnis}
+\]
+\begin{lemma}[credibility and omniscience imply the disjunction property]
+\[
+(
+(\Wau\text{ credible})
+\land
+(\Wau\text{ omniscient})
+)
+\implies
+(\Wau\text{ disjunctive})
+\]
+\end{lemma}
+\begin{proof}
+Fix $(\Wau:\Theory)$. By definition,
+\[
+(\Wau\text{ disjunctive})
+\iff
+(
+\forall (\chi_1:\Fm),\ %
+\forall (\chi_2:\Fm),\ %
+((\Wau \vdash (\chi_1\lor\chi_2))
+\implies
+(
+(\Wau \vdash \chi_1)
+\lor 
+(\Wau \vdash \chi_2)
+))
+)
+\]
+So fix $(\chi_1:\Fm)$, $(\chi_2:\Fm)$, and assume $(\Wau \vdash (\chi_1\lor\chi_2))$.\\
+Using the omniscience property and specification, it is shown for these formulas that:
+\[
+(
+\chi_1
+\implies
+(\Wau\vdash\chi_1)
+),
+\]
+\[
+(
+\chi_2
+\implies
+(\Wau\vdash\chi_2)
+).
+\]
+Therefore, via several propositional axioms, the following holds:
+\[
+(\chi_1\lor \chi_2)
+\implies
+((\Wau\vdash\chi_1)\lor(\Wau\vdash\chi_2)).
+\]
+By virtue of credibility rule,
+\[
+(\Wau\vdash(\chi_1\lor \chi_2))
+\implies
+(\chi_1\lor \chi_2).
+\]
+Finally, by transitivity of implication, 
+\[
+(\Wau\vdash(\chi_1\lor \chi_2))
+\implies
+((\Wau\vdash\chi_1)\lor(\Wau\vdash\chi_2)).
+\]
+\end{proof}
+\begin{theorem}[reflexivity implies consistency and completeness]
+\[
+(\Wau\text{ reflexive})
+\implies
+(
+(\Wau\text{ consistent})
+\land
+(\Wau\text{ complete})
+)
+\]
+\end{theorem}
+\begin{proof}
+Reflexivity gives credibility and omniscience. Credibility implies
+consistency, and credibility together with omniscience gives the disjunction
+property. The disjunction property, combined with classical excluded middle,
+gives completeness.
+\end{proof}
+
+\subsection{Explicit Context-Freshness Side Condition \texorpdfstring{$\mathrm{Ctx.IFV}(x,C)$}{Ctx.IFV(x,C)} on Quantifier Rules}
+\label{subsec:ctx_ifv_quantifier_hygiene}
+
+In the internalized sequent and Hilbert-style calculus of \textsf{MKTD1A-system}
+(Index Items \texttt{rul\_forall\_abstraction}, \texttt{rul\_exists\_abstraction}, and \texttt{rul\_generalisation}),
+derivations are parameterized by a finite hypothesis context $C$.
+The kernel compares these contexts as sets; list notation below is a
+presentation of those assumptions. MKTD3 instead checks terms in typed
+variable/signature telescopes. Its binder hygiene serves a related purpose,
+but the sequent rules displayed here are not its primitive typing rules. When a quantifier rule generalizes an eigen-variable on the right or eliminates an existential witness on the left, the variable $x$ must be fresh with respect to all active assumptions in $C$. We define the formula and context free-variable predicates:
+\[
+\mathrm{Fm.IFV}(x, \phi) \iff x \in \mathrm{FV}(\phi),
+\qquad
+\mathrm{Ctx.IFV}(x, C) \iff \exists \psi \in C,\ \mathrm{Fm.IFV}(x, \psi).
+\]
+
+\begin{proposition}[Context-Freshness Hygiene for $\mathrm{ForaR}$ and $\mathrm{ExisL}$]
+\label{prop:ctx_ifv_quantifier_hygiene}
+Let $\Wau$ be a theory, $C$ a context of formulas, $\phi(x)$ and $\psi$ formulas, and $x:\mathsf{Class}$ a variable.
+\begin{enumerate}
+  \item \textbf{Right Universal Rule ($\mathrm{ForaR}$, Items \texttt{rul\_forall\_abstraction}, \texttt{rul\_generalisation})}:
+  \[
+  \big((\Wau, C \vdash \phi(x)) \land \neg \mathrm{Ctx.IFV}(x, C)\big)
+  \implies
+  (\Wau, C \vdash \forall x,\ \phi(x)).
+  \]
+  Omitting $\neg \mathrm{Ctx.IFV}(x, C)$ is unsound: for $C = [x = a]$ and $\phi(x) \equiv (x = a)$, the identity sequent $(\Wau, [x = a] \vdash x = a)$ is valid in every structure, whereas $(\Wau, [x = a] \vdash \forall x,\ x = a)$ fails in any two-element domain $\{a, b\}$ with $a \neq b$ under the valuation assigning $a$ to $x$.
+  \item \textbf{Left Existential Rule ($\mathrm{ExisL}$, Item \texttt{rul\_exists\_abstraction})}:
+  \[
+  \big((\Wau, \phi(x) :: C \vdash \psi) \land \neg \mathrm{Ctx.IFV}(x, C) \land \neg \mathrm{Fm.IFV}(x, \psi)\big)
+  \implies
+  (\Wau, (\exists x,\ \phi(x)) :: C \vdash \psi).
+  \]
+  Omitting $\neg \mathrm{Ctx.IFV}(x, C)$ is unsound even when $\neg \mathrm{Fm.IFV}(x, \psi)$ holds: taking $C = [x = a]$, $\phi(x) \equiv (x = b)$ with $\Wau \vdash a \neq b$, and $\psi \equiv \bot$, the premise $(\Wau, [x = b, x = a] \vdash \bot)$ holds, whereas $(\Wau, [(\exists x,\ x = b),\ x = a] \vdash \bot)$ fails in every model of $\Wau$ under a valuation assigning to $x$ the value of $a$, since $\exists x,\ x = b$ is true there.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The counterexamples are checked in the statement. Item 1 is generalisation in the context $C$.
+For item 2, Proposition~\ref{prop:local_deduction} gives
+$(\Wau, C \vdash \phi(x)\implies\psi)$. Since $x\notin\FV(\psi::C)$, rule B2 gives
+\[
+(\Wau, C \vdash (\exists x,\ \phi(x))\implies\psi).
+\]
+Now add $\exists x,\ \phi(x)$ to the context and apply modus ponens.
+\end{proof}
+
+\subsection{Semantic Adequacy and Syntactic Negation-Completeness}
+\label{subsec:semantic_vs_negation_completeness}
+
+To avoid conflating distinct notions of completeness across the theory hierarchy $\Tau \subset \Fau$, the index decouples two distinct properties of the full foundational theory $\Fau$ (and, more generally, of any theory $\Wau$):
+\begin{enumerate}
+  \item \textbf{Semantic Adequacy / Omniscience in the Canonical Model $\mathcal{M}_{\Wau}$ (Index Item \texttt{stm\_semantic\_completeness\_of\_full\_theory})}:
+  \[
+  \mathrm{SemComplete}(\Wau, \mathcal{M}_{\Wau}) \iff \forall (\phi:\Fm)\text{ closed},\ \big(\mathrm{eval}_{\mathcal{M}_{\Wau}}(\phi) \implies (\Wau, [] \vdash \phi)\big),
+  \]
+  which for $\Wau = \Fau$ is truth-to-provability: $\forall (\phi:\Fm)\text{ closed},\ \mathrm{eval}_M(\phi) \implies (\Fau, [] \vdash \phi)$.
+  \item \textbf{Syntactic Negation-Completeness on Closed Sentences (Index Item \texttt{stm\_negation\_completeness\_of\_full\_theory})}:
+  \[
+  \mathrm{NegComplete}(\Wau) \iff \forall (\phi:\Fm)\text{ closed},\ \big(\neg(\Wau, [] \vdash \neg \phi) \implies (\Wau, [] \vdash \phi)\big),
+  \]
+  which is classically equivalent to the disjunctive form $(\Wau, [] \vdash \phi) \lor (\Wau, [] \vdash \neg \phi)$.
+\end{enumerate}
+
+\begin{proposition}[Stratification of Completeness between $\Tau$ and $\Fau$]
+\label{prop:tau_vs_fau_completeness}
+For the MKTD1A reflective theory objects, assume an admissible intended
+structure $M$ and an effectively axiomatized arithmetic base $\Tau$ sound in
+$M$. The existence/admissibility assumption is an open model obligation;
+MKTD3's dependent typing judgement is not identified with this hierarchy.
+Under these assumptions:
+\begin{enumerate}
+  \item The base theory $\Tau$ is recursively enumerable and consistent; by G\"odel's first incompleteness theorem, $\Tau$ is not syntactically negation-complete ($\neg \mathrm{NegComplete}(\Tau)$), and cannot satisfy unrestricted truth-to-provability with respect to the standard truth predicate $\mathrm{eval}$.
+  \item The full foundational theory $\Fau$ is the theory of the intended model $M$: the set of all sentences true in $M$. It is a non-recursively-enumerable complete extension of $\Tau$, and both $\mathrm{NegComplete}(\Fau)$ and $\mathrm{eval}_{M}(\phi) \iff (\Fau, [] \vdash \phi)$ hold by this definition. Here $M$ is one admissible structure in the sense of the Obelisk model article \texttt{mktd1\_model.tex}, fixed but arbitrary: the axioms about classes are true in $M$, and $\mathrm{Holds}$, quotation and evaluation have their literal meaning. That such a structure exists is assumed, not proved; it is expected to follow from the consistency of ZFC with an inaccessible cardinal that is a limit of inaccessible cardinals, so any consistency obtained this way is relative to that theory. An arbitrary Lindenbaum--Henkin completion of $\Tau$ would not do: by G\"odel's second theorem some consistent completion contains the sentence $\mathrm{Holds}(\Tau,[\,]\vdash\bot)$, and the rule Credo would then derive $(\Tau,[\,]\vdash\bot)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Item 1.} $\Tau$ is effectively axiomatized, hence recursively enumerable. It is consistent, because
+$\bot$ is false in $M$ and $\Tau$ is sound in $M$. G\"odel's first theorem gives a sentence $\phi$ with
+$\Tau\nvdash\phi$ and $\Tau\nvdash\neg\phi$. One of $\phi$, $\neg\phi$ is true in $M$, so truth in $M$ does not
+imply provability in $\Tau$.
+
+\emph{Item 2.} The equivalence $\mathrm{eval}_{M}(\phi) \iff (\Fau, [] \vdash \phi)$ is the definition of $\Fau$.
+One of $\phi$, $\neg\phi$ is true in $M$, which gives $\mathrm{NegComplete}(\Fau)$, and $\Tau\subseteq\Fau$ because
+$\Tau$ is sound in $M$. If $\Fau$ were recursively enumerable, the argument of item 1 would apply to $\Fau$
+and contradict $\mathrm{NegComplete}(\Fau)$.
+\end{proof}
+
+
+%\begin{conjecture}
+
+%\end{conjecture}
+%The CN rule is admissible in GL
+\pagebreak
+
+\input{MYTREECOPY.tex}
+
+\input{END.tex}

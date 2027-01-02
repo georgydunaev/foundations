@@ -7,7 +7,7 @@ The finite-address construction extends to a proper class of labels when
 every label is a set and every branch fibre is a set. The carriers may
 then be proper classes, although each individual tree remains a set.
 This gives an intermediate model for the larger class-valued proposal
-in the preceding section.
+at the end of Section~\ref{sec:W_types}.
 
 \subsection{Local assumptions and class operations}
 Work in classical NBG with the ordinary set axioms, including Pairing,
@@ -261,6 +261,7 @@ contradicts its being a counterexample.
 \Done
 
 \subsection{Scope and a proper-class example}
+\label{sec:class_trees_scope}
 \begin{example}[A proper class of nullary labels]
 Take $A=\V$ and $B(a)=\emptyclass$ for every $a$. Every tree consists
 of its root, with its chosen set label. Thus
@@ -276,7 +277,7 @@ to these proper carriers.
 
 When $A$ is a set, Replacement collects the specified set fibres and
 their tagged union is a set. The finite-address graphs and foundedness
-condition then give exactly the preceding section's set constructions,
+condition then give exactly the set constructions of Sections~\ref{sec:M_types} and~\ref{sec:W_types},
 using the same pair and word coding. The class universal properties
 also allow proper-class target algebras and source coalgebras; their
 maps still have set values at each argument.
@@ -306,9 +307,7 @@ The following proof establishes the additional size assertion.
 
 \begin{proposition}[Universe closure of tagged tree encodings]
 \label{prop:tagged_tree_universe_closure}
-Let $U$ satisfy the set-universe hypotheses of
-Proposition~\ref{prop:WM_universe_closure}: transitivity, $\omega\in U$,
-pairing, powersets and specified indexed unions. Suppose $A\in U$ and
+Let $U$ be a universe for trees (Definition~\ref{def:tree_universe}). Suppose $A\in U$ and
 $B(a)\in U$ for $a\in A$. Both the ordinary finite-address W- and
 M-carriers and their tagged encodings belong to $U$. The encoding and
 decoding graphs also belong to $U$.
@@ -318,7 +317,7 @@ In particular this holds for a wellorderable set universe of
 \end{proposition}
 \begin{proof}
 We use the subset, product and unary-union closure already proved in
-Proposition~\ref{prop:WM_universe_closure}. We also need image closure:
+Lemma~\ref{lem:tree_universe}. We also need image closure:
 if $D\in U$ and $f$ is a specified function with $f(i)\in U$, then
 \[
 f[D]=\bigcup_{i\in D}\{f(i)\}\in U.
@@ -341,7 +340,7 @@ $X,Y\in U$. Thus both construction and component recovery preserve
 membership. This argument uses the actual marker formula, not just
 abstract pair injectivity.
 
-The preceding universe proposition gives $C\in U$ and
+The same lemma gives $C\in U$ and
 $T=C^{<\omega}\in U$. Encode a word by the recursion defining $E$.
 Induction on its length, using pair closure, gives $E(w)\in U$ for
 every $w\in T$. Image closure gives $L=E[T]\in U$.
@@ -361,7 +360,7 @@ Each $\widehat t\subseteq Q$ belongs to $U$, and any carrier of such
 codes is a subset of $\power(Q)$, which belongs to $U$.
 In particular the encoded W- and M-carriers belong to $U$.
 The inverse on these carriers takes values in the ordinary carriers,
-which belong to $U$ by Proposition~\ref{prop:WM_universe_closure}.
+which belong to $U$ by Propositions~\ref{prop:M_universe} and~\ref{prop:W_universe}.
 The two transport graphs are subsets of the products of the respective
 carriers, so also belong to $U$. Injectivity of word and pair encodings
 shows that decoding after encoding and encoding after decoding are
@@ -380,264 +379,4 @@ For a proper class of labels the earlier class-valued universal
 properties still apply, but they do not assert that the carriers belong
 to a set universe. The proposition asserts closure only under its
 explicit set-label and universe hypotheses.
-
-\subsection{Formal counterparts in MKTD1A}
-\label{sec:WM_MKTD1A}
-The kernel definitions use the kernel's ordered pair, the Dunaev pair
-(\texttt{def\_dunaev\_ordered\_pair}), written $\langle x,y\rangle$ in this subsection (the generated kernel
-statements display it as $(x,y)$), and set
-function graphs made of such pairs. The constructions above use ordinary
-Kuratowski pairs $(x,y)$. The two codings are different and are never
-identified; the propositions below relate them by explicit recoding
-bijections. A Dunaev pair is never empty, because each of its two marked
-components contains its header (Subsection~\ref{subsec:class_lists_dunaev}),
-and $\langle x,y\rangle=\langle x',y'\rangle$ implies $x=x'$ and $y=y'$.
-
-\paragraph{Signature.}
-A class $B$ is read as a signature: its labels are the members of
-$\Dom(B)$, and the arity of a label $r$ is the value $B(r)$. The kernel
-function space is \texttt{def\_function\_space}:
-\par\smallskip\noindent{\small \pedestalstmt{def_function_space}\par}\smallskip
-\noindent Its members are sets $f$, and totality on $Y$ makes $Y\subseteq\Dom(f)$.
-So $\mathrm{Arrow}(Y,X)$ is empty when $Y$ is a proper class. Put
-\[
-A'=\{r\in\Dom(B): B(r)\text{ is a set}\}.
-\]
-Labels outside $A'$ occur in no tree of either kernel type, as the
-proofs below show. The signature $(A',B)$ has set fibres, so
-Section~\ref{sec:class_polynomial_trees} applies to it, giving
-$\mathcal W_{B}$ and $\mathcal M_{B}$ for this signature. For a class
-$X$ let
-\[
-\rho_X:P_B(X)\to P^{\mathrm D}_B(X),\qquad
-\rho_X(a,s)=\bigl\langle a,\{\langle b,s(b)\rangle:b\in B(a)\}\bigr\rangle,
-\]
-where $P^{\mathrm D}_B(X)=\{\langle a,f\rangle:a\in A',\
-f\in\mathrm{Arrow}(B(a),X)\}$. Injectivity of both pairings makes
-$\rho_X$ a bijection, natural in $X$.
-
-\subsubsection{W--types}
-The kernel W-type is the least class closed under forming trees, defined
-like $\omega$ in \texttt{def\_omega} by a quantifier over classes.
-% no-pedestalstmt: def_omega -- named only for comparison; its statement is shown with omega.
-\par\smallskip\noindent{\small \pedestalstmt{def_w_closed}\par}\smallskip
-\par\smallskip\noindent{\small \pedestalstmt{def_w_type}\par}\smallskip
-Introduction, induction and inversion are MKTD1A theorems, with proof
-terms in \texttt{set\_theory\_prover/program/mktd1/library/type\_former\_models.ML}.
-\par\smallskip\noindent{\small \pedestalstmt{thm_w_type_introduction}\par}\smallskip
-\par\smallskip\noindent{\small \pedestalstmt{thm_w_type_induction}\par}\smallskip
-\par\smallskip\noindent{\small \pedestalstmt{thm_w_type_inversion}\par}\smallskip
-
-Existence and uniqueness of the homomorphism to an algebra are the MKTD1A
-theorems \texttt{thm\_w\_type\_recursion} and
-\texttt{thm\_w\_type\_recursion\_unique}.
-In their statements $\mathrm{WAlgHom}(F,X,a,H)$ says that
-$H(w)\in X$ for every $w\in\mathrm W(F)$ and that
-\[
-H(\langle x,f\rangle)=a(\langle x,k\rangle)
-\]
-for all $x\in\Dom(F)$, $f\in\mathrm{Arrow}(F(x),\mathrm W(F))$ and
-$k\in\mathrm{Arrow}(F(x),X)$ with $k(b)=H(f(b))$ for every $b\in F(x)$.
-Uniqueness is stated with
-$\mathrm{FamEqOver}(H,G,A)\iff\forall x\in A,\ H(x)=G(x)$.
-\par\smallskip\noindent{\small \pedestalstmt{thm_w_type_recursion}\par}\smallskip
-\par\smallskip\noindent{\small \pedestalstmt{thm_w_type_recursion_unique}\par}\smallskip
-
-\begin{proposition}[The kernel W-type is the initial algebra]
-\label{prop:MKTD1A_W_initial}
-Put $\sigma(a,s)=\rho_X(a,s)$ with $X=\mathrm W(B)$; below $\rho$ is this $\rho_X$.
-Then $\sigma:P_B(\mathrm W(B))\to\mathrm W(B)$ is a class bijection,
-the relation
-\[
-u\lhd w\iff w=\langle a,f\rangle\text{ and }u\in\operatorname{ran}(f)
-\]
-is founded and set-like on $\mathrm W(B)$, and $(\mathrm W(B),\sigma)$
-is an initial algebra in the class sense of
-Theorem~\ref{thm:class_W_initial}. Consequently there is exactly one
-class bijection $\Theta:\mathcal W_B\to\mathrm W(B)$ with
-$\Theta(\delta^{-1}(a,s))=\sigma(a,\Theta\circ s)$. When $A'$ is a set,
-$\mathrm W(B)$ is a set in bijection with $W_B^{\mathrm{wf}}$ of
-Section~\ref{sec:W_set_arities}, and with the finite-stage carrier of
-Section~\ref{sec:W_finite_arities} if all arities are finite.
-\end{proposition}
-\Proof
-\emph{Bijection.} By \texttt{thm\_w\_type\_introduction}, $\sigma$ maps
-into $\mathrm W(B)$. By \texttt{thm\_w\_type\_inversion}, each
-$w\in\mathrm W(B)$ is $\langle a,f\rangle$ with $a\in\Dom(B)$ and
-$f\in\mathrm{Arrow}(B(a),\mathrm W(B))$. Since $f$ is a set total on
-$B(a)$, $B(a)$ is a set, so $a\in A'$ and $w=\sigma(\rho^{-1}(w))$.
-Injectivity follows from that of $\rho$.
-
-\emph{Foundedness.} Let $S$ be a subclass of $\mathrm W(B)$ without a
-$\lhd$-minimal member, and let $Q=\mathrm W(B)\setminus S$. We show
-$\mathrm{WClosed}(B,Q)$. Let $r\in\Dom(B)$ and
-$f\in\mathrm{Arrow}(B(r),Q)$. As $Q\subseteq\mathrm W(B)$, also
-$f\in\mathrm{Arrow}(B(r),\mathrm W(B))$, so
-$\langle r,f\rangle\in\mathrm W(B)$. All its $\lhd$-predecessors lie in
-$\operatorname{ran}(f)\subseteq Q$, that is, outside $S$. If
-$\langle r,f\rangle$ were in $S$ it would be $\lhd$-minimal there.
-Hence $\langle r,f\rangle\in Q$. Now \texttt{thm\_w\_type\_induction}
-gives $\mathrm W(B)\subseteq Q$, so $S=\emptyclass$. The predecessors
-of $\langle a,f\rangle$ form the set $\operatorname{ran}(f)$, so
-$\lhd$ is set-like.
-
-\emph{Initiality.} The proof of Theorem~\ref{thm:class_W_initial} uses
-only three facts about $(\mathcal W_B,\delta^{-1})$: the structure map is
-a bijection, the immediate-subtree relation is founded and set-like, and
-the subtrees of $\delta^{-1}(a,s)$ are the values of $s$. The first two
-paragraphs establish these facts for $(\mathrm W(B),\sigma)$ and $\lhd$,
-so the same recursion through Theorem~\ref{thm:setlike_class_recursion}
-proves initiality.
-
-\emph{Comparison.} Let $\Theta$ and $\Psi$ be the unique morphisms
-between the two initial algebras in both directions. Then $\Psi\circ\Theta$
-and the identity are both morphisms from $\mathcal W_B$ to itself, so
-they are equal by uniqueness; likewise $\Theta\circ\Psi$ is the identity.
-For a set $A'$, the last paragraph of
-Section~\ref{sec:class_polynomial_trees} identifies $\mathcal W_B$
-with $W_B^{\mathrm{wf}}$, and the agreement proposition of
-Section~\ref{sec:W_set_arities} identifies the latter with the
-finite-stage carrier for finite arities.
-\Done
-
-The theorem \texttt{thm\_w\_type\_recursion} is recursion into one class
-$X$, with its computation equation. It does not state the rule W--elim for
-a family of types over $\mathrm W(B)$.
-
-\subsubsection{M--types}
-A word over $\V$ is coded by the empty set or by a Dunaev pair of its
-first letter and the code of its suffix. The class of codes, its tail
-operation and the carrier are as follows.
-\par\smallskip\noindent{\small \pedestalstmt{def_m_paths}\par}\smallskip
-\par\smallskip\noindent{\small \pedestalstmt{def_m_tail}\par}\smallskip
-\par\smallskip\noindent{\small \pedestalstmt{def_m_type}\par}\smallskip
-Here $\mathrm{MPaths}$ is the least class containing $\emptyclass$ and
-closed under $q\mapsto\langle c,q\rangle$ for sets $c$, and
-$\mathrm{MTail}(u,c)=\{\langle q,x\rangle:\langle\langle c,q\rangle,x\rangle\in u\}$.
-A class $X$ satisfies $\mathrm{MInvariant}(B,X)$ when every $u\in X$ is a
-single-valued set graph of Dunaev pairs with $\emptyclass\in\Dom(u)$,
-$u(\emptyclass)\in\Dom(B)$, every key in $\mathrm{MPaths}$ and equal to
-$\emptyclass$ or of the form $\langle\langle u(\emptyclass),i\rangle,q\rangle$
-with $i\in B(u(\emptyclass))$, and
-$\mathrm{MTail}(u,\langle u(\emptyclass),b\rangle)\in X$ for every
-$b\in B(u(\emptyclass))$. The two observation laws are MKTD1A theorems:
-\begin{description}
-\item[\href{https://obeliskproofassistant.github.io/MKTD1A/theorems/thm_m_root.html}{Root}]
-\par\smallskip\noindent{\small \pedestalstmt{thm_m_root}\par}\smallskip
-\item[\href{https://obeliskproofassistant.github.io/MKTD1A/theorems/thm_m_branch.html}{Subtree}]
-{\small \pedestalstmt{thm_m_branch}\par}
-\end{description}
-
-For a word $p$ over $C=\{(a,b):a\in A',\ b\in B(a)\}$ define its code by
-$\kappa(\epsilon)=\emptyclass$ and
-$\kappa((a,b)p)=\langle\langle a,b\rangle,\kappa(p)\rangle$, and for
-$t\in\mathcal M_B$ put
-$\widehat t=\{\langle\kappa(p),t(p)\rangle:p\in D_t\}$.
-
-\begin{proposition}[The kernel M-type is the class of address trees]
-\label{prop:MKTD1A_M_trees}
-The map $t\mapsto\widehat t$ is a class bijection
-$\mathcal M_B\to\mathrm M(B)$. It satisfies
-$\widehat t(\emptyclass)=t(\epsilon)$ and
-$\mathrm{MTail}(\widehat t,\langle t(\epsilon),b\rangle)=\widehat{t_b}$
-for $b\in B(t(\epsilon))$. Consequently $\mathrm M(B)$ with root and
-$\mathrm{MTail}$ is a final coalgebra in the class sense of
-Theorem~\ref{thm:class_M_final}. When $A'$ is a set it is a set in
-bijection with $M_B$ of Section~\ref{sec:M_types}.
-\end{proposition}
-\Proof
-\emph{Codes.} Induction on length shows $\kappa(p)\in\mathrm{MPaths}$,
-and, since no Dunaev pair is empty and Dunaev pairs are injective, that
-$\kappa$ is injective. Minimality of $\mathrm{MPaths}$ shows that each
-of its members is $\emptyclass$ or $\langle c,q\rangle$ with $c$ a set
-and $q\in\mathrm{MPaths}$, and it justifies induction over
-$\mathrm{MPaths}$ along $q\mapsto\langle c,q\rangle$.
-
-\emph{Observation.} By definition $\widehat t(\emptyclass)=t(\epsilon)$.
-For $a=t(\epsilon)$ and $b\in B(a)$, a member
-$\langle\langle\langle a,b\rangle,q\rangle,x\rangle$ of $\widehat t$ has
-key $\kappa(p)$ for some nonempty $p\in D_t$. The first letter of $p$
-is $(a,b)$ by injectivity, so $p=(a,b)p'$ with $q=\kappa(p')$ and
-$x=t((a,b)p')=t_b(p')$. Hence
-$\mathrm{MTail}(\widehat t,\langle a,b\rangle)=\widehat{t_b}$.
-
-\emph{Into $\mathrm M(B)$.} Let $X_0=\{\widehat t:t\in\mathcal M_B\}$,
-an elementary class since trees are sets
-(Lemma~\ref{lem:class_tree_is_set}). Each $\widehat t$ is a
-single-valued set graph of Dunaev pairs because $t$ is a function and
-$\kappa$ is injective. Its root $t(\epsilon)\in A'\subseteq\Dom(B)$, its
-keys are codes, hence in $\mathrm{MPaths}$, and by the exact-child
-condition at the root every nonempty key starts with a letter
-$\langle t(\epsilon),i\rangle$, $i\in B(t(\epsilon))$. Its tails are
-$\widehat{t_b}\in X_0$ by the observation step. So
-$\mathrm{MInvariant}(B,X_0)$ holds and $\widehat t\in\mathrm M(B)$.
-
-\emph{Onto.} Let $u\in\mathrm M(B)$, witnessed by $u\in X$ with
-$\mathrm{MInvariant}(B,X)$. For $v\in X$ define $v_\epsilon=v$ and
-$v_{p(a,b)}=\mathrm{MTail}(v_p,\langle a,b\rangle)$, and let $D(v)$ be the
-words $p=c_1\cdots c_n$ such that each $c_{k+1}$ is
-$(v_{c_1\cdots c_k}(\emptyclass),b)$ for some
-$b\in B(v_{c_1\cdots c_k}(\emptyclass))$. Induction on length, using
-the subtree clause of the invariant, gives $v_p\in X$ for $p\in D(v)$.
-Each root label $r=v_p(\emptyclass)$ lies in $A'$: the tails at all
-$b\in B(r)$ have $\emptyclass$ in their domains, so
-$b\mapsto\langle\langle r,b\rangle,\emptyclass\rangle$ injects $B(r)$
-into the set $\Dom(v_p)$. Put $t_v(p)=v_p(\emptyclass)$ on $D(v)$. Then
-$\epsilon\in D(v)$, $D(v)$ is prefix closed, and the exact-child
-condition holds by the definition of $D(v)$, so
-$t_v\in\mathcal M_B$.
-
-It remains to show $v=\widehat{t_v}$. For $\widehat{t_v}\subseteq v$,
-induct on the length of $p\in D(v)$, for all $v\in X$ at once: the root
-gives $\langle\emptyclass,v(\emptyclass)\rangle\in v$, and for
-$p=(a,b)p'$ the hypothesis for $v'=\mathrm{MTail}(v,\langle a,b\rangle)$
-gives $\langle\kappa(p'),t_{v'}(p')\rangle\in v'$, that is,
-$\langle\kappa(p),t_v(p)\rangle\in v$. For $v\subseteq\widehat{t_v}$,
-induct over $\mathrm{MPaths}$ on the key $k$, again for all $v\in X$:
-if $\langle k,x\rangle\in v$ and $k=\emptyclass$, then $x=t_v(\epsilon)$
-by single-valuedness. If $k=\langle c,q\rangle$, the key condition of the
-invariant gives $c=\langle v(\emptyclass),i\rangle$ with
-$i\in B(v(\emptyclass))$, and $\langle q,x\rangle$ belongs to
-$v'=\mathrm{MTail}(v,c)\in X$. The hypothesis for $q$ gives
-$q=\kappa(p')$ with $p'\in D(v')$ and $x=t_{v'}(p')$, so
-$k=\kappa((v(\emptyclass),i)p')$ and $x=t_v((v(\emptyclass),i)p')$.
-Every key of $v$ lies in $\mathrm{MPaths}$, so the induction covers $v$.
-Hence $u=\widehat{t_u}$.
-
-\emph{Injective and final.} $\widehat t$ determines $D_t$ and the labels
-because $\kappa$ is injective. Transporting $\delta$ along the bijection
-gives the root and $\mathrm{MTail}$ observation of $\mathrm M(B)$ by
-the observation step, so Theorem~\ref{thm:class_M_final} transfers. For
-a set $A'$, Section~\ref{sec:class_polynomial_trees} identifies
-$\mathcal M_B$ with $M_B$.
-\Done
-
-Coinduction by bisimulation is also an MKTD1A theorem,
-\texttt{thm\_m\_bisimulation} (\texttt{set\_theory\_prover/program/mktd1/library/m\_type\_coinduction.ML}): if a class
-$R$ relates only trees of $\mathrm M(F)$ with equal roots, and relates the
-two $\mathrm{MTail}$ subtrees at every branch $b\in F(t(\emptyclass))$ of
-related trees $t,u$, then $t\mathrel R u$ implies $t=u$. Its proof is the
-induction over $\mathrm{MPaths}$ used in the \emph{Onto} step above.
-\par\smallskip\noindent{\small \pedestalstmt{thm_m_bisimulation}\par}\smallskip
-Uniqueness of corecursion is the MKTD1A theorem
-\texttt{thm\_m\_corecursion\_unique}. Here $\mathrm{MCoalgHom}(F,X,a,s,H)$
-says that for every state $x\in X$
-\[
-\begin{gathered}
-H(x)\in\mathrm M(F),\qquad H(x)(\emptyclass)=a(x),\\
-\forall b\in F(a(x)),\quad s(x)(b)\in X\ \land\
-\mathrm{MTail}(H(x),\langle a(x),b\rangle)=H(s(x)(b)).
-\end{gathered}
-\]
-If $H$ and $G$ are such morphisms for the same data $(F,X,a,s)$, then
-$\mathrm{FamEqOver}(H,G,X)$, that is, $H(x)=G(x)$ for every $x\in X$. Its proof applies \texttt{thm\_m\_bisimulation} to
-$R=\{(H(x),G(x)) : x\in X\}$.
-\par\smallskip\noindent{\small \pedestalstmt{thm_m_corecursion_unique}\par}\smallskip
-Existence is the MKTD1A theorem \texttt{thm\_m\_corecursion}: it assumes that every
-fibre $F(a)$ is a set, and $X$ may be a proper class. If a fibre used by a state is a
-proper class, the unfolded tree of that state is not a set, so it is not a member of an
-M-type.
-\par\smallskip\noindent{\small \pedestalstmt{thm_m_corecursion}\par}\smallskip
-
-
 \input{END.tex}

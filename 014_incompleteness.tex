@@ -1,0 +1,894 @@
+\def\topic{Incompleteness and consistency}
+\input{BEGIN.tex}
+\section{Incompleteness, consistency, serial proofs}
+% Fnds
+This section assumes a theory $\mathcal{F}$ that is complete,
+consistent, and not recursively enumerable. It is considered alongside an
+effective theory $\Tau$. The purpose is to distinguish what $\mathcal{F}$ proves from what a program can enumerate or certify.
+
+The additional reflection principles below concern truth in an intended
+interpretation. Completeness and consistency alone do not specify that
+interpretation. Statements about truth are read in a metatheory that can
+interpret the object language; displaying them using the book's compact
+quotation notation does not remove this semantic assumption.
+
+
+\begin{enumerate}
+\item The usual effective incompleteness argument does not rule out such a
+non-enumerable complete theory. Applications of L\"ob's theorem also require
+specified provability predicates and derivability conditions; these must be
+checked separately for the proposed framework.
+
+\item The intended semantics additionally motivates reflection principles such as
+\[
+((\Fau \vdash \phi) \implies \mantiquote{\phi}),
+\tag{Reflection}
+\]
+\[
+\forall (\phi:\Fm),\ % 
+((\Fau \vdash \phi) \implies \mantiquote{\phi}),
+\tag{MetaReflection}
+\]%\Fau \vdash 
+In the terminology used later, this direction is \emph{credibility};
+omniscience is the converse direction. The proposed obstruction to making
+reflection effective is recorded schematically as
+\[
+\neg\Bigl(\Tau \vdash
+\mquote{
+(
+\forall (\phi:\Fm),\ % 
+((\Tau \vdash \phi) \implies \mantiquote{\phi})
+)
+}\Bigr)
+\tag{Proposed effective-reflection obstruction}
+\]
+The negation stands outside: the claim is that $\Tau$ does not prove its own
+reflection principle, not that $\Tau$ refutes it. To make the claim precise,
+one must first specify an internal
+provability predicate and the meaning of formula evaluation in the display.
+For a consistent theory and a provability predicate that satisfy the hypotheses of
+Theorem~\ref{thm:local_Lob}, that theorem gives a precise form: the instance
+of reflection for $\bot$ is not provable.
+The ordinary second incompleteness theorem concerns the resulting
+arithmetised consistency statement; the displayed unrestricted truth
+notation is not, by itself, such an arithmetisation.
+
+
+
+\item The use of $\mathcal{F}$ is intended to reduce repeated shifts of metalevel in
+mathematical exposition, while the quotation conventions continue to record
+where those shifts occur.
+
+\item An implementation can certify a specified fragment of $\mathcal{F}$.
+It cannot enumerate all of its theorems. The correspondence between the
+implemented rules and the intended semantics must therefore be established
+for that fragment.
+%\item 
+\end{enumerate}
+% so the change is almost purely philosophical, deliberate change of an interpretation
+
+
+\iffalse
+Create image for a textbook on mathematics or computer science: i need vertical infinite binary tree. Background is white. Branches are black. Nodes are blue, except one node which is red. Actually, branches after(i.e. higher) than the red node are yellow!  The length of branches becomes shorter on to of the tree , and then some space is omitted because it is not possible to actually draw infinite tree. But then, on the very top of the tree, there are several nodes which represent the maximal elements of the tree. (Only those which are "after" the red node in the tree are green. The reset are as I wrote in this text.)
+\fi
+
+
+\iffalse
+%\fbox{0}
+%{\Huge
+%\[
+%\neg\boxn{\scalebox{0.35}[1]{n+1}}
+\[
+\scalebox{1.5}{$
+\neg\boxnp
+\bot
+\implies
+\neg\boxn\neg\boxT{1}\bot\square\bot\square\bot
+$}
+\]
+\fi
+% [WHY] An unprinted draft was here; it is kept in drafts/logic_drafts.tex.
+\section{Informal definitions}
+We now distinguish the effective calculus from its proposed non-effective extension $\Fau$.
+These conventions apply to the following discussion of $\Tau$ and $\Fau$;
+they do not replace the local foundations of the other chapters.
+
+\begin{definition*}[informal definition of language $\Lau$]%\ \\
+Let $\Lau$ be the object language of the chosen foundational development,
+including its function and predicate symbols. Its effective syntax must be
+fixed before the claims about enumerability below are applied.%, except for  this section.%, no less, no more.
+\end{definition*}
+
+\begin{definition*}[informal definition of theory $\Tau$]%\ \\
+Let $\Tau$ be the deductive closure of the chosen effective foundational
+axioms under their effective inference rules. The reflection principles
+for $\Fau$ are additional metatheoretic assumptions. Under the consistency
+and arithmetic-strength hypotheses used below, $\Tau$ is incomplete.
+%, except for  this section.%, no less, no more.
+\end{definition*}
+
+\subsection{Theory parameters and explicit evaluation}
+The companion Obelisk presentation distinguishes four roles that are useful
+here. $\Wau$ is a schematic variable ranging over theories; $\Tau$ is the
+chosen effective base theory; $\Fau$ is the theory of the intended model
+(all sentences true in it); and
+$\mathcal{E}$ denotes a metatheory in which a particular result about
+$\Tau$ is formalised. Choosing $\mathcal{E}$ requires the hypotheses of that
+result. These roles do not by themselves assign a fixed universe level to
+each theory, or identify the schematic $\Wau$ with a fourth distinguished
+theory.
+
+Write $\operatorname{eval}_M(\phi)$ for the truth of a sentence $\phi$ in the
+chosen interpretation $M$. For an open formula, evaluation also needs an
+assignment, written $\operatorname{eval}_{M,s}(\phi)$. This makes explicit the
+semantic operation that some of the earlier displays leave implicit. In the
+\texttt{MKTD1A-system} (\texttt{MKTD1A-theory}) database exported by
+\path{program/mktd1/site/export_MKTD1A.ML}, the companion metatheoretic entries
+are
+\begin{itemize}
+  \item \texttt{rul\_soundness\_of\_full\_theory}: \pedestalstmt{rul_soundness_of_full_theory},
+  \item \texttt{stm\_semantic\_completeness\_of\_full\_theory}: \pedestalstmt{stm_semantic_completeness_of_full_theory},
+  \item \texttt{stm\_negation\_completeness\_of\_full\_theory}: \pedestalstmt{stm_negation_completeness_of_full_theory},
+  \item \texttt{stm\_base\_subtheory\_of\_full}: \pedestalstmt{stm_base_subtheory_of_full}.
+\end{itemize}
+Here $\operatorname{eval}$ is $\operatorname{eval}_M$ for the intended model $M$. The first
+is the soundness axiom of $\Fau$ (\texttt{rul\_soundness\_of\_full\_theory}); the other three
+hold by the definition of $\Fau$. The last is the subtheory inclusion
+(\texttt{stm\_base\_subtheory\_of\_full}), which preserves an assumption context
+$C$ when passing from $\Tau$ to $\Fau$. None of these displays asserts that
+$\Tau$ proves its own soundness; an internal version must name its ambient theory
+and the language interpreted by $\operatorname{eval}_M$.
+
+The second and third statements decouple \emph{semantic completeness}
+(\emph{omniscience}) from \emph{syntactic negation-completeness} for the full
+theory $\Fau$ into two separate entries. In both, $\phi$ ranges over formulas without
+free variables. The prover states this condition as a premise; a display without
+it is from an older export. The condition is needed: $x=\emptyclass$ is true under some
+assignments and false under others, so $\Fau$ proves neither it nor its negation.
+\begin{enumerate}
+  \item \textbf{Semantic Completeness / Omniscience} (\texttt{stm\_semantic\_completeness\_of\_full\_theory},
+  a metatheorem (not a kernel rule), formula defined in
+  \path{program/mktd1/library/judgement_formulas.ML} by \texttt{semantic\_completeness\_of\_F\_axm\_entry\_fm}):
+  \[
+  \pedestalstmt{stm_semantic_completeness_of_full_theory}
+  \]
+  This semantic principle relates truth under the evaluation operator
+  $\operatorname{eval}_M$ to derivability in $\Fau$ with empty
+  undischarged context $[]$.
+  \item \textbf{Syntactic Negation-Completeness} (\texttt{stm\_negation\_completeness\_of\_full\_theory},
+  a metatheorem (not a kernel rule), formula defined in
+  \path{program/mktd1/library/judgement_formulas.ML} by \texttt{negation\_completeness\_of\_F\_axm\_entry\_fm}):
+  \[
+  \pedestalstmt{stm_negation_completeness_of_full_theory}
+  \]
+  This purely syntactic principle states that if the negation $\neg\phi$ is not
+  derivable in $\Fau$ from the empty context $[]$, then $\phi$ itself is derivable
+  in $\Fau$ from $[]$ (classically equivalent to the disjunctive form
+  $(\Fau, [] \vdash \phi) \lor (\Fau, [] \vdash \neg\phi)$ of the definition of a complete theory below).
+\end{enumerate}
+In a fixed classical interpretation $M$, soundness of $\Fau$
+($(\Fau, [] \vdash \psi) \implies \operatorname{eval}_M(\psi)$, Entry \texttt{rul\_soundness\_of\_full\_theory}) together with
+syntactic negation-completeness (Entry \texttt{stm\_negation\_completeness\_of\_full\_theory}) implies semantic completeness (omniscience, Entry \texttt{stm\_semantic\_completeness\_of\_full\_theory}): if
+$\operatorname{eval}_M(\phi)$ holds, soundness rules out a derivation
+$(\Fau, [] \vdash \neg\phi)$, so syntactic negation-completeness supplies a
+derivation $(\Fau, [] \vdash \phi)$. Conversely, semantic completeness (Entry \texttt{stm\_semantic\_completeness\_of\_full\_theory}) together
+with classical semantic bivalence ($\operatorname{eval}_M(\phi) \lor \operatorname{eval}_M(\neg\phi)$)
+implies syntactic negation-completeness (Entry \texttt{stm\_negation\_completeness\_of\_full\_theory}). Decoupling Entry \texttt{stm\_semantic\_completeness\_of\_full\_theory} from
+Entry \texttt{stm\_negation\_completeness\_of\_full\_theory}
+keeps these two notions strictly separate and records the exact hypotheses linking them.
+Both hold for $\Fau$ by its definition as the theory of the intended model; the kernel has no
+rule for either.
+
+% Companion evidence: generated/metatheory.html and generated/theory_db.json,
+% AxmSoundnessOfBaseTheory, rul_soundness_of_full_theory,
+% stm_semantic_completeness_of_full_theory, stm_negation_completeness_of_full_theory, stm_base_subtheory_of_full;
+% generated/symbols/theory-wau.html and theory-eau.html.
+
+\section{Formal statements}
+In the definitions of completeness and disjunctiveness below, formulas are
+\emph{sentences}, that is, formulas with no free variables. The displayed
+quantifiers over $\Fm$ are restricted accordingly. This avoids confusing a
+decision of a sentence with a uniform decision of an open formula for every
+possible assignment. The same sentence convention is used in the later
+truth and provability comparison.
+\begin{definition}[consistent theory]%\ \\
+Let $\Wau$ be a theory.
+It is called \textit{consistent}, if ``false'' is not derivable in $\Wau$.
+\[
+(\Wau\text{ consistent})
+\iffdef
+(\neg (\Wau \vdash \bot))
+\]
+\end{definition}
+
+\begin{axiom}[$\Tau$ is consistent]%\ \\
+We %informally 
+assume, in the surrounding metatheory, that $\Tau$ does not derive a
+contradiction. This assumption is not asserted to be a theorem of $\Tau$.
+\[
+\neg (\Tau \vdash \bot)
+\]
+\end{axiom}
+
+\begin{definition}[complete theory]%\ \\
+Let $\Wau$ be a theory.
+It is called \textit{complete}, if for every formula, either its negation is derivable, or the formula itself is derivable.
+\[
+(\Wau\text{ complete})
+\iffdef
+(
+\forall (\phi:\Fm),\ %
+(
+(\Wau \vdash \phi)
+\lor
+(\Wau \vdash \neg\phi))
+)
+\]
+\end{definition}
+
+
+\begin{definition}[Henkin theory]%\ \\
+Let $\Wau$ be a theory in language $\Lau$.
+It has the \textit{Henkin property} for classes if %for any type $X$ and
+for every existential statement there is a witnessing term %of type $X$
+in $\Lau$, with a well-formed, capture-avoiding substitution. In the display,
+$t$ ranges over closed class terms, and $x$ is the only possible free variable
+of $\phi$.% w.r.t }\Lau
+\[
+(\Wau\text{ Henkin})
+\iffdef
+(\forall (\phi:\Fm),\ %
+(
+(\Wau \vdash \exists (x:\Class),\ \phi)
+\implies
+(\exists (t:\Class),\ (\Wau \vdash \phi[t/x])))%X=\Class
+)
+\]
+\end{definition}
+\begin{definition}[disjunctive theory]
+Let $\Wau$ be a theory in language $\Lau$.
+It is \textit{disjunctive} if, whenever a disjunction of sentences is
+derivable, at least one of its disjuncts is derivable.
+\[
+(\Wau\text{ disjunctive})
+\iffdef
+(
+\forall (\chi_1:\Fm),\ %
+\forall (\chi_2:\Fm),\ %
+((\Wau \vdash (\chi_1\lor\chi_2))
+\implies
+(
+(\Wau \vdash \chi_1)
+\lor 
+(\Wau \vdash \chi_2)
+))
+)
+\]
+The disjunction property concerns which sentences the theory derives. Any
+further conclusion about standard elements requires a specified model and an
+additional argument; it is not part of this definition.
+\end{definition}
+
+\begin{lemma}[disjunctive property implies completeness]
+For any classical theory $\Wau$ satisfying excluded middle,
+\[
+(\Wau\text{ disjunctive})
+\implies
+(\Wau\text{ complete})
+\labeltagd{lem}{DisjImplCompl}
+\]
+\end{lemma}
+\begin{proof}
+Fix $(\Wau:\Theory)$ and $(\phi:\Fm)$.
+\[
+(\Wau\text{ disjunctive})
+\IMPLIES
+(
+\forall (\chi_1:\Fm),\ %
+\forall (\chi_2:\Fm),\ %
+((\Wau \vdash (\chi_1\lor\chi_2))
+\implies
+(
+(\Wau \vdash \chi_1)
+\lor 
+(\Wau \vdash \chi_2)
+))
+)
+\]
+Let $\chi_1 \cequiv \phi$ and $\chi_2 \cequiv \neg\phi$. Then
+\[
+(\Wau \vdash (\phi\lor\neg\phi))
+\tag{by \ref{axm:LEM}}
+\]
+Therefore, it follows by Modus Ponens from the assumption, that
+\[
+(
+(\Wau \vdash \phi)
+\lor 
+(\Wau \vdash \neg\phi)
+)
+\]
+\end{proof}
+\begin{definition*}[foundational theory $\mathcal{F}$]%\ \\
+The intended foundational theory $\mathcal{F}$ is a complete, consistent
+extension of $\Tau$, together with the stronger semantic requirement of
+reflexivity defined below. The following choice notation records that
+requirement; it presupposes that a theory satisfying it is available in the
+chosen metatheory.
+\iffalse
+\[
+\Fau
+\eqdef
+(\Henkin F,\ (F\ \Lau\text{--theory})
+\land (F\text{ consistent})
+\land (F\text{ complete})
+\land (F\text{ Henkin})
+)
+\]
+\[
+\Fau
+\eqdef
+(\Henkin F,\ (F\ \Lau\text{--theory})
+\land (F\text{ reflexive})
+)
+\]
+\fi
+\[
+\Fau
+\eqdef
+(\Henkin (F:\Theory),\ (F\text{ reflexive}))
+\]
+
+For a consistent theory in the usual classical setting, Lindenbaum's lemma
+supplies a complete consistent extension. The displayed reflexivity condition
+is stronger: it also connects derivability with truth in a chosen
+interpretation. Its existence is an additional assumption of this framework,
+not a consequence of completion alone. One semantic reading is to take the
+sentences true in a fixed intended structure, provided that structure
+satisfies $\Tau$ and the relevant language is fixed.
+\end{definition*}
+
+\section{G\"odel--L\"ob polymodal logic}
+The following is a proposed hierarchy of theories and reflection rules,
+inspired by polymodal provability logic. The notation $\square_n$ refers to
+provability at level $n$. The stage construction and its serial-property
+operator must be specified before this sketch yields a formal calculus or a
+soundness theorem. In particular, the next displayed rule is a proposal for
+relating levels, rather than the usual necessitation rule.
+\begin{inferencerule}[proposed transfer between levels]
+\[
+\frac{
+\Theta_0 \vdash \square_n \psi
+}{
+\Theta_{\max(n,1)} \vdash \psi
+}
+\labeltag{Effective Necessitation}
+\]
+\end{inferencerule}
+
+\iffalse
+Let $\Tau$ in this section be a sufficiently rich %foundational 
+theory. For example it can be the Peano Arithmetic, ZFC, NBG, but the intended use is the Morse-Kelley class theory as presented in this book. So $\Tau$ is a collection of all axioms from this book closed with respect to all inference rules from this book.  
+\fi
+
+The abbreviation ``GLP'' stands for ``G\"odel--L\"ob polymodal logic''.
+\begin{notation}[provability]%\ \\
+In this section, the unindexed box abbreviates provability in the fixed
+theory $\Tau$:
+\[
+\square\phi
+\iffdef
+(\Tau \vdash \phi)
+\]
+Here it is defined for \textit{the} theory $\Tau$, which is a constant.%n already defined
+%(\cite{Japaridze1986})
+\end{notation}
+
+\begin{definition}[proposed standardisation of a theory]%\ \\
+For a theory $\Theta$, the intended recursion has the following form.
+The successor-stage operator is schematic until ``axiom generated by a
+serial property'' has been defined, and the last line denotes the union of
+all ordinal stages in a metatheory capable of forming it:
+\[
+\Theta_0 \eqdef \Theta
+\]
+\[
+\Theta_{n+1} \eqdef \Theta_n\cup\cc{A}{\begin{gathered}
+A\text{ is an axiom generated by a serial property}\\
+\text{of all terms in the language of $\Theta_n$}
+\end{gathered}}
+\]
+\[
+\Theta_{\lambda} \eqdef \union_{\alpha<\lambda}\Theta_\alpha
+\]
+\[
+\Theta_{\On} \eqdef \union_{\alpha\in\On}\Theta_\alpha
+\]
+
+(following the ideas of \cite{Japaridze1986})
+\end{definition}
+\pagebreak
+\section{\texorpdfstring{Incompleteness of the theory $\Tau$}{Incompleteness of the theory Tau}}
+For the incompleteness theorem in this section, fix a consistent,
+effectively axiomatised theory at each stage to which the theorem is applied,
+with enough arithmetic to represent proofs and a standard provability
+predicate satisfying the required derivability conditions. A transfinite
+union from the preceding sketch need not retain these effective properties.
+Thus the theorem is applied stage by stage under its stated hypotheses.
+
+\begin{note}[where the incompleteness statement is proved]
+The companion notation makes the ambient metatheory explicit. For example,
+with $\operatorname{Con}(\Tau)$ abbreviating
+$\neg\operatorname{Pr}_{\Tau}(\ulcorner\bot\urcorner)$, the formalised statement
+has the shape
+\[
+\mathcal{E}\vdash
+\operatorname{Con}(\Tau)\implies
+\neg\operatorname{Pr}_{\Tau}(\ulcorner\operatorname{Con}(\Tau)\urcorner).
+\]
+Here $\operatorname{Pr}_{\Tau}$ is the specified arithmetised provability
+predicate, and corner brackets denote syntactic codes. The metatheory proves
+an implication; it need not prove its consistency premise. If
+$\mathcal{E}=\Tau$ is allowed by the formalisation, this still does not assert
+$\Tau\vdash\operatorname{Con}(\Tau)$. The accompanying proof representation
+and derivability conditions must be checked for that choice.
+\end{note}
+
+\begin{definition}[Arithmetised provability in this subsection]
+Fix a theory $T$ and write
+\[
+\square\phi:=\operatorname{Pr}_T(\ulcorner\phi\urcorner),
+\qquad \operatorname{Con}(T):=\neg\square\bot.
+\]
+Here $\square\phi$ is a sentence of arithmetic, whereas $T\vdash\phi$
+is the external assertion that a derivation exists. The notation
+$\square_n$ uses $T=\Tau_n$, the stage $\Theta_n$ of the proposed standardisation above
+for $\Theta=\Tau$. In the intended arithmetic interpretation,
+the chosen predicate represents finite $T$-proofs; its internal reasoning
+properties must also be verified, not inferred from the name ``provability''.
+\end{definition}
+
+\begin{proposition}[Direction of a relative-consistency argument]
+Let $S,T$ be theories. Suppose a metatheoretically specified transformation
+sends every $S$-derivation of a sentence $\phi$ to a $T$-derivation of
+its translation $\phi^*$, and suppose $T\vdash\bot^*\implies\bot$.
+Then inconsistency of $S$ implies inconsistency of $T$; equivalently,
+\[
+\operatorname{Con}(T)\implies\operatorname{Con}(S)
+\]
+in that metatheory. To claim the displayed implication as a theorem
+inside a particular metatheory, the transformation and its correctness
+must themselves be formalized there.
+\end{proposition}
+\Proof
+An $S$-proof of $\bot$ translates into a $T$-proof of $\bot^*$.
+Append the assumed implication and modus ponens to obtain a $T$-proof
+of $\bot$. Contraposition gives the consistency implication.
+\Done
+
+This is a criterion for a relative-consistency proof, not a construction
+of an interpretation. In particular, to establish the motivating
+implication from inconsistency of ZFC to inconsistency of a proposed
+class theory, one needs a translation from ZFC into that theory with
+these properties. A translation in the reverse direction proves the
+reverse consistency implication.
+
+\begin{lemma}[Diagonal construction under a represented substitution operation]
+Work in a first-order arithmetical language with numerals $\overline n$,
+classical logic, and equality with substitution. Fix an effective coding
+of finite formulas by natural numbers, with decidable valid codes and
+an effective decoding procedure. Write $\#\theta$ for the external
+natural-number code of a formula $\theta$, distinguishing it from the
+term $\overline{\#\theta}$ denoting that number inside arithmetic.
+Call a code $n$ eligible when it represents a formula $\theta(x)$
+whose only possible free variable is $x$. For eligible $n$, let $d(n)$
+be the code of the sentence $\theta(\overline n)$. On all other inputs,
+including codes of formulas with other free variables, put $d(n)=0$.
+This is an effective operation on finite syntax.
+
+Assume $T$ has a formula $D(x,y)$, with no other free variables, such
+that for every eligible standard code $n$,
+\[
+T\vdash\forall y\,
+ \bigl(D(\overline n,y)\iff y=\overline{d(n)}\bigr).
+\]
+This numeralwise exactness is a hypothesis on the chosen coding and its
+representation in $T$; it is not inferred just from having a numeral
+notation. Then for every formula $\psi(y)$ with no other free variables
+there is a sentence $G$ such that
+\[
+T\vdash G\iff\psi(\overline{\#G}).
+\]
+\end{lemma}
+\Proof
+Rename bound variables as necessary, and choose $x$ fresh for $\psi$.
+Use distinct names $x,y$, renaming the two free argument positions of
+$D$ consistently if needed. Form the formula
+\[
+\theta(x):=\exists y\,\bigl(D(x,y)\land\psi(y)\bigr).
+\]
+Its only possible free variable is $x$. Put $k=\#\theta$ and let
+$G$ be the sentence $\theta(\overline k)$. By the definition of the
+external syntactic operation, $d(k)=\#G$. Numerals are closed, so
+this substitution introduces no free variables and captures none.
+The assumed representation property at the particular code $k$ gives
+\[
+T\vdash\forall y\,
+ \bigl(D(\overline k,y)\iff y=\overline{\#G}\bigr).
+\]
+Consequently, by first-order logic and substitution of equals,
+\[
+\begin{aligned}
+T\vdash G
+&\iff\exists y\,\bigl(D(\overline k,y)\land\psi(y)\bigr)\\
+&\iff\exists y\,\bigl(y=\overline{\#G}\land\psi(y)\bigr)\\
+&\iff\psi(\overline{\#G}).
+\end{aligned}
+\]
+For the final equivalence, a witness on the left yields the instance
+on the right by equality substitution; conversely the numeral
+$\overline{\#G}$ supplies a witness, using equality reflexivity.
+The first equivalence simply unfolds the sentence constructed above.
+Thus the construction proves the required equivalence inside $T$.
+It introduces no truth predicate: $D$ describes a syntactic code
+operation, and $\psi$ is the given arithmetic formula.
+\Done
+
+For the provability notation used here, an occurrence
+$\operatorname{Pr}_T(\ulcorner\chi\urcorner)$ inside an arithmetic
+formula means $\operatorname{Pr}_T(\overline{\#\chi})$.
+For a sentence $\phi$, apply the lemma to
+$\psi(y)=(\operatorname{Pr}_T(y)\implies\phi)$, choosing $y$ fresh
+for $\phi$. It gives a sentence $L$ with
+\[
+T\vdash L\iff(\square L\implies\phi),
+\]
+which is the fixed point used in the next proof. This application still
+requires the specified representation property for $D$ in the language
+of $T$; quotation of class expressions alone does not provide it.
+
+\begin{theorem}[L\"ob's theorem with explicit hypotheses]
+\label{thm:local_Lob}
+Suppose $T$ contains classical propositional logic, is closed under modus
+ponens, and its specified box satisfies, for sentences $\alpha,\beta$:
+\begin{enumerate}
+\item if $T\vdash\alpha$, then $T\vdash\square\alpha$;
+\item $T\vdash\square(\alpha\implies\beta)\implies
+(\square\alpha\implies\square\beta)$;
+\item $T\vdash\square\alpha\implies\square\square\alpha$.
+\end{enumerate}
+Assume also the fixed-point lemma in the required language: for each
+sentence $\phi$ there is a sentence $L$ such that
+$T\vdash L\iff(\square L\implies\phi)$.
+Then
+\[
+T\vdash(\square\phi\implies\phi)\quad\Longrightarrow\quad
+T\vdash\phi.
+\]
+\end{theorem}
+\Proof
+Choose the displayed fixed point. From
+$T\vdash L\implies(\square L\implies\phi)$, conditions 1 and 2 give
+\[
+T\vdash\square L\implies\square(\square L\implies\phi).
+\]
+Another application of condition 2 gives
+\[
+T\vdash\square L\implies
+ (\square\square L\implies\square\phi).
+\]
+Condition 3 and propositional reasoning therefore give
+$T\vdash\square L\implies\square\phi$. Under the hypothesis
+$T\vdash\square\phi\implies\phi$, it follows that
+$T\vdash\square L\implies\phi$. The reverse direction of the
+fixed-point equivalence now yields $T\vdash L$. Condition 1 yields
+$T\vdash\square L$, and modus ponens yields $T\vdash\phi$.
+All uses of condition 1 apply to theorems of $T$, not to formulas under
+an undischarged extra assumption.
+\Done
+
+The proof isolates the syntactic ingredients; consistency and semantic
+soundness are not needed for L\"ob's implication itself. The preceding
+lemma constructs the fixed point when the diagonal code operation has
+the stated representation. Establishing that coding hypothesis and the
+three derivability conditions for a proposed theory such as $\Tau$
+remains necessary; neither follows merely from quotation notation.
+The arithmetical setting and the second incompleteness theorem are discussed
+in \cite[Section~2]{Beklemishev2010}.
+
+\begin{corollary}[G\"odel's second incompleteness theorem]
+If $T$ is consistent and satisfies the preceding hypotheses, then
+\[
+T\nvdash\operatorname{Con}(T).
+\]
+In particular this applies to $T=\Tau_n$ whenever that stage has the
+stated proof predicate and fixed-point properties.
+\end{corollary}
+\Proof
+A proof of $\operatorname{Con}(T)$ is a proof of
+$\square\bot\implies\bot$. L\"ob's theorem with $\phi=\bot$ would
+then give $T\vdash\bot$, contrary to consistency.
+\Done
+
+MKTD1A has checked theorems of this kind about codes of formulas, \texttt{thm\_loeb} and
+\texttt{thm\_second\_incompleteness}, for provability from a list of formulas. They
+too have a premise, \texttt{DerivesLoebSteps}: the instances of the derivability conditions and of
+the diagonal lemma that the proof uses are provable from the list.
+In the statements $l$ is the list, $k$ is the name of the list inside the coded language, and $t$ is the name of the code of the formula in question:
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_loeb}: \pedestalstmt{thm_loeb}
+\par \texttt{thm\_second\_incompleteness}: \pedestalstmt{thm_second_incompleteness}
+\end{flushleft}
+\end{footnotesize}
+The first differs from Theorem~\ref{thm:local_Lob} in one more point: the formula with the code $p$ must not contain two
+fixed variables free. The second says that a list that proves its own consistency proves $\bot$, which is the corollary
+in the contrapositive form.
+
+\begin{corollary}[Internal reflection is not an unrestricted axiom]
+Under the same hypotheses and consistency, $T$ cannot prove
+$\square\phi\implies\phi$ for any sentence $\phi$ unprovable in $T$.
+Conversely, if $T\vdash\phi$, propositional logic proves that implication.
+Thus provability of this particular reflection instance is equivalent to
+provability of $\phi$ itself.
+\end{corollary}
+\Proof
+The first implication is L\"ob's theorem. For the converse apply the
+propositional theorem $\phi\implies(\square\phi\implies\phi)$.
+\Done
+
+\begin{proposition}[An external extraction rule has different hypotheses]
+Suppose the intended standard interpretation makes
+$\operatorname{Pr}_T(\ulcorner\phi\urcorner)$ true exactly when a finite
+$T$-proof of $\phi$ exists. If every theorem of $T$ of this provability
+form is true in that interpretation, then the theorem-level rule
+\[
+\frac{T\vdash\square\phi}{T\vdash\phi}
+\]
+is admissible. For a usual $\Sigma_1$ proof predicate, $\Sigma_1$-soundness
+is a sufficient condition for this hypothesis.
+\end{proposition}
+\Proof
+The premise and assumed soundness give truth of the specified provability
+sentence. Its intended interpretation supplies an actual finite proof of
+$\phi$, which is exactly the conclusion. This metatheoretic argument
+does not construct a $T$-proof of the internal implication
+$\square\phi\implies\phi$ and does not permit applying the rule beneath
+arbitrary additional assumptions. Consistency alone is not the soundness
+hypothesis used in this argument.
+\Done
+
+\begin{conjecture}[generalisation of Artemov's serial consistency theorem from PA to $\Tau$]
+\[
+\square_{n+1}\neg\square_n\bot
+\]
+(\cite{artemov2024serialpropertiesselectorproofs})
+This is a proposed statement about the next theory in the hierarchy.
+A selector proof for a sequence of instances must be distinguished from a
+proof of the single arithmetised consistency sentence. Establishing the
+connection with this successor-stage claim is part of the conjecture.
+\end{conjecture}
+
+\begin{note}[structural rules convention]
+The rules in this development are intended to be structural: admissible
+substitutions give further instances of a rule. ``Admissible'' includes the
+typing, freshness, and capture-avoidance conditions of that rule.
+\end{note}
+
+\begin{inferencerule}[deduction]
+For the ordinary predicate-calculus rules, the deduction theorem applies
+when no generalisation in the derivation uses a variable free in the
+assumption being discharged. Any added reflection or serial rule requires a
+separate check that this transformation remains valid.
+%\l_abel{ru_le:ded_uction}
+%\Tau_n,
+\[
+\frac{
+\Wau,C,\psi \vdash \phi
+}{
+\Wau,C \vdash (\psi\implies \phi)}
+\labeltagd{rule}{Deduction}
+\]
+\end{inferencerule}
+
+\begin{proposition}[Deduction for the specified predicate-calculus rules]
+\label{prop:local_deduction}
+Consider derivations using assumptions, logical and nonlogical axioms,
+modus ponens, generalisation, and the abstraction rules B1 and B2 above.
+Suppose every generalisation or abstraction step has its stated freshness
+conditions, including freshness for the assumption $\psi$ to be discharged.
+Then a derivation of $\phi$ from $C\cup\{\psi\}$ can be transformed
+into a derivation of $\psi\implies\phi$ from $C$. Adding witness
+axioms of the preceding total extension does not change this conclusion;
+adding arbitrary new inference rules is not covered.
+\end{proposition}
+\Proof
+The propositional rewrites used below are consequences of A1--A5
+and modus ponens (implication composition and permutation, and conjunction
+introduction and elimination); they do not use the deduction theorem
+being proved. Induct on the given derivation, transforming a line $\chi$ into
+$\psi\implies\chi$. If $\chi$ is an axiom or an assumption in
+$C$, retain it and apply A1, namely
+$\chi\implies(\psi\implies\chi)$. If the line is $\psi$ itself,
+derive $\psi\implies\psi$ from A1 and A2: A1 gives
+$\psi\implies((\psi\implies\psi)\implies\psi)$ and
+$\psi\implies(\psi\implies\psi)$; A2 combines these to the result.
+For a modus-ponens step from $\chi$ and $\chi\implies\eta$, the
+induction hypotheses and A2 give $\psi\implies\eta$.
+
+For generalisation from $\chi$ to $\forall x\,\chi$, the induction
+hypothesis gives $\psi\implies\chi$. Rule B1 gives
+$\psi\implies\forall x\,\chi$ because $x$ is free in neither
+$\psi$ nor $C$.
+
+For a B1 step from $\chi\implies\eta$ to
+$\chi\implies\forall x\,\eta$, the transformed premise is
+$\psi\implies(\chi\implies\eta)$. Propositional logic, using
+conjunction introduction and elimination, rewrites this as
+$(\psi\land\chi)\implies\eta$. The original side conditions make
+$x$ fresh for $\chi,\psi,C$, so B1 gives
+$(\psi\land\chi)\implies\forall x\,\eta$. Propositional logic
+rewrites this as $\psi\implies(\chi\implies\forall x\,\eta)$.
+
+For a B2 step from $\chi\implies\eta$ to
+$(\exists x\,\chi)\implies\eta$, the transformed premise
+$\psi\implies(\chi\implies\eta)$ propositionally implies
+$\chi\implies(\psi\implies\eta)$. The B2 side conditions make $x$
+fresh for $\eta,\psi,C$, so B2 yields
+$(\exists x\,\chi)\implies(\psi\implies\eta)$. Reordering the two
+antecedents gives $\psi\implies((\exists x\,\chi)\implies\eta)$.
+These are all allowed inference steps. Witness axioms use the same
+axiom case as any other axiom; an additional inference rule would require
+another induction case, which is why no assertion about reflection or
+serial rules follows from this proof.
+\Done
+
+For a finite context $C$, and subject to the same restrictions,
+\[
+\frac{
+\Wau,C \vdash \phi
+}{
+\Wau \vdash\bigwedge C\implies\phi
+}
+\labeltagd{rule}{Full Deduction}
+\]
+
+
+\begin{inferencerule}[effective necessitation]
+The intended rule represents a given certified derivation inside $\Tau$.
+It requires a representation of the theory $\Wau$ and of the particular
+proof, together with a proof-checking relation available in $\Tau$.
+More precisely, for each actual certified derivation $p$ of $\psi$ in the
+represented fragment, require the numeralwise verification
+$\Tau\vdash\operatorname{Prf}_{\Wau}(\overline{\#p},
+\overline{\#\psi})$. Read the represented assertion
+$(\Wau\vdash\psi)$ in the conclusion as
+$\exists q\,\operatorname{Prf}_{\Wau}(q,\overline{\#\psi})$,
+or require $\Tau$ to prove its equivalence to that formula. Existential
+introduction with the certificate numeral then justifies the rule;
+merely having a formula named ``proof checking'' does not suffice:
+\[
+\frac{
+\Wau \vdash \psi
+}{
+\Tau \vdash (\Wau\vdash\psi)
+}
+\labeltagd{rule}{Effective Necessitation}
+\]
+The author also proposes taking $\Wau=\mathcal{F}$. For that instance, the
+representation requirement applies to the certified fragment being used;
+non-enumerability prevents treating all $\Fau$-derivations as the output of
+one effective proof enumeration. The extension to arbitrary derivations in $\Fau$ remains an additional requirement of the framework.
+\iffalse % rejected
+\[
+\frac{
+\Tau_n\vdash \psi
+}{
+\Tau_0 \vdash \square_n\psi
+}
+\labeltagd{rule}{Nec}
+\]
+\[
+\frac{
+\square_n \psi
+}{
+\square \square_n\psi
+}
+\labeltagd{rule}{Necessitation}
+\]
+\fi
+\label{rule:necessitation}
+\end{inferencerule}
+%usage is discouraged, since
+\begin{badinferencerule*}[not an effective rule for the fixed theory]%\ \\
+The following unrestricted passage from truth to effective provability is
+excluded from the effective calculus. Unlike the preceding rule, its premise
+does not provide a certified derivation that the implementation can encode.
+\[
+\frac{
+\psi
+}{
+\Tau \vdash \psi
+}
+\labeltagd{badrule}{``Effective Omniscience''}
+\]%%\square \psi
+Under the arithmetic and consistency hypotheses above, the fixed effective
+theory $\Tau$ cannot capture all truth in the intended standard
+interpretation. This is not a claim that adjoining true sentences must
+produce a contradiction: starting with a sound theory, adjoining all such
+sentences preserves soundness and consistency, but in this setting the
+resulting theory is no longer effectively axiomatised. That enlarged
+theory must be distinguished from the fixed $\Tau$ in the displayed rule.
+\end{badinferencerule*}
+\begin{note}[philosophical]
+A computer stores a representation of a proof and checks it against specified
+rules. The connection between that certificate and truth depends on the
+interpretation and soundness of those rules. Keeping the certificate and its
+semantic interpretation distinct is the point of the comparison between $\Tau$ and $\Fau$.
+\end{note}
+
+\begin{badaxiom}[``cotransitivity'']
+It is not possible to have an ``axiom'' scheme like 
+\[
+\square\square_n\psi \implies \square_n\psi,
+\labeltagd{badaxm}{``cotransitivity''}
+\]
+as an unrestricted scheme in a consistent effective theory whose theorems
+of provability form are true in the intended interpretation. The exact
+obstruction is worth distinguishing from consistency alone. For the
+self-instance, L\"ob's theorem applied to the sentence $\square\psi$
+turns a proof of $\square\square\psi\implies\square\psi$ into a proof
+of $\square\psi$. Taking $\psi=\bot$ contradicts provability-soundness
+for a consistent theory. Bare consistency does not exclude a proof of
+$\square\bot$: that is a sentence asserting inconsistency, not itself
+an actual proof of $\bot$. Applications to different indices require the
+interpretation of each box and the relation between the stages to be fixed.
+%!The solution is either add the inference rule of creed and skew 
+%the inference rules, so the deduction theorem become complicated. (it becomes proof-dependent ?)Or
+
+\iffalse
+The symbol ``$\implies$'' is strong: it means that the right hand side of it is derived from the left hand side of it without the use of Credo inference rule.
+\fi
+\end{badaxiom}
+
+\begin{proposition}[Consistency does not imply provability-soundness]
+Let $S$ be a consistent, effectively axiomatised classical arithmetic
+theory satisfying the hypotheses of second incompleteness, and put
+$T=S+\neg\operatorname{Con}(S)$. Use standard proof predicates such
+that inclusion of $S$-proofs among $T$-proofs is formalised in $S$:
+\[
+S\vdash\operatorname{Pr}_S(\ulcorner\bot\urcorner)
+\implies\operatorname{Pr}_T(\ulcorner\bot\urcorner).
+\]
+Assume the usual derivability conditions for the predicate of $T$.
+Then $T$ is consistent but $T\vdash\operatorname{Pr}_T(\ulcorner\bot\urcorner)$.
+Indeed, writing $\square_T$ for this predicate, for every sentence $\psi$,
+\[
+T\vdash\square_T\square_T\psi\implies\square_T\psi.
+\]
+Thus consistency alone cannot rule out all these cotransitivity instances.
+\end{proposition}
+\Proof
+If $T$ were inconsistent, the ordinary deduction theorem would give
+$S\vdash\neg\operatorname{Con}(S)\implies\bot$. Classical logic would
+then give $S\vdash\operatorname{Con}(S)$, contrary to second
+incompleteness and consistency of $S$. Hence $T$ is consistent.
+Its added axiom, with classical double-negation elimination, gives
+$T\vdash\operatorname{Pr}_S(\ulcorner\bot\urcorner)$. The specified
+proof-inclusion implication gives $T\vdash\square_T\bot$.
+For any $\psi$, the propositional theorem $\bot\implies\psi$ and
+conditions 1 and 2 yield
+$T\vdash\square_T\bot\implies\square_T\psi$. Therefore
+$T\vdash\square_T\psi$, and propositional logic gives the displayed
+cotransitivity implication. Its conclusion is already a theorem of $T$;
+no reflection or extraction of an actual proof of $\psi$ was used.
+\Done
+
+Externally, consistency of $T$ makes its asserted provability of
+contradiction false in the intended interpretation. The example concerns
+ordinary deductive consistency, not credibility. The formalised inclusion
+hypothesis is justified in usual arithmetical presentations by viewing a
+finite $S$-derivation as a $T$-derivation; it must be checked for a different
+choice of proof coding.
+
+\input{END.tex}

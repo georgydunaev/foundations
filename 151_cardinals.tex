@@ -1,0 +1,425 @@
+\def\topic{Cardinals}
+\input{BEGIN.tex}
+\section{Cardinals}
+Here cardinality is extended from sets to classes by assigning $\On$ when
+no ordinal set receives an injection from the argument. This is a local
+convention for a class-valued functional symbol; $\On$ is not being declared
+a set cardinal. The intended set-cardinal behavior requires the stated
+well-ordering or size assumptions. Comparison of all classes additionally
+uses the relevant global choice or limitation-of-size principle.
+
+\subsection{Axioms}
+\begin{iaxiom}[set cardinality is an ordinal set]
+\[
+|\cdot|:\V \to \On
+\]
+Since $|\cdot|$ is a functional symbol, the intended assertion is:
+\[
+(x\mapsto |x|):\V \to \On
+\]
+The functional symbol accepts any class as its argument, while
+$(x\mapsto |x|)$ is defined on sets only. Under the stated set-size
+assumption, this class function has graph
+\[
+\cc{\langle x, |x|\rangle }{ x \any\set}.
+\]
+\end{iaxiom}
+Equivalently, we can state the axiom pointwise:
+\begin{axiom*}[alternative set-size formulation]
+\[
+(x\set)\implies(|x|\in\On)
+\]
+\end{axiom*}
+We can also require only sethood of the value:
+\begin{axiom*}[alternative set-size formulation]
+\[
+(x\set)\implies(|x|\set)
+\]
+\end{axiom*}
+The following theorem explains why this last formulation suffices.
+\begin{theorem*}[cardinality is an ordinal]
+\[
+(x\set)\implies \Ord(|x|)
+\]
+\end{theorem*}
+\begin{proof}
+Put $C=\cc{a\in\On}{x\preccurlyeq a}$, where $\preccurlyeq$ is
+\myref{def:notstrongercard}; the next subsection defines $|x|=\inf C$. If $C$ is nonempty,
+\myref{thm:infordmin} makes $|x|$ a member of $C$, hence an
+ordinal set. If $C$ is empty, the definition gives $|x|=\On$, which is
+an ordinal class by \myref{thm:ordon}. Thus ordinality holds in either
+case; the additional set-size axiom excludes the second case for set
+arguments.
+\end{proof}
+In MKTD1A the set-size axiom is a theorem, \texttt{thm\_set\_cardinality\_in\_on}, proved from the cardinal form of limitation
+of size:
+\[
+\pedestalstmt{thm_set_cardinality_in_on}
+\]
+\begin{iaxiom}[heredity]
+Sets are hereditary:
+\[
+(A\subseteq B)\land (B\set) \implies (A\set)
+\]
+\end{iaxiom}
+
+\subsection{Implementation}
+The following definitions implement the proposed cardinality symbol.
+\begin{definition}[relation ``not stronger in cardinality'']
+Let $X$ and $Y$ be terms, then
+\[
+(X\preccurlyeq Y)
+\iff
+(\exists f,\ (f:X\to Y)\land (f \injective))
+\labeltagd{def}{notstrongercard}
+\]
+\end{definition}
+\begin{definition}[cardinality of a class]
+\[
+|K|\eqdef \On \cap \bigcap \cc{a\in\On}{K\preccurlyeq a}
+\]
+or even
+\[
+|K|\eqdef \inf(\cc{a\in\On}{K\preccurlyeq a})
+\]
+in the sense of definition \ref{def:infimum}.
+\end{definition}
+\begin{proposition}[Elementary comprehension for ordinal-set bounds]
+Assume heredity, the set-image principle, and ordinary set-pair
+formation. For every class $K$ and set $a$, the assertion
+$K\preccurlyeq a$ is equivalent to the existence of a \emph{set}
+graph that is an injection from $K$ into $a$. Consequently the primary
+candidate class $\cc{a\in\On}{K\preccurlyeq a}$ exists by elementary
+NBG comprehension under these assumptions. No choice principle is needed.
+\end{proposition}
+\begin{proof}
+Let $f:K\to a$ be a class injection. Its range $D\subseteq a$ is a
+set by heredity. The inverse graph is a class function on $D$, with
+image $K$, so set-image makes $K$ a set. Ordinary set-pair formation
+and elementary comprehension give the class function
+$x\mapsto(x,f(x))$ on $K$. Its image is exactly the graph $f$;
+set-image therefore makes $f$ a set. The converse is immediate, since
+a set graph is also a class graph.
+
+The set-graph assertion uses only set quantifiers, with $K$ as a class
+parameter: its domain condition is
+$\forall x\in\V,\ (x\in K\iff x\in\operatorname{dom}(f))$,
+and functionality, injectivity, and containment of its range in $a$
+also quantify only over sets. Combine this reduction with the preceding
+elementary definition of $\On$. The resulting candidate class and its
+intersection are thus available by elementary comprehension. Without
+these reductions, the literal formula containing an unrestricted
+quantifier over class injections is directly licensed by MK, rather
+than being itself an instance of the NBG comprehension schema.
+\end{proof}
+Under the stated set-size assumption, this definition gives the cardinality of a set argument and the default value $\On$ for a proper-class argument.
+%%
+%%%%\subsection{Cardinality}
+%%
+%\begin{definition}(Cardinality)\\
+%\[
+%|A|=\Ord\cap\bigcap \cc{f: }{ }
+%\]
+%\[
+%|A|\ceq \mbox{Ord}\cap\bigcap \cc{\alpha\in\mbox{Ord}}{\exists (f:A\to\alpha):%(f\mbox{ injective})}
+%\]
+%\end{definition}
+
+\begin{theorem}[comparability of classes under the size assumptions]
+Assume the set well-ordering theorem and the class-size principle that
+every proper class is in bijection with $\V$. Then for arbitrary classes
+$A,B$,
+\[
+((A\preccurlyeq B)\lor(B\preccurlyeq A))
+\]
+\end{theorem}
+\begin{proof}
+If both classes are sets, well-order them and compare their ordinal
+cardinalities. If both are proper, their bijections with $\V$ give a
+bijection with each other. If exactly one is proper, the other is a
+subclass of $\V$; compose its inclusion into $\V$ with the bijection
+from $\V$ to the proper class. In each case there is an injection in
+at least one direction.
+\end{proof}
+MKTD1A checks the conclusion as \texttt{thm\_class\_size\_comparable}; there the two size assumptions are not hypotheses,
+because they follow from its axioms, among them global choice:
+\[
+\pedestalstmt{thm_class_size_comparable}
+\]
+\iffalse
+\begin{definition}[$X$ is smaller than or equal to $Y$ in cardinality]
+\[
+(X\prec Y)
+\iff
+(
+(X\prec Y)
+\lor
+
+(\neg(Y \sqsubseteq X))
+)
+\]
+\end{definition}
+\fi
+
+%\exists f: (f:X\to Y)\land (f \injective))
+%(\exists f: (f:X\to Y)\land (f \injective))
+\paragraph{A predicate-indexed variant.}
+The next proposal intersects ordinal classes, rather than only ordinal sets.
+Its agreement with the preceding definition depends on the class-size
+assumptions; it is not a purely syntactic reformulation.
+For the displayed comprehension, use MK: $A$ ranges over classes, and
+the expanded injection predicate also quantifies over class relations.
+A weaker comprehension scheme needs a separate existence argument.
+Proposition~\ref{prop:cardinality_proposals_agree} below characterizes
+the resulting class by cases in terms of the primary cardinality and
+$\V$; whenever those classes exist, this also provides a pointwise
+existence justification without treating the displayed impredicative
+formula as an instance of NBG comprehension.
+\begin{definition}[cardinality of a class]
+%One of the following statements can be used as a definition of cardinality function. We will use the second one. %\On \cap
+%\[
+%|K|\ceq \bigcap \cc{a\in\On}{K\preccurlyeq a}
+%\]
+%\[
+%|K|\ceq \bigcгp \cc{{a}}{(a\in\On) \land (K\prec a)}
+%\]
+%\[
+%|K|\ceq \cc{a\in\On}{a\prec K}
+%\]
+\[
+|K| \eqdef \cc{x}{\forall A,\ \Ord(A)\land (K\preccurlyeq A)\implies x\in A}
+\]
+\[
+|K|
+\eqdef
+\bigcap^A_{\Ord(A)\land (K\preccurlyeq A)} A
+\]
+%\cc{x}{\forall A,\ \Ord(A)\land (K\preccurlyeq A)\implies x\in A}
+\end{definition}
+\begin{definition}[cardinality of $X$ is strictly smaller than cardinality of $Y$]%\sqsubseteq
+\[
+(X\prec Y)
+\iff
+%(
+%(X \preccurlyeq Y)
+%\land
+(\neg(Y \preccurlyeq X))
+%)
+\]
+\end{definition}
+
+\iffalse
+it will be a theorem
+\fi
+Here $\V$ denotes a class of all sets, and $\On$ denotes the class of all ordinal numbers.
+
+
+\begin{remark}[The default value and the chosen convention]
+For the primary ordinal-set definition, every proper class $P$ has
+$|P|=\On$: an injection into an ordinal set would, by heredity and
+set-image applied to its inverse, make $P$ a set. The empty-candidate
+intersection is $\V$, and the explicit intersection with $\On$ gives
+the stated default.
+
+For the predicate-indexed variant, the conclusion additionally requires
+$P\preccurlyeq\On$. Under full limitation of size this follows from
+$P\subseteq\V\preccurlyeq\On$. Without that additional injection the
+variant instead returns $\V$, as proved below. Thus the two displayed
+proposals are not interchangeable merely because they share a symbol.
+The assertion $(x\mapsto|x|):\V\to\On$ separately uses the set
+well-ordering assumption; the default for proper classes does not prove it.
+\end{remark}
+
+We next verify the basic properties of $| \cdot |$ under the primary convention.
+
+\subsection{Soundness}
+\begin{lemma}[the universal class does not inject into an ordinal set]
+The universal class cannot inject into an ordinal set under the size assumptions used here.
+%A class of all ordinal
+\[
+\cc{a\in\On}{\V\preccurlyeq a}
+=
+\emptyclass
+\]
+\end{lemma}
+\begin{proof}
+Suppose $G:\V\to a$ is injective for an ordinal set $a$. The range
+$D=G[\V]\subseteq a$ is a set by heredity. The inverse graph gives a
+class function $G^\top:D\to\V$, and its image on its actual domain is
+$G^\top[D]=\V$. The set-image principle would make $\V$ a set,
+contradicting its properness. Thus no such $a$ exists. Using the actual
+domain $D$ makes the argument independent of off-domain default values.
+\end{proof}
+MKTD1A checks this for every set, not only for ordinals (\texttt{thm\_set\_less\_than\_universal\_class}), by a diagonal argument that needs no
+set-image principle; $B\prec\V$ means that $\V$ does not inject into $B$:
+\[
+\pedestalstmt{thm_set_less_than_universal_class}
+\]
+\begin{theorem}[cardinality of the universal class]
+\[
+|\V|=\On
+\]
+\Proof
+\[
+|K|\eqdef \On \cap \bigcap \cc{a\in\On}{K\preccurlyeq a}
+\]
+\[
+|\V|= \On \cap \bigcap \cc{a\in\On}{\V\preccurlyeq a}
+\]
+\[
+= \On \cap \bigcap \emptyclass
+\]
+\[
+= \On \cap \V
+\]
+\[
+= \On
+\]
+Therefore, by transitivity of equality, $|\V|=\On$.
+\iffalse
+Original:
+\[
+(A\text{ nonset})
+\iff
+(
+\exists F,\ (
+(F\text{ class--functional})
+\land
+(\V\subclass F[A])
+)
+)
+\ctagd{axm}{limitation of size}
+\]
+New? no need: is it ok? not really: extended def of function! It doesn't  matter since nonsests are not in $F[A]$ anyway.
+\[
+(A\text{ nonset})
+\iff
+(
+\exists G,\ (
+(G\text{ class--injective})
+\land
+(\V\subclass G^\top[A])
+)
+)
+\ctagd{axm}{limitation of size}
+\]
+\[
+(T\text{ class--functional})
+\iff
+(T^\top\text{ class--injective})
+\]
+\fi
+
+\Done
+\end{theorem}
+MKTD1A checks this equality as \texttt{thm\_cardinality\_of\_universal\_class}:
+\[
+\pedestalstmt{thm_cardinality_of_universal_class}
+\]
+\subsection{Properties}
+\begin{theorem}[$| \cdot |$ is a projection]
+\[
+(|\cdot|\text{ projection}),\quad\text{that is,}\quad \forall K,\ \bigl||K|\bigr|=|K|
+\labeltagd{thm}{cardproj}
+\]
+\end{theorem}
+\begin{proof}
+Use the ordinal-set definition
+$|K|=\inf C$, where $C=\cc{a\in\On}{K\preccurlyeq a}$.
+If $C$ is empty, then $|K|=\On$. Under the size assumptions, the proper
+class $\On$ cannot inject into an ordinal set, so $|\On|=\On$ as well.
+
+If $C$ is nonempty, its least member $\kappa=|K|$ receives an injection
+from $K$. Let $\lambda=|\kappa|$. The identity injection of $\kappa$
+shows that $\lambda\subseteq\kappa$. Composing injections
+$K\preccurlyeq\kappa\preccurlyeq\lambda$ shows $\lambda\in C$,
+so minimality of $\kappa$ gives $\kappa\subseteq\lambda$.
+Extensionality yields $\lambda=\kappa$, as required.
+\end{proof}
+MKTD1A checks this as \texttt{thm\_cardinality\_idempotent}:
+\[
+\pedestalstmt{thm_cardinality_idempotent}
+\]
+
+
+
+\begin{lemma}[property of intersection]
+\[
+\forall (a\in X),\ \left(\left(\bigcap X\right)\subclass a\right)
+\]
+\end{lemma}
+\begin{proof}
+Fix $(a\in X)$. Fix $(b\in (\bigcap X))$. To show: $(b\in a)$.
+\[
+\left(b\in \left(\bigcap X\right)\right)
+\LAND
+\left(\left(\bigcap X\right) = \cc{w}{\forall q\in X,\ w\in q}\right)
+\IMPLIES
+\left(\forall q\in X,\ b\in q\right)
+\]
+\[
+(a\in X)
+\LAND
+(\forall q\in X,\ b\in q)
+\IMPLIES
+(b\in a)
+\]
+\end{proof}
+
+
+
+\begin{theorem}[Schroeder--Bernstein for classes]
+Assume MK comprehension and let $f:A\to B$ and $g:B\to A$ be
+injective class functions. Then there is a class bijection $h:A\to B$.
+\end{theorem}
+\begin{proof}
+Put $A_0=A\setminus g[B]$. Let $C$ be the least subclass of $A$
+containing $A_0$ and closed under $g\circ f$. It exists by the
+intersection construction for a monotone operation, and its fixed-point
+identity is
+\[
+C=A_0\cup g[f[C]].
+\]
+For completeness, intersect all subclasses $Q$ of $A$ with
+$A_0\subseteq Q$ and $g[f[Q]]\subseteq Q$. The intersection has these
+properties; applying minimality to $A_0\cup g[f[C]]$ proves the identity.
+Define $h(a)=f(a)$ for $a\in C$ and $h(a)=g^{-1}(a)$ for
+$a\in A\setminus C$. The latter value exists uniquely because
+$A_0\subseteq C$ and $g$ is injective.
+
+The two branches are injective. Their images are disjoint: if
+$f(c)=g^{-1}(a)$ with $c\in C$ and $a\notin C$, then
+$a=g(f(c))\in C$, a contradiction. Thus $h$ is injective.
+For surjectivity, take $b\in B$. If $b\in f[C]$, it is already in
+$h[C]$. Otherwise $g(b)\notin C$: if it belonged to $C$, it could not
+belong to $A_0$, so the displayed identity would give
+$g(b)=g(f(c))$ for some $c\in C$, contradicting injectivity of $g$
+and $b\notin f[C]$. Hence $h(g(b))=b$ on the second branch.
+This proves surjectivity. All graphs use set coordinates; no proper
+class is collected as a member of another class.
+\end{proof}
+MKTD1A checks a statement with a weaker conclusion, equal cardinalities
+instead of a bijection (\texttt{thm\_cantor\_bernstein}):
+\[
+\pedestalstmt{thm_cantor_bernstein}
+\]
+
+\begin{corollary}[Bijection between the universal and ordinal classes]
+Under the limitation-of-size assumption supplying an injection
+$\V\to\On$, there is a class bijection $\V\to\On$.
+\end{corollary}
+\begin{proof}
+The inclusion $\On\subseteq\V$ supplies an injection in the opposite
+direction. Apply the preceding theorem. The needed injection from
+$\V$ is derived from limitation of size in the union-theorem chapter;
+it does not follow merely from writing $|\V|=\On$ under the
+ordinal-valued cardinality convention.
+\end{proof}
+MKTD1A checks this injection, not the bijection, as \texttt{thm\_universe\_injects\_into\_ordinals}; its proof uses global choice and
+Tarski's axiom:
+\[
+\pedestalstmt{thm_universe_injects_into_ordinals}
+\]
+
+%\dots
+\input{END.tex}

@@ -1,0 +1,393 @@
+\def\topic{W-types}
+\input{BEGIN.tex}
+\section{W--types}
+\label{sec:W_types}
+A W-type is an initial algebra of a polynomial functor (Section~\ref{sec:polynomial_WM}). This section states its rules and proves them in two
+models: the union of finite stages, which works for finite arities only and does not use M--types, and the set of well-founded trees in
+the M-type of Section~\ref{sec:M_types}, which works for all set arities. For finite arities the models agree.
+
+\subsection{Rules}
+Throughout, $a$ is a label,
+$b$ a branch index and $s:B(a)\to\W$ a family of subtrees.
+
+\begin{prooftree}
+\AxiomC{$A:\Un$\quad\quad$x:A\vdash B(x):\Un$}
+\RightLabel{W--form}
+\UnaryInfC{$\W_{(x:A)}B(x):\Un$}
+\end{prooftree}
+Below, $\W$ abbreviates $\W_{(x:A)}B(x)$.
+\begin{prooftree}
+\AxiomC{$a:A$\quad\quad$s:B(a)\to\W$}
+\RightLabel{W--intro}
+\UnaryInfC{$\sup(a,s):\W$}
+\end{prooftree}
+\begin{prooftree}
+\AxiomC{$\begin{array}{c}
+w:\W\vdash P(w):\Un\qquad t:\W\\
+a:A,\ s:B(a)\to\W,\ k:\prod_{(b:B(a))}P(s(b))\vdash e(a,s,k):P(\sup(a,s))
+\end{array}$}
+\RightLabel{W--elim}
+\UnaryInfC{$\mathrm{wrec}(P,e,t):P(t)$}
+\end{prooftree}
+\begin{prooftree}
+\AxiomC{(premises of W--elim for $P$ and $e$)\quad\quad$a:A$\quad\quad$s:B(a)\to\W$}
+\RightLabel{W--comp}
+\UnaryInfC{$\mathrm{wrec}(P,e,\sup(a,s))\equiv
+e\bigl(a,s,\lambda(b:B(a)).\,\mathrm{wrec}(P,e,s(b))\bigr):P(\sup(a,s))$}
+\end{prooftree}
+The step $e$ receives the label, the subtrees and the values $k(b)$ of
+the recursion at the subtrees. For constant $P$ the rules describe
+recursion; for $P$ valued in propositions, structural induction.
+
+\subsection{A model for finite arities}
+\label{sec:W_finite_arities}
+Throughout this subsection $A$ is a set and every $B(a)$ is a finite
+set. Define the stages by recursion on $\omega$:
+\[
+W_0=\emptyclass,\qquad
+W_{n+1}=P_B(W_n)=\{(a,s):a\in A,\ s:B(a)\to W_n\},\qquad
+W=\bigcup_{n\in\omega}W_n .
+\]
+Powerset and Replacement make each $W_n$ a set, and Replacement and
+Union make $W$ a set. Pairs are ordinary injective set pairs. The
+union is the colimit along the inclusions $W_n\subseteq W_{n+1}$ of
+the next lemma: a tree of $W_n$ is the same element of every later
+stage. A disjoint union would instead keep a separate tagged copy of
+the tree for every stage.
+
+\begin{lemma}[The stages are cumulative]
+\label{lem:W_stages_cumulative}
+$W_n\subseteq W_{n+1}$ for every $n\in\omega$.
+\end{lemma}
+\Proof
+By induction on $n$. For $n=0$, $\emptyclass\subseteq W_1$. If
+$W_n\subseteq W_{n+1}$, every $s:B(a)\to W_n$ is also a map
+$s:B(a)\to W_{n+1}$, so
+$W_{n+1}=P_B(W_n)\subseteq P_B(W_{n+1})=W_{n+2}$.
+\Done
+
+\begin{lemma}[Constructor]
+\label{lem:W_finite_constructor}
+The map $\sigma:P_B(W)\to W$, $\sigma(a,s)=(a,s)$, is well defined and
+bijective. Thus $\sup(a,s)=(a,s)$ interprets W--intro.
+\end{lemma}
+\Proof
+Let $a\in A$ and $s:B(a)\to W$. Since $B(a)$ is finite, so is the
+image $s[B(a)]$. If it is nonempty, let $m$ be the maximum of the least
+stage indices of its elements; otherwise let $m=0$. By
+Lemma~\ref{lem:W_stages_cumulative}, $s[B(a)]\subseteq W_m$, so
+$(a,s)\in W_{m+1}\subseteq W$. Every element of $W$ lies in some
+$W_{n+1}$, hence is a pair $(a,s)$ with $s:B(a)\to W_n\subseteq W$;
+so $\sigma$ is onto. It is injective because pairs are.
+\Done
+\begin{theorem}[Dependent recursion for the finite-branching set model]
+\label{thm:Wcomp}
+Work in the usual set theory with powerset, replacement, and recursion on
+$\omega$. Let $A$ be a set and each $B(a)$ a finite set. Write $W_n$ for
+the stage above and $W=\bigcup_{n<\omega}W_n$, using ordinary injective
+set-pair coding. Let $E(w)$ be a set for each $w\in W$. Suppose a
+specified step operation assigns
+\[
+e(a,s,h)\in E((a,s))
+\]
+whenever $s:B(a)\to W$ and $h$ is a function with
+$h(b)\in E(s(b))$ for every $b\in B(a)$. Then there is exactly one
+function $r$ on $W$ with $r(w)\in E(w)$ and
+\[
+r((a,s))=e\bigl(a,s,b\mapsto r(s(b))\bigr).
+\]
+With $\mathrm{wrec}(P,e,w)=r(w)$ for $E=P$, this interprets W--elim
+and W--comp in this set model. Interpreting a formation
+rule that additionally asserts $\mathrm WB\in\Un$ requires closure of
+the chosen universe under this construction. Sethood alone does not
+give that membership; Proposition~\ref{prop:W_universe} below
+provides one sufficient universe condition.
+\end{theorem}
+\Proof
+Powerset and replacement make every function set $W_n^{B(a)}$ and
+hence each stage
+\[
+W_{n+1}=\sum_{a\in A}W_n^{B(a)}
+\]
+a set.
+Recursion on $\omega$, replacement, and union give the set $W$.
+Lemmas~\ref{lem:W_stages_cumulative} and~\ref{lem:W_finite_constructor}
+show that $W$ is closed under $(a,s)$ and that each node has a unique such
+decomposition. In particular, a node in $W_{n+1}$ has every child in
+$W_n$.
+
+Put $r_0=\emptyclass$. Given $r_n$ on $W_n$, define on $W_{n+1}$
+\[
+r_{n+1}((a,s))=e\bigl(a,s,b\mapsto r_n(s(b))\bigr).
+\]
+The inductive typing assertion makes the right side defined and in
+$E((a,s))$; replacement collects its graph. The crucial compatibility
+assertion is $r_{n+1}|_{W_n}=r_n$. For $n=0$ it is vacuous. For the
+step, a node $(a,s)\in W_{n+1}$ has children in $W_n$, where
+$r_{n+1}$ and $r_n$ already agree. Thus its values under $r_{n+2}$
+and $r_{n+1}$ are applications of the same $e$ to identical arguments.
+This proves compatibility at the next stage.
+
+The union $r=\bigcup_n r_n$ is therefore a function on $W$, with the
+required typing. Every child family fits into some $W_n$, so the
+stage equation gives the claimed computation equation. If $q$ is
+another such function, induction on $n$ proves $q|_{W_n}=r_n$:
+the base is empty and the step uses the computation equation on
+children in $W_n$. Their unions agree, proving uniqueness.
+\Done
+
+\begin{corollary}[Structural induction and initiality]
+If a predicate $Q$ on $W$ holds at $(a,s)$ whenever it holds at every
+$s(b)$, then it holds everywhere on $W$. Furthermore, for every set $X$
+and map $\alpha:P_B(X)\to X$ there is exactly one $r:W\to X$ such that
+\[
+r((a,s))=\alpha(a,r\circ s).
+\]
+Thus the constructor $P_B(W)\to W$ is an initial $P_B$-algebra.
+\end{corollary}
+\Proof
+For induction, prove $Q$ on $W_n$ by induction on $n$; each node at the
+next stage has all children at the preceding one. For initiality, use
+the theorem with constant family $E(w)=X$ and
+$e(a,s,h)=\alpha(a,h)$. Its uniqueness clause is exactly uniqueness of
+the algebra morphism. The argument includes $X=\emptyclass$: a step
+map into the empty set exists only when its domain is empty, and the
+theorem then still applies.
+\Done
+
+\begin{example}[Why the finite-stage proof needs finite branching]
+Take distinct labels $z,u,c$, with $B(z)=\emptyclass$,
+$B(u)=\{0\}$, and $B(c)=\omega$. The finite trees $t_0=(z,\emptyclass)$ and
+$t_{n+1}=(u,\{(0,t_n)\})$ have unbounded finite heights.
+Their sequence is a function $s:\omega\to W$, but its image is not
+contained in any single $W_m$. Thus $(c,s)$ belongs to $P_B(W)$ but
+not to the union of the finite stages. The missing root is well founded;
+it merely has children of unbounded finite height. This shows failure
+of this construction for infinite branching, not failure of the general
+notion of a W-type.
+\end{example}
+
+\subsection{A model for arbitrary set arities}
+\label{sec:W_set_arities}
+The finite-stage construction fails for some infinite arities, but the
+M-type of Section~\ref{sec:M_types} supplies a set in which to isolate the well-founded trees. Keep
+$A$ and every $B(a)$ sets; no finiteness assumption is made here.
+
+\begin{definition}[The well-founded part of the M-type]
+For $t\in M_B$, put $q\prec_t p$ when $q$ is an immediate child address
+of $p$ in $D_t$. Say that $t$ is well founded if every nonempty subset
+of $D_t$ has a $\prec_t$-minimal member. Define
+\[
+W_B^{\mathrm{wf}}=\{t\in M_B:\prec_t\text{ is well founded}\}.
+\]
+Separation makes this a set. Well-foundedness here is the minimal-member
+condition, not merely an assertion that no infinite path has been chosen.
+\end{definition}
+
+\begin{lemma}[Grafting preserves and detects well-foundedness]
+\label{lem:W_wf_grafting}
+For $t=\delta^{-1}(a,s)$, one has
+\[
+t\in W_B^{\mathrm{wf}}
+\iff s(b)\in W_B^{\mathrm{wf}}\text{ for every }b\in B(a).
+\]
+Consequently grafting restricts to a bijection
+$P_B(W_B^{\mathrm{wf}})\to W_B^{\mathrm{wf}}$.
+\end{lemma}
+\Proof
+A nonempty subset of addresses of $s(b)$ lifts by prefixing $(a,b)$
+to a nonempty subset of $D_t$. A minimal member of the latter gives a
+minimal member of the former, since immediate children stay in that
+subtree. This proves the forward direction.
+
+Conversely, let $S\subseteq D_t$ be nonempty. If it contains only the
+root, that root is minimal. Otherwise choose one nonroot address in
+$S$, and let $(a,b)$ be its first letter. The suffixes of the addresses
+of $S$ beginning with this letter form a nonempty subset of $D_{s(b)}$.
+Choose a minimal suffix there. Its prefixed address is minimal in all
+of $S$, because every immediate child has the same first letter.
+Thus $t$ is well founded. The bijection now follows from the already
+proved grafting/decomposition bijection on $M_B$.
+\Done
+
+\begin{lemma}[Ordinal heights and the subtree relation]
+\label{lem:W_heights}
+Every $t\in W_B^{\mathrm{wf}}$ has a uniquely determined ordinal height
+$h(t)$, with
+\[
+h(t)=\sup_{b\in B(t(\epsilon))}\bigl(h(t_b)+1\bigr).
+\]
+The relation $u\prec t$ on $W_B^{\mathrm{wf}}$ meaning that $u$ is an
+immediate root subtree of $t$ is set-like and well founded.
+\end{lemma}
+\Proof
+Apply the ordinal-rank construction for a founded set relation to
+$(D_t,\prec_t)$. It assigns ordinals $r_t(p)$ satisfying
+\[
+r_t(p)=\sup_{q\prec_t p}(r_t(q)+1).
+\]
+All predecessor collections are sets, so replacement and ordinal union
+supply the suprema. Define $h(t)=r_t(\epsilon)$. The suffix bijection
+between $D_{t_b}$ and the addresses of $t$ beginning with
+$(t(\epsilon),b)$ preserves the child relation. Restriction of $r_t$
+therefore satisfies exactly the rank recursion for $t_b$; uniqueness
+of founded recursion gives
+$h(t_b)=r_t((t(\epsilon),b))$. This proves the displayed height formula,
+and in particular $h(t_b)<h(t)$.
+
+The immediate subtrees form the image of the set $B(t(\epsilon))$,
+so the subtree relation is set-like. For any nonempty subset $S$ of
+$W_B^{\mathrm{wf}}$, replacement collects the set of its heights.
+Choose its least ordinal and a tree in $S$ of that height. A predecessor
+in $S$ would have smaller height, which is impossible. Hence the relation
+is well founded. This argument constructs heights from founded address
+relations first; it does not assume foundedness of the subtree relation.
+Finally, if another ordinal assignment satisfies the displayed height
+equation, founded induction on this now-established subtree relation
+makes it agree with $h$ at every tree: agreement on all immediate
+subtrees makes the two suprema identical.
+\Done
+
+\begin{theorem}[Dependent recursion for arbitrary set arities]
+\label{thm:general_W_recursion}
+Let $(E(t))_{t\in W_B^{\mathrm{wf}}}$ be a specified family of sets. Suppose a
+specified operation assigns
+\[
+e(a,s,k)\in E(\delta^{-1}(a,s))
+\]
+whenever $s:B(a)\to W_B^{\mathrm{wf}}$ and $k$ is a function on $B(a)$
+with $k(b)\in E(s(b))$ for every $b\in B(a)$. There is exactly one function
+$r$ with domain $W_B^{\mathrm{wf}}$, values $r(t)\in E(t)$, and
+\[
+r(\delta^{-1}(a,s))=e(a,s,b\mapsto r(s(b))).
+\]
+\end{theorem}
+\Proof
+Use Theorem~\ref{thm:setlike_class_recursion} on the founded immediate-
+subtree relation. Given a function $g$ on the predecessors of
+$t=\delta^{-1}(a,s)$, form $k(b)=g(s(b))$. If every such value belongs
+to $E(s(b))$, use $e(a,s,k)$ as the recursion step; otherwise use the
+empty set as a temporary default. For any other set input, including
+a nonfunction or a function whose domain is not the predecessor set,
+also return the empty set. This defines a total set-valued step,
+so founded recursion gives a function $r$.
+Founded induction shows that its values are correctly typed: assuming
+$r(u)\in E(u)$ at every predecessor, the first branch of the step applies
+and yields $r(t)\in E(t)$. Thus the temporary default never occurs,
+and the required equation holds everywhere. Replacement makes the graph
+a set. Two typed solutions agree on each tree as soon as they agree
+on its predecessors; founded induction therefore proves uniqueness.
+Repeated identical subtrees cause no ambiguity, since $k$ uses the same
+value of $g$ at each occurrence.
+\Done
+
+\begin{corollary}[Structural induction and the general initial algebra]
+A predicate on $W_B^{\mathrm{wf}}$ that is preserved by grafting from
+all immediate subtrees holds everywhere. The grafting map makes
+$W_B^{\mathrm{wf}}$ an initial algebra for $P_B$ on sets.
+\end{corollary}
+\Proof
+The induction assertion is founded induction for the subtree relation.
+Given any algebra $\alpha:P_B(X)\to X$, apply the recursion theorem
+with constant family $E(t)=X$ and $e(a,s,k)=\alpha(a,k)$.
+The resulting unique $r$ satisfies
+$r\circ\delta^{-1}=\alpha\circ P_B(r)$, exactly the algebra-morphism
+condition. This includes the empty cases: existence of the specified
+step operation is part of the hypothesis.
+\Done
+
+\subsection{Comparison of the two models}
+\begin{proposition}[Finite trees inside the M-type]
+\label{prop:finite_trees_inside_M}
+If every $B(a)$ is finite, there is a
+canonical injective map $j:W\to M_B$. Its image consists exactly of
+trees whose valid addresses have bounded finite length.
+\end{proposition}
+\Proof
+Use the initiality of $W$ with the grafting algebra
+$\delta^{-1}:P_B(M_B)\to M_B$. The resulting map satisfies
+$j((a,s))=\delta^{-1}(a,j\circ s)$. Induction on the W-stage shows that
+$j(w)$ has bounded address length.
+
+To prove injectivity, use structural induction on $w$ with the stronger
+assertion that for every $v\in W$, equality $j(w)=j(v)$ implies $w=v$.
+Write $w=(a,s)$ and $v=(d,t)$. Applying $\delta$ to the equality gives
+$a=d$ and $j(s(b))=j(t(b))$ for each $b\in B(a)$. The induction
+hypotheses for the children $s(b)$ apply to these arbitrary children
+$t(b)$, giving $s(b)=t(b)$. Function extensionality then gives $s=t$
+and hence $w=v$.
+
+Conversely, induct on an upper bound $n$ for the address lengths of a
+tree $u$. If $n=0$, the root has no children, so its label $a$ has
+$B(a)=\emptyclass$ and $u=j((a,\emptyclass))$. If $n>0$, every root
+subtree has address lengths at most $n-1$, hence is $j(w_b)$ for some
+$w_b\in W$. Injectivity makes each $w_b$ unique, so replacement gives
+the function $b\mapsto w_b$ without a choice axiom. Constructor closure
+of $W$ gives the node $(a,b\mapsto w_b)$, and its image under $j$ is
+$u$ by grafting. This completes the induction.
+\Done
+
+\begin{proposition}[Agreement with the finite-stage model]
+If every $B(a)$ is finite, the map $j:W\to M_B$ of Proposition~\ref{prop:finite_trees_inside_M}
+identifies $W$ with $W_B^{\mathrm{wf}}$.
+\end{proposition}
+\Proof
+A tree with address lengths bounded by a natural number is founded:
+in any nonempty subset of its addresses choose one of greatest length;
+none of its immediate children can belong to that subset. Conversely,
+apply founded induction to a tree in $W_B^{\mathrm{wf}}$ and the
+property of having bounded finite address lengths. If every immediate
+subtree has that property, let $n_b$ be its least natural-number bound.
+These bounds are uniquely specified, so replacement collects them.
+There are finitely many children; taking the maximum of their bounds
+and adding one bounds the whole tree. At a leaf the bound is zero.
+Thus every founded tree has bounded finite height. The characterization of the image of $j$ in Proposition~\ref{prop:finite_trees_inside_M} now proves the assertion.
+No equivalence between pathlessness and foundedness, and no selection of
+an infinite branch, is used.
+\Done
+
+The earlier infinitely branching root with children of all finite heights
+belongs to $W_B^{\mathrm{wf}}$ although it is absent from the finite-stage
+union. Its address relation is founded by the grafting lemma, and its
+ordinal height is $\omega$. This is precisely the extra behavior supplied
+by arbitrary set arities.
+
+\subsection{The carriers inside a universe}
+\begin{proposition}[W--formation]
+\label{prop:W_universe}
+Let $\Un$ be a universe for trees (Definition~\ref{def:tree_universe}). If $A\in\Un$ and every $B(a)\in\Un$, then
+$W_B^{\mathrm{wf}}\in\Un$. If moreover all $B(a)$ are finite, the finite-stage carrier $W$ belongs to $\Un$.
+\end{proposition}
+\Proof
+$W_B^{\mathrm{wf}}$ is a subset of $M_B\in\Un$ (Proposition~\ref{prop:M_universe}), so it belongs to $\Un$ by
+Lemma~\ref{lem:tree_universe}. For the other carrier, $W_0=\emptyclass\in\Un$, and $W_n\in\Un$ implies $W_n^{B(a)}\in\Un$ for every $a$, so the
+same lemma gives $W_{n+1}=\sum_{a\in A}W_n^{B(a)}\in\Un$. The union indexed by $\omega$ belongs to $\Un$.
+\Done
+
+The conditions on $\Un$ are sufficient, and no other model of this chapter assumes them. The earlier
+sum and product closure conditions alone do not ensure W-closure.
+For example, the set $V_\omega$ of hereditarily finite sets is closed
+under dependent sums and products indexed by its members: there are
+only finitely many finite fibres, and all their set encodings remain
+hereditarily finite. But two labels, one nullary and one unary, give
+distinct finite trees of every natural-number height. Their W-carrier
+is infinite and therefore is not an element of $V_\omega$. In particular,
+$\omega\notin V_\omega$, so this example does not satisfy the stronger
+hypotheses of the proposition. The same distinction between sethood
+and membership in a chosen universe applies to the M-carrier.
+
+\paragraph{Relation to the larger class-valued proposal.}
+The original sketch described collections of paths with finite or
+countably infinite domains and a compatibility condition on common
+prefixes. The finite-address construction supplies that compatibility
+and the destructor/corecursion rules for set labels and set arities.
+Section~\ref{sec:class_polynomial_trees} extends this construction to a
+possibly proper class of set labels, retaining set arities. It proves
+class-valued initiality and finality directly; the resulting carriers
+need not be sets, although every individual tree is a set. Neither
+construction treats proper-class arities or labels that are themselves
+proper classes. Nor do they assert a representation theorem for the
+original finite-or-infinite-path encoding. Those further proposals still
+require an explicit ambient size convention and their own representation
+arguments.
+\input{END.tex}

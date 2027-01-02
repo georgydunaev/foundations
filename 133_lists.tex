@@ -1,0 +1,563 @@
+\def\topic{Lists as types}
+\input{BEGIN.tex}
+\section{Lists as types}
+\label{sec:lists_as_types}
+This section models two kinds of lists: lists whose entries may be proper classes, and lists of elements of a set.
+
+\subsection{Implementing lists as a medium type}
+%of classes[not good]}
+Each list of classes is modelled by a family whose domain is a finite
+initial segment of the ordinals. We introduce the type $\ClassList$.
+\subsubsection{Axioms}
+\begin{axiom}[nil]
+\[
+[] : \ClassList
+\]
+\end{axiom}
+\begin{axiom}[cons]
+The symbol ``::'' is infix notation for the constructor ``cons''.
+Enclosing it in parentheses allows it to be used in prefix position.
+\[
+(::):\ \Class \to \ClassList \to \ClassList
+\]
+\end{axiom}
+\begin{axiom}[concat]
+\[
+(\concat):\ \ClassList \to \ClassList \to \ClassList
+\]
+\end{axiom}
+\subsubsection{Model}
+%Model:\\
+For a medium type, some terms may be interpreted as proper classes.
+The model therefore uses a predicate on classes; it need not be a set
+or class containing those interpretations as members.
+\begin{definition}[inClassList]
+The historical representation proposal for class-list terms is:
+%\ClassList\eqdef ? %\cc{(F\family)}{\dom(F)\in \omega}
+\[
+(F\text{ in ClassList})
+\iffdef
+(
+(F\family)
+\land
+(\Dom(F)\in\omega)
+)
+\]%\omega\cup\{\omega\}
+\end{definition}
+Interpretation of list expressions:
+\[
+I:\ClassList.\mathsf{Expression}\to\Class.\mathsf{Expression}.
+\]
+\begin{definition}[nil]
+\[
+I([]) \eqdef \emptyclass
+\]
+\end{definition}
+
+\subsubsection{A canonical model with arbitrary class entries}
+The preceding predicate needs a fixed meaning of ``family.'' In the
+class-axiom chapter, a set value has a single concentrated record;
+the semisingleton encoding instead retains an empty record and all
+singleton member-records. Thus the latter's cons operation need not
+preserve the former family predicate. We now specify a local model
+with one canonical fibre for each value,
+and with the same ordinary injective set-pair coding throughout this model.
+This makes the representation choice explicit while retaining arbitrary
+classes as possible entries.
+
+For a class relation $F\subseteq\V\times\V$, write
+\[
+U_F(i)=\bigcup\{s:(i,s)\in F\}
+\]
+and
+\[
+N(F)=\{(i,\emptyclass):i\in\Dom(F)\}
+ \cup\{(i,\{q\}):i\in\Dom(F),\ q\in U_F(i)\}.
+\]
+The fibre of $N(F)$ at $i\in\Dom(F)$ is
+$\{\emptyclass\}\cup\{\{q\}:q\in U_F(i)\}$, and its union is $U_F(i)$. Hence
+$\Dom(N(F))=\Dom(F)$ and $U_{N(F)}=U_F$. Since $\Dom(F)$ and $U_F$
+determine $N(F)$, this gives $N(N(F))=N(F)$ and
+\[
+N(F)=N(G)\iff\Dom(F)=\Dom(G)\text{ and }U_F(i)=U_G(i)\text{ for every }i\in\Dom(F).
+\]
+This $N$ is the map $C_1$ of the outdated chapter on variants of iota
+definitions, in the part on alternatives.
+Define the canonical class-list predicate by
+\[
+\operatorname{CL}(F)\iff
+ F\subseteq\V\times\V\ \land\ N(F)=F\ \land\ \Dom(F)\in\omega.
+\]
+For such an $F$, its length is the unique natural ordinal
+$n=\Dom(F)$. Every relation with finite ordinal domain can be converted
+to this model by $N$, preserving its entries and length. In particular
+this applies to the historical family proposal, even though the resulting
+records can differ. Equal lengths and equal values at every represented
+index determine equal canonical lists, by the last equivalence. We call this
+\emph{canonical extensionality}.
+
+\begin{definition}[Class-parameter cons and concatenation]
+For any class $H$ and canonical class lists $F,G$, put
+\[
+\begin{aligned}
+\operatorname{Cons}(H,F)
+ &=\{(0,\emptyclass)\}\cup\{(0,\{q\}):q\in H\}
+   \cup\{(i+1,s):(i,s)\in F\},\\
+\operatorname{App}(F,G)
+ &=F\cup\{(n+i,s):(i,s)\in G\},\qquad n=\Dom(F).
+\end{aligned}
+\]
+Nil is $\emptyclass$, agreeing with $I([])$ above. The numbers and
+their sums in these formulas are natural ordinals.
+\end{definition}
+
+These are operations defined by formulas with class parameters.
+Every stored coordinate is a set: $q\in H$ makes $q$ a set, hence
+$\{q\}$ and its record are sets, even when $H$ is proper. Class
+comprehension forms the displayed results; it does not collect a pair
+whose coordinate is the proper class $H$ or a proper class list.
+No ordinary class function graph on all such arguments is asserted.
+
+\begin{theorem}[Class-list domains and values]
+Nil is canonical with domain zero. If $F,G$ are canonical with lengths
+$n,m$, respectively, then $\operatorname{Cons}(H,F)$ and
+$\operatorname{App}(F,G)$ are canonical, and
+\[
+\begin{aligned}
+\Dom(\operatorname{Cons}(H,F))&=n+1,&
+U_{\operatorname{Cons}(H,F)}(0)&=H,\\
+&&U_{\operatorname{Cons}(H,F)}(i+1)&=U_F(i)\quad(i<n),\\
+\Dom(\operatorname{App}(F,G))&=n+m,&
+U_{\operatorname{App}(F,G)}(i)&=U_F(i)\quad(i<n),\\
+&&U_{\operatorname{App}(F,G)}(n+j)&=U_G(j)\quad(j<m).
+\end{aligned}
+\]
+\end{theorem}
+\Proof
+The empty relation has empty domain and is fixed by $N$.
+For cons, index zero has exactly the empty record and all singleton
+records from $H$. Their union is $H$: each $q\in H$ occurs in
+$\{q\}$, and no other element is contributed. For each $i<n$,
+the fibre at $i+1$ is exactly the fibre of $F$ at $i$. Successor is
+injective on natural ordinals and never zero, so these fibres do not
+overlap. They are all nonempty because each contains the empty record.
+The domain is therefore $\{0\}\cup\{i+1:i<n\}=n+1$.
+Every fibre has precisely the form prescribed by $N$, proving canonicality
+as well as the asserted values.
+
+For concatenation, every $k<n+m$ lies uniquely either below $n$ or
+has the form $n+j$ with $j<m$. Thus the first part of the union gives
+exactly the fibres of $F$ below $n$, and the shifted part gives exactly
+the fibres of $G$ at the remaining indices. Every such fibre is
+nonempty and canonical, and there are no others. This proves the domain,
+canonicality, and both value equations, including the cases $n=0$ or
+$m=0$.
+\Done
+
+\begin{corollary}[Class-list concatenation identities and associativity]
+For canonical class lists $F,G,K$,
+\[
+\operatorname{App}(\emptyclass,F)=F
+ =\operatorname{App}(F,\emptyclass),\qquad
+\operatorname{App}(\operatorname{App}(F,G),K)
+ =\operatorname{App}(F,\operatorname{App}(G,K)).
+\]
+\end{corollary}
+\Proof
+Concatenating with nil leaves the domain and every represented value
+unchanged by the theorem, so canonical extensionality gives both
+identities. For associativity, write the three lengths as $n,m,p$.
+Both outputs have length $(n+m)+p=n+(m+p)$. Splitting the indices
+into the consecutive intervals of lengths $n,m,p$, the theorem gives
+respectively the values of $F,G,K$ on each side. On the final interval
+the two shifts agree because $(n+m)+j=n+(m+j)$. Hence all values and
+domains agree, and canonical extensionality proves equality.
+\Done
+
+\begin{proposition}[When a canonical class list is a set]
+With pairing, separation, replacement, and union, a canonical class list $F$
+of length $n$ is a set if and only if every entry $U_F(i)$, $i<n$,
+is a set.
+\end{proposition}
+\Proof
+If $F$ is a set, separation gives its records at any fixed index.
+Replacement by the second-coordinate projection gives a set of stored
+values, and union makes $U_F(i)$ a set.
+Conversely, suppose all entries are sets. At index $i<n$, the canonical
+fibre $\{\emptyclass\}\cup\{\{q\}:q\in U_F(i)\}$ is a set by
+replacement and pairing. Its records with first coordinate $i$ form a
+set as well. Replacement collects these uniquely specified record sets
+over the set domain $n$, and their union is exactly $F$. No choice of
+representatives is involved.
+\Done
+
+For example, $\operatorname{Cons}(\V,\emptyclass)$ is a one-entry
+list whose value is a proper class, represented entirely by set records.
+The proposition shows that this list itself is proper.
+For the empty class as head, the one-entry list is instead
+$\{(0,\emptyclass)\}$; it is distinct from nil despite its empty value.
+On noncanonical input relations, the corresponding operations first
+apply $N$, so an identity law returns $N(F)$ rather than necessarily
+the original records $F$. We have proved class-parameter construction
+and equality laws, not an initial-algebra property for a collection of
+all proper-class-valued lists. The set-valued model below uses these
+same canonical fibres and admits a separate set-level recursion theorem.
+
+MKTD1A also has a one-based marker encoding. The following construction
+relates its positions to the zero-based family model above.
+
+\subsubsection{Transport to finite marker lists}
+The coordinate marker has kernel definition \pedestalstmt{def_mark}.
+For a class $H$, its set members $a$, and a positive finite ordinal $k$, write
+\[
+e(a)=\{\{\{a\}\}\},\qquad
+\operatorname{mark}(H,k)
+ =\{\{0,k\}\}\cup\{\{e(a),k\}:a\in H\}.
+\]
+The payload $\operatorname{TaggedElement}(a,k)=\{e(a),k\}$ is an unordered pair. The class list represented by a family
+$F$ of finite ordinal domain contains exactly the members of the markers
+of $F(i)$ at positions $i+1$. Thus an empty value still occupies its
+position, and a family of empty domain gives the empty list.
+\[
+\resizebox{\linewidth}{!}{\pedestalstmt{def_class_lists}}
+\]
+The tagged pair uses this construction at two positions:
+{\small \pedestalstmt{def_dunaev_ordered_pair}}
+
+\begin{lemma}[Separation of markers and payloads]
+For sets $a,b$ and positive natural ordinals $k,l$, the following hold:
+\[
+\begin{gathered}
+\{0,k\}=\{0,l\}\iff k=l,\\
+\{e(a),k\}=\{e(b),l\}\iff (a=b\text{ and }k=l),\\
+\{0,k\}\ne\{e(a),l\}.
+\end{gathered}
+\]
+\end{lemma}
+\Proof
+The set $e(a)$ is a singleton and cannot be an ordinal. Indeed, the
+only singleton ordinal is $1=\{0\}$: a nonempty ordinal contains zero,
+so its sole member must be zero. Equality $e(a)=1$ would force
+$\{\{a\}\}=0$, contrary to $\{a\}\in\{\{a\}\}$. Thus a payload
+$\{e(a),k\}$ has exactly one natural-ordinal member, namely $k$,
+and exactly one nonordinal member, namely $e(a)$. Equality of two
+payloads identifies these members separately. Three applications of
+singleton injectivity then give $a=b$. A marker $\{0,k\}$ has
+only ordinal members, so cannot equal a payload; its unique nonzero
+member is $k$, proving marker injectivity. The reverse implications
+follow directly from equality substitution.
+\Done
+
+For a canonical class list $F$ of length $n$, define its marker encoding
+by a single class comprehension, written as the following union:
+\[
+\mathcal M(F)=\{\{0,i+1\}:i<n\}
+ \cup\{\{e(a),i+1\}:i<n,\ a\in U_F(i)\}.
+\]
+All members of this class are sets. The expression uses the class
+parameter $F$ and its definable values, rather than forming a set or
+class whose members are those possibly proper-class values.
+For a class $L$ and positive natural $k$, define the decoded entry
+\[
+D_k(L)=\{a:\{e(a),k\}\in L\}.
+\]
+As usual comprehension retains set values of $a$; its auxiliary binders
+are fresh for the class parameters.
+
+\begin{theorem}[Faithful transport between the two list representations]
+For canonical class lists $F,G$, the marker encoding retains both
+length and entries. More explicitly, if $\Dom(F)=n$, then
+\[
+\{k\in\omega\setminus\{0\}:\{0,k\}\in\mathcal M(F)\}
+ =\{i+1:i<n\},
+\qquad D_{i+1}(\mathcal M(F))=U_F(i)\quad(i<n).
+\]
+Consequently $\mathcal M(F)=\mathcal M(G)$ if and only if $F=G$.
+For arbitrary classes $H,K$ it also satisfies
+\[
+\begin{aligned}
+\mathcal M(\emptyclass)&=\emptyclass,\\
+\mathcal M(\operatorname{Cons}(H,\emptyclass))
+ &=\operatorname{mark}(H,1),\\
+\mathcal M(\operatorname{Cons}(H,\operatorname{Cons}(K,\emptyclass)))
+ &=\operatorname{mark}(H,1)\cup\operatorname{mark}(K,2).
+\end{aligned}
+\]
+\end{theorem}
+\Proof
+By separation of markers and payloads, the marker $\{0,k\}$ occurs
+exactly when $k=i+1$ for some $i<n$. The same lemma says that a
+payload $\{e(a),i+1\}$ occurs exactly when $i<n$ and $a\in U_F(i)$.
+These are the first two assertions by extensionality. In particular an
+empty entry still contributes its marker and cannot shorten the list.
+The finite tag set is empty exactly when $n=0$, and otherwise has
+maximum $n$; hence it determines $n$ uniquely.
+
+If two encodings are equal, their marker sets give equal lengths and
+the decoding formulas give equal entries at every represented index.
+Canonical extensionality then gives $F=G$. Conversely equal
+canonical lists give equal marker comprehensions. Finally nil has no
+indices; the one-entry cons list has domain $1$ and value $H$ at zero;
+the two-entry cons list has domain $2$ and values $H,K$ at zero and
+one. Substituting these domain and value equations into $\mathcal M$
+gives the three displayed identities.
+\Done
+
+The last right-hand side is the pair $(H,K)$ of
+\texttt{def\_dunaev\_ordered\_pair}, and $D_k(L)$ is $\pr(k)(L)$ of
+\texttt{def\_tagged\_projection}:
+\[
+\pedestalstmt{def_tagged_projection}
+\]
+The identities concern a translation of representations,
+not equality of a semisingleton-record list with its marker encoding.
+The proof allows proper-class entries but only finite natural tags;
+it does not verify any unstated kernel conversion rules or an extension
+to arbitrary class-valued tags.
+
+\subsection{Implementing lists of values of a small type}
+Fix a set $A$ interpreting the small type. We use the author's
+semisingleton family encoding, rather than the concentrated-fibre
+convention used in some other sections. Work with Infinity, powerset,
+replacement, union, and ordinary injective pairs of sets. Every value
+$h\in A$ is a set; no proper-class entry is being stored in this model.
+The displayed type interface below will follow from the construction.
+
+\subsubsection{The encoded list carrier}
+For a set $h$, write
+\[
+\mathcal S(h)=\{s\subseteq h:s\text{ has at most one member}\}.
+\]
+Thus $s\sss h$ means $s\in\mathcal S(h)$. This is a set by
+powerset and separation. It contains $\emptyclass$ and every singleton
+$\{q\}$ for $q\in h$, and
+\[
+\bigcup\mathcal S(h)=h.
+\]
+Indeed each member of a semisingleton subclass lies in $h$, and each
+$q\in h$ occurs in its singleton subclass. In particular
+$\mathcal S(\emptyclass)=\{\emptyclass\}$, not the empty family.
+
+For an ordinary function graph $f:n\to A$, where $n\in\omega$, define
+\[
+L(n,f)=\{(i,s):i\in n,\ s\in\mathcal S(f(i))\}.
+\]
+Put
+\[
+\mathcal L_n(A)=\{L(n,f):f:n\to A\},\qquad
+\List(A)=\bigcup_{n\in\omega}\mathcal L_n(A).
+\]
+The graph $f$ is an auxiliary code. The list value is $L(n,f)$,
+which generally has several records at each index and is not an
+ordinary single-valued graph. Here list evaluation means union of the
+fibre, and its represented domain means the indices having a record.
+
+\begin{lemma}[Sethood and recovery of the sequence code]
+The collection $\List(A)$ is a set. For every $f:n\to A$,
+\[
+\Dom(L(n,f))=n,\qquad
+\bigcup\{s:(i,s)\in L(n,f)\}=f(i)\quad(i\in n).
+\]
+Consequently $L(n,f)=L(m,g)$ if and only if $n=m$ and $f=g$.
+\end{lemma}
+\Proof
+For each $i\in n$, the set of records
+$\{(i,s):s\in\mathcal S(f(i))\}$ is a set by replacement.
+Replacement over $n$ and union make $L(n,f)$ a set. The ordinary
+function space $A^n$ is a set, as a separated subclass of
+$\mathcal P(n\times A)$. Replacement therefore makes $\mathcal L_n(A)$
+a set. Replacement over $\omega$ and union give $\List(A)$.
+
+Every $i\in n$ has the record $(i,\emptyclass)$, and no other index
+occurs, proving the domain equation. Injectivity of pair coding makes
+the fibre at $i$ precisely $\mathcal S(f(i))$, whose union is $f(i)$.
+Equality of two encoded lists therefore gives equal domains, and then
+equal values at every index. Function extensionality gives $f=g$.
+The reverse implication follows from the defining comprehension.
+\Done
+
+The unique $n$ in this lemma is the length $\ell(t)$ of the list
+$t=L(n,f)$. An empty entry cannot disappear: its fibre contains the
+empty record. This domain information distinguishes the one-entry list
+with entry $\emptyclass$ from the empty list.
+
+\subsubsection{Constructors and their computation rules}
+\begin{definition}[Nil and the author's cons operation]
+Put $[]=\emptyclass$ and retain the definitions
+\[
+\mathrm{inc\_fst}(r)
+ =\{(i\cup\{i\},s):(i,s)\in r\},
+\qquad
+h::t=\{(\emptyclass,s):s\sss h\}\cup\mathrm{inc\_fst}(t).
+\]
+On a list's natural-number indices, $i\cup\{i\}=i+1$.
+\end{definition}
+
+\begin{theorem}[List constructors and unique decomposition]
+One has $[]\in\List(A)$, and $h::t\in\List(A)$ for every
+$h\in A$, $t\in\List(A)$. Their lengths satisfy
+\[
+\ell([])=0,\qquad \ell(h::t)=\ell(t)+1.
+\]
+Every list is either $[]$ or has the form $h::t$ for unique
+$h\in A$ and $t\in\List(A)$, and these cases are disjoint.
+Thus the constructors realize the intended interface
+\[
+[]:\List(A),\qquad (::):A\to\List(A)\to\List(A).
+\]
+\end{theorem}
+\Proof
+The unique graph $f:0\to A$ is empty and $L(0,f)=\emptyclass$,
+so nil is a list. For $t=L(n,f)$, define the ordinary graph
+$g:n+1\to A$ by
+\[
+g(0)=h,\qquad g(i+1)=f(i)\quad(i\in n).
+\]
+Every nonzero natural number below $n+1$ has a unique predecessor
+below $n$. The record at index zero comes from the first term of cons,
+and the records at index $i+1$ are precisely those in the fibre of
+$t$ at $i$. Hence the defining equations give $h::t=L(n+1,g)$.
+This proves closure and the length formulas. In particular every cons
+has $(0,\emptyclass)$ as a record, so it cannot equal nil.
+
+Conversely, if $L(n,f)$ is not nil, its domain is not zero. Write
+$n=m+1$, put $h=f(0)$, and let $f_-(i)=f(i+1)$ for $i\in m$.
+The same fibre calculation gives
+$L(n,f)=h::L(m,f_-)$. Recovery of the sequence code proves uniqueness:
+the head is the value at zero, and all tail entries are the subsequent
+values in their order. This also proves that $h::t=h'::t'$ implies
+$h=h'$ and $t=t'$.
+\Done
+
+For example, if $\emptyclass\in A$, then
+$\emptyclass::[]=\{(0,\emptyclass)\}$ has length one, although its
+only evaluated entry is empty. No out-of-domain default is used to
+recover its length. If $A=\emptyclass$, there are no positive-length
+sequence graphs into $A$, so $\List(A)=\{[]\}$.
+
+\subsubsection{Induction and recursion on length}
+\begin{theorem}[List induction and recursion]
+A predicate that holds at nil and is preserved by cons holds at every
+member of $\List(A)$. Given a set $X$, an element $z\in X$, and a
+function $c:A\times X\to X$, there is a unique function
+$r:\List(A)\to X$ satisfying
+\[
+r([])=z,\qquad r(h::t)=c(h,r(t)).
+\]
+\end{theorem}
+\Proof
+For induction, induct on the natural-number length. The zero-length
+list is nil, and every list of length $n+1$ uniquely decomposes as
+$h::t$ with $\ell(t)=n$. The corresponding induction premise and
+cons step prove the assertion at that length.
+
+For recursion, define functions $r_n:\mathcal L_n(A)\to X$.
+On $\mathcal L_0(A)=\{[]\}$ set $r_0([])=z$. Given $r_n$, the
+unique decomposition lets us define
+\[
+r_{n+1}(h::t)=c(h,r_n(t))\qquad(t\in\mathcal L_n(A)).
+\]
+Replacement collects this graph, and natural-number recursion produces
+the sequence $(r_n)$. Distinct length classes are disjoint by code
+recovery, so $r=\bigcup_{n\in\omega}r_n$ is a function with domain
+$\List(A)$ and values in $X$. Replacement and union make its graph
+a set. The stage equations give the required computation rules.
+Any other solution agrees on length zero, and agreement on length $n$
+forces agreement on length $n+1$ by unique decomposition. Induction
+therefore gives equality everywhere, proving uniqueness.
+\Done
+
+This is the usual initial-algebra property for the tagged sum functor
+$X\mapsto 1+(A\times X)$ on sets: the nil and cons branches specify
+an algebra, and the two recursion equations specify its unique morphism
+from the encoded list algebra. The disjoint alternatives are supplied
+by the tags in that functor, while the represented list domain already
+distinguishes nil from cons in the concrete encoding. This result does
+not assert an initial-algebra property for the class-parameter model
+in the preceding subsection.
+
+\subsubsection{Concatenation and maps of small lists}
+For each $u\in\List(A)$, apply list recursion with target $\List(A)$,
+nil value $u$, and step $(h,v)\mapsto h::v$. Write its value at $t$
+as $t\mathbin{+\!\!+}u$. Thus
+\[
+[]\mathbin{+\!\!+}u=u,\qquad
+(h::t)\mathbin{+\!\!+}u=h::(t\mathbin{+\!\!+}u).
+\]
+Uniqueness specifies the operation for every pair $(t,u)$, and replacement
+on $\List(A)\times\List(A)$ makes it a set function. This realizes
+the earlier concatenation interface for small lists in this encoding.
+
+\begin{proposition}[Concatenation laws]
+For $t,u,v\in\List(A)$,
+\[
+\begin{gathered}
+t\mathbin{+\!\!+}[]=t,\qquad
+(t\mathbin{+\!\!+}u)\mathbin{+\!\!+}v
+ =t\mathbin{+\!\!+}(u\mathbin{+\!\!+}v),\\
+\ell(t\mathbin{+\!\!+}u)=\ell(t)+\ell(u),\\
+t\mathbin{+\!\!+}u=t\mathbin{+\!\!+}v\quad\Longrightarrow\quad u=v.
+\end{gathered}
+\]
+Together with the defining nil equation, nil is a two-sided identity.
+\end{proposition}
+\Proof
+For the right identity, the function $t\mapsto t\mathbin{+\!\!+}[]$
+and the identity on $\List(A)$ both take nil to nil and satisfy the
+same cons equation. Recursion uniqueness makes them equal.
+
+Fix $u,v$. As functions of $t$, both sides of the associativity equation
+take nil to $u\mathbin{+\!\!+}v$. Applying either function to $h::t$
+gives $h$ consed onto its value at $t$, by the two defining equations.
+Recursion uniqueness again proves equality.
+
+For length, induct on $t$. At nil the equation is
+$\ell(u)=0+\ell(u)$. At $h::t$, concatenation and the length formula
+give $\ell(t\mathbin{+\!\!+}u)+1$; the induction hypothesis makes
+this $\ell(t)+\ell(u)+1=(\ell(t)+1)+\ell(u)$, as required by
+natural-number arithmetic. Finally, induct on the common left list
+for cancellation. At nil the hypothesis is already $u=v$.
+At $h::t$, constructor injectivity cancels $h$ from
+$h::(t\mathbin{+\!\!+}u)=h::(t\mathbin{+\!\!+}v)$, and the
+induction hypothesis gives $u=v$.
+\Done
+
+For a set function $f:A\to B$, list recursion with target $\List(B)$,
+nil value $[]$, and step $(h,v)\mapsto f(h)::v$ defines
+$\operatorname{map}_f:\List(A)\to\List(B)$, with
+\[
+\operatorname{map}_f([])=[],\qquad
+\operatorname{map}_f(h::t)=f(h)::\operatorname{map}_f(t).
+\]
+These equations use the same semisingleton list encoding on both sides;
+the operation replaces list entries, not individual records in a fibre.
+
+\begin{proposition}[Mapping identities, composition, and concatenation]
+For set functions $f:A\to B$, $g:B\to C$,
+\[
+\begin{gathered}
+\operatorname{map}_{1_A}=1_{\List(A)},\qquad
+\operatorname{map}_{g\circ f}=\operatorname{map}_g\circ\operatorname{map}_f,\\
+\operatorname{map}_f(t\mathbin{+\!\!+}u)
+ =\operatorname{map}_f(t)\mathbin{+\!\!+}\operatorname{map}_f(u).
+\end{gathered}
+\]
+\end{proposition}
+\Proof
+For the identity equation, both functions send nil to nil and send
+$h::t$ to $h$ consed onto their value at $t$. For composition, both
+send nil to nil and send $h::t$ to $g(f(h))$ consed onto their value
+at $t$. Each comparison is therefore an application of recursion
+uniqueness with the indicated target set and step operation.
+
+For the last equation fix $u$. As functions of $t$, both sides take
+nil to $\operatorname{map}_f(u)$. The cons and mapping equations make
+both send $h::t$ to $f(h)$ consed onto their value at $t$. Recursion
+uniqueness with that nil value proves the claimed compatibility.
+\Done
+
+All constructions in this subsection have set-valued entries and set
+carriers. The medium-type concatenation laws above have their separate
+class-parameter proof; the present recursion and mapping arguments do
+not assert a recursion principle for arbitrary class-valued entries.
+\input{END.tex}

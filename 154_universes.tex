@@ -1,0 +1,556 @@
+\def\topic{Universes and the cumulative hierarchy}
+\input{BEGIN.tex}
+% no-pedestalstmt: def_ordinal_class -- Displayed in 150_ordinals.tex.
+\section{Universes and the cumulative hierarchy}
+\label{sec:universes_hierarchy}
+This section compares the universes of MKTD1A with the stages $V_\alpha$ of the cumulative hierarchy, and constructs the
+hierarchy by transfinite recursion.
+
+\subsection{Grothendieck--Tarski Universes and the Canonical Cumulative Hierarchy \texorpdfstring{$U = V_{U \cap \On}$}{U = V at the ordinal height of U}}
+
+This subsection separates the definitions and the conditional result
+of MKTD1A
+from the ordinary mathematical characterization.
+Here $\operatorname{Universe}(U)$ always means all six conditions of
+% no-pedestalstmt: def_class_universe -- The class-theory chapter displays def_class_preuniverse and def_class_universe.
+\texttt{def\_class\_universe}, stated in Subsection~\ref{subsec:tight_universe_indexed_union}.
+Indexed-union closure is a separate predicate. It follows from the six
+conditions by the diagonal argument of
+Lemma~\ref{lem:tight_universe_indexed_union}; the statement for every
+class-universe is \texttt{thm\_class\_universe\_indexed\_union\_closed}.
+
+The kernel convention is
+\[
+\Ord(A)\iffdef\Tr(A)\land\forall B\in A,\ \Tr(B).
+\]
+This is \emph{ordinal class} (\texttt{def\_ordinal\_class}),
+with no sethood conjunct. Thus $\Ord(\On)$ is compatible with $\On$
+being a proper class. Ordinary hierarchy notation $V_\alpha$ below
+uses set ordinal indices unless a class-indexed expression is explicitly
+identified as a kernel value. In particular $U=\V$ gives
+$U\cap\On=\On$, not a set ordinal.
+
+\begin{definition}[Limit ordinal classes and indexed union closure]
+MKTD1A calls an ordinal class a limit ordinal class when it contains the
+successor of each of its elements:
+\[
+\pedestalstmt{def_limit_ordinal}
+\]
+This condition holds vacuously at zero: \pedestalstmt{thm_empty_limit_ordinal}.
+The nonempty limit predicate adds $\kappa\ne\emptyset$:
+\[
+\pedestalstmt{def_nonempty_limit_ordinal_class}
+\]
+% no-pedestalstmt: def_indexed_union_closed -- The local definition below writes the closure predicate in conventional notation.
+In MKTD1A, \emph{indexed union closure} on $U$ using Dunaev tagged pairs $(i, y)_D$ is defined by
+\[
+\begin{split}
+\operatorname{IndexedUnionClosed}(U) \iffdef \forall D\,\forall F,\quad
+\bigl(&D \in U \land \operatorname{ClassFunc}(F)
+\land D\subseteq\operatorname{Dom}(F)\\
+&\land\operatorname{Im}(F,D)\subseteq U\bigr)
+\implies \bigcup\operatorname{Im}(F,D)\in U.
+\end{split}
+\]
+Here $\operatorname{ClassFunc}(F)$ means that $F$ is a class function,
+using the Dunaev pair encoding; its graph need not itself be a set.
+Functionality and the domain condition are part of the current SML definition.
+They ensure that the image is the range of a specified family on $D$.
+Without functionality the condition would be too strong: for a nonempty
+transitive set universe $U$ containing $0=\emptyset$ and $1=\{0\}$, take
+$D=1$ and $F=\{(0,y)_D:y\in U\}$. Then the image is all of $U$.
+Pairing and transitivity give $\bigcup U=U$, so the unguarded condition
+would force $U\in U$, contrary to Foundation.
+\end{definition}
+
+For unary union, take the indexing function to be the identity on all sets.
+Its graph contains precisely the pairs $(x,x)_D$ for $x\in\V$:
+\[
+\pedestalstmt{def_identity_class_function}
+\]
+It has domain $\V$ and fixes each set:
+\[
+\resizebox{\linewidth}{!}{\pedestalstmt{thm_identity_class_function}}
+\]
+If $x\in U$ and $U$ is transitive, the image of $x$ under this function
+is $x\subseteq U$. Indexed-union closure therefore gives $\bigcup x\in U$:
+\[
+\resizebox{\linewidth}{!}{\pedestalstmt{thm_universe_union_closed_from_indexed_union}}
+\]
+
+\begin{definition}[Von Neumann stage and rank laws]
+Write $V(A)$ and $R(x)$ for the kernel's value operation
+\texttt{CHValOf}, not for a union of a singleton relational image.
+The predicate $\operatorname{VStageLaws}(V)$ is the single law
+\[
+\forall A,\quad\Ord(A)\implies
+ V(A)=\bigcup\{y\mid\exists b\in A,\ y=\power(V(b))\}.
+\]
+The recursion equations are theorems. At zero, $V(\emptyset)=\emptyset$:
+\[
+\pedestalstmt{thm_von_neumann_stage_zero}
+\]
+At a successor, $V(\operatorname{Succ}(A))=\power(V(A))$ for $A\in\On$ with
+$V(A)$ a set:
+\[
+\resizebox{\linewidth}{!}{\pedestalstmt{thm_von_neumann_stage_successor}}
+\]
+For a nonzero limit $A$ whose earlier stages are sets, $V(A)$ is the union of
+these stages:
+\[
+\resizebox{\linewidth}{!}{\pedestalstmt{thm_von_neumann_stage_limit}}
+\]
+None of them needs induction. For ordinals $B\subseteq C$,
+every $\power(V(b))$ with $b\in B$ also occurs for $C$, so $V(B)\subseteq V(C)$.
+The sethood assumptions are needed because a class comprehension collects only sets.
+The corrected membership expression for the named graph is
+\[
+\operatorname{VStageGraph}\eqdef
+\{z\mid\forall V,\quad
+(\operatorname{ClassFunc}(V)\land\operatorname{VStageLaws}(V))
+\implies z\in V\}.
+\]
+The predicate $\operatorname{SetRankLaws}(R,V)$ has \emph{two} parameters.
+For every set $x$ it requires all three conditions
+\begin{align*}
+&\Ord(R(x)),\\
+&R(x)=\bigcup\{z\mid\exists y\in x,\ z=\operatorname{Succ}(R(y))\},\\
+&x\in V(\operatorname{Succ}(R(x))).
+\end{align*}
+Finally the defining expression is
+\[
+\begin{split}
+\operatorname{SetRankGraph}\eqdef\{z\mid\forall R,\quad
+ &(\operatorname{ClassFunc}(R)\land
+\operatorname{SetRankLaws}(R,\operatorname{VStageGraph}))\\
+ &\implies z\in R\}.
+\end{split}
+\]
+The quantified graph variables range over classes, including proper
+classes; only the outer member $z$ is implicitly restricted to sets.
+These are MK impredicative comprehensions. Their definition certificates
+do not by themselves prove existence or the laws for the named graphs;
+these laws are separate theorems, listed below in the paragraph on the
+laws of the canonical graphs.
+The former expressions $\bigcap\{V\mid\cdots\}$ and
+$\bigcap\{R\mid\cdots\}$ instead collected only set graphs and have
+been corrected in the library source.
+\end{definition}
+
+\begin{theorem}[Conditional kernel-checked characterization (\texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on})]
+Abbreviate $S=\operatorname{VStageGraph}$, $T=\operatorname{SetRankGraph}$
+and $\kappa=U\cap\On$. For every class $U$, assume every one of
+\begin{align*}
+&\operatorname{VStageLaws}(S),\qquad\operatorname{SetRankLaws}(T,S),\\
+&U\text{ is a class-universe},\\
+&\operatorname{MapsInto}(S,\kappa,U),\qquad
+ \operatorname{MapsInto}(T,U,U).
+\end{align*}
+Then \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} concludes
+\[
+\operatorname{NonemptyLimitOrd}(\kappa)\land U=S(\kappa).
+\labeltagd{thm}{universeEqVKappa}
+\]
+\end{theorem}
+\paragraph{Kernel evidence.}
+The two mapping conditions say that $S(b)\in U$ for $b\in\kappa$ and
+$T(x)\in U$ for $x\in U$. The kernel statement is
+\par\begingroup\raggedright\small
+\let\originaland\land
+\def\land{\originaland\allowbreak}
+\pedestalstmt{thm_universe_eq_von_neumann_stage_inter_on}.\par
+\endgroup
+The ordinal trace contains $0$. If $a\in\kappa$, transitivity of $a$
+gives $b\subseteq a$ for each $b\in a$. Also $a\subseteq a$, so
+$\operatorname{Succ}(a)\subseteq\power(a)$. Power closure puts
+$\power(a)$ in $U$, and heredity puts $\operatorname{Succ}(a)$ in $U$.
+This proves successor closure of the trace for every class-universe.
+\[
+\resizebox{.80\linewidth}{!}{\pedestalstmt{thm_transitive_successor_sub_power}}
+\]
+\[
+\resizebox{.80\linewidth}{!}{\pedestalstmt{thm_universe_inter_on_is_limit_ordinal}}
+\]
+The two inclusions in the equality are
+\texttt{thm\_von\_neumann\_stage\_sub\_universe} and
+\texttt{thm\_universe\_sub\_von\_neumann\_stage}:
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_von\_neumann\_stage\_sub\_universe}: \pedestalstmt{thm_von_neumann_stage_sub_universe}
+\par \texttt{thm\_universe\_sub\_von\_neumann\_stage}: \pedestalstmt{thm_universe_sub_von_neumann_stage}
+\end{flushleft}
+\end{footnotesize}
+
+\paragraph{Ordinary mathematical characterization and proof.}
+In ordinary set theory with Foundation and Replacement, let $U$ be a
+nonempty transitive set closed under pairing, powersets and specified
+indexed unions with indices in $U$. Use the usual hierarchy on set
+ordinals and the usual set rank. Then $\kappa=U\cap\On$ is a set
+ordinal and $U=V_\kappa$, as follows.
+Foundation and transitivity give $\emptyset\in U$. Applying indexed
+unions to the identity function on $x\in U$ gives $\bigcup x\in U$;
+this includes the empty index case. Pairing then gives
+$\operatorname{Succ}(\alpha)\in U$ for $\alpha\in\kappa$.
+Consequently $\kappa$ is a nonzero limit ordinal.
+Transfinite induction gives $V_\alpha\in U$ for every $\alpha\in\kappa$:
+the zero case uses $\emptyset\in U$, the successor case uses powersets,
+and the limit case uses the specified family $(V_\beta)_{\beta<\alpha}$
+indexed by $\alpha\in U$. Transitivity and continuity at the limit
+$\kappa$ give $V_\kappa\subseteq U$.
+Membership induction, the rank recursion, and indexed-union closure give
+$\operatorname{rank}(x)\in U$ for every $x\in U$.
+Its successor belongs to $\kappa$, and
+$x\in V_{\operatorname{rank}(x)+1}\subseteq V_\kappa$.
+Thus $U\subseteq V_\kappa$. A wellorderable set satisfying \texttt{def\_class\_universe}
+meets these assumptions by the tightness lemma. If one separately allows
+$U=\emptyset$ under weaker closure axioms, $U=V_0$ holds, but the
+nonzero-limit conclusion does not.
+
+As a finite check, $V_0=\emptyset$, $V_1=\{\emptyset\}$ and
+$V_2=\{\emptyset,\{\emptyset\}\}$.
+The element $\emptyset\in V_1$ is absent from $V_0$; likewise
+$\{\emptyset\}\in V_2$ is absent from both earlier stages.
+Neither successor is a continuity stage.
+
+\paragraph{Laws of the canonical graphs and proper-class scope.}
+The hypotheses of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on}
+are discharged by separate library theorems about the two
+membership-comprehension constants.
+% no-pedestalstmt: thm_class_universe_indexed_union_closed -- The class-theory chapter displays it.
+\begin{itemize}
+\item \texttt{thm\_von\_neumann\_stage\_graph\_is\_class\_function}:
+$\operatorname{VStageGraph}$ is a class function with domain $\On$.
+\item \texttt{thm\_von\_neumann\_stage\_graph\_laws}:
+$\operatorname{VStageLaws}(\operatorname{VStageGraph})$.
+\item \texttt{thm\_every\_set\_in\_von\_neumann\_stage}: every set is a
+subclass of $\operatorname{VStageGraph}(\alpha)$ for some $\alpha\in\On$.
+\item \texttt{thm\_set\_rank\_graph\_is\_class\_function}:
+$\operatorname{SetRankGraph}$ is a class function with domain $\V$.
+\item \texttt{thm\_set\_rank\_is\_least\_stage}: the rank of a set $x$ is the
+least ordinal $\rho$ with $x\subseteq\operatorname{VStageGraph}(\rho)$.
+\item \texttt{thm\_set\_rank\_graph\_laws}:
+$\operatorname{SetRankLaws}(\operatorname{SetRankGraph},\operatorname{VStageGraph})$.
+\item \texttt{thm\_set\_rank\_singleton}: for a set $y$, the rank of $\{y\}$ is
+the successor of the rank of $y$.
+\item \texttt{thm\_set\_rank\_emptyset}, \texttt{thm\_set\_rank\_one},
+\texttt{thm\_set\_rank\_two}: the ranks of $\varnothing$, $\{\varnothing\}$ and
+$\{\{\varnothing\}\}$ are $0$, $1$ and $2$.
+\item \texttt{thm\_class\_universe\_indexed\_union\_closed}: every
+class-universe is closed under indexed unions.
+\item \texttt{thm\_class\_universe\_eq\_von\_neumann\_stage}:
+$U=\operatorname{VStageGraph}(U\cap\On)$ for every class-universe $U$.
+\item \texttt{thm\_hf\_not\_class\_universe}: the stage at $\omega$ is not a
+class-universe, because $\omega$ is not a member of it.
+\end{itemize}
+The statements in the kernel's notation are the following; the closure under indexed unions is displayed in Subsection~\ref{subsec:tight_universe_indexed_union}.
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_von\_neumann\_stage\_graph\_is\_class\_function}: \pedestalstmt{thm_von_neumann_stage_graph_is_class_function}
+\par \texttt{thm\_von\_neumann\_stage\_graph\_laws}: \pedestalstmt{thm_von_neumann_stage_graph_laws}
+\par \texttt{thm\_every\_set\_in\_von\_neumann\_stage}: \pedestalstmt{thm_every_set_in_von_neumann_stage}
+\par \texttt{thm\_set\_rank\_graph\_is\_class\_function}: \pedestalstmt{thm_set_rank_graph_is_class_function}
+\par \texttt{thm\_set\_rank\_is\_least\_stage}: \pedestalstmt{thm_set_rank_is_least_stage}
+\par \texttt{thm\_set\_rank\_graph\_laws}: \pedestalstmt{thm_set_rank_graph_laws}
+\par \texttt{thm\_set\_rank\_emptyset}: \pedestalstmt{thm_set_rank_emptyset}
+\par \texttt{thm\_set\_rank\_singleton}: \pedestalstmt{thm_set_rank_singleton}
+\par \texttt{thm\_set\_rank\_one}: \pedestalstmt{thm_set_rank_one}
+\par \texttt{thm\_set\_rank\_two}: \pedestalstmt{thm_set_rank_two}
+\par \texttt{thm\_class\_universe\_eq\_von\_neumann\_stage}: \pedestalstmt{thm_class_universe_eq_von_neumann_stage}
+\par \texttt{thm\_hf\_not\_class\_universe}: \pedestalstmt{thm_hf_not_class_universe}
+\end{flushleft}
+\end{footnotesize}
+A class-universe $U$ may be a proper class. Then $U\cap\On=\On$, which is
+not in the domain of the stage graph, so $\operatorname{VStageGraph}(\On)$ is
+the default value $\V$. The stage law at $\On$ holds because
+$\bigcup_{\alpha\in\On}\power(V_\alpha)=\V$: every set is a subclass of some
+stage. The following proposition gives the same identification in ordinary
+mathematical terms.
+
+\begin{proposition}[Mathematical identification of the corrected graphs]
+\label{prop:canonical_hierarchy_graph_scope}
+In MK with the ordinary set axioms, Foundation and Replacement, let
+$H=\{(\alpha,V_\alpha)_D:\alpha\in\On\}$ be the ordinary hierarchy
+graph on set ordinals, and let
+$Q=\{(x,\operatorname{rank}(x))_D:x\in\V\}$.
+The corrected membership comprehensions above denote $H$ and $Q$.
+Consequently, for a wellorderable set universe of \texttt{def\_class\_universe}, all
+premises of the ordinary interpretation of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} hold.
+The library derives the stage laws from \texttt{thm\_transfinite\_recursion}, by iterating $\power$ from $0$,
+in \path{program/mktd1/theories/stage_functions.mktd1}; the rank laws follow from them in
+\path{program/mktd1/theories/set_rank.mktd1}, where the rank of $x$ is the index of the least stage that includes $x$.
+\end{proposition}
+\begin{proof}
+The ordinary transfinite recursion construction below supplies each
+set stage and its class graph $H$. Every set belongs to some stage:
+by membership induction, suppose this holds for every $y\in x$.
+Choose for each $y$ the least stage containing it. These ordinals are
+uniquely specified, so Replacement bounds them by a set ordinal $\beta$.
+Then $x\subseteq V_\beta$, hence $x\in V_{\beta+1}$.
+The least $\rho$ such that $x\subseteq V_\rho$ is its rank; stage
+monotonicity and continuity prove
+$\rho=\bigcup_{y\in x}(\operatorname{rank}(y)+1)$ and
+$x\in V_{\rho+1}$. These facts give the class graph $Q$ and its laws.
+
+Every ordinal class is either a set ordinal or $\On$, as shown in the proof of
+Proposition~\ref{prop:cardinality_proposals_agree}. Thus the only additional stage-law
+instance to check for $H$ is $\On$. Its total value is $\V$, since
+its graph has no pair with proper-class first component. Also
+$\bigcup_{\alpha\in\On}\power(V_\alpha)=\V$ by the preceding rank argument,
+which is the law at $\On$. Hence $H$ is a class function satisfying all of
+$\operatorname{VStageLaws}$, not merely its set-indexed instances.
+
+Let $F$ be any class function satisfying these laws. Transfinite
+induction on set ordinals gives $F(\alpha)=V_\alpha$. Each value is
+a set, so the default value $\V$ cannot occur: $\alpha$ belongs to
+$\operatorname{Dom}(F)$. Concentration of set values and the value
+definition then give $(\alpha,V_\alpha)_D\in F$.
+Thus $H\subseteq F$ for every witness $F$, while $H$ itself is a witness.
+The membership comprehension is therefore exactly $H$. This argument
+also removes arbitrary non-pair elements or irrelevant domain entries
+that other witnesses might contain.
+
+Relative to $H$, let $R$ be any class function satisfying the rank laws.
+For each set $x$, $\Ord(R(x))$ excludes the default $\V$:
+$\V$ is not an ordinal class, since it has nontransitive set members.
+Consequently $x\in\operatorname{Dom}(R)$ and $R(x)$ is a set ordinal.
+Membership induction and the rank recursion give
+$R(x)=\operatorname{rank}(x)$. Concentration gives $Q\subseteq R$.
+Since $Q$ itself satisfies the laws, the second comprehension is exactly
+$Q$. The ordinary universe proof above gives
+$H(B)\in U$ for $B\in U\cap\On$, and $Q(x)\in U$ for $x\in U$.
+Together with the two laws and the six universe conditions these are
+precisely the hypotheses of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on}.
+\end{proof}
+
+\paragraph{Why the previous set-graph intersections failed.}
+Any class function satisfying the stage laws has all set ordinals in
+its domain, by the induction just used. Its graph cannot be a set,
+because Replacement on a set graph makes its domain a set.
+Likewise a rank-law function has all sets in its domain and cannot be
+a set. Both former classes of witnesses were therefore empty in the
+ordinary interpretation. Unary intersection of the empty class is
+$\V$, not the intended graph. In particular its value at $0$ is $\V$
+(all set second components occur), violating the stage base law.
+The repair changes the quantifier placement, not the conditional
+statement of \texttt{thm\_universe\_eq\_von\_neumann\_stage\_inter\_on} or any kernel inference rule.
+
+\subsection{NBG Transfinite Recursion on \texorpdfstring{$\On$}{On} and Construction of the Von Neumann Hierarchy \texorpdfstring{$V_\alpha$}{V(alpha)}}
+
+The following is an ordinary NBG mathematical construction of the
+hierarchy on set ordinals. For a total class function $G$ on $\V$,
+\texttt{thm\_transfinite\_recursion} gives a unique solution with domain $\On$.
+The induction and recursion chapter displays its kernel statement.
+% no-pedestalstmt: thm_transfinite_recursion -- The induction and recursion chapter displays the existence and uniqueness theorem.
+Lemmas of MKTD1A isolate individual steps.
+In particular \texttt{thm\_transfinite\_recursion\_equation} uses coverage by approximations,
+\texttt{thm\_transfinite\_approx\_coherence} and \texttt{thm\_transfinite\_recursion\_uniqueness}
+use graph agreement, and \texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion}
+gives the conditional hierarchy step equation.
+% no-pedestalstmt: def_von_neumann_stage_graph -- The earlier stage-and-rank definition displays its membership expression.
+Applied to the step generator, \texttt{thm\_transfinite\_recursion} gives a class
+function $H$ on $\On$. It satisfies the stage laws and is contained in every class
+function that satisfies them, so $H$ is the constant \texttt{VStageGraph} of
+\texttt{def\_von\_neumann\_stage\_graph}.
+
+\begin{definition}[Domain restriction, transfinite approximations, and the recursion graph]
+Let $F,G,A,g$ be classes. MKTD1A uses the following definitions.
+\begin{enumerate}
+\item The \emph{domain restriction} (\texttt{def\_domain\_restriction}) of $F$ to $A$ is
+\[
+\operatorname{Restrict}(F, A) \equiv F \upharpoonright A \eqdef \{z \mid (z \in F) \land (\operatorname{pr}_1(z) \in A)\}.
+\]
+\item Write $\operatorname{TransfiniteApprox}(G,g)$ as in \texttt{def\_transfinite\_approximation}. This says that $g$ is a \emph{$G$-approximation}: $g$ is a set-sized function, its domain is an ordinal set ($\operatorname{Dom}(g)\in\On$), and
+\[
+\forall \beta,\ \forall X,\ \bigl(((\beta \in \operatorname{Dom}(g)) \land (X = \operatorname{Restrict}(g, \beta))) \implies (g(\beta) = G(X))\bigr).
+\]
+Because $\operatorname{function}(g) \implies (g\ \set)$ by \texttt{def\_set\_function}
+(a function is defined there as a class function that is a set), the class
+$\mathcal{A}(G) \eqdef \{g \mid \operatorname{TransfiniteApprox}(G, g)\}$ of all $G$-approximations exists.
+As displayed, the formula quantifies over all classes $X$, and MKTD1A has comprehension for it.
+The comprehension of NBG is enough too: $X=\operatorname{Restrict}(g,\beta)$ is a subclass of the set $g$,
+hence a set, so the quantifiers over $\beta$ and $X$ can be restricted to sets, and the class $G$ is a parameter.
+\item The \emph{canonical transfinite recursion graph} (\texttt{def\_transfinite\_recursion\_graph}) is the unary union of all $G$-approximations:
+\[
+\operatorname{TransfiniteRec}(G) \eqdef \bigcup \{g \mid \operatorname{TransfiniteApprox}(G, g)\} = \bigcup \mathcal{A}(G).
+\]
+\item The \emph{von Neumann cumulative hierarchy step generator} (\texttt{def\_von\_neumann\_step\_generator}) is
+\[
+\operatorname{VonNeumannStepG}(f) \eqdef \bigcup \{y \mid \exists b,\ ((b \in \operatorname{Dom}(f)) \land (y = \power(f(b))))\}.
+\]
+\end{enumerate}
+The four exported definitions above and the definition of a set function are
+\begin{sloppypar}\small
+\noindent\pedestalstmt{def_domain_restriction},\par
+\noindent\pedestalstmt{def_transfinite_approximation},\par
+\noindent\pedestalstmt{def_transfinite_recursion_graph},\par
+\noindent\pedestalstmt{def_von_neumann_step_generator},\par
+\noindent\pedestalstmt{def_set_function}.
+\end{sloppypar}
+\end{definition}
+
+\paragraph{Kernel statements for coherence, the recursion equation, uniqueness, and hierarchy steps.}
+The kernel uses \texttt{def\_graph\_agreement} to express when equality of
+two graph values implies agreement on membership:
+% no-pedestalstmt: def_graph_agreement -- The displayed biconditional gives the defining clause in the chapter's notation.
+\[
+\operatorname{GraphAgree}(g,h)\iffdef
+ \forall z,\ \bigl(g(\operatorname{pr}_1(z))=h(\operatorname{pr}_1(z))
+ \implies (z\in g\iff z\in h)\bigr).
+\]
+In \texttt{def\_recursion\_law}, $F$ is the candidate solution, $G$ is the
+generator, and $D$ specifies the indices where the equation must hold:
+% no-pedestalstmt: def_recursion_law -- The displayed biconditional gives the defining clause for arbitrary D.
+\[
+\begin{aligned}
+\operatorname{RecursionLaw}(F,G,D)\iffdef
+ \forall B\,\forall X,\quad
+ &\bigl((B\in D\land X=\operatorname{Restrict}(F,B))\\
+ &\hspace{18mm}\implies F(B)=G(X)\bigr).
+\end{aligned}
+\]
+Uniqueness uses this law on $D=\On$. For the recursion-equation theorem,
+write $\mathsf{Cover}(G,F)$ for its coverage premise:
+\[
+\begin{aligned}
+\forall B\in\On,\ \exists h,\quad
+ &\operatorname{TransfiniteApprox}(G,h)\land B\in\operatorname{Dom}(h)\\
+ &\land F(B)=h(B)\land\operatorname{Restrict}(F,B)=\operatorname{Restrict}(h,B).
+\end{aligned}
+\]
+All variables in the next four statements range over classes; all free
+variables displayed are universally quantified. The local generated
+report gives these conditional statements as \texttt{Verified}.
+\begin{enumerate}
+\item \texttt{thm\_transfinite\_approx\_coherence}:
+\[
+\begin{split}
+&\operatorname{TransfiniteApprox}(G,g)\land\operatorname{TransfiniteApprox}(G,h)\\
+&\quad\land\operatorname{GraphAgree}(g,h)
+ \land A\in\operatorname{Dom}(g)\cap\operatorname{Dom}(h)\\
+&\quad\implies
+ \operatorname{Restrict}(g,A)=\operatorname{Restrict}(h,A)\land
+ g(A)=G(\operatorname{Restrict}(g,A))\land g(A)=h(A).
+\end{split}
+\]
+Exported statement: {\small \pedestalstmt{thm_transfinite_approx_coherence}}.
+\item \texttt{thm\_transfinite\_recursion\_equation} is the
+conjunction of these two implications (quantified over $G,g,F,A$):
+\[
+\begin{split}
+\operatorname{TransfiniteApprox}(G,g)&\implies
+ (g\ \set)\land g\subseteq\operatorname{TransfiniteRec}(G),\\
+\mathsf{Cover}(G,F)\land A\in\On&\implies
+ F(A)=G(\operatorname{Restrict}(F,A)).
+\end{split}
+\]
+It assumes coverage; it does not conclude it or identify $F$ with the
+union graph.
+Exported statement:
+\begin{center}
+\small\pedestalstmt{thm_transfinite_recursion_equation}.
+\end{center}
+\item \texttt{thm\_transfinite\_recursion\_uniqueness}:
+\[
+\begin{split}
+&\operatorname{RecursionLaw}(F,G,\On)\land\operatorname{RecursionLaw}(H,G,\On)\\
+&\quad\land\operatorname{GraphAgree}(F,H)\land A\in\On\\
+&\quad\implies
+ \operatorname{Restrict}(F,A)=\operatorname{Restrict}(H,A)\land F(A)=H(A).
+\end{split}
+\]
+This is pointwise equality on $\On$, not an unguarded equality of arbitrary
+graphs that might contain irrelevant elements.
+Exported statement: {\small \pedestalstmt{thm_transfinite_recursion_uniqueness}}.
+\item \texttt{thm\_von\_neumann\_hierarchy\_by\_transfinite\_recursion}:
+put $P(V,A)=\bigcup\{y\mid\exists b\in A,\ y=\power(V(b))\}$ and
+$\mathsf{Step}=\operatorname{VonNeumannStepG}$. The statement is the
+conjunction (quantified over $F,V,A$)
+\[
+\begin{split}
+(\forall b,\ b\notin\operatorname{Dom}(F))&\implies\mathsf{Step}(F)=\emptyset,\\
+\bigl(V(A)=\mathsf{Step}(F)\land\operatorname{Dom}(F)=A
+ &\land\operatorname{FamEqOver}(F,V,A)\bigr)\\
+&\implies
+ \mathsf{Step}(F)=P(V,A)\land V(A)=P(V,A).
+\end{split}
+\]
+Here $\operatorname{FamEqOver}(F,V,A)$ says that $F$ and $V$ agree at every index in $A$.
+The exported step equation is
+\begin{sloppypar}\small\noindent
+\pedestalstmt{thm_von_neumann_hierarchy_by_transfinite_recursion}.
+\end{sloppypar}
+\end{enumerate}
+
+\begin{theorem}[Ordinary transfinite recursion on $\On$]
+Let $G:\V\to\V$ be a specified total class function on sets, in ordinary
+NBG with Replacement. There is a unique function graph
+$F$ with domain exactly $\On$, containing only ordered pairs, such that
+\[
+\forall\alpha\in\On,\qquad
+F(\alpha)=G(F\upharpoonright\alpha).
+\labeltagd{thm}{nbgTransfiniteRecursionOn}
+\]
+It is the union of the set-sized approximation graphs. This is a
+mathematical theorem; the corresponding kernel statement is
+\texttt{thm\_transfinite\_recursion}, not the conditional exports above.
+\end{theorem}
+\begin{proof}
+This is the theorem on transfinite recursion with set-valued stages of the
+induction and recursion chapter, with the marker pair $(x,y)_D$ of MKTD1A in place of the
+Kuratowski pair. The proof given there needs only two properties of a pair of sets: it is a set,
+and it determines its components. The classes formed in that proof
+quantify only over sets, with $G$ as a parameter, so the comprehension of
+NBG is enough.
+
+\emph{Union of the approximations.} There $F$ is the class of the pairs that belong to
+some approximation. An ordinary function graph has no other elements, so $F$ is the union
+of the approximations and contains only ordered pairs.
+
+\emph{Coverage.} For $\alpha\in\On$ let $h$ be the approximation on $\alpha+1$. Then
+$F(\alpha)=h(\alpha)$ and $F\upharpoonright\alpha=h\upharpoonright\alpha$.
+This proves the ordinary interpretation of $\mathsf{Cover}(G,F)$;
+it is a separate mathematical argument, not a consequence of \texttt{thm\_transfinite\_recursion\_equation}.
+
+\emph{Uniqueness.} Two solutions agree at every $\alpha\in\On$ by the cited theorem. Both have
+the domain $\On$ and contain only pairs, so they are equal. The graph and domain conditions
+matter: equality on $\On$ alone does not identify arbitrary classes.
+For such pure set-valued graphs $F,H$, $\operatorname{GraphAgree}(F,H)$ follows. At a common
+defined argument equality of values determines pair membership; if
+exactly one graph is defined its set value differs from the other's
+default $\V$; if neither is defined neither contains a pair there.
+Non-pair objects belong to neither graph. MKTD1A now derives this
+% no-pedestalstmt: thm_approx_coherence_on_overlap -- The induction and recursion chapter displays it.
+% no-pedestalstmt: thm_recursion_graph_unique -- The induction and recursion chapter displays it.
+agreement law in entry \texttt{thm\_class\_function\_agreement}. Entries \texttt{thm\_approx\_coherence\_on\_overlap} and \texttt{thm\_recursion\_graph\_unique} apply it to
+approximation coherence and uniqueness of a solution graph, respectively. The agreement law is
+\begin{footnotesize}
+\begin{flushleft}
+\pedestalstmt{thm_class_function_agreement}
+\end{flushleft}
+\end{footnotesize}
+\end{proof}
+
+\paragraph{Mathematical application to the hierarchy.}
+For a set $f$, the domain of $f$ and its represented second components
+are sets (Replacement using the tagged projections). At a domain
+argument, the value is a union of a set of these components, hence a
+set. Replacement, powersets and Union therefore make
+\[
+\mathsf{Step}(f)=\bigcup\{\power(f(\beta)):\beta\in\operatorname{Dom}(f)\}
+\]
+a set. The pure graph of this operation on sets is a total class
+function, so the ordinary theorem constructs $V$ satisfying
+$V_\alpha=\bigcup_{\beta<\alpha}\power(V_\beta)$.
+Transfinite induction proves transitivity of every stage and
+$V_\beta\subseteq V_\alpha$ for $\beta<\alpha$:
+the empty stage is transitive, powersets of transitive sets are
+transitive, and unions of increasing transitive sets are transitive.
+At a successor, all earlier powersets lie in the final powerset in the
+union, giving $V_{\alpha+1}=\power(V_\alpha)$.
+At a nonzero limit, the indices $\beta+1$ are cofinal, giving
+$V_\lambda=\bigcup_{\beta<\lambda}V_\beta$. In particular
+$V_0=\emptyset$, $V_1=\{\emptyset\}$ and
+$V_2=\{\emptyset,\{\emptyset\}\}$.
+% no-pedestalstmt: thm_empty_recursion_approximation -- The induction and recursion chapter displays it.
+Entry \texttt{thm\_empty\_recursion\_approximation} supplies the empty approximation. The existence proof extends approximations at successors and assembles compatible earlier stages at limits. The global theorem \texttt{thm\_transfinite\_recursion} then supplies the solution once the chosen step generator is a total class function on $\V$.
+\input{END.tex}

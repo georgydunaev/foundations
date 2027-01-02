@@ -77,3 +77,21 @@ Claude wrote the following parts. Nobody else has read them yet.
   class, and the closure $T_a$ is constructed in one lemma of `150_ordinals.tex` instead of in three proofs.
 - **Lebesgue measure** is constructed in `270_measure_theory.tex`.
 - **Uniform integrability:** one approximation lemma in `280_functional_analysis.tex` serves three proofs.
+
+## Files split by topic, 2027-01-02
+
+The text was moved without changes, except for headings, introductions and the sections on trees. The rows of the table above name
+the files as they were; the reviews hold for the moved text too.
+
+| Old file | Now |
+|---|---|
+| `010_logic.tex` | `010_logic.tex`, `012_object_language.tex`, `014_incompleteness.tex`, `016_completeness_of_F.tex`; unprinted drafts in `drafts/logic_drafts.tex` |
+| `130_classes_as_types.tex` | `130_classes_as_types.tex`, `133_lists.tex`, `134_functions_as_classes.tex`, `135_sigma_pi.tex`, `136_polynomial_functors.tex`, `137_m_types.tex`, `138_w_types.tex` |
+| `131_class_polynomial_trees.tex` | `131_class_polynomial_trees.tex`, `139_trees_in_MKTD1A.tex` |
+| `150_ordinals.tex` | `150_ordinals.tex`, `151_cardinals.tex`, `152_recursion_principles.tex`, `153_order_types.tex`, `154_universes.tex` |
+| `199_languages.tex` | `199_languages.tex`, `201_simply_typed_fragment.tex` |
+| `250_topology.tex` | `250_topology.tex`, `251_compactness.tex` |
+| `280_functional_analysis.tex` | `280_functional_analysis.tex`, `281_weak_compactness_L1.tex` |
+
+In `136` to `138` the closure of a universe is now one lemma (`lem:tree_universe`) with a short proposition for each type. The M-types
+come before the W-types, because the general model of W-types is a part of the M-type.

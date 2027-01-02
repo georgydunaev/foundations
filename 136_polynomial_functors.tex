@@ -1,0 +1,115 @@
+\def\topic{Polynomial functors}
+\input{BEGIN.tex}
+% no-pedestalstmt: def_class_universe -- Displayed in 100_class_theory.tex.
+\section{Polynomial functors}
+\label{sec:polynomial_WM}
+An M-type consists of trees that may have infinite branches; a W-type consists of the
+well-founded ones among them. Both are determined by a
+\emph{signature}: a collection $A$ of node labels and, for every
+$a\in A$, a collection $B(a)$ of branch indices. A node labelled $a$
+has exactly one child for each $b\in B(a)$. This section treats what both kinds have in common: the
+functor of a signature, its algebras and coalgebras, and the size of the sets of finite words. Then
+Section~\ref{sec:M_types} treats M--types and Section~\ref{sec:W_types} treats W--types. In these three sections $A$ and
+every $B(a)$ are sets; Section~\ref{sec:class_polynomial_trees} allows
+a proper class of labels, and Section~\ref{sec:WM_MKTD1A} compares the definitions of MKTD1A.
+
+\subsection{Algebras and coalgebras of a polynomial functor}
+The signature determines the \emph{polynomial functor} on sets
+\[
+P_B(X)=\sum_{a\in A}X^{B(a)}=\{(a,s):a\in A,\ s:B(a)\to X\},
+\quad
+P_B(u)(a,s)=(a,u\circ s)\quad(u:X\to Y).
+\]
+Postcomposition preserves identities and composites, so
+$P_B(\mathrm{id}_X)=\mathrm{id}_{P_B(X)}$ and
+$P_B(v\circ u)=P_B(v)\circ P_B(u)$.
+
+\begin{definition}[Algebras and coalgebras]
+A \emph{$P_B$-algebra} is a set $X$ with a map $\alpha:P_B(X)\to X$.
+A morphism $(X,\alpha)\to(Y,\beta)$ is a map $u:X\to Y$ with
+$u\circ\alpha=\beta\circ P_B(u)$. Dually, a \emph{$P_B$-coalgebra} is
+a set $X$ with a map $\gamma:X\to P_B(X)$, and a morphism
+$(X,\gamma)\to(Y,\gamma')$ is a map $u$ with
+$\gamma'\circ u=P_B(u)\circ\gamma$. An algebra is \emph{initial} if it
+has exactly one morphism into every algebra. A coalgebra is
+\emph{final} if every coalgebra has exactly one morphism into it.
+\end{definition}
+
+\begin{lemma}[Lambek, for $P_B$]
+\label{lem:lambek_polynomial}
+The structure map of an initial $P_B$-algebra, and that of a final
+$P_B$-coalgebra, is a bijection. (The general form for an arbitrary
+endofunctor is Lemma~\ref{lem:lambek}.)
+\end{lemma}
+\Proof
+Let $(W,\sigma)$ be initial. Since $(P_B(W),P_B(\sigma))$ is an
+algebra, there is a morphism $u:W\to P_B(W)$, that is,
+$u\circ\sigma=P_B(\sigma)\circ P_B(u)$. Then $\sigma\circ u$ is a
+morphism from $(W,\sigma)$ to itself:
+\[
+(\sigma\circ u)\circ\sigma
+=\sigma\circ P_B(\sigma)\circ P_B(u)
+=\sigma\circ P_B(\sigma\circ u).
+\]
+The identity is another such morphism, so initiality gives
+$\sigma\circ u=\mathrm{id}_W$. Consequently
+$u\circ\sigma=P_B(\sigma\circ u)=\mathrm{id}_{P_B(W)}$. The coalgebra
+case is the dual argument.
+\Done
+
+Both carriers are therefore fixed points, $P_B(X)\cong X$. Being a
+fixed point does not determine them: in Example~\ref{ex:streams}, for
+$S\neq\emptyclass$, the initial algebra is empty while the final coalgebra
+is not. The
+defining property of a W-type is initiality, that of an M-type
+finality.
+
+\subsection{What a set model of the rules must provide}
+The rules of both types are those of Martin-L\"of type theory, for a universe
+$\Un$. Judgmental equality is written $\equiv$. The signature $A$, $B$
+is an implicit parameter of all constructors and eliminators. In the set models $\Un$-typed objects are sets, families of types are
+families of sets, and judgmental equality is equality.
+\begin{itemize}
+\item A model of the M--rules is a final $P_B$-coalgebra $(M,\delta)$
+(Theorem~\ref{thm:M_final_coalgebra}).
+\item A model of the W--rules is an initial $P_B$-algebra $(W,\sigma)$, with
+$\sup(a,s)=\sigma(a,s)$, for which dependent recursion into any family
+of sets $(E(w))_{w\in W}$ holds
+(Theorems~\ref{thm:Wcomp} and~\ref{thm:general_W_recursion}).
+\item The formation rules conclude $\mathrm M:\Un$ and $\W:\Un$. This needs more than
+sethood: the carriers must be members of the chosen universe. The next subsection gives a sufficient condition.
+\end{itemize}
+
+\subsection{Universes that contain the finite words}
+\label{sec:WM_universe}
+\begin{definition}[universe for trees]
+\label{def:tree_universe}
+A \emph{universe for trees} is a transitive set $\Un$ with $\omega\in\Un$ such that
+\begin{enumerate}
+\item $x,y\in\Un$ implies $\{x,y\}\in\Un$, and $x\in\Un$ implies $\power x\in\Un$;
+\item $\bigcup_{i\in I}X_i\in\Un$ for every set family $(X_i)_{i\in I}$ with $I\in\Un$ and every $X_i\in\Un$.
+\end{enumerate}
+\end{definition}
+A wellorderable set universe in the sense of \texttt{def\_class\_universe} with $\omega\in\Un$ is an example: the
+\texttt{Pairful} and \texttt{Powerful} clauses give the first condition, and
+Proposition~\ref{prop:tight_universe_indexed_union} gives the second.
+
+\begin{lemma}[Closure of a universe for trees]
+\label{lem:tree_universe}
+Let $\Un$ be a universe for trees and $X,Y\in\Un$. Then every subset of $X$, the product $X\times Y$ and the function set $Y^X$ belong to
+$\Un$. If $A\in\Un$ and every $B(a)\in\Un$, then
+\[
+C=\sum_{a\in A}B(a)\in\Un\qquad\text{and}\qquad C^{<\omega}=\bigcup_{n<\omega}C^n\in\Un.
+\]
+\end{lemma}
+\Proof
+A subset of $X$ is an
+element of $\power X\in\Un$, and $\Un$ is transitive. Pairing and
+indexed unions give binary unions. With Kuratowski
+pairs, $X\times Y\subseteq\power\power(X\cup Y)$ and $Y^X\subseteq\power(X\times Y)$, so both belong to $\Un$.
+For each $a\in A$, transitivity gives $a\in\Un$, pairing gives
+$\{a\}\in\Un$, and hence $\{a\}\times B(a)\in\Un$.
+The union indexed by $A$ gives $C\in\Un$. Each $n\in\omega$ belongs to $\Un$, so $C^n\in\Un$, and the union indexed by $\omega$ gives
+$C^{<\omega}\in\Un$.
+\Done
+\input{END.tex}
