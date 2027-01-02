@@ -306,18 +306,8 @@ principle. For each $x\in\W$ there is a least transitive set $T_x$
 containing $x$ as an element, and $T_x\subseteq\W$.
 \end{lemma}
 \begin{proof}
-Form $B_0=\{x\}$ and $B_{n+1}=\bigcup B_n$ for $n<\omega$, and put
-$T_x=\bigcup\{B_n:n<\omega\}$. The sequence exists by the already
-proved transfinite-recursion theorem restricted to $\omega$; its rule
-uses only the preceding term. Thus this step does not assume membership
-recursion. Pairing and union make each term a set, and Infinity,
-set-image, and union make $T_x$ a set.
-
-If $z\in T_x$, then $z\in B_n$ for some $n$, so every member of $z$
-belongs to $B_{n+1}\subseteq T_x$. Thus $T_x$ is transitive. A transitive
-class containing $x$ contains every $B_n$ as a subclass, by induction on
-$n$, and therefore contains $T_x$. Finally, transitivity of $\W$ and
-$x\in\W$ give $B_n\subseteq\W$ for every $n$, hence $T_x\subseteq\W$.
+Lemma~\ref{lem:predecessor_closure} for membership on $\V$ gives $T_x$; it uses recursion on $\omega$ only. Since
+$\W$ is transitive and $x\in\W$, minimality gives $T_x\subseteq\W$.
 \end{proof}
 
 \begin{theorem}[Membership recursion on W]
@@ -332,39 +322,9 @@ Every restriction in this equation is a set graph. The assertion does not
 require the global regularity axiom $\W=\V$.
 \end{theorem}
 \begin{proof}
-An approximation is a set function $p$ with a transitive domain
-$D\subseteq\W$ such that
-$p(t)=G(p\restriction t)$ for every $t\in D$. The restrictions are sets
-by heredity. Two approximations agree on their common domain: if their
-disagreement class were nonempty, foundedness on $\W$ would give a
-member $t$ with no earlier disagreement. Both transitive domains contain
-every member of $t$, so the restrictions at $t$ agree. Applying $G$
-contradicts disagreement at $t$.
-
-We prove by induction on $\W$ that an approximation exists on $T_x$.
-Suppose this is known for every $y\in x$. Compatibility makes the
-approximation $p_y$ on $T_y$ unique. The set-image principle therefore
-collects $\{p_y:y\in x\}$ into a set; no choice of local solutions is
-needed. Its union $q$ is a set function with transitive domain
-$D=\bigcup_{y\in x}T_y$. For each $t\in D$, one of the $p_y$ contains
-$t$ and every member of $t$ in its domain, so compatibility gives
-$q(t)=G(q\restriction t)$. Thus $q$ is an approximation, and $x\subseteq D$.
-
-If $x\in D$, retain $q$. Otherwise adjoin the single pair
-$(x,G(q\restriction x))$. The enlarged domain $D\cup\{x\}$ is
-transitive, and the old equations remain valid: no member of $D$ has
-$x$ as a member, by transitivity of $D$. The new equation at $x$ holds
-by construction. In either case the resulting transitive domain contains
-$x$, hence contains $T_x$ by minimality. Restricting the graph to $T_x$
-gives the required approximation. This completes the induction.
-
-Let $F$ collect the pairs belonging to some approximation. Comprehension
-quantifies over set graphs, and compatibility makes this class a function
-with domain $\W$. The approximation on $T_x$ agrees with $F$ on $x$
-and at $x$, so $F\restriction x$ is a set and the recurrence holds.
-If $F_1,F_2$ both satisfy the recurrence, induction on $\W$ makes them
-agree: agreement on the members of $x$ gives equal restricted graphs and
-then equal values at $x$. This proves uniqueness.
+This is Theorem~\ref{thm:setlike_class_recursion} for $A=\W$, the membership relation on $\W$ and $H(x,g)=G(g)$. Membership
+is founded on $\W$ by the corollary above. It is set-like, because the transitivity of $\W$ gives
+$P_x=\{y\in\W:y\in x\}=x$. So each $F\restriction x$ is a set graph, and the two recursion equations are the same.
 \end{proof}
 
 \begin{axiom}[reformulation of regularity/epsilon induction axiom]
