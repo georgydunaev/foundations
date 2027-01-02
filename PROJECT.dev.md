@@ -8,6 +8,9 @@ Workspace rules: `/botworkspace/AGENTS.md`. Definitions used by the book's Obeli
 - **The book** `001_foundations.tex`: preamble `000_preamble.tex`, chapters `0NN_*.tex` to
   `3NN_*.tex` included with `\input`, bibliography `references.bib`. Only files reachable from
   `001_foundations.tex` are part of the book.
+- **Drafts** that the book does not print: `drafts/logic_drafts.tex`. No file inputs it.
+- **One topic in one file.** A new topic gets a file and a section of its own. The order of the book is the order in
+  `001_foundations.tex`, not the numbers of the files.
 - **Separate books** in subfolders, split from the main book on 2026-11-28. Each one is
   `<folder>/<folder>.tex` and reuses `000_preamble.tex`, `BEGIN.tex` and `END.tex` through
   `\def\mypath{../}`. They were drafted by an automated assistant and are not formalised in

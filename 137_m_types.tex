@@ -1,0 +1,204 @@
+\def\topic{M-types}
+\input{BEGIN.tex}
+\section{M--types}
+\label{sec:M_types}
+An M-type is a final coalgebra of a polynomial functor (Section~\ref{sec:polynomial_WM}). This section states its rules
+\cite{vandenberg-demarchi-mtypes} and proves them for the set of trees that are described by finite addresses. Coinduction then lets us
+establish equality of trees by exhibiting a relation preserved by
+observation.
+
+\subsection{Rules}
+Below, $\mathrm{M}$ abbreviates $\mathrm{M}_{(x:A)}B(x)$.
+\begin{prooftree}
+\AxiomC{$A:\Un$\quad\quad$x:A\vdash B(x):\Un$}
+\RightLabel{M--form}
+\UnaryInfC{$\mathrm{M}_{(x:A)}B(x):\Un$}
+\end{prooftree}
+\begin{prooftree}
+\AxiomC{$m:\mathrm{M}$}
+\RightLabel{M--root}
+\UnaryInfC{$\mathrm{root}(m):A$}
+\end{prooftree}
+\begin{prooftree}
+\AxiomC{$m:\mathrm{M}$\quad\quad$b:B(\mathrm{root}(m))$}
+\RightLabel{M--child}
+\UnaryInfC{$\mathrm{child}(m,b):\mathrm{M}$}
+\end{prooftree}
+\begin{prooftree}
+\AxiomC{$\begin{array}{c}
+X:\Un\qquad x:X\\
+y:X\vdash \ell(y):A\qquad y:X,\ b:B(\ell(y))\vdash n(y,b):X
+\end{array}$}
+\RightLabel{M--corec}
+\UnaryInfC{$\mathrm{corec}(\ell,n,x):\mathrm{M}$}
+\end{prooftree}
+\begin{prooftree}
+\AxiomC{(premises of M--corec)\quad\quad$b:B(\ell(x))$}
+\RightLabel{M--comp}
+\UnaryInfC{$\begin{array}{c}
+\mathrm{root}(\mathrm{corec}(\ell,n,x))\equiv\ell(x):A\\
+\mathrm{child}(\mathrm{corec}(\ell,n,x),b)\equiv\mathrm{corec}(\ell,n,n(x,b)):\mathrm{M}
+\end{array}$}
+\end{prooftree}
+The second equation is well typed because of the first.
+Uniqueness of corecursion is stated with the identity type: if
+$h:X\to\mathrm{M}$ satisfies both equations of M--comp in place of
+$\mathrm{corec}(\ell,n,{-})$, then
+$\prod_{(x:X)}\mathrm{Id}_{\mathrm{M}}(h(x),\mathrm{corec}(\ell,n,x))$.
+Together $\mathrm{root}$ and $\mathrm{child}$ form the destructor
+$\delta(m)=(\mathrm{root}(m),\,b\mapsto\mathrm{child}(m,b))$, and
+$(\ell,n)$ is a coalgebra $x\mapsto(\ell(x),\,b\mapsto n(x,b))$.
+
+\subsection{Model by finite addresses}
+Fix a set $A$ and a set family $(B(a))_{a\in A}$. Put
+\[
+C=\sum_{a\in A}B(a),\qquad
+C^{<\omega}=\bigcup_{n<\omega} C^n.
+\]
+Elements of $C^{<\omega}$ are finite words; the empty word is $\epsilon$,
+and concatenation is denoted by $pq$. A letter $(a,b)$ records the
+parent label as well as its branch index, so overlapping branch sets do
+not cause ambiguity.
+
+\begin{definition}[Trees described by finite addresses]
+Let $M_B$ consist of the partial functions $t:C^{<\omega}\rightharpoonup A$
+with domain $D_t$ satisfying:
+\begin{enumerate}
+\item $\epsilon\in D_t$;
+\item $D_t$ is prefix closed;
+\item if $p\in D_t$ and $c\in C$, then
+\[
+pc\in D_t\iff c=(t(p),b)\text{ for some }b\in B(t(p)).
+\]
+\end{enumerate}
+These are conditions on a subset of $C^{<\omega}\times A$, so powerset
+and separation make $M_B$ a set. In particular $M_B=\emptyclass$ if
+$A=\emptyclass$. Partial functions here are ordinary functional graphs;
+their values are used only on their stated domains.
+\end{definition}
+
+For $t\in M_B$, let $a=t(\epsilon)$. For each $b\in B(a)$ define its
+subtree $t_b$ by
+\[
+D_{t_b}=\{q:(a,b)q\in D_t\},\qquad t_b(q)=t((a,b)q).
+\]
+The tree axioms immediately give $t_b\in M_B$. Thus the destructor is
+\[
+\delta:M_B\longrightarrow P_B(M_B),\qquad
+\delta(t)=(a,b\mapsto t_b).
+\]
+In the notation of the rules, $\mathrm{root}(t)=t(\epsilon)$ and
+$\mathrm{child}(t,b)=t_b$.
+
+\subsection{Soundness of the rules}
+\begin{lemma}[Grafting and decomposition]
+The destructor $\delta$ is bijective. Its inverse sends $(a,s)$, where
+$s:B(a)\to M_B$, to the tree with root label $a$ and subtrees $s(b)$.
+\end{lemma}
+\Proof
+Define $t$ on the set
+\[
+D_t=\{\epsilon\}\cup
+\{(a,b)q:b\in B(a),\ q\in D_{s(b)}\}
+\]
+by $t(\epsilon)=a$ and $t((a,b)q)=s(b)(q)$.
+Each nonempty address has a unique first letter and suffix, so this
+is well defined. Prefix closure and the exact-child condition follow
+at the root from the indexing set $B(a)$, and below it from the
+corresponding conditions on each $s(b)$. Hence $t\in M_B$, with
+$\delta(t)=(a,s)$. Conversely, decomposing any tree and grafting its
+subtrees recovers every nonempty address and its label, as well as the
+root. The constructions are inverse.
+\Done
+
+\begin{theorem}[Final coalgebra and corecursion]
+\label{thm:M_final_coalgebra}
+For every set $X$ and map $\gamma:X\to P_B(X)$ there is exactly one
+$h:X\to M_B$ satisfying
+\[
+\delta\circ h=P_B(h)\circ\gamma,
+\qquad P_B(h)(a,s)=(a,h\circ s).
+\]
+Thus $(M_B,\delta)$ is a final coalgebra for $P_B$ on sets.
+For a coalgebra $\gamma(x)=(\ell(x),\,b\mapsto n(x,b))$ this interprets
+M--corec and M--comp by $\mathrm{corec}(\ell,n,x)=h(x)$.
+\end{theorem}
+\Proof
+Write $\gamma(x)=(a_x,s_x)$, where $s_x:B(a_x)\to X$.
+Starting from a state $x$, define the state reached at a finite address
+recursively on its length. The empty address reaches $x$. If $p$ reaches
+$y$, then precisely the letters $(a_y,b)$ with $b\in B(a_y)$ are
+admissible next, and $p(a_y,b)$ reaches $s_y(b)$. A word whose prefix
+is inadmissible remains inadmissible. This is finite recursion with
+unique transitions, and replacement collects the reached states on
+each length; union over $\omega$ collects all valid addresses.
+
+Label each valid address by $a_y$ for its reached state $y$. The result
+$t_x$ satisfies the tree axioms by construction. Its root label is $a_x$,
+and its subtree at $b$ is $t_{s_x(b)}$, because both use the identical
+transition rule starting from $s_x(b)$. Thus $h(x)=t_x$ satisfies the
+coalgebra equation. Replacement gives a set function $h$.
+
+If $k:X\to M_B$ satisfies that equation, its root at $x$ has label
+$a_x$ and its $b$-subtree is $k(s_x(b))$. Induction on address length
+therefore proves that $k(x)$ and $t_x$ have exactly the same admissible
+addresses of each length and the same labels there. Every address is
+finite, so their graphs coincide. Consequently $k=h$.
+The proof uses no selection of an infinite path and no choice function.
+\Done
+
+\begin{theorem}[Coinduction by bisimulation]
+Let $R\subseteq M_B\times M_B$ have the following property: whenever
+$t\mathrel R u$, their root labels agree, say with value $a$, and
+$t_b\mathrel R u_b$ for every $b\in B(a)$. Then $t\mathrel R u$
+implies $t=u$. In particular, equality is the largest such relation.
+\end{theorem}
+\Proof
+For any related pair, the root labels agree. Inductively, equal labels
+at a common address give exactly the same admissible next letters.
+At each of those letters the corresponding subtrees are again related,
+so their labels agree by the hypothesis. Induction on length proves
+identical address domains and labels at every finite level. The trees
+are their graphs on finite addresses, hence are equal. Equality itself
+has the stated property, proving the final assertion.
+\Done
+
+\subsection{Examples}
+If $A$ is empty there can be no root. If every $B(a)$ is empty, the only
+address in any tree is the root, and observation identifies $M_B$ with $A$.
+In contrast, one label $a$ with $B(a)=\omega$ gives a unique tree with a
+child at every natural-number index at every node. Deleting its child at
+index zero violates the exact-child condition even if the remaining
+addresses are prefix closed.
+
+\begin{example}[Streams and the difference from finite trees]
+\label{ex:streams}
+Let $A=S$ be a set of labels and $B(a)=\{0\}$ for every $a\in S$.
+A tree then has exactly one address at each length, so reading successive
+labels identifies $M_B$ with the stream set $S^\omega$. The destructor
+reads the first label and the tail. If $S$ is nonempty, a constant stream
+exists, while the initial algebra is empty (Section~\ref{sec:W_types}): there is no
+nullary label with which to start. If $S=\emptyclass$, both sets are
+empty. Thus algebraic and coalgebraic fixed points have different
+universal properties, even for the same polynomial functor.
+\end{example}
+
+\begin{example}[The same stream from two state spaces]
+Take labels $\{0,1\}$ with one branch each. One coalgebra outputs its bit
+$i$ and moves to $1-i$. A second outputs $n\bmod 2$ and moves to $n+1$.
+Let $u_i$ and $v_n$ be their respective unfoldings. The relation
+$\{(u_{n\bmod 2},v_n):n\in\omega\}$ pairs streams with equal heads.
+Taking tails gives the pair indexed by $n+1$, since
+$1-(n\bmod 2)=(n+1)\bmod 2$. Coinduction gives $u_0=v_0$.
+\end{example}
+
+\subsection{The carrier inside a universe}
+\begin{proposition}[M--formation]
+\label{prop:M_universe}
+Let $\Un$ be a universe for trees (Definition~\ref{def:tree_universe}). If $A\in\Un$ and every $B(a)\in\Un$, then $M_B\in\Un$.
+\end{proposition}
+\Proof
+A tree is a functional graph contained in $C^{<\omega}\times A$, so
+$M_B\subseteq\power(C^{<\omega}\times A)$. Lemma~\ref{lem:tree_universe} gives $M_B\in\Un$.
+\Done
+\input{END.tex}

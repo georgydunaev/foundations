@@ -6,12 +6,12 @@ This section repairs the simply typed part of the preceding proposal and proves 
 interpretation, strong normalization and confluence. The last subsection adds the Booleans.
 
 \subsection{A completed checker for the simple fragment}
-The application clause above exposes a genuine gap: if $g$ has type
+The application clause of the definition of $\TypeOf$ (Definition~\ref{def:TypeOf}) exposes a genuine gap: if $g$ has type
 $\alpha\to\beta$ and $t$ has a different type $\gamma$, it still returns
 $\Some(\beta)$. Thus it recognizes a codomain, not a well-typed
 application. We now complete this part of the proposal under an explicit
 syntax convention. The result concerns simple types, not the dependent
-type checker named in the preceding section.
+type checker named before that proposal.
 
 Take atomic types, arrow types, and product types as freely generated
 finite syntax trees, with syntactic equality of types and decidable equality

@@ -7,7 +7,7 @@ The finite-address construction extends to a proper class of labels when
 every label is a set and every branch fibre is a set. The carriers may
 then be proper classes, although each individual tree remains a set.
 This gives an intermediate model for the larger class-valued proposal
-in the preceding section.
+at the end of Section~\ref{sec:W_types}.
 
 \subsection{Local assumptions and class operations}
 Work in classical NBG with the ordinary set axioms, including Pairing,
@@ -261,6 +261,7 @@ contradicts its being a counterexample.
 \Done
 
 \subsection{Scope and a proper-class example}
+\label{sec:class_trees_scope}
 \begin{example}[A proper class of nullary labels]
 Take $A=\V$ and $B(a)=\emptyclass$ for every $a$. Every tree consists
 of its root, with its chosen set label. Thus
@@ -276,7 +277,7 @@ to these proper carriers.
 
 When $A$ is a set, Replacement collects the specified set fibres and
 their tagged union is a set. The finite-address graphs and foundedness
-condition then give exactly the preceding section's set constructions,
+condition then give exactly the set constructions of Sections~\ref{sec:M_types} and~\ref{sec:W_types},
 using the same pair and word coding. The class universal properties
 also allow proper-class target algebras and source coalgebras; their
 maps still have set values at each argument.
@@ -306,9 +307,7 @@ The following proof establishes the additional size assertion.
 
 \begin{proposition}[Universe closure of tagged tree encodings]
 \label{prop:tagged_tree_universe_closure}
-Let $U$ satisfy the set-universe hypotheses of
-Proposition~\ref{prop:WM_universe_closure}: transitivity, $\omega\in U$,
-pairing, powersets and specified indexed unions. Suppose $A\in U$ and
+Let $U$ be a universe for trees (Definition~\ref{def:tree_universe}). Suppose $A\in U$ and
 $B(a)\in U$ for $a\in A$. Both the ordinary finite-address W- and
 M-carriers and their tagged encodings belong to $U$. The encoding and
 decoding graphs also belong to $U$.
@@ -318,7 +317,7 @@ In particular this holds for a wellorderable set universe of
 \end{proposition}
 \begin{proof}
 We use the subset, product and unary-union closure already proved in
-Proposition~\ref{prop:WM_universe_closure}. We also need image closure:
+Lemma~\ref{lem:tree_universe}. We also need image closure:
 if $D\in U$ and $f$ is a specified function with $f(i)\in U$, then
 \[
 f[D]=\bigcup_{i\in D}\{f(i)\}\in U.
@@ -341,7 +340,7 @@ $X,Y\in U$. Thus both construction and component recovery preserve
 membership. This argument uses the actual marker formula, not just
 abstract pair injectivity.
 
-The preceding universe proposition gives $C\in U$ and
+The same lemma gives $C\in U$ and
 $T=C^{<\omega}\in U$. Encode a word by the recursion defining $E$.
 Induction on its length, using pair closure, gives $E(w)\in U$ for
 every $w\in T$. Image closure gives $L=E[T]\in U$.
@@ -361,7 +360,7 @@ Each $\widehat t\subseteq Q$ belongs to $U$, and any carrier of such
 codes is a subset of $\power(Q)$, which belongs to $U$.
 In particular the encoded W- and M-carriers belong to $U$.
 The inverse on these carriers takes values in the ordinary carriers,
-which belong to $U$ by Proposition~\ref{prop:WM_universe_closure}.
+which belong to $U$ by Propositions~\ref{prop:M_universe} and~\ref{prop:W_universe}.
 The two transport graphs are subsets of the products of the respective
 carriers, so also belong to $U$. Injectivity of word and pair encodings
 shows that decoding after encoding and encoding after decoding are

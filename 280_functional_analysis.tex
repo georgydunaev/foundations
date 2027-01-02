@@ -3,7 +3,7 @@
 \section{Functional analysis}
 \label{sec:functional_analysis}
 
-\paragraph{Foundations used.} This section uses only the core and the numbers of Section~\ref{sec:numbers}: every space has a set-sized carrier, and families indexed by a proper class are avoided. Zorn's lemma (proved below as Lemma~\ref{lem:zorn}), dependent choice, countable choice and the existence of ultrafilters are used below. The examples on $[0,1)$, $[0,1]$ and $\mathbb R$ use Lebesgue measure (Theorem~\ref{thm:lebesgue_measure}). It demonstrates that the classical results needed for Dunford--Pettis compactness are available in the core without leaving it. No theorem of this section is displayed from the prover, and no formal proof of the Dunford--Pettis criteria is claimed. For some of the classical prerequisites the prover has separate theory files over the rules of MKTD3 (\texttt{texts/functional\_analysis} in its repository): the theorems of Baire, Hahn--Banach and Riesz, uniform boundedness, the open mapping theorem and the closed graph theorem. They use their own definitions, of normed spaces over a complete ordered field for instance, and take excluded middle and the choice principles that they need, Zorn's lemma among them, as named premises; the proofs below do not depend on them.
+\paragraph{Foundations used.} This section uses only the core and the numbers of Section~\ref{sec:numbers}: every space has a set-sized carrier, and families indexed by a proper class are avoided. Zorn's lemma (proved below as Lemma~\ref{lem:zorn}), dependent choice, countable choice and the existence of ultrafilters are used below. The examples on $[0,1)$, $[0,1]$ and $\mathbb R$ use Lebesgue measure (Theorem~\ref{thm:lebesgue_measure}). It demonstrates that the classical results needed for Dunford--Pettis compactness are available in the core without leaving it. No theorem of this section is displayed from the prover. The Dunford--Pettis criteria follow in Section~\ref{sec:weak_compactness_L1}. For some of the classical prerequisites the prover has separate theory files over the rules of MKTD3 (\texttt{texts/functional\_analysis} in its repository): the theorems of Baire, Hahn--Banach and Riesz, uniform boundedness, the open mapping theorem and the closed graph theorem. They use their own definitions, of normed spaces over a complete ordered field for instance, and take excluded middle and the choice principles that they need, Zorn's lemma among them, as named premises; the proofs below do not depend on them.
 
 This section specifies a setting for the intended applications to
 Dunford--Pettis compactness. The spaces here have set-sized carriers and
@@ -18,12 +18,6 @@ proof chooses a sequence of vectors, functions, sets or functionals with
 stated properties. Some individual results need
 less, as their proofs indicate. This convention does not strengthen
 the assumptions of the separate countable-choice metric theorem.
-
-The companion manuscript on the Dunford--Pettis theorem is not included
-in this checkout. The development below proves the finite-measure criterion
-in both sequential and topological forms, together with its analytic
-prerequisites. It does not
-reconstruct that missing manuscript or assert a formalization of the criterion in Obelisk.
 
 \subsection{Linear structure and topology}
 Fix the scalar field $\mathbb{K}=\mathbb{R}$ or $\mathbb{C}$. A
