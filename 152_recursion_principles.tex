@@ -1,0 +1,300 @@
+\def\topic{Induction and recursion principles}
+\input{BEGIN.tex}
+\section{Various induction and recursion principles}
+\subsection{Induction principles}
+\begin{note}[successor--inductive (Peano--inductive) classes and $\omega$ as the $\subseteq$--minimal successor--inductive class]
+% no-pedestalstmt: def_inductive_class -- Expanded in the display for the successor-inductive predicate.
+% no-pedestalstmt: def_successor -- Expanded in the display for successor and induction.
+Because several distinct induction principles appear in class theory (countable Peano successor--induction, transfinite $\in$--induction on ordinals, and $\power$--induction on well--founded sets), the predicate $\mathrm{Ind}(X)$ (Entry \texttt{def\_inductive\_class} in the Obelisk index) uses ``inductive'' in its narrowest possible sense, namely \textbf{successor--inductive} (or \textbf{Peano--inductive} / $0$--successor--closed). With the successor of \texttt{def\_successor}, this reads
+\[
+\mathrm{Succ}(a) \eqdef a \cup \{a\},\qquad
+\mathrm{Ind}(X) \iffdef (\emptyclass \in X) \land (\forall (a:\Class),\ (a \in X) \implies (\mathrm{Succ}(a) \in X)).
+\]
+% no-pedestalstmt: def_omega -- The text gives the membership biconditional in the notation of this chapter.
+% no-pedestalstmt: thm_omega_inductive -- The assertion is written inline as Ind(omega).
+By its definition $\forall (x:\Class),\ (x \in \omega) \iff (\forall (Q:\Class),\ \mathrm{Ind}(Q) \implies (x \in Q))$ (Entry \texttt{def\_omega}) together with $\mathrm{Ind}(\omega)$ (Entry \texttt{thm\_omega\_inductive}), $\omega$ is not only the smallest successor--inductive ordinal, but also the \textbf{$\subseteq$--minimal (least) element among all successor--inductive classes in the subclass ($\subseteq$) order}:
+\[
+\mathrm{Ind}(\omega) \land \forall (Q:\Class),\ \mathrm{Ind}(Q) \implies (\omega \subseteq Q),
+\]
+which directly expresses simple countable mathematical (Peano) induction up to $\omega$.
+\end{note}
+\begin{proposition}[The least successor-inductive class and Infinity]
+\label{thm:omega_set_limit}
+Assume MK comprehension, empty set, pairing, union, and heredity.
+The class
+\[
+\omega=\{x:\forall Q,\ \mathrm{Ind}(Q)\implies x\in Q\}
+\]
+is successor-inductive and is contained in every successor-inductive
+class. It is a transitive class of ordinal sets. If additionally
+Infinity supplies a successor-inductive set, then $\omega$ is a set
+ordinal and is a nonzero limit ordinal. Conversely, sethood of this
+$\omega$ supplies the set required by Infinity.
+\end{proposition}
+\begin{proof}
+Every successor-inductive class contains zero, so $0\in\omega$.
+If $a\in\omega$, every such class contains $a$ and therefore its
+successor $a\cup\{a\}$. Pairing and union make that successor a set,
+so it belongs to $\omega$ by comprehension. The definition also gives
+the asserted minimality.
+
+Zero is an ordinal, and the successor of an ordinal set is an ordinal
+set: it is a transitive set of ordinal sets, so the ordinal
+characterization applies. Thus $\On$ is successor-inductive and
+minimality gives $\omega\subseteq\On$. For transitivity put
+\[
+T=\{a\in\omega:a\subseteq\omega\}.
+\]
+Zero belongs to $T$. If $a\in T$, then its successor belongs to
+$\omega$ and is a subclass of $\omega$, because both $a\subseteq\omega$
+and $a\in\omega$ hold. Thus $T$ is successor-inductive. Minimality
+gives $\omega\subseteq T$, proving transitivity of $\omega$.
+
+If $D$ is a successor-inductive set, minimality gives $\omega\subseteq D$,
+and heredity makes $\omega$ a set. Its transitivity and containment
+in $\On$ make it an ordinal set. It is nonempty because it contains
+zero. For each $a\in\omega$, its successor belongs to $\omega$ and
+contains $a$, so $a\in\bigcup\omega$. Transitivity gives the reverse
+inclusion, hence $\omega=\bigcup\omega$ is a nonzero limit ordinal.
+Finally, if $\omega$ is a set, its already proved successor-inductiveness
+is itself a witness to Infinity.
+\end{proof}
+MKTD1A postulates that $\omega$ is a set (\texttt{axm\_omega\_is\_set}: \pedestalstmt{axm_omega_is_set}) and checks that it is a set ordinal as \texttt{thm\_omega\_in\_ordinals}:
+\[
+\pedestalstmt{thm_omega_in_ordinals}
+\]
+\begin{proposition}[From set regularity to class foundedness]
+\label{thm:set_regularity_class_foundedness}
+Assume Infinity, pairing, union, heredity, set-image, class comprehension,
+and the set-valued ordinal recursion theorem in the induction and
+recursion chapter. Then ordinary set
+regularity, namely that every nonempty set has a membership-minimal
+element, is equivalent to foundedness of membership on $\V$: every
+nonempty class has a membership-minimal element.
+\end{proposition}
+\begin{proof}
+Only the forward implication needs proof. Let $S$ be a nonempty class
+and choose $a\in S$. By Lemma~\ref{lem:predecessor_closure} for membership on $\V$ there is
+a transitive set $T$ with $a\in T$. That lemma uses only recursion on $\omega$ and the stated
+set-formation axioms, not membership induction or the regularity conclusion being established.
+
+The class $D=S\cap T$ is a nonempty set by heredity, since $a\in D$.
+Set regularity supplies $m\in D$ with $m\cap D=\emptyclass$.
+If $z\in m\cap S$, then $m\in T$ and transitivity give $z\in T$,
+so $z\in m\cap D$, a contradiction. Hence $m\cap S=\emptyclass$,
+as required. Conversely, apply class foundedness to each nonempty set.
+\end{proof}
+This bridge permits a proof stated with set regularity to use a minimal
+element of a proper class only after the additional set-closure
+prerequisites have been supplied. The ordinal comparison proofs earlier
+in this chapter instead use foundedness built into their ordinal
+definition; they do not need this global regularity principle.
+\begin{corollary}[induction on a transitive and well--founded by membership relation class]
+\[
+(\Tr(K))
+\land
+(\E\mathrm{\ Fr\ }K)
+\implies
+(
+((K\cap(\power A))\subclass A)
+\implies
+(K\subclass A)
+)
+\]
+\end{corollary}
+\begin{proof}
+Apply \myref{thm:Rind} to membership. Transitivity of $K$ says exactly
+that every member of any $x\in K$ again lies in $K$. For a set $x$,
+all membership predecessors of $x$ lie in $A$ exactly when $x\subseteq A$,
+which is the condition $x\in\power A$. Thus the relational induction
+hypothesis becomes precisely the displayed hypothesis.
+\end{proof}
+MKTD1A checks this induction for every transitive class $K$ (\texttt{thm\_transitive\_class\_induction}, displayed below with the ordinals).
+There regularity supplies the foundedness, so it is not a hypothesis. The two corollaries below on $\On$ and on an ordinal class
+$\beta$ are its cases $K=\On$ and $K=\beta$.
+\begin{corollary}[Epsilon induction and foundedness]
+Membership is founded on $\V$ if and only if, for every class $A$,
+\[
+((\power A)\subclass A)
+\implies
+(\V\subclass A).
+\]
+Here $\power A$ consists of the set subclasses of $A$, even when $A$
+is proper. The converse concerns the induction principle for all classes
+$A$, not one particular instance of the implication.
+\end{corollary}
+\begin{proof}
+The class $\V$ is transitive: members of sets are sets. Also
+$\power A\subseteq\V$ by the definition of powerclass. Foundedness
+on $\V$ therefore makes the preceding corollary applicable with
+$K=\V$, giving the forward implication.
+
+Conversely, assume the displayed induction principle for every class.
+Let $S\subseteq\V$ have no membership-minimal element, so every
+$x\in S$ has some $y\in S\cap x$. Put $A=\V\setminus S$.
+We show $\power A\subseteq A$. If $x\in\power A$, then $x$ is a
+set and $x\subseteq A$. Were $x\in S$, the absence of minimal elements
+would supply $y\in S\cap x$, contradicting $x\subseteq A$.
+Thus $x\notin S$, and, since $x$ is a set, $x\in A$.
+Induction gives $\V\subseteq A$, forcing $S=\emptyclass$. This is
+exactly foundedness as defined above: every subclass with no minimal
+element is empty. The argument uses class complements and set elements;
+it never treats a proper class as a member of itself or of $\V$.
+\end{proof}
+MKTD1A checks this equivalence as
+\texttt{thm\_epsilon\_induction\_iff\_regularity}:
+\begin{small}
+\begin{flushleft}
+\pedestalstmt{thm_epsilon_induction_iff_regularity}
+\end{flushleft}
+\end{small}
+\begin{corollary}[transfinite induction]
+\[
+((\On\cap(\power A))\subclass A)
+\implies
+(\On\subclass A)
+\]
+\end{corollary}
+\begin{proof}
+By \myref{thm:ordon}, $\On$ is transitive and membership is founded
+on it. Apply \myref{thm:Rind} with $R=\E$ and $K=\On$.
+\end{proof}
+\begin{corollary}[induction up to ordinal class $\beta$]
+Assume $\Ord(\beta)$. Then
+\[
+((\beta\cap(\power A))\subclass A)
+\implies
+(\beta\subclass A)
+\]
+\end{corollary}
+\begin{proof}
+By the definition of an ordinal class, $\beta$ is transitive and
+membership is founded on it. Apply the first corollary of this subsection
+with $K=\beta$. The proof does not require $\beta$ to be a set: every
+element considered in the induction is a set, even for a proper ordinal
+class such as $\On$.
+\end{proof}
+
+
+\subsection{Recursion on a set-like founded relation}
+The following generalization uses the class comprehension, Infinity,
+pairing, union, heredity, set-image, and ordinal-recursion principles used
+in the induction and recursion section. Global regularity is not needed:
+foundedness is imposed on the particular relation being used. Auxiliary
+graphs use ordinary Kuratowski pairs.
+
+\begin{definition}[Set-like relation]
+For $R\subseteq A\times A$ and $a\in A$, put
+\[
+P_a=\cc{b\in A}{bRa}.
+\]
+The relation is set-like on $A$ when each $P_a$ is a set. A subclass $D$
+of $A$ is predecessor-closed when $a\in D$ implies $P_a\subseteq D$.
+\end{definition}
+
+\begin{lemma}[Predecessor closure of an element]
+\label{lem:predecessor_closure}
+Let $R$ be set-like on $A$. For every $a\in A$ there is a least predecessor-closed class
+$T_a\subseteq A$ with $a\in T_a$, and $T_a$ is a set.
+\end{lemma}
+\begin{proof}
+By recursion on $\omega$ put
+\[
+B_0=\{a\},\qquad B_{n+1}=\bigcup\{P_b:b\in B_n\},\qquad
+T_a=\bigcup\{B_n:n<\omega\}.
+\]
+This uses recursion on $\omega$ only, not recursion on $R$, and no foundedness.
+Since $R$ is set-like, set-image and union make each $B_n$ a set, and then also $T_a$.
+The predecessors of a member of $B_n$ belong to $B_{n+1}$, so $T_a$ is predecessor-closed.
+A predecessor-closed class that contains $a$ contains every $B_n$, by induction on $n$, and hence $T_a$.
+\end{proof}
+For membership on $\V$ we have $P_x=x$, and ``predecessor-closed'' means ``transitive''. So
+every set $x$ is an element of a least transitive set $T_x$.
+
+\begin{theorem}[Set-valued recursion on a founded class]
+\label{thm:setlike_class_recursion}
+Let $R$ be founded and set-like on $A$, and let
+$H:A\times\V\to\V$ be a class function. There is a unique class
+function $F:A\to\V$ such that
+\[
+F(a)=H(a,F\restriction P_a)\qquad(a\in A).
+\]
+\end{theorem}
+\begin{proof}
+Let $T_a$ be the least predecessor-closed set that contains $a$
+(Lemma~\ref{lem:predecessor_closure}).
+
+An approximation is a set function $p$ on a predecessor-closed set
+$D\subseteq A$ satisfying $p(t)=H(t,p\restriction P_t)$ for $t\in D$.
+Any two approximations agree on their common domain. Otherwise an
+$R$-minimal disagreement has all its predecessors in both domains, with
+equal values there, and hence equal values after applying $H$, a
+contradiction.
+
+Founded induction now constructs an approximation on $T_a$. Suppose the
+unique approximations $p_b$ on $T_b$ exist for all $b\in P_a$.
+Set-image on the set $P_a$ collects these graphs, and their union $q$ is
+a set function by compatibility. Its domain
+$D=\bigcup_{b\in P_a}T_b$ is predecessor-closed and contains $P_a$;
+compatibility also preserves all its recursion equations. If $a\in D$,
+retain $q$. Otherwise adjoin $(a,H(a,q\restriction P_a))$. The domain
+remains predecessor-closed, and old equations are unaffected because
+no member of $D$ has $a$ as a predecessor. Restrict to $T_a$, which is
+contained in this domain by minimality. This gives the desired
+approximation. The induction used here follows from a minimal
+counterexample, or equivalently from \myref{thm:RindAlt}.
+
+Collecting all approximation pairs by class comprehension produces $F$.
+Compatibility makes it a function, and the solutions on $T_a$ give its
+domain and equation. Each restriction to $P_a$ is part of such a set
+approximation. Finally, a minimal disagreement between two class solutions
+is impossible by the same argument, proving uniqueness.
+\end{proof}
+\iffalse
+\subsection{older Inductions and recursions thms}%
+There exist unique class--function rec, such that:
+\[
+\mbox{rec}:(V\times V\to V)\to(V\to V)
+\]
+\[
+\mbox{rec}(H) = H\ \circ\ (\mbox{rec}(H)\restriction_-)
+\]
+%\pagebreak
+\fi
+\begin{theorem}[Ordinal ranks for a set-like founded relation]
+Under the preceding assumptions, a founded set-like relation $R$ on $A$
+has a unique class function $r:A\to\On$ satisfying
+\[
+r(a)=\sup\{r(b)+1:bRa\}.
+\]
+In particular, $bRa$ implies $r(b)<r(a)$. Conversely, for any relation
+on a class $A$, existence of a class function $q:A\to\On$ with
+$bRa\Rightarrow q(b)<q(a)$ implies foundedness. The converse does not
+require set-likeness.
+\end{theorem}
+\begin{proof}
+For a set function graph $g$ whose range consists of ordinals, let the
+recursion step be the supremum of the successors of its values; use zero
+on other inputs. Replacement makes that successor collection a set, and
+its union is an ordinal, including zero for the empty collection.
+The preceding recursion theorem therefore gives a set-valued function.
+Founded induction shows that all its values are ordinals and that it
+satisfies the displayed equation: predecessor values are ordinals, so
+the intended branch of the recursion step applies. Uniqueness follows
+from the same recursion theorem. Each $r(b)+1$ is at most $r(a)$, giving
+strict increase along every $R$-edge.
+
+Conversely, let $S$ be a nonempty subclass of $A$. The nonempty class
+of ordinal sets $q[S]$ has a least element by the least-member property
+of $\On$. Take $a\in S$ with that value.
+If $b\in S$ and $bRa$, then $q(b)<q(a)$, contradicting minimality.
+Thus $a$ has no predecessor in $S$, proving foundedness.
+\end{proof}
+
+The rank need not be injective: two distinct minimal points both have
+rank zero. It measures the depth of a relation, whereas the subsequent
+collapse recovers its entire predecessor structure and therefore needs
+extensionality. For membership on $\W$, the equation specializes to the
+ordinal rank introduced in the recursion chapter, not its separate
+left-addition depth convention.
+\input{END.tex}

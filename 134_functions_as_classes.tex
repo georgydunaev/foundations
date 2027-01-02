@@ -1,0 +1,441 @@
+\def\topic{Functions and relations as classes}
+\input{BEGIN.tex}
+\section{Functions and relations as classes}
+\label{sec:functions_as_classes}
+This subsection records class operations and compares two canonical family
+encodings. A relation is a class of encoded set pairs. A family may use
+several entries in a fiber to represent a proper-class value, so relational
+composition and family evaluation must not be interchanged without checking
+the representation. In a comprehension $\cc{(x,y)}{\dots}$ or
+$\ccc{x,y}{(x,y)}{\dots}$ the variables $x,y$ range over sets, here and in the
+subsections on $\Sigma$-- and $\Pi$--types. The historical conversion laws below explicitly return
+to semisingleton fibers and total union evaluation.
+
+%\section{Relational basics}
+\subsection{Family basics}
+\iffalse %OUTDATED
+%нету "неопределённого" значения
+\begin{definition}[value]
+\[
+F(a)\eqdef\union\cc{s}{(a,s)\in F}
+\]
+\end{definition}
+\fi %OUTDATED
+%2
+\iffalse %it doesn't matter whether it is set or class, bad!
+%Also functions are now relations too!
+\begin{definition}[relational domain]
+\[
+\dom(R)\eqdef\cc{a}{\exists b,\ (a,b)\in R}
+\]
+\end{definition}
+\begin{definition}[functional Domain]%WRONG: \Dom(F)\eqdef\dom(F)
+\[
+\dom(R)\eqdef\cc{a}{\exists (b\set),\ (a,b)\in R}
+\]
+\end{definition}
+\fi %OUTDATED
+%3
+\iffalse %OUTDATED %"relational"
+\begin{definition}[relational range]
+\[
+\ran(R)\eqdef\cc{b}{\exists a,\ (a,b)\in R}
+\]
+\end{definition}
+\fi %OUTDATED
+\iffalse bad
+\begin{definition}[functional Range]
+\[
+\Ran(F)\eqdef\cc{F(a)}{a\in\Dom(F)}
+\]
+\end{definition}
+\fi
+%4
+\begin{definition}[restriction]%OK
+\[
+F\restriction A\eqdef\cc{(a,s)\in F}{a\in A}
+\]
+\end{definition}
+%5
+\begin{definition}[image]%relational image]
+\[
+\image_R(A)\eqdef\ran(R\restriction A),\qquad
+\ran(R)=\cc{b}{\exists a,\ (a,b)\in R}.
+\]
+\end{definition}
+\iffalse
+\begin{definition}[functional Image]
+\[
+\Image_F(A)\eqdef\Ran(F\restriction A)
+\]
+\end{definition}
+\fi
+%6
+\iffalse %OUTDATED (it doesn't work with families)
+\begin{definition}[relational composition]
+\[
+R \circ S \eqdef \cc{(x,z)}{\exists y,\ (x,y)\in S \land (y,z)\in R}
+\]
+\end{definition}
+\fi %OUTDATED
+\begin{definition}[composition]%functional composition]
+\[
+F \circ G \eqdef \cc{(x,z)}{x \in \Dom(G) \land (G(x),z)\in F}
+\]% z may be either a singleton subset of a proper value, or a value.
+\end{definition}
+%7
+\iffalse %OUTDATED (probably already defined [as class])
+\begin{definition}[class of all sets]
+\[
+\V\eqdef\cc{x}{\top}%x\any
+\]
+\end{definition}
+\fi %OUTDATED
+\begin{definition}[membership class]
+\[
+\E\eqdef\cc{(x,y)}{x\in y}
+\]
+\end{definition}
+\begin{definition}[identity class]
+\iffalse
+\[
+\I\eqdef\cc{(x,x)}{x\any}
+\]
+\fi
+\[
+\I\eqdef\ccc{x}{(x,x)}{\top}
+\]
+\end{definition}
+%8
+\iffalse %OUTDATED
+\begin{definition}[relational transposition]
+\[
+R^\top\eqdef\cc{(y,x)}{(x,y)\in R}
+\]
+\end{definition}
+\fi %OUTDATED
+\begin{notation}[containment relation]
+\[
+\invE \eqdef \E^\top=\cc{(y,x)}{x\in y}
+\]
+\end{notation}
+\begin{definition}[transposition]%functional transposition]
+\[
+F^\intercal\eqdef\cc{(F(x),x)}{x\in \dom(F)}
+\]
+\end{definition}
+
+\subsection{Family}
+A family combines its domain with the chosen fibre representation.
+Section~\ref{sec:axioms} defines the encoding with a set value stored
+directly, and the section on evaluation in the part on alternatives compares
+it with the semisingleton encoding.
+\iffalse %OUTDATED
+\begin{definition}[family]
+Def is ommited!
+\end{definition}
+
+\begin{definition}[domain]%WRONG it is Dom.
+\[
+\dom(F)\eqdef \cc{x}{\exists b,\ (x,b)\in F}
+\]
+\end{definition}
+
+\begin{definition}[value]% again, no "undefined" case
+\[
+F(x) \eqdef \bigcup\cc{c}{((x,c)\in F)}
+\]
+\iffalse
+\[
+F(x) \eqdef \cc{w}{\exists b, (w\in b) \land ((x,b)\in F)}
+\]
+
+% It may have sense to generalize value, but (x,b)\in F \dots
+% what can be done if b is a proper class?
+% if (x,b) = ({0}\times x)\cup({1}\times b), then
+% \dots. wait! Family is already a generalisation for the same purpose!
+(small idea:
+\[
+?\eqdef \bigcup^Q\limits_{Q\subclass \power Q} Q.
+\]
+)
+\dots
+\fi
+\end{definition}
+\fi %OUTDATED
+
+\subsection{Lambda--abstraction}
+%BADRecall:
+%\[
+%\cc{(x,t)}{(x\in A)}
+%= \cc{p}{\exists x, (p = (x,t)) \land (x\in A)}
+%\]
+\begin{baddefinition*}[set--valued abstraction]
+This graph abstraction represents set values. It applies when $t$ is
+set-valued on $A$; proper-class values require another encoding:
+\[
+(x\in A \mapsto t)
+\eqbaddef
+\ccc{x}{(x,t)}{(x\in A)}
+\clabeltagd{def}{setvaluedabstraction}
+\]
+Here $x$ is bound on both sides of the equality.
+%a binder
+\end{baddefinition*}
+
+In each of the following abstractions, $x$ is not free in the fixed domain $A$,
+and the auxiliary variable $b$ is distinct from $x$ and fresh for $A,t$.
+Rename auxiliary variables before substitution whenever needed.
+
+\begin{definition}[OUTDATED class--valued abstraction]
+\[
+(x\in A \mapsto t)
+\eqdef
+\ccc{x,b}{(x,b)}{(x\in A)\land (b \sss t)}
+\clabeltagd{def}{classvaluedabstraction-old}
+\]
+\end{definition}
+In the singleton-based variant, a set value is stored directly, while
+a proper-class value is represented by its singleton subclasses:
+\begin{definition}[class--valued abstraction]
+\[
+(x\in A \mapsto t)
+\eqdef
+\ccc{x,b}{(x,b)}{
+(x\in A)\land
+(
+%\lif\
+((t\set)\land(b=t))
+\lor
+%\ \lthen\
+((t\proper)\land(b\singleton)\land(b\subset t))
+)
+}
+\clabeltagd{def}{classvaluedabstraction}
+\]
+\end{definition}
+
+%\mathclap{#1}
+\iffalse
+%\ |^x\ \ \smash{\stackrel{x}{|}}
+
+\newlength{\heightofhw}
+\settoheight{\heightofhw}{$
+\vphantom{
+\left\{\,
+\middle|
+2\  \middle|^{1} |^1 \middle|\ 3\,
+\right\}
+}$
+}
+
+%\fontsize{0.04\textheight}{0.04\textheight}
+%\the\heightofhw
+%\measuredelimiter{
+\[
+\left(
+jjj
+\left\{\,
+\middle|
+2\  \middle|^{1} |^1 \middle|\ 3\,
+\right\}
+\right)
+\]
+%}
+\fi
+
+% \def\delimsize{\middle}
+%\heightof{ }
+% \rule{width}{height} to match exact height
+% \scalebox{0.8}{}
+% q:BTerm
+% q:= (x.t)
+% lam q := cc (x. exists x, (p = (x,t)) \land (x\in A) )
+\subsection{Alpha--equivalence}
+
+Renaming the bound variable in an abstraction preserves its meaning,
+provided the new variable is fresh and the renaming avoids capture.
+This follows from the corresponding renaming property for class
+comprehension.
+
+\subsection{Beta--conversion}
+In this and the next calculation
+$(\lif\ \phi\ \lthen\ t_1\ \lelse\ t_2\ \lfi)$ is the conditional
+$\lifdep(\phi,t_1,t_2)$ defined with the Boolean type.
+
+
+\begin{theorem}[OUTDATED $\beta$--conversion]
+This historical theorem uses the earlier union-evaluation convention:
+\[
+F(x) \eqdef \bigcup\cc{c}{((x,c)\in F)}
+\]
+
+All auxiliary fibre variables below are chosen fresh for $A,t,a,F$;
+the inner abstraction uses a different variable $c$ from the outer fibre
+variable $b$. Let $A$ be a class term with $x$ not free in $A$, let
+$a$ be a set-valued argument term, and let substitution of $a$ for $x$
+avoid capture. The body value $t[a/x]$ may be a proper class. For the
+semisingleton abstraction,
+\[
+(x\in A \mapsto t)(a) = (\lif\ (a\in A)\ \lthen\ t[a/x]\ \lelse\ \emptyclass\ \lfi)
+\clabeltagd{thm}{fam--beta}
+\]
+\Proof
+\[
+(x\in A \mapsto t)(a)
+\]
+\[
+=
+\bigcup\cc{b}{((a,b)\in (x\in A \mapsto t))}
+\]
+\[
+=
+\bigcup\cc{b}{((a,b)\in \ccc{x,c}{(x,c)}{(x\in A)\land (c \sss t)})}
+\]
+\[
+=
+\bigcup\cc{b}{(a\in A)\land (b \sss t[a/x])}
+\]
+\[
+=
+\bigcup (\lif\ (a\in A)\ \lthen\ \cc{b}{(b \sss t[a/x])}\ \lelse\  \emptyclass\ \lfi)
+\]
+\[
+=
+(\lif\ (a\in A)\ \lthen\ \bigcup\cc{b}{(b \sss t[a/x])}\ \lelse\  \bigcup\emptyclass\ \lfi)
+\]
+\[
+=
+(\lif\ (a\in A)\ \lthen\ t[a/x]\ \lelse\ \emptyclass\ \lfi)
+\]
+\Done
+\end{theorem}
+The set-argument hypothesis is the scope in which the chosen set-pair
+encoding justifies identifying graph coordinates in this calculation.
+It does not restrict the represented body values to sets. An extension
+of the equation to proper-class arguments would require a specified
+pair encoding and evaluation law for those arguments. The empty result
+outside $A$ belongs to this local unguarded union convention.
+
+\subsection{Eta--conversion}
+\begin{theorem}[OUTDATED $\eta$--conversion]
+Assume that $F\subseteq\V\times\V$ uses canonical semisingleton fibers on
+its represented domain $A$, that is,
+\[
+(x,b)\in F\iff x\in A\land b\sss F(x)
+\qquad\text{for all sets }x,b,
+\]
+and in this local notation write $\dom(F)=A$. Choose the
+abstraction variable $x$ fresh for the class expressions $F$ and $A$;
+choose the fibre variables $b,c$ distinct from $x$ and fresh for those
+expressions. Thus $F$ remains a fixed family when the binder is introduced.
+The abstraction and evaluation use the same local semisingleton and
+unguarded union conventions as in the preceding theorem. Then
+\[
+(x\in \dom(F) \mapsto F(x))=F.
+\clabeltagd{thm}{fam--eta}
+\]
+\Proof
+\[
+(x\in \dom(F) \mapsto F(x))
+\]
+\[
+=\ccc{x,b}{(x,b)}{(x\in A)\land (b \sss F(x))}
+\]
+\[
+=\ccc{x,b}{(x,b)}{\left(x\in A\middle)\land \middle(b \sss \bigcup\cc{c}{((x,c)\in F)}\right)}
+\]
+\[
+=\ccc{x,b}{(x,b)}{\left(x\in A\middle)\land \middle(b \in \cc{c}{((x,c)\in F)}\right)}
+\]
+\[
+=\ccc{x,b}{(x,b)}{((x,b)\in F)}
+\]
+\[
+=F
+\]
+\Done
+\end{theorem}
+
+%\section{Class theory}
+%\section{Basic class--theoretic operations}
+\subsection{Relations and their induced operators}
+Fix set carriers $X,Y$ and a relation $R\subseteq X\times Y$.
+Write $R[A]=\{y\in Y:\exists x\in A,\ (x,y)\in R\}$ and
+$R^\top[B]=\{x\in X:\exists y\in B,\ (x,y)\in R\}$.
+The direct-image operator $R^{\rightarrow}:\power X\to\power Y$
+and inverse-image operator $R^{\leftarrow}:\power Y\to\power X$
+are the functions sending a subset to these respective images.
+They are functions even when $R$ is not functional: each subset has a
+uniquely specified image, though an individual point may have many outputs.
+The identity relation $I_X=\{(x,x):x\in X\}$ is a subset of
+$X\times X$, since both coordinates of each record belong to $X$.
+Restriction $R|_A$ retains exactly the records whose first coordinate
+belongs to $A$.
+
+\begin{theorem}[Images preserve unions]
+For $\mathcal M\subseteq\power X$ and
+$\mathcal N\subseteq\power Y$,
+\[
+R[\bigcup\mathcal M]=\bigcup R^{\rightarrow}[\mathcal M],
+\qquad
+R^\top[\bigcup\mathcal N]=\bigcup R^{\leftarrow}[\mathcal N].
+\]
+Neither functionality nor injectivity of $R$ is required.
+\end{theorem}
+\Proof
+Membership in the first left side means that some $A\in\mathcal M$
+contains an $x$ with $(x,y)\in R$. Equivalently, $y\in R[A]$ for
+some $A\in\mathcal M$, which is membership in the right side.
+Apply the same argument to $R^\top$ for the second equality.
+The empty indexing families give empty images on both sides.
+\Done
+
+The fixed set carriers ensure that all image values used as members of
+the right-hand families are sets. For arbitrary class relations an image
+can be proper, and a class graph cannot store that value as a member.
+An extension to that setting must use the family's class-value encoding
+or retain the quantified membership formulation instead.
+
+\begin{theorem}[Functional images of countable sets]
+If $M$ admits an injection $j:M\to\omega$ and $g$ is a set-valued
+class function, then $g[M]$ is countable, where only arguments in the
+domain of $g$ contribute to the graph image.
+\end{theorem}
+\Proof
+First $j[M]\subseteq\omega$ is a set by separation, and the inverse
+class function $j^{-1}$ on $j[M]$ has image $M$. Replacement therefore
+makes $M$ a set and then makes $g[M]$ a set. For each $y\in g[M]$, let $k(y)$
+be the least $j(x)$ among $x\in M\cap\dom(g)$ with $g(x)=y$. Such a natural
+number exists by the definition of image and well-ordering of $\omega$.
+If $k(y)=k(z)$, injectivity of $j$ identifies the two witnessing inputs,
+and functionality of $g$ gives $y=z$. Thus $k:g[M]\to\omega$ is
+injective. The empty image is included. Least witnesses avoid any appeal
+to a choice axiom.
+\Done
+
+The union--powerclass comparison
+$A\subseteq\power B\iff\bigcup A\subseteq B$ was proved in the
+union and intersection section. It is a statement about arbitrary classes;
+it is distinct from the set-carrier restrictions needed to form the
+image operators here.
+
+%%%%%%%%%%%%%%%%%%%%%%%%% END
+
+%Implementing f
+%\subsection{Axioms of $\Sigma$--types}
+%\begin{definition}(Union)
+%\[
+%\union A\eqdef\cc{x}{\exists a\in A: x\in a}
+%\]
+%\end{definition}
+%1
+
+%9
+%12
+%%14
+%\begin{definition}(Sigma--class)
+%\[
+%\]
+%\end{definition}
+\input{END.tex}

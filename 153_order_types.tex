@@ -1,0 +1,388 @@
+\def\topic{Order types and ordinal addition}
+\input{BEGIN.tex}
+\section{Order types and ordinal addition}
+\label{sec:order_types}
+This section represents well-ordered sets by ordinals: it collapses founded relations, proves the well-ordering theorem from a
+choice function, and defines ordinal addition.
+
+\subsection{Mostowski collapse}
+\begin{theorem}[Collapse of a set-like extensional founded relation]
+\label{thm:mostowski_collapse}
+Let $R\subseteq A\times A$ be founded and set-like. Assume it is
+extensional on $A$: $P_a=P_b$ implies $a=b$ for $a,b\in A$.
+There is a unique transitive class $M$ and a unique isomorphism
+\[
+\pi:(A,R)\longrightarrow(M,\in).
+\]
+If $A$ is a set, then $M$ is a set.
+\end{theorem}
+\begin{proof}
+Apply \ref{thm:setlike_class_recursion} with
+$H(a,g)=\operatorname{ran}(g)$ on set function graphs, extending it by
+the empty set on other inputs. Set-image makes these values sets.
+The result satisfies
+\[
+\pi(a)=\{\pi(b):bRa\}.
+\]
+We prove injectivity by founded induction on $a$, with the assertion
+quantified over \emph{every} $c\in A$: if $\pi(a)=\pi(c)$, then $a=c$.
+For $bRa$, equality of the displayed sets gives $dRc$ with
+$\pi(b)=\pi(d)$. The induction hypothesis at $b$ gives $b=d$, so
+$bRc$. Conversely, for $dRc$ equality gives some $bRa$ with the same
+image, and the same induction hypothesis gives $d=b$. Hence
+$P_a=P_c$, and extensionality gives $a=c$. No induction hypothesis at
+$c$ has been assumed.
+
+Let $M=\pi[A]$. The recursion equation makes $M$ transitive, and
+injectivity gives both directions of
+$bRa\iff\pi(b)\in\pi(a)$. Thus $\pi$ is the required isomorphism.
+If another isomorphism $\rho$ has transitive range, every member of
+$\rho(a)$ belongs to that range and so is $\rho(b)$ for some $b\in A$.
+The isomorphism property then gives
+$\rho(a)=\{\rho(b):bRa\}$. Recursion uniqueness yields $\rho=\pi$,
+and their ranges are equal. When $A$ is a set, set-image makes $M$ a set.
+\end{proof}
+
+\begin{example}[Why the class collapse needs set-likeness]
+Order a copy of $\On$ and adjoin one new greatest point. More explicitly,
+use the carrier $(\{0\}\times\On)\cup\{(1,0)\}$, order its first
+part by the ordinal coordinate, and put every member of that part below
+$(1,0)$. This is a founded extensional class order, but the greatest
+point has a proper class of predecessors. In a transitive collapse the
+point $(0,\alpha)$ would have image $\alpha$, by ordinal induction.
+The greatest point would therefore have image $\On$, which is proper
+and cannot be the value of a class function into $\V$. Thus dropping
+set-likeness would make the stated collapse theorem false.
+\end{example}
+
+\begin{corollary}[Ordinal type of a set well-order]
+\label{thm:set_wellorder_type}
+Every strictly well-ordered set $(X,R)$ with $R\subseteq X\times X$ is
+isomorphic to a unique ordinal set. Its isomorphism to that ordinal is unique.
+\end{corollary}
+\begin{proof}
+The predecessor sets are subclasses of the set $X$. They distinguish
+points: if $xRy$, then $x\in P_y$ but $x\notin P_x$.
+Thus the collapse theorem applies. Its image is a transitive set whose
+membership relation is a well-order, hence an ordinal set by definition.
+Any ordinal isomorphism is a collapse to a transitive range, so uniqueness
+also follows from that theorem.
+\end{proof}
+
+\begin{lemma}[Increasing maps do not shorten ordinals]
+If $e:\alpha\to\beta$ is strictly increasing between ordinal sets, then
+$\xi\leq e(\xi)$ for every $\xi<\alpha$, and $\alpha\leq\beta$.
+Consequently the order type of a subset of $\beta$ is at most $\beta$.
+\end{lemma}
+\begin{proof}
+By ordinal induction, for each $\eta<\xi$ we have
+$\eta\leq e(\eta)<e(\xi)$. Thus every member of $\xi$ belongs to
+$e(\xi)$, proving $\xi\subseteq e(\xi)$. If $\beta<\alpha$, applying
+this at $\xi=\beta$ contradicts $e(\beta)<\beta$.
+The increasing enumeration of a subset exists by its ordinal order type,
+so the same conclusion applies to it.
+\end{proof}
+
+\begin{theorem}[The least ordinal bound is an ordinal representative]
+Let $X$ be a set that injects into some ordinal set. For the primary
+ordinal-set definition, $\kappa=|X|$ is equinumerous with $X$ and is
+an initial ordinal: no smaller ordinal is equinumerous with $\kappa$.
+Moreover $|\kappa|=\kappa$.
+\end{theorem}
+\begin{proof}
+The nonempty class of candidate ordinal bounds has least member
+$\kappa$, so there is an injection $f:X\to\kappa$. Give its image
+$S$ the inherited well-order. Its ordinal type $\beta$ is at most
+$\kappa$ by the lemma. The isomorphism $S\to\beta$ composed with $f$
+is a bijection $X\to\beta$. Hence $\beta$ is a candidate bound and
+minimality gives $\kappa\leq\beta$. Thus $\beta=\kappa$ and the
+required bijection exists.
+
+If an ordinal $\gamma<\kappa$ received an injection from $\kappa$,
+composition with this bijection would make $\gamma$ a candidate for
+$X$, a contradiction. In particular no smaller ordinal is equinumerous
+with $\kappa$. The identity makes $\kappa$ its own candidate bound,
+and the preceding exclusion of smaller bounds gives $|\kappa|=\kappa$.
+\end{proof}
+MKTD1A checks, for proper classes too, that $|X|$ injects into $X$ (\texttt{thm\_cardinality\_injects}):
+\[
+\pedestalstmt{thm_cardinality_injects}
+\]
+The last sentence of the theorem is there \texttt{thm\_cardinality\_idempotent}, for every class; it is displayed above with
+the projection property.
+
+\begin{corollary}[Comparison of well-orderable sets]
+For well-orderable sets $X,Y$,
+\[
+X\preccurlyeq Y\iff |X|\leq|Y|.
+\]
+They are equinumerous exactly when $|X|=|Y|$.
+\end{corollary}
+\begin{proof}
+Transport an injection along the bijections to their ordinal representatives.
+If $|Y|<|X|$, such an injection contradicts the minimality of $|X|$.
+Conversely, ordinal inclusion gives an injection whenever
+$|X|\leq|Y|$. Equal representatives give a bijection by composition;
+a bijection gives injections in both directions and hence equality.
+\end{proof}
+MKTD1A checks both statements for all classes, with global choice in place of the well-orders. The second is there about
+injections in both directions instead of a bijection:
+\begin{footnotesize}
+\begin{flushleft}
+\texttt{thm\_class\_le\_iff\_cardinality\_sub}: \pedestalstmt{thm_class_le_iff_cardinality_sub}
+\par \texttt{thm\_cardinality\_eq\_iff}: \pedestalstmt{thm_cardinality_eq_iff}
+\end{flushleft}
+\end{footnotesize}
+
+\begin{remark}[The comparison convention needs its hypotheses]
+The earlier notation $X\prec Y$ was defined by
+$\neg(Y\preccurlyeq X)$. Under comparability this is equivalent to
+$X\preccurlyeq Y$ together with the failure of the reverse injection.
+Without comparability, two incomparable classes would satisfy both
+$X\prec Y$ and $Y\prec X$. Thus the notation is not an unconditional
+strict-order assertion in a setting without the stated size principles.
+For arbitrary classes one may instead explicitly use
+$X\preccurlyeq Y\land\neg(Y\preccurlyeq X)$ when that asymmetric
+meaning is intended.
+\end{remark}
+
+\begin{proposition}[When the two cardinality proposals agree]
+\label{prop:cardinality_proposals_agree}
+Write $c(K)$ for the primary ordinal-set definition and $d(K)$ for the
+predicate-indexed intersection over ordinal classes. If
+$K\preccurlyeq\On$, then $c(K)=d(K)$. If no injection
+$K\to\On$ exists, then
+\[
+c(K)=\On,\qquad d(K)=\V.
+\]
+In particular, an assumption giving $\V\preccurlyeq\On$ makes the two
+proposals agree for all classes.
+\end{proposition}
+\begin{proof}
+Every ordinal class is a subclass of $\On$, since its members are
+ordinal sets. If such a class $C$ is a proper subclass of $\On$, choose
+$\alpha\in\On\setminus C$. Ordinal comparison gives $C\subseteq\alpha$
+(the alternative $\alpha\subsetneq C$ would give $\alpha\in C$).
+Heredity makes $C$ a set. Thus the ordinal classes are precisely the
+ordinal sets and $\On$.
+
+If there is an ordinal-set bound for $K$, its least member belongs to
+both collections of bounds and is contained in all their members.
+Both intersections therefore give that least member. If the only
+ordinal-class bound is $\On$, then $d(K)=\On$ and the empty-candidate
+default also gives $c(K)=\On$. Finally, if $K$ does not inject into
+$\On$, it cannot inject into any ordinal class; the predicate-indexed
+intersection is then the empty intersection $\V$, whereas the primary
+formula explicitly intersects its empty-intersection value with $\On$.
+Every class embeds in $\V$ by inclusion, proving the last assertion.
+\end{proof}
+
+\subsection{Hartogs' bound and the set well-ordering theorem}
+This subsection additionally assumes Powerset. The bound is constructed
+without choice; a choice function enters only in the subsequent enumeration.
+
+\begin{theorem}[An ordinal too large to inject into a given set]
+\label{thm:hartogs_bound}
+For every set $X$ there is a least ordinal $\mathfrak h(X)$ which does
+not inject into $X$.
+\end{theorem}
+\begin{proof}
+All pairs $(B,R)$ with $B\subseteq X$ and $R\subseteq X\times X$
+form a set, by powerset and the ordinary set-product construction.
+Separate those with $R\subseteq B\times B$ for which $R$ is a strict
+well-order on $B$. Their unique
+ordinal types form a set $H$ by \ref{thm:set_wellorder_type} and
+set-image. An ordinal belongs to $H$ exactly when it injects into $X$:
+an order isomorphism supplies such an injection, and any injection
+transports the ordinal order onto its image in $X$.
+
+If $\alpha\in H$ and $\beta\in\alpha$, restrict the injection
+$\alpha\to X$ to $\beta$ to get $\beta\in H$. Thus $H$ is a
+transitive set of ordinals, hence itself an ordinal. It cannot inject
+into $X$, since that would give $H\in H$, contradicting ordinal
+irreflexivity. Every smaller ordinal is a member of $H$ and does inject
+into $X$. Set $\mathfrak h(X)=H$.
+\end{proof}
+In MKTD1A the class $H$ of the ordinals that inject into $X$ is defined for every class $X$ (\texttt{def\_successor\_cardinal}):
+\[
+\pedestalstmt{def_successor_cardinal}
+\]
+The theorem corresponds to two entries, \texttt{thm\_successor\_cardinal\_in\_on} and
+\texttt{thm\_set\_less\_than\_successor\_cardinal}:
+\[
+\pedestalstmt{thm_successor_cardinal_in_on}
+\]
+\[
+\pedestalstmt{thm_set_less_than_successor_cardinal}
+\]
+The kernel's proofs do not use this argument with sets of well-orders. They use limitation of size and Tarski's axiom; like the
+proof above, they do not use global choice. That $H$ is the least such ordinal follows from its definition: every smaller ordinal is a member of $H$.
+
+\begin{theorem}[Well-ordering from a choice function]
+If a set $X$ has a choice function $c$ on its nonempty subsets, then
+$X$ can be well-ordered. Conversely, a well-order of $X$ supplies such
+a choice function.
+\end{theorem}
+\begin{proof}
+Use transfinite recursion to select
+\[
+f(\alpha)=
+\begin{cases}
+c(X\setminus\operatorname{ran}(f\restriction\alpha)),
+ & X\setminus\operatorname{ran}(f\restriction\alpha)\ne\emptyclass,\\
+\emptyclass,&\text{otherwise}.
+\end{cases}
+\]
+The step is a set-valued rule on earlier set graphs, so the recursion
+theorem applies. If the remainder were nonempty at every
+$\alpha<\mathfrak h(X)$, these choices would be distinct members of
+$X$, giving an injection $\mathfrak h(X)\to X$, a contradiction.
+Let $\gamma<\mathfrak h(X)$ be the least stage with empty remainder.
+Before that stage the choices are distinct, and exhaustion says that
+they cover $X$. Hence $f\restriction\gamma$ is a bijection
+$\gamma\to X$. Transport the ordinal well-order along this bijection.
+The case $X=\emptyclass$ has $\gamma=0$.
+
+Conversely, send each nonempty subset of a well-ordered $X$ to its least
+element. Uniqueness and set-image give a choice function on the set
+$\power X\setminus\{\emptyclass\}$.
+\end{proof}
+
+\begin{corollary}[The strength of the set-size assumption]
+Under these set-formation assumptions, the following statements are
+equivalent: every set can be well-ordered; every set injects into an
+ordinal set; and every set $X$ has $|X|\in\On$ for the ordinal-set
+cardinality convention of this chapter. They are also equivalent to the
+axiom of choice for set-indexed families of nonempty sets.
+\end{corollary}
+\begin{proof}
+A set well-order gives an ordinal isomorphism; an injection into an ordinal
+pulls back a well-order. In the cardinality definition, the candidate
+class is nonempty exactly when such an injection exists. Its infimum is
+then its least member, an ordinal set; if it is empty, the value is the
+proper class $\On$. Properness follows because $\Ord(\On)$ together
+with sethood would give $\On\in\On$.
+
+Choice applied to all nonempty subsets of $X$ gives the choice function
+used above. Conversely, for a set-indexed family of nonempty sets,
+well-order their union and choose the least element of each member.
+The union is a set, and set-image collects the choices into a function.
+This proves the equivalence with set choice, without introducing a
+global choice function on proper classes.
+\end{proof}
+
+\subsection{Ordinal addition and the height convention}
+\label{sec:ordinal_addition}
+We use the set-valued transfinite-recursion theorem from the induction
+and recursion chapter, together with pairing, union, and set-image. That
+theorem does not use ordinal addition. The following construction therefore
+also supplies the arithmetic facts used later in that chapter's height
+discussion, despite their present placement in the book.
+
+The stages used in this recursion need no prior arithmetic. The successor
+$\alpha\cup\{\alpha\}$ is a transitive set of ordinal sets, hence an
+ordinal set. The union of a set of ordinals is likewise an ordinal set:
+it is transitive and contained in $\On$, and union supplies sethood.
+Every nonzero ordinal $\delta$ is either a successor or a nonzero limit.
+Indeed, if $\delta\ne\bigcup\delta$, choose
+$\eta\in\delta\setminus\bigcup\delta$. Ordinal comparison forces
+every member of $\delta$ to be at most $\eta$, since $\eta\in\xi\in\delta$
+would contradict the choice of $\eta$. Thus
+$\delta=\eta\cup\{\eta\}$, with unique predecessor $\eta$.
+Otherwise $\delta=\bigcup\delta$ is the limit case.
+
+\begin{theorem}[Ordinal addition by recursion]
+For each ordinal set $\alpha$, there is a unique class function
+$\beta\mapsto\alpha+\beta$ from $\On$ to $\On$ satisfying
+\[
+\begin{aligned}
+\alpha+0&=\alpha,\\
+\alpha+(\beta+1)&=(\alpha+\beta)\cup\{\alpha+\beta\},\\
+\alpha+\lambda&=\bigcup_{\beta<\lambda}(\alpha+\beta)
+   &&(\lambda\text{ a nonzero limit ordinal}).
+\end{aligned}
+\]
+Here $\beta+1$ in the recursion index denotes the already defined
+successor $\beta\cup\{\beta\}$. After addition has been constructed,
+the equation at the index $1$ identifies these two uses of $+1$.
+\end{theorem}
+\begin{proof}
+Specify a total step on set graphs as follows. For a function graph $p$
+with ordinal domain $\delta$ and ordinal values, return $\alpha$ if
+$\delta=0$, the successor of $p(\eta)$ if $\delta=\eta+1$, and
+$\bigcup\operatorname{ran}(p)$ if $\delta$ is a nonzero limit.
+Return zero on every other set input. The successor and union outputs
+are sets by pairing, union, and set-image; they are ordinals by the
+successor and union properties of ordinals. Hence this is a set-valued
+class-function step, and transfinite recursion supplies its unique
+solution on $\On$.
+
+Ordinal induction shows that every value of the solution is an ordinal.
+At each stage its preceding restriction therefore satisfies the intended
+branch of the step, proving all three equations. Conversely, any
+ordinal-valued solution of these equations satisfies the same total
+recursion, so uniqueness follows from the recursion theorem. The
+nonzero restriction on the limit clause is necessary: this book's
+limit convention includes zero, whose value is specified separately.
+\end{proof}
+MKTD1A defines the sum by iterating the successor map
+(\texttt{def\_ordinal\_sum}),
+\[
+\pedestalstmt{def_ordinal_sum}
+\]
+and checks the three equations as
+\texttt{thm\_ordinal\_sum\_zero}, \texttt{thm\_ordinal\_sum\_successor}
+and \texttt{thm\_ordinal\_sum\_limit}:
+\begin{footnotesize}
+\[
+\pedestalstmt{thm_ordinal_sum_zero}
+\]
+\begin{flushleft}
+\pedestalstmt{thm_ordinal_sum_successor}
+\end{flushleft}
+\begin{flushleft}
+\pedestalstmt{thm_ordinal_sum_limit}
+\end{flushleft}
+\end{footnotesize}
+The equation at the index $1$ is \texttt{thm\_ordinal\_sum\_one}:
+\[
+\pedestalstmt{thm_ordinal_sum_one}
+\]
+
+\begin{proposition}[Elementary addition identities]
+For every ordinal set $\beta$ and every finite ordinal $n$,
+\[
+0+\beta=\beta,\qquad 1+n=n+1.
+\]
+Assume Infinity for the assertions involving $\omega$, so that
+Proposition~\ref{thm:omega_set_limit} makes it a nonzero limit ordinal
+set. Then $1+\omega=\omega$, whereas $\omega+1$ is strictly greater
+than $\omega$.
+\end{proposition}
+\begin{proof}
+Induct on $\beta$ for the first identity. The zero and successor
+clauses preserve the equality. At a nonzero limit $\lambda$, the
+induction hypothesis gives $0+\lambda=\bigcup_{\beta<\lambda}\beta
+=\lambda$. Ordinary induction on $n$ gives $1+n=n+1$: the base
+is $1+0=1$, and each successor step takes the successor of both sides.
+Continuity at the nonzero limit $\omega$ then gives
+\[
+1+\omega=\bigcup_{n<\omega}(n+1)=\omega.
+\]
+The last equality follows because every finite ordinal belongs to a
+later finite successor and every member of a finite successor is finite.
+Finally $\omega+1=\omega\cup\{\omega\}$ properly contains $\omega$,
+since $\omega\notin\omega$.
+\end{proof}
+
+Thus left addition by $1$ preserves the bound $\omega$ used for depth
+in the recursion chapter, whereas the successor operation strictly
+increases every ordinal rank. MKTD1A checks the first identity of the
+proposition as \texttt{thm\_ordinal\_zero\_sum}:
+\[
+\pedestalstmt{thm_ordinal_zero_sum}
+\]
+Multiplication and exponentiation require separate recursions and are not
+implicit in this construction. Section~\ref{sec:cardinal_ordinal_arithmetic}
+carries them out and proves their laws.
+\input{END.tex}
