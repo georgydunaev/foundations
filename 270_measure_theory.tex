@@ -2,7 +2,7 @@
 \input{BEGIN.tex}
 \section{Measure theory}
 
-\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter): a measure space is a set, a $\sigma$-algebra of its subsets and a function on that $\sigma$-algebra, and the spaces $L^1$, $L^2$ and $L^\infty$ are sets of equivalence classes of set functions. The real and complex numbers are taken as given sets; this book does not construct them from $\omega$. The only choice principle used below is countable choice, in the proofs that $L^1$, $L^\infty$ and $L^2$ are complete; it is a consequence of the global choice of the core. The chapter demonstrates that the Lebesgue integral for a given measure, its convergence theorems and the completeness of these three spaces are built from sets alone. It does not construct Lebesgue measure on $\mathbb R$. Nothing in this chapter is formalised in Obelisk.
+\paragraph{Foundations used.} This section uses only the core and the numbers of Section~\ref{sec:numbers}: a measure space is a set, a $\sigma$-algebra of its subsets and a function on that $\sigma$-algebra, and the spaces $L^1$, $L^2$ and $L^\infty$ are sets of equivalence classes of set functions. The only choice principle used below is countable choice: for the completeness of $L^1$, $L^2$ and $L^\infty$, and for Lebesgue measure, whose construction also uses a compact interval. It demonstrates that the Lebesgue integral, its convergence theorems, the completeness of these three spaces and Lebesgue measure on $\mathbb R$ are built from sets alone. Nothing in this section is formalised in Obelisk.
 
 The functional-analytic applications require a specified measure space,
 not merely a collection called a sigma-algebra. The following conventions
@@ -59,11 +59,8 @@ that formulation gives complements by taking $B=\Omega$.
 
 Write $\sigma(\mathcal P)$ for the smallest sigma-algebra on
 $\Omega$ containing a family $\mathcal P$, and $\lambda(\mathcal P)$
-for the smallest Dynkin system on $\Omega$ containing it. These are
-intersections of all the corresponding families containing
-$\mathcal P$. Such collections are nonempty, since $\power\Omega$
-belongs to them. The earlier intersection results apply, with the
-common carrier $\Omega$ present in every family.
+for the smallest Dynkin system on $\Omega$ containing it. Both exist by
+Theorem~\ref{thm:closure_rules}.
 
 \begin{theorem}[Dynkin's $\pi$--$\lambda$ theorem]
 \label{thm:pi_lambda}
@@ -468,22 +465,51 @@ It is this pairing, rather than pointwise evaluation, that enters the
 weak-convergence statements of the following chapter. The arguments below derive
 completeness from the convergence theorems just proved.
 
+\subsection{The Hilbert space used by truncation}
+For the real or complex scalar field, define $L^2(\mu)$ to be the
+almost-everywhere classes of measurable functions with $\int|f|^2<\infty$.
+Put
+\[
+\langle f,g\rangle=\int f\overline g\,d\mu,
+\qquad \|f\|_2=\left(\int|f|^2\,d\mu\right)^{1/2}.
+\]
+Conjugation is omitted over the reals. The same measurable-null-set
+convention applies as for $L^1$.
+Here the angle brackets denote the $L^2$ inner product; over complex
+scalars it conjugates the second factor. The earlier $L^\infty$--$L^1$
+pairing $\int gf\,d\mu$ is bilinear and uses no conjugation.
+
+\begin{lemma}[Cauchy--Schwarz and the $L^2$ norm]
+The pairing is a well-defined inner product, linear in its first
+argument, and
+\[
+|\langle f,g\rangle|\leq\|f\|_2\|g\|_2,
+\qquad \|f+g\|_2\leq\|f\|_2+\|g\|_2.
+\]
+\end{lemma}
+\Proof
+The bound $2|f\overline g|\leq|f|^2+|g|^2$ proves integrability of
+the product. Linearity, conjugate symmetry, and independence of
+representatives follow from the integral. A nonnegative function has
+zero integral precisely when it is zero almost everywhere, so the
+pairing is positive definite on the quotient. If $\|g\|_2>0$, expand
+$0\leq\|f-cg\|_2^2$ with
+$c=\langle f,g\rangle/\|g\|_2^2$ to obtain Cauchy--Schwarz. If
+$\|g\|_2=0$, its equivalence class is zero and the result is immediate.
+Expanding $\|f+g\|_2^2$ and applying Cauchy--Schwarz gives the triangle
+inequality. Closure under sums follows already from
+$|f+g|^2\leq2|f|^2+2|g|^2$.
+\Done
+
 \subsection{Convergence and completeness}
-In this subsection we use Theorems~\ref{thm:monotone_convergence}
-and~\ref{thm:fatou}. These integral properties do not alter the earlier
-choices of class evaluation.
-A Banach space is a normed vector space complete for its norm metric.
-A Hilbert space is an inner-product space complete for the norm induced
-by its inner product.
-The completeness arguments below use countable choice to select
-measurable representatives of a sequence of almost-everywhere equivalence
-classes. Subsequence indices can be chosen as the least suitable natural
-numbers, so their recursive selection needs no additional dependent-choice
-principle. No other step of this chapter uses a choice principle. In
+These integral properties do not alter the earlier choices of class evaluation.
+Countable choice is used in this section only to select measurable
+representatives of a sequence of almost-everywhere equivalence
+classes, and in the construction of Lebesgue measure. In
 particular, the exceptional sets that belong to given measurable functions
 need not be chosen: they are explicit measurable sets, such as
 $\{|f_n|>g\}$ and $\{\limsup_n|f_n-f|>0\}$ in the proof of
-Theorem~\ref{thm:dominated_convergence}.
+Theorem~\ref{thm:dominated_convergence}. The least suitable indices serve for the choice of a subsequence.
 
 \begin{lemma}[Tail integrals and small sets]
 For $f\in L^1(\mu)$ on any positive measure space,
@@ -535,112 +561,104 @@ Thus the limsup of the $E_k$ is a measurable null set. Outside it,
 $|f_{n_k}-f|\leqslant2^{-k}$ eventually, which proves the assertion.
 \Done
 
-\begin{theorem}[Completeness of $L^1$]
-For any positive measure space, $L^1(\mu)$ is a Banach space.
-\end{theorem}
-\Proof
-Let $(f_n)$ be Cauchy in norm. Choose a subsequence $(f_{n_k})$ with
-$\|f_{n_{k+1}}-f_{n_k}\|_1\leqslant2^{-k}$, and choose measurable
-representatives. Monotone convergence applied to the partial sums gives
-\[
-\int_\Omega\sum_{k=1}^\infty
- |f_{n_{k+1}}-f_{n_k}|\,d\mu\leqslant1.
-\]
-Consequently this series is finite outside a measurable null set.
-There the telescoping series defines a finite limit $f$; put $f=0$
-on the exceptional set. This gives a measurable function, even when
-the measure is not complete, since the exceptional set is measurable.
-The pointwise bound
-\[
-|f|\leqslant |f_{n_1}|+
-\sum_{k=1}^\infty|f_{n_{k+1}}-f_{n_k}|
-\quad\text{almost everywhere}
-\]
-shows that $f\in L^1$. Moreover,
-\[
-\|f-f_{n_j}\|_1\leqslant\sum_{k=j}^\infty2^{-k}\longrightarrow0.
-\]
-The Cauchy property and the triangle inequality now imply that the
-whole sequence converges to $f$ in norm.
-\Done
-
-\begin{theorem}[Completeness of $L^\infty$]
-For any positive measure space, $L^\infty(\mu)$ is a Banach space.
-\end{theorem}
-\Proof
-Given a norm-Cauchy sequence, choose a subsequence with successive
-norm distances at most $2^{-k}$. For measurable representatives,
-the bounds $|f_{n_{k+1}}-f_{n_k}|\leqslant2^{-k}$ and the essential
-bound for $f_{n_1}$ hold simultaneously off a measurable null set:
-only countably many exceptional sets have been removed. The telescoping
-series converges uniformly on that complement to a bounded function.
-Extending the limit by zero on the exceptional set gives a measurable,
-essentially bounded function $f$ with
-$\|f-f_{n_j}\|_\infty\leqslant\sum_{k\geqslant j}2^{-k}$.
-As before, the original Cauchy sequence has the same norm limit.
-\Done
-
-\subsection{The Hilbert space used by truncation}
-For the real or complex scalar field, define $L^2(\mu)$ to be the
-almost-everywhere classes of measurable functions with $\int|f|^2<\infty$.
-Put
-\[
-\langle f,g\rangle=\int f\overline g\,d\mu,
-\qquad \|f\|_2=\left(\int|f|^2\,d\mu\right)^{1/2}.
-\]
-Conjugation is omitted over the reals. The same measurable-null-set
-convention applies as for $L^1$.
-Here the angle brackets denote the $L^2$ inner product; over complex
-scalars it conjugates the second factor. The earlier $L^\infty$--$L^1$
-pairing $\int gf\,d\mu$ is bilinear and uses no conjugation.
-
-\begin{lemma}[Cauchy--Schwarz and the $L^2$ norm]
-The pairing is a well-defined inner product, linear in its first
-argument, and
-\[
-|\langle f,g\rangle|\leq\|f\|_2\|g\|_2,
-\qquad \|f+g\|_2\leq\|f\|_2+\|g\|_2.
-\]
-\end{lemma}
-\Proof
-The bound $2|f\overline g|\leq|f|^2+|g|^2$ proves integrability of
-the product. Linearity, conjugate symmetry, and independence of
-representatives follow from the integral. A nonnegative function has
-zero integral precisely when it is zero almost everywhere, so the
-pairing is positive definite on the quotient. If $\|g\|_2>0$, expand
-$0\leq\|f-cg\|_2^2$ with
-$c=\langle f,g\rangle/\|g\|_2^2$ to obtain Cauchy--Schwarz. If
-$\|g\|_2=0$, its equivalence class is zero and the result is immediate.
-Expanding $\|f+g\|_2^2$ and applying Cauchy--Schwarz gives the triangle
-inequality. Closure under sums follows already from
-$|f+g|^2\leq2|f|^2+2|g|^2$.
-\Done
-
-\begin{theorem}[Completeness of $L^2$]
+\begin{theorem}[Completeness of $L^1$, $L^2$ and $L^\infty$]
 \label{thm:L2_complete}
-For any positive measure space, $L^2(\mu)$ is a Hilbert space.
+For any positive measure space, $L^1(\mu)$ and $L^\infty(\mu)$ are Banach spaces and $L^2(\mu)$ is a Hilbert space.
 \end{theorem}
 \Proof
-For a Cauchy sequence choose a subsequence with differences
-$d_k=f_{n_{k+1}}-f_{n_k}$ satisfying $\|d_k\|_2\leq2^{-k}$,
-and choose measurable representatives. The triangle inequality gives
+We use Lemma~\ref{lem:series_criterion}. Let $p\in\{1,2,\infty\}$, and let $f_k\in L^p(\mu)$ with
+$\sum_k\|f_k\|_p<\infty$. Choose measurable representatives and put $H_n=\sum_{k>n}|f_k|$, a measurable function
+into $[0,\infty]$. We claim
 \[
-\left\|\sum_{k=j}^N|d_k|\right\|_2
-\leq\sum_{k=j}^N2^{-k}.
+\|H_n\|_p\leq\sum_{k>n}\|f_k\|_p.
+\tag{$*$}
 \]
-By monotone convergence applied to the squares, the measurable
-nonnegative function $H_j=\sum_{k=j}^\infty|d_k|$ satisfies
+For $p<\infty$ the triangle inequality gives
+$\int\bigl(\sum_{n<k\leq m}|f_k|\bigr)^p\,d\mu\leq\bigl(\sum_{k>n}\|f_k\|_p\bigr)^p$, and monotone convergence for
+$m\to\infty$ gives ($*$). For $p=\infty$ all the bounds $|f_k|\leq\|f_k\|_\infty$ hold outside one measurable null set.
+
+By ($*$), $H_0$ is finite outside a measurable null set $N$. There the series
+$f=\sum_kf_k$ converges absolutely; put $f=0$ on $N$. Then $f$ is measurable, also when the measure is not
+complete, and $|f|\leq H_0$ gives $f\in L^p(\mu)$. Outside $N$ we have
+$|f-\sum_{k\leq n}f_k|\leq H_n$, so
 \[
-\int H_j^2\,d\mu\leq\left(\sum_{k=j}^\infty2^{-k}\right)^2.
+\Bigl\|f-\sum_{k\leq n}f_k\Bigr\|_p\leq\sum_{k>n}\|f_k\|_p\longrightarrow0.
 \]
-In particular $H_1$ is finite outside a measurable null set. The
-corresponding telescoping series converges there to a finite measurable
-function $f$; define $f=0$ on the exceptional set.
-The bound $|f|\leq|f_{n_1}|+H_1$ almost everywhere proves $f\in L^2$.
-Also $|f-f_{n_j}|\leq H_j$ almost everywhere, hence
-$\|f-f_{n_j}\|_2\leq\sum_{k\geq j}2^{-k}\to0$.
-The Cauchy property supplies convergence of the whole sequence. No
-finiteness or completeness assumption on the measure is needed.
+Thus every absolutely convergent series converges in $L^p(\mu)$.
 \Done
 
+\subsection{Outer measures and Lebesgue measure}
+So far the measure was given. This subsection constructs the most important one.
+
+\begin{theorem}[Carath\'eodory]
+\label{thm:caratheodory}
+Let $\mu^*:\power\Omega\to[0,\infty]$ be an \emph{outer measure}: $\mu^*(\emptyclass)=0$, and
+$A\subseteq\bigcup_{n}A_n$ implies $\mu^*(A)\leq\sum_n\mu^*(A_n)$ for every sequence $(A_n)_{n\geq1}$ of subsets of $\Omega$. Then
+\[
+\mathcal M=\{A\subseteq\Omega:\ \forall E\subseteq\Omega,\ \mu^*(E)=\mu^*(E\cap A)+\mu^*(E\setminus A)\}
+\]
+is a sigma-algebra, and the restriction of $\mu^*$ to $\mathcal M$ is a complete measure.
+\end{theorem}
+\Proof
+The inequality $\leq$ always holds. Clearly $\Omega\in\mathcal M$, and $\mathcal M$ contains complements. Let
+$A,B\in\mathcal M$. Testing $E$ with $A$ and then $E\setminus A$ with $B$ gives
+\[
+\mu^*(E)=\mu^*(E\cap A)+\mu^*((E\setminus A)\cap B)+\mu^*(E\setminus(A\cup B))
+\geq\mu^*(E\cap(A\cup B))+\mu^*(E\setminus(A\cup B)).
+\]
+So $A\cup B\in\mathcal M$, and $\mathcal M$ is closed under finite unions, intersections and differences.
+
+Let $A_n\in\mathcal M$ be pairwise disjoint, $B_n=\bigcup_{k\leq n}A_k$ and $B=\bigcup_kA_k$. Testing $E\cap B_n$ with $A_n$
+gives $\mu^*(E\cap B_n)=\sum_{k\leq n}\mu^*(E\cap A_k)$ by induction. Hence, for every $n$,
+\[
+\mu^*(E)=\mu^*(E\cap B_n)+\mu^*(E\setminus B_n)\geq\sum_{k\leq n}\mu^*(E\cap A_k)+\mu^*(E\setminus B).
+\]
+With $n\to\infty$ and the defining inequality of $\mu^*$,
+\[
+\mu^*(E)\geq\sum_k\mu^*(E\cap A_k)+\mu^*(E\setminus B)\geq\mu^*(E\cap B)+\mu^*(E\setminus B)\geq\mu^*(E).
+\]
+So $B\in\mathcal M$, and $E=B$ gives $\mu^*(B)=\sum_k\mu^*(A_k)$. An arbitrary countable union is the disjoint union of the sets
+$A_n\setminus\bigcup_{k<n}A_k$. Finally, if $\mu^*(N)=0$ and $A\subseteq N$, then
+$\mu^*(E\cap A)+\mu^*(E\setminus A)\leq0+\mu^*(E)$, so $A\in\mathcal M$.
+\Done
+
+\begin{theorem}[Lebesgue measure on the real line]
+\label{thm:lebesgue_measure}
+There is exactly one measure $\lambda$ on the Borel sets of $\mathbb R$ with
+\[
+\lambda((a,b])=b-a\qquad(a,b\in\mathbb R,\ a\leq b).
+\]
+It satisfies $\lambda(B+t)=\lambda(B)$ for every Borel set $B$ and $t\in\mathbb R$, and $\lambda(\{x\})=0$ for $x\in\mathbb R$.
+\end{theorem}
+\Proof
+\emph{Existence.} For $E\subseteq\mathbb R$ put
+\[
+\lambda^*(E)=\inf\Bigl\{\sum_{j\geq1}(b_j-a_j):\ a_j\leq b_j,\ E\subseteq\bigcup_{j\geq1}(a_j,b_j]\Bigr\}.
+\]
+This is an outer measure: if $A\subseteq\bigcup_nA_n$ and $\sum_n\lambda^*(A_n)<\infty$, choose for each $n$ a cover of $A_n$ with sum at most
+$\lambda^*(A_n)+2^{-n}\varepsilon$ (countable choice). Together they cover $A$, so
+$\lambda^*(A)\leq\sum_n\lambda^*(A_n)+\varepsilon$.
+
+Each half-line $A=(-\infty,c]$ belongs to the sigma-algebra $\mathcal M$ of Theorem~\ref{thm:caratheodory}: it cuts every interval $(a_j,b_j]$ of a
+cover of $E$ into two intervals of this form with the same total length, so $\lambda^*(E\cap A)+\lambda^*(E\setminus A)\leq\lambda^*(E)$.
+The half-lines generate the Borel sets, because $(a,b]=(-\infty,b]\setminus(-\infty,a]$, $(a,b)=\bigcup_n(a,b-1/n]$, and
+every open set is a union of countably many intervals with rational endpoints. So the restriction $\lambda$ of $\lambda^*$
+to the Borel sets is a measure.
+
+Clearly $\lambda^*((a,b])\leq b-a$. For the converse we first show: if finitely many open intervals cover $[c,d]$, where $c\leq d$, the
+sum of their lengths is greater than $d-c$. Use induction on their number. One of them, $(u,v)$, contains $d$. If $u<c$, its length is greater than
+$d-c$. Otherwise the other intervals cover $[c,u]$, their lengths have a sum greater than $u-c$, and $v-u>d-u$.
+Now let $(a,b]\subseteq\bigcup_j(a_j,b_j]$ and $0<\varepsilon<b-a$. The intervals $(a_j,b_j+2^{-j}\varepsilon)$ cover
+$[a+\varepsilon,b]$, which is compact (Corollary~\ref{cor:finite_dimensional_compactness}), so finitely many of them do. Hence
+$b-a-\varepsilon<\sum_j(b_j-a_j)+\varepsilon$. With $\varepsilon\to0$ we get $b-a\leq\lambda^*((a,b])$.
+
+\emph{Uniqueness and translations.} Let $\nu$ be another measure on the Borel sets with $\nu((a,b])=b-a$. For $n\in\mathbb Z$ the
+intervals $(a,b]\subseteq(n,n+1]$, with $a\leq b$, form a $\pi$-system that generates the Borel subsets of $(n,n+1]$, and both measures give
+$(n,n+1]$ the mass one. By Theorem~\ref{thm:finite_measure_uniqueness} they agree on these subsets, and by countable additivity on every
+Borel set. The measure $B\mapsto\lambda(B+t)$ has the value $b-a$ on $(a,b]$, so it is $\lambda$. Finally,
+$\{x\}\subseteq(x-1/n,x]$ for every $n\geq1$.
+\Done
+
+Lebesgue measure on a Borel set $\Omega\subseteq\mathbb R$, such as $[0,1]$, is the restriction of $\lambda$ to the
+Borel subsets of $\Omega$. The sigma-algebra $\mathcal M$ of the proof gives the completion of $\lambda$; we do not need it.
 \input{END.tex}

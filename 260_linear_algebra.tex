@@ -2,7 +2,7 @@
 \input{BEGIN.tex}
 \section{Linear algebra}
 
-\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter): matrices are functions on finite index sets, and linear maps are set functions. The real and complex numbers are taken as given sets; this book does not construct them from $\omega$. Every choice principle used below (it is named where it is used) is a consequence of the global choice of the core. It demonstrates that matrices and linear maps need nothing beyond sets and functions between them. Nothing in this chapter is formalised in Obelisk.
+\paragraph{Foundations used.} This section uses only the core and the numbers of Section~\ref{sec:numbers}: matrices are functions on finite index sets, and linear maps are set functions. It demonstrates that matrices and linear maps need nothing beyond sets and functions between them. Nothing in this section is formalised in Obelisk.
 
 These preliminary definitions describe matrices and the combination of
 maps before imposing algebraic operations on their values.
@@ -36,10 +36,53 @@ $m\mapsto(f_1(m),f_2(m))$ into $K\times L$:
 This is the pairing of maps
 with a common domain in the category of sets and functions.
 
+\subsection{Normed spaces}
+\begin{definition}[normed space, Banach space, Hilbert space]
+\label{def:normed_space}
+A \emph{norm} on a vector space $E$ over $\mathbb K$ is a function $\|\cdot\|:E\to[0,\infty)$ with
+\[
+\|x\|=0\iff x=0,\qquad\|ax\|=|a|\,\|x\|,\qquad\|x+y\|\leq\|x\|+\|y\|
+\]
+for $x,y\in E$ and $a\in\mathbb K$. It gives the metric $d(x,y)=\|x-y\|$ and its topology. $E$ is a \emph{Banach space} if
+every Cauchy sequence converges in this metric. An inner product gives the norm
+$\|x\|=\sqrt{\langle x,x\rangle}$; $E$ is a \emph{Hilbert space} if it is complete for such a norm.
+\end{definition}
+
+\begin{lemma}[Bounded linear maps and continuity]
+\label{lem:bounded_linear}
+For a linear map $T:E\to F$ between normed spaces, continuity is
+equivalent to the existence of $C\geqslant0$ such that
+\[
+\|Tx\|_F\leqslant C\|x\|_E\qquad(x\in E).
+\]
+\end{lemma}
+\Proof
+The inequality gives
+$\|Tx-Ty\|_F\leqslant C\|x-y\|_E$, hence continuity.
+Conversely, continuity at zero supplies $\delta>0$ such that
+$\|u\|_E<\delta$ implies $\|Tu\|_F<1$. For $x\ne0$, apply this to
+$u=\delta x/(2\|x\|_E)$ and use linearity to obtain
+$\|Tx\|_F\leqslant(2/\delta)\|x\|_E$. The inequality at zero follows
+from $T0=0$.
+\Done
+The least such $C$ is the \emph{operator norm} $\|T\|=\sup_{\|x\|\leq1}\|Tx\|_F$.
+
+\begin{lemma}[Completeness by absolutely convergent series]
+\label{lem:series_criterion}
+A normed space $E$ is a Banach space if and only if every series $\sum_kx_k$ in $E$ with $\sum_k\|x_k\|<\infty$
+converges in $E$. Its sum $x$ then satisfies $\|x-\sum_{k\leq n}x_k\|\leq\sum_{k>n}\|x_k\|$.
+\end{lemma}
+\Proof
+The partial sums $s_n$ of such a series satisfy $\|s_m-s_n\|\leq\sum_{k>n}\|x_k\|$ for $m\geq n$. So they form a
+Cauchy sequence, and $m\to\infty$ gives the estimate. Conversely, let $(y_n)$ be a Cauchy sequence. Let $n_k$ be the least
+index greater than $n_{k-1}$ (for $k>1$) with $\|y_m-y_n\|\leq2^{-k}$ for all $m,n\geq n_k$. The series
+$y_{n_1}+\sum_k(y_{n_{k+1}}-y_{n_k})$ converges absolutely. So the subsequence $(y_{n_k})$ of its partial sums
+converges, and a Cauchy sequence with a convergent subsequence converges.
+\Done
+
 \subsection{Finite-dimensional normed spaces}
 The following results use set-sized real or complex vector spaces in the
-classical analytic setting. Completeness of $\mathbb R$ and $\mathbb C$
-is assumed. The metric compactness criterion from the topology chapter
+classical analytic setting. The metric compactness criterion from the topology chapter
 supplies the only compactness implication used below. Its classical
 countable-choice convention is retained here; in particular, the proof
 of coordinate-sphere compactness uses that criterion.
@@ -120,6 +163,7 @@ scalar inequalities; the functional-analysis chapter develops this
 definition further.
 
 \begin{corollary}[Finite-dimensional compactness and weak topology]
+\label{cor:finite_dimensional_compactness}
 In a finite-dimensional normed space, every closed bounded set is compact,
 and the weak topology agrees with the norm topology.
 \end{corollary}
