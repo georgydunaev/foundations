@@ -3,7 +3,7 @@
 \section{Functional analysis}
 \label{sec:functional_analysis}
 
-\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter): every space has a set-sized carrier, and families indexed by a proper class are avoided. The real and complex numbers are taken as given sets; this book does not construct them from $\omega$. Zorn's lemma (proved below as Lemma~\ref{lem:zorn}), dependent choice, countable choice and the existence of ultrafilters, used below, are consequences of the global choice of the core. The examples on $[0,1)$, $[0,1]$ and $\mathbb R$ use Lebesgue measure, which this book does not construct. The chapter demonstrates that the classical results needed for Dunford--Pettis compactness are available in the core without leaving it. No theorem of this chapter is displayed from the prover, and no formal proof of the Dunford--Pettis criteria is claimed. For some of the classical prerequisites the prover has separate theory files over the rules of MKTD3 (\texttt{texts/functional\_analysis} in its repository): the theorems of Baire, Hahn--Banach and Riesz, uniform boundedness, the open mapping theorem and the closed graph theorem. They use their own definitions, of normed spaces over a complete ordered field for instance, and take excluded middle and the choice principles that they need, Zorn's lemma among them, as named premises; the proofs below do not depend on them.
+\paragraph{Foundations used.} This section uses only the core and the numbers of Section~\ref{sec:numbers}: every space has a set-sized carrier, and families indexed by a proper class are avoided. Zorn's lemma (proved below as Lemma~\ref{lem:zorn}), dependent choice, countable choice and the existence of ultrafilters are used below. The examples on $[0,1)$, $[0,1]$ and $\mathbb R$ use Lebesgue measure (Theorem~\ref{thm:lebesgue_measure}). It demonstrates that the classical results needed for Dunford--Pettis compactness are available in the core without leaving it. No theorem of this section is displayed from the prover, and no formal proof of the Dunford--Pettis criteria is claimed. For some of the classical prerequisites the prover has separate theory files over the rules of MKTD3 (\texttt{texts/functional\_analysis} in its repository): the theorems of Baire, Hahn--Banach and Riesz, uniform boundedness, the open mapping theorem and the closed graph theorem. They use their own definitions, of normed spaces over a complete ordered field for instance, and take excluded middle and the choice principles that they need, Zorn's lemma among them, as named premises; the proofs below do not depend on them.
 
 This section specifies a setting for the intended applications to
 Dunford--Pettis compactness. The spaces here have set-sized carriers and
@@ -33,28 +33,10 @@ $\mathbb{K}\times E\to E$ are continuous, using the product topologies.
 When Hausdorffness is needed, it is an explicit assumption. A locally
 convex topology has a base of convex neighbourhoods of zero.
 
-A norm $\|\cdot\|$ gives the metric $d(x,y)=\|x-y\|$ and hence a
-Hausdorff vector-space topology. A \emph{Banach space} is a normed
-vector space in which every Cauchy sequence converges in this metric.
-Completeness is a condition on the specified norm topology; it is not
-implied by the existence of an algebraic vector-space structure.
+Normed spaces, Banach spaces and bounded linear maps are defined in
+Definition~\ref{def:normed_space} and Lemma~\ref{lem:bounded_linear}. The topology of a norm
+is a Hausdorff vector-space topology.
 
-\begin{lemma}[Bounded linear maps and continuity]
-For a linear map $T:E\to F$ between normed spaces, continuity is
-equivalent to the existence of $C\geqslant0$ such that
-\[
-\|Tx\|_F\leqslant C\|x\|_E\qquad(x\in E).
-\]
-\end{lemma}
-\Proof
-The inequality gives
-$\|Tx-Ty\|_F\leqslant C\|x-y\|_E$, hence continuity.
-Conversely, continuity at zero supplies $\delta>0$ such that
-$\|u\|_E<\delta$ implies $\|Tu\|_F<1$. For $x\ne0$, apply this to
-$u=\delta x/(2\|x\|_E)$ and use linearity to obtain
-$\|Tx\|_F\leqslant(2/\delta)\|x\|_E$. The inequality at zero follows
-from $T0=0$.
-\Done
 An operator defined only on a subspace $D(T)\subseteq E$ has that
 subspace as its domain. Calling such an operator unbounded does not
 supply values at points outside $D(T)$.
@@ -84,30 +66,22 @@ In this subsection $E$ is a normed space. The operator norm on $E'$ is
 \[
 \|\ell\|=\sup_{\|x\|\leqslant1}|\ell(x)|.
 \]
-The bounded-map lemma makes this finite and gives
+Lemma~\ref{lem:bounded_linear} makes this finite and gives
 $|\ell(x)|\leqslant\|\ell\|\,\|x\|$. It is a norm: in particular,
 vanishing on the unit ball implies vanishing everywhere by scaling.
 
-\begin{theorem}[The continuous dual is complete]
-For every normed space $E$, its continuous dual $E'$ is a Banach space,
-even if $E$ itself is not complete.
+\begin{theorem}[Bounded maps into a Banach space form a Banach space]
+\label{thm:bounded_maps_complete}
+Let $E$ be a normed space and $F$ a Banach space. The space of bounded linear maps $E\to F$ is a Banach space for the
+operator norm. In particular, the dual $E'$ is a Banach space, even if $E$ is not complete.
 \end{theorem}
 \Proof
-Let $(\ell_n)$ be Cauchy in operator norm. For each $x\in E$,
+We use Lemma~\ref{lem:series_criterion}. Let $\sum_k\|T_k\|<\infty$. For each $x\in E$ we have
+$\sum_k\|T_kx\|\leqslant\bigl(\sum_k\|T_k\|\bigr)\|x\|$, so $Tx=\sum_kT_kx$ exists in $F$. The map $T$ is linear, and
 \[
-|\ell_n(x)-\ell_m(x)|\leqslant\|\ell_n-\ell_m\|\,\|x\|,
+\Bigl\|Tx-\sum_{k\leqslant n}T_kx\Bigr\|\leqslant\sum_{k>n}\|T_kx\|\leqslant\Bigl(\sum_{k>n}\|T_k\|\Bigr)\|x\|.
 \]
-so completeness of the scalar field gives a limit $\ell(x)$.
-Passing to limits in addition and scalar multiplication shows that
-$\ell$ is linear. A Cauchy sequence is norm bounded, say
-$\|\ell_n\|\leqslant C$, and passage to the limit gives
-$|\ell(x)|\leqslant C\|x\|$. Thus $\ell\in E'$.
-For any $\varepsilon>0$, choose $N$ so that
-$\|\ell_n-\ell_m\|<\varepsilon$ for $n,m\geqslant N$.
-Letting $m$ tend to infinity gives
-$|\ell_n(x)-\ell(x)|\leqslant\varepsilon\|x\|$ for every $x$ and
-$n\geqslant N$. Taking the supremum on the unit ball proves
-$\|\ell_n-\ell\|\leqslant\varepsilon$, hence norm convergence.
+So $T$ is bounded, and $\sum_kT_k$ converges to $T$ in the operator norm. For $F=\mathbb K$ this is the last claim.
 \Done
 
 \begin{lemma}[Zorn's lemma]
@@ -398,7 +372,7 @@ terms has norm less than $\delta2^{-k}$, choose $x_k$ with
 \left\|y-T\sum_{j=1}^k x_j\right\|<\delta2^{-(k+1)}.
 \]
 These successive choices use dependent choice.
-Completeness of $E$ makes the series converge to $x$ with $\|x\|\leq1$.
+Lemma~\ref{lem:series_criterion} makes the series converge to $x$ with $\|x\|\leq1$.
 Continuity of $T$ and the residual estimate give $Tx=y$. Hence
 $B_F(0,\delta/2)\subseteq T(\overline B_E)$. Scaling once more yields
 \[
@@ -422,7 +396,7 @@ inverse.
 \Proof
 The inverse is linear by bijectivity and linearity of the original map.
 Openness of the original map says precisely that its inverse is
-continuous. The bounded-map lemma then gives boundedness.
+continuous. Lemma~\ref{lem:bounded_linear} then gives boundedness.
 \Done
 
 \begin{theorem}[Closed graph theorem]
@@ -480,7 +454,7 @@ For bounded linear maps use the operator norm
 \[
 \|T\|=\sup_{x\in B_E}\|Tx\|.
 \]
-The bounded-map lemma and scaling give
+Lemma~\ref{lem:bounded_linear} and scaling give
 $\|Tx\|\leq\|T\|\,\|x\|$. The metric compactness criterion and
 its classical countable-choice convention continue to apply here.
 
@@ -745,6 +719,7 @@ For the empty family the condition is taken to hold. The formula is
 independent of the measurable representatives of its members.
 
 \begin{lemma}[Uniform small-set control]
+\label{lem:small_sets}
 For a family $K\subseteq L^1(\mu)$ on this finite measure space,
 uniform integrability is equivalent to the conjunction of
 \[
@@ -777,6 +752,26 @@ $\mu(\{|f|>M\})\leqslant C/M$ for every $f\in K$.
 Choosing $M>C/\delta$ makes each such set small enough that its
 integral is less than $\varepsilon$. This is uniform integrability.
 The empty family satisfies both conditions by convention.
+\Done
+
+\begin{lemma}[Approximation by uniformly integrable families]
+\label{lem:UI_approximation}
+Finite subsets of $L^1(\mu)$ are uniformly integrable. If for every $\varepsilon>0$ there is a uniformly integrable
+family $K_\varepsilon\subseteq L^1(\mu)$ with
+\[
+\forall f\in K\ \exists g\in K_\varepsilon,\quad\|f-g\|_1<\varepsilon,
+\]
+then $K$ is uniformly integrable.
+\end{lemma}
+\Proof
+The tail integrals of one function tend to zero, and a finite family has the maximum of finitely many tails.
+For the second claim we verify the two conditions of Lemma~\ref{lem:small_sets}. The norms in $K$ are at most
+$1+\sup_{g\in K_1}\|g\|_1$. Given $\varepsilon>0$, choose $\delta$ for the family $K_{\varepsilon/3}$ and the bound
+$\varepsilon/3$. If $\mu(A)<\delta$ and $\|f-g\|_1<\varepsilon/3$ with $g\in K_{\varepsilon/3}$, then
+\[
+\int_A|f|\,d\mu\leqslant\|f-g\|_1+\int_A|g|\,d\mu<2\varepsilon/3.
+\]
+So the supremum over $f\in K$ is at most $2\varepsilon/3<\varepsilon$.
 \Done
 
 \begin{theorem}[Vitali convergence theorem]
@@ -835,20 +830,9 @@ $f\in L^1$ and convergence to $f$ in $L^1$.
 \Proof
 For $a>0$, the inequality
 $a\mu(\{|f_n-f|>a\})\leqslant\|f_n-f\|_1$ proves convergence
-in measure. The sequence of norms is bounded by the triangle inequality.
-To prove uniform small-set control, fix $\varepsilon>0$. Choose $N$
-so that $\|f_n-f\|_1<\varepsilon/2$ for $n\geqslant N$.
-The finite family $f,f_1,\ldots,f_{N-1}$ has uniformly small integrals
-on sets of sufficiently small measure: for each member this follows
-by splitting at a large height, and one takes the minimum of finitely
-many positive bounds for the measure. Choose such a bound so that
-each integral is less than $\varepsilon/2$. Then, for $n\geqslant N$,
-\[
-\int_A|f_n|\,d\mu\leqslant\|f_n-f\|_1+\int_A|f|\,d\mu
-<\varepsilon;
-\]
-the finitely many earlier terms satisfy the same conclusion.
-The small-set lemma proves uniform integrability. The reverse
+in measure. For $\varepsilon>0$ all but finitely many $f_n$ have a distance less than
+$\varepsilon$ from $f$. So Lemma~\ref{lem:UI_approximation}, with a finite family consisting of $f$ and these exceptions, proves
+uniform integrability. The reverse
 implication is Theorem~\ref{thm:vitali_finite}.
 \Done
 
@@ -892,15 +876,8 @@ norm at most $C$, and for any measurable $A$,
  \leqslant\sup_{f\in K}\int_A|f|\,d\mu.
 \]
 The uniform small-set condition therefore passes to these sums.
-It also passes to their norm closure: for a norm limit $g_n\to g$,
-\[
-\left|\int_A|g_n|\,d\mu-\int_A|g|\,d\mu\right|
-\leqslant\|g_n-g\|_1.
-\]
-For a prescribed $\varepsilon>0$, choose the original small-set bound
-with $\varepsilon/2$; limits then have integrals at most
-$\varepsilon/2<\varepsilon$. Norm bounds likewise pass to limits.
-Apply the small-set characterization. The empty-family case is
+By Lemma~\ref{lem:small_sets} they form a uniformly integrable family, and Lemma~\ref{lem:UI_approximation},
+with this family as every $K_\varepsilon$, gives the norm closure. The case $K=\emptyclass$ is
 immediate, taking the allowed empty sum to be zero.
 \Done
 
@@ -909,20 +886,9 @@ Every relatively norm-compact subset $K\subseteq L^1(\mu)$ is
 uniformly integrable.
 \end{proposition}
 \Proof
-Its norm closure is compact and hence bounded: the open balls centered
-at zero with positive integer radii cover it, and a finite subcover
-supplies a bound. For $\varepsilon>0$, compactness also gives a finite
-$\varepsilon/2$-net $g_1,\ldots,g_m$ in $L^1$. The finite family has
-uniformly small integrals on small measurable sets, by the same
-finite-minimum argument used in the converse Vitali theorem. Choose
-$\delta>0$ so that $\mu(A)<\delta$ implies
-$\int_A|g_j|\,d\mu<\varepsilon/2$ for every $j$. For any $f\in K$,
-choose $j$ with $\|f-g_j\|_1<\varepsilon/2$. Then
-\[
-\int_A|f|\,d\mu\leqslant\|f-g_j\|_1+\int_A|g_j|\,d\mu
-<\varepsilon.
-\]
-The characterization proves uniform integrability.
+For every $\varepsilon>0$, compactness of the norm closure gives a finite set $K_\varepsilon\subseteq L^1$ such that every $f\in K$
+has a distance less than $\varepsilon$ from some element of $K_\varepsilon$. Apply
+Lemma~\ref{lem:UI_approximation}.
 \Done
 
 The converse is false. The Rademacher functions in the probability

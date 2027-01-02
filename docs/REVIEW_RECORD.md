@@ -26,12 +26,13 @@ The main line (`010` to `160` in this table) comes before the applications, and 
 | `132_type_theories.tex` | 2026-12-30, agent `book-text`, `e3097f3`; read completely, compared with the rule and model articles of the prover | The article *Models of MKTD2* states its soundness as a list of obligations, not as a proof (since 2026-12-31 it has a proof on paper; hypothesis (E) stays open) |
 | `160_some_order_theory.tex` | 2026-12-30, agent `book-text`, `e335665`; read completely | none |
 | `180_many-valued.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
+| `225_numbers.tex` | not yet; written by Claude on 2027-01-02 | none |
 | `230_analysis.tex` | 2026-12-30, agent `book-text`, `931423b`; read completely | Amann and Escher, *Analysis I--III*, is named as background but is not in `references.bib` |
 | `250_topology.tex` | 2026-12-30, agent `book-text`, `4247ad8`; read completely | Section 1.6 of May and Pishevar was not reachable, so not checked; "hereditary" and "weakly hereditary" are undefined, as the text says |
 | `260_linear_algebra.tex` | 2026-12-30, agent `book-text`, `931423b`; read completely | none |
-| `270_measure_theory.tex` | 2026-12-30, agent `book-text`, `4247ad8`; read completely | Lebesgue measure on $\mathbb R$ is not constructed in the book, but examples in `280_functional_analysis.tex` and `290_probability_theory.tex` use it without a citation |
-| `280_functional_analysis.tex` | 2026-12-30, agent `book-text`, `6752d98`; read completely | Lebesgue measure is used in examples and not constructed in the book; the two linked lecture notes (Driver, Theorem 11.31, and the Rutgers notes on Dunford--Pettis) were not reachable, so not checked, and are not in `references.bib` |
-| `290_probability_theory.tex` | 2026-12-30, agent `book-text`, `6752d98`; read completely | Lebesgue measure in the examples is taken as given, without a citation |
+| `270_measure_theory.tex` | 2026-12-30, agent `book-text`, `4247ad8`; read completely | The joint completeness proof and the subsection on outer measures and Lebesgue measure are of 2027-01-02 and not yet reviewed |
+| `280_functional_analysis.tex` | 2026-12-30, agent `book-text`, `6752d98`; read completely | The two linked lecture notes (Driver, Theorem 11.31, and the Rutgers notes on Dunford--Pettis) were not reachable, so not checked, and are not in `references.bib` |
+| `290_probability_theory.tex` | 2026-12-30, agent `book-text`, `6752d98`; read completely | none |
 | `300_category_theory.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | If $\Set$ is the category of all sets and $C$ is large, $[C^{op},\Set]$ is not a class of the core; the text assumes a larger framework and does not write the statements out for this case |
 | `310_differential_geometry.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
 | `198_debruijn_substitution.tex` | 2026-12-30, agent `book-text`, `bc5e907`; read completely | none |
@@ -61,3 +62,16 @@ where a proof depends on it.
   MKTD1A, or the source says why it is left out (`% no-pedestalstmt: NAME -- reason`).
 - **Open:** the points in the last column of the table above. Only the one on cofinality in
   `155_ordinal_cardinal_arithmetic.tex` is settled, because those entries are shown now.
+
+## Repetitions removed from the applications, 2027-01-02
+
+Claude wrote the following parts. Nobody else has read them yet.
+
+- **Numbers:** `225_numbers.tex` constructs $\mathbb R$ and $\mathbb C$, proves their uniqueness and then introduces them by
+  *admissible axioms*: axioms with exactly the statement that was proved for a model. The later sections use only
+  these axioms and their consequences.
+- **Intersections:** one theorem on closure rules in `250_topology.tex` replaces seven theorems "intersection of ...".
+- **Normed spaces:** the definition, bounded linear maps and the criterion by absolutely convergent series are in
+  `260_linear_algebra.tex`. One proof now gives the completeness of $L^1$, $L^2$ and $L^\infty$.
+- **Lebesgue measure** is constructed in `270_measure_theory.tex`.
+- **Uniform integrability:** one approximation lemma in `280_functional_analysis.tex` serves three proofs.

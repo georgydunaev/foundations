@@ -1,0 +1,248 @@
+\def\topic{The real and complex numbers}
+\input{BEGIN.tex}
+\section{The real and complex numbers}
+\label{sec:numbers}
+
+\paragraph{Foundations used.} This section, like every section of this chapter, uses the core (the paragraph ``The core'' of the axioms chapter) in classical logic: spaces, functions between them and families of subsets are sets, unless a section says otherwise. Every choice principle used in the chapter is a consequence of the global choice of the core and is named where it is used. This section uses none. It demonstrates that $\mathbb R$ and $\mathbb C$ exist as sets, and that the later sections need only a short list of their properties. Nothing in this section is formalised in Obelisk.
+
+\subsection{Axioms that are theorems about a model}
+\label{subsec:admissible_axioms}
+The real numbers have several well-known constructions, for example by cuts of rationals or by
+Cauchy sequences. The constructions give different sets, but the same
+arithmetic. A proof that looks inside one of these sets proves something about the
+construction, not about numbers. We therefore proceed in three steps:
+\begin{enumerate}
+\item list the properties as a formula $\varphi$;
+\item prove $\varphi(M)$ for one model $M$;
+\item introduce new constants with $\varphi$ as their only axiom, and never mention $M$ again.
+\end{enumerate}
+We call the axiom of the third step an \emph{admissible axiom}. Its statement is
+exactly the statement of the theorem before it, with the constants in the place of the
+model. It assumes nothing new:
+
+\begin{proposition}[Admissible axioms are conservative]
+\label{prop:admissible_axioms}
+Let $\Fau$ be a theory whose rules and axiom schemes are stable under the replacement of a
+constant by a closed term. Let $\varphi(\vec v)$ be a formula of $\Fau$ with no free
+variables besides $\vec v=v_1,\dots,v_n$, and let $\vec M=M_1,\dots,M_n$ be closed terms with $\Fau\vdash\varphi(\vec M)$. Let
+$\Fau'$ arise from $\Fau$ by new constants $\vec c=c_1,\dots,c_n$, allowed in all schemes, and the axiom $\varphi(\vec c)$.
+Then, for every formula $\chi$ without the new constants,
+\[
+\Fau'\vdash\chi\quad\Longrightarrow\quad\Fau\vdash\chi.
+\]
+\end{proposition}
+\Proof
+Replace each $c_i$ by $M_i$ in every line of a derivation of $\chi$ in $\Fau'$. No variable is captured,
+because the $M_i$ are closed. Instances of rules and schemes stay instances, the new axiom becomes
+the theorem $\varphi(\vec M)$, and $\chi$ does not change. This gives a derivation in $\Fau$.
+\Done
+
+This is weaker than a definition $\vec c=\vec M$, which would also let us prove statements such as
+$\emptyclass\in c_1$ that depend on the chosen model. What a second model of $\varphi$ may change is answered by
+a uniqueness theorem, which we add in both cases below.
+
+\subsection{The axioms of the real numbers and a model}
+\begin{definition}[complete ordered field]
+\label{def:complete_ordered_field}
+A \emph{complete ordered field} is a set $R$ with elements $0,1\in R$, functions
+$+,\cdot:R\times R\to R$ and a relation $\leq$ on $R$ such that, for all $a,b,c\in R$:
+\begin{itemize}
+\item[(R$_1$)] $(R,0,1,+,\cdot)$ is a commutative field; in particular $0\ne1$;
+\item[(R$_2$)] $\leq$ is a total order, $a\leq b$ implies $a+c\leq b+c$, and $0\leq a$, $0\leq b$ imply $0\leq a\cdot b$;
+\item[(R$_3$)] every nonempty subset of $R$ with an upper bound has a least upper bound.
+\end{itemize}
+With (R$_1$) and (R$_2$) alone, $R$ is an \emph{ordered field}. We write $a<b$ for
+$a\leq b\land a\ne b$, and $|a|$ for the greater one of $a$ and $-a$.
+\end{definition}
+
+In an ordered field $a^2\geq0$ for every $a$, hence $0<1$. So the elements
+$n\cdot1=1+\dots+1$ ($n$ summands, $n\in\omega$) are pairwise different, and the field contains a copy of the
+rational numbers, which we also denote by $\mathbb Q$.
+
+\begin{theorem}[A complete ordered field exists]
+\label{thm:real_model}
+There are a set $R$, elements $0,1\in R$, functions $+,\cdot$ and a relation $\leq$
+that form a complete ordered field.
+\end{theorem}
+\Proof
+\emph{The rational numbers.} Addition and multiplication on $\omega$ are commutative, associative and
+distributive, and cancellation holds ($a+c=b+c$ implies $a=b$, and
+$ac=bc$, $c\ne0$ imply $a=b$), by induction. The integers are the pairs $(a,b)\in\omega\times\omega$, read as
+$a-b$, modulo $a+b'=a'+b$; the rationals are the
+pairs $(p,q)$ of integers with $q>0$, read as $p/q$, modulo $pq'=p'q$.
+They form an ordered field $\mathbb Q$ with the usual operations, and for every $q\in\mathbb Q$ there is
+$n\in\omega$ with $q<n$.
+
+\emph{The field.} In this proof $\varepsilon,\delta$ denote positive rationals. Let $C$ be the set of sequences
+$a:\omega\to\mathbb Q$ with
+$\forall\varepsilon\,\exists N\,\forall m,n\geq N,\ |a_m-a_n|<\varepsilon$, and $Z\subseteq C$ the set of those
+with $\forall\varepsilon\,\exists N\,\forall n\geq N,\ |a_n|<\varepsilon$. Members of $C$ are bounded. So $C$ is a commutative
+ring under termwise operations and $Z$ is an ideal of it. Put $R=C/Z$.
+The following fact is used twice:
+\[
+a\in C\setminus Z\implies\exists\delta\,\exists N\,
+\bigl((\forall n\geq N,\ a_n\geq\delta)\lor(\forall n\geq N,\ a_n\leq-\delta)\bigr).
+\tag{$*$}
+\]
+Indeed, some $\varepsilon$ satisfies $|a_n|\geq\varepsilon$ for infinitely many $n$. Choose $N$ with
+$|a_m-a_n|<\varepsilon/2$ for $m,n\geq N$, and one $n\geq N$ with $|a_n|\geq\varepsilon$. Then, for
+all $m\geq N$, the number $a_m$ has the sign of $a_n$ and $|a_m|>\varepsilon/2$.
+
+If $a\in C\setminus Z$, let $b_n=1/a_n$ for $n\geq N$ and $b_n=0$ for $n<N$. Since
+$|b_m-b_n|=|a_n-a_m|/|a_ma_n|\leq|a_m-a_n|/\delta^2$ for $m,n\geq N$, we have $b\in C$, and
+$ab-1\in Z$. The constant sequence $1$ is not in $Z$. So $R$ is a field.
+
+\emph{The order.} Call the class of $a$ positive if $a_n\geq\delta$ for some $\delta$ and all large $n$. A change of $a$
+by an element of $Z$ does not matter. By ($*$), exactly one of the statements ``$x$ is positive'', $x=0$,
+``$-x$ is positive'' holds for each $x\in R$, and sums and products of positive elements are positive. So
+$x\leq y:\iff(y-x\text{ is positive or }0)$ makes $R$ an ordered field. Two consequences are:
+\begin{itemize}
+\item[(i)] if $a_n\leq b_n$ for all large $n$, the class of $a$ is $\leq$ the class of $b$, since $a_n-b_n\geq\delta$ fails for
+all large $n$;
+\item[(ii)] if $x>0$, there is a rational $\varepsilon$ with $0<\varepsilon<x$, for example $\delta/2$.
+\end{itemize}
+
+\emph{Least upper bounds.} Let $\emptyclass\ne A\subseteq R$ have an upper bound. Members of $C$ are
+bounded, so by (i) there are $u_0,v_0\in\mathbb Q$ such that $v_0$ is an upper bound of $A$ and $u_0$ is not. Given $u_n$ and $v_n$, let
+$m=(u_n+v_n)/2$ and
+\[
+(u_{n+1},v_{n+1})=\begin{cases}(u_n,m),&m\text{ is an upper bound of }A,\\(m,v_n),&\text{otherwise.}\end{cases}
+\]
+Then $(u_n)$ increases, $(v_n)$ decreases, no $u_n$ is an upper bound of $A$, every $v_n$ is one, and
+$v_n-u_n=2^{-n}(v_0-u_0)$. So both sequences are in $C$ and have the same class $s$, and $u_n\leq s\leq v_n$ by
+(i). If some $a\in A$ had $a>s$, take $\varepsilon<a-s$ from (ii) and $n$ with $v_n-u_n<\varepsilon$; then
+$v_n\leq s+(v_n-u_n)<a$, although $v_n$ is an upper bound. If an upper bound $b$ had $b<s$, the same choice
+with $\varepsilon<s-b$ gives $u_n\geq s-(v_n-u_n)>b$, although $u_n$ is not an upper bound. So
+$s$ is the least upper bound of $A$.
+\Done
+
+The theorem justifies the following axiom (Proposition~\ref{prop:admissible_axioms}). From here on the
+quotient $C/Z$ plays no role.
+
+\begin{admissibleaxiom}[the real numbers]
+\label{ax:reals}
+The constants $\mathbb R,0,1,+,\cdot,\leq$ form a complete ordered field.
+\end{admissibleaxiom}
+
+\subsection{What follows from the axioms}
+The next theorem collects the facts about $\mathbb R$ that the later sections use. Its proof uses only
+Definition~\ref{def:complete_ordered_field}, so the facts hold in every complete ordered field.
+
+\begin{theorem}[Basic properties of the real numbers]
+\label{thm:real_properties}
+\begin{enumerate}
+\item (Archimedes) For every $x\in\mathbb R$ there is $n\in\omega$ with $n>x$. Hence for every $x>0$ there is $n\geq1$ with $1/n<x$.
+\item (Density) If $x<y$, there is $q\in\mathbb Q$ with $x<q<y$.
+\item (Completeness) Every Cauchy sequence in $\mathbb R$ converges.
+\item (Roots) For every $a\geq0$ there is exactly one $b\geq0$ with $b^2=a$; we write $b=\sqrt a$.
+\end{enumerate}
+\end{theorem}
+\Proof
+(1) Otherwise $\omega$ has a least upper bound $s$. As $s-1$ is not an upper bound, $s-1<n$ for some $n\in\omega$, so
+$s<n+1\in\omega$, a contradiction. Apply this to $1/x$ for the second claim.
+
+(2) Choose $n\geq1$ with $1/n<y-x$. By (1) the set of integers $m>nx$ is nonempty, and it is bounded below; let $m$ be its least
+element. Then $m-1\leq nx$, so $x<m/n\leq x+1/n<y$.
+
+(3) Let $(a_n)$ be Cauchy and $S=\{x:x\leq a_n\text{ for all but finitely many }n\}$. If
+$|a_m-a_n|<\varepsilon$ for $m,n\geq N$, then $a_N-\varepsilon\in S$, and every element of $S$ is
+$\leq a_N+\varepsilon$. So $s=\sup S$ exists and $|s-a_N|\leq\varepsilon$, hence $|s-a_n|<2\varepsilon$ for
+$n\geq N$. The number $s$ does not depend on $\varepsilon$, so $a_n\to s$.
+
+(4) If $0\leq b<b'$, then $b^2<b'^2$; this gives uniqueness. The set $S=\{x\geq0:x^2\leq a\}$ contains $0$ and is
+bounded by $1+a$. Let $b=\sup S$. If $b^2<a$, choose $0<h\leq1$ with $h(2b+1)<a-b^2$; then
+$(b+h)^2\leq b^2+h(2b+1)<a$, so $b+h\in S$, a contradiction. If $b^2>a$, then $b>0$; choose
+$0<h\leq b$ with $2bh<b^2-a$. Then $(b-h)^2\geq b^2-2bh>a$, so $b-h$ is an upper bound of $S$, a contradiction.
+\Done
+
+\begin{theorem}[Uniqueness of the real numbers]
+\label{thm:real_unique}
+Between any two complete ordered fields $R$ and $R'$ there is exactly one isomorphism of ordered fields.
+\end{theorem}
+\Proof
+Theorem~\ref{thm:real_properties} holds in both. An isomorphism fixes the rationals, since it fixes $0$ and $1$. It preserves the
+order, so by density it must be
+\[
+f(x)=\sup\nolimits_{R'}\{q\in\mathbb Q:q<x\}.
+\]
+This proves uniqueness. Conversely, define $f$ by this formula. The set on the right is nonempty and
+bounded, and density in $R'$ gives $q<f(x)\iff q<x$ for $q\in\mathbb Q$: if $q<x$, some rational $r$ has
+$q<r<x$, so $q<r\leq f(x)$; the converse holds by the definition of the supremum. Elements with the
+same rationals below them are equal, so $f$ is injective, preserves the order, and is onto (the same formula from $R'$ to $R$ is its inverse).
+
+If $q<x+y$ is rational, choose a rational $r$ with $q-y<r<x$; then $q-r<y$. So the rationals below $x+y$ are the sums
+of rationals below $x$ and below $y$. The same holds in $R'$, so $f(x+y)=f(x)+f(y)$.
+If $x,y>0$ and $0<q<xy$, choose a rational $r$ with $q/y<r<x$; then $0<q/r<y$. So the positive
+rationals below $xy$ are the products of positive rationals below $x$ and $y$, and $f(xy)=f(x)f(y)$. The other signs
+follow from $f(-x)=-f(x)$.
+\Done
+
+Every statement about $\mathbb R$ that is formulated with $0,1,+,\cdot,\leq$ alone therefore holds in all models or in
+none. The choice of the model in Theorem~\ref{thm:real_model} cannot influence the later sections.
+
+\subsection{The complex numbers}
+\begin{definition}[field of complex numbers]
+\label{def:complex_field}
+A \emph{field of complex numbers} is a commutative field $K$ with an injective homomorphism of fields
+$\mathbb R\to K$, written as an inclusion, and an element $\mathrm i\in K$ such that
+\begin{itemize}
+\item[(C$_1$)] $\mathrm i^2=-1$;
+\item[(C$_2$)] for every $z\in K$ there is exactly one pair $(a,b)\in\mathbb R\times\mathbb R$ with $z=a+b\,\mathrm i$.
+\end{itemize}
+\end{definition}
+
+\begin{theorem}[Existence and uniqueness of the complex numbers]
+\label{thm:complex_model}
+A field of complex numbers exists. Between two of them, $(K,\mathrm i)$ and $(K',\mathrm i')$, there is exactly one
+isomorphism of fields that fixes $\mathbb R$ and sends $\mathrm i$ to $\mathrm i'$.
+\end{theorem}
+\Proof
+Let $K$ be the set $\mathbb R\times\mathbb R$; identify $(a,b)$ with the real matrix
+$\left(\begin{smallmatrix}a&-b\\b&a\end{smallmatrix}\right)$. Sums and products of such matrices have the same form, with
+\[
+(a,b)+(c,d)=(a+c,b+d),\qquad(a,b)(c,d)=(ac-bd,ad+bc),
+\]
+and the product is commutative. The ring laws are those of matrices. If $(a,b)\ne0$, then
+$a^2+b^2>0$, and $\bigl(a/(a^2+b^2),-b/(a^2+b^2)\bigr)$ is the inverse of $(a,b)$. Embed $\mathbb R$ by $a\mapsto(a,0)$ and put
+$\mathrm i=(0,1)$. Then $\mathrm i^2=(-1,0)$ and $(a,b)=a+b\,\mathrm i$.
+
+An isomorphism as stated must send $a+b\,\mathrm i$ to $a+b\,\mathrm i'$. By (C$_2$) this is a well-defined
+bijection. It is a homomorphism, because (C$_1$) determines sums and products of the expressions
+$a+b\,\mathrm i$ by the displayed formulas in both fields.
+\Done
+
+\begin{admissibleaxiom}[the complex numbers]
+\label{ax:complex}
+The constants $\mathbb C$ and $\mathrm i$, with an inclusion $\mathbb R\to\mathbb C$, form a field of complex numbers.
+\end{admissibleaxiom}
+
+For $z=a+b\,\mathrm i$ with $a,b\in\mathbb R$ put
+\[
+\operatorname{Re}z=a,\qquad\operatorname{Im}z=b,\qquad\overline z=a-b\,\mathrm i,\qquad|z|=\sqrt{a^2+b^2}.
+\]
+
+\begin{proposition}[Modulus and completeness]
+\label{prop:complex_properties}
+For $z,w\in\mathbb C$,
+\[
+\overline{z+w}=\overline z+\overline w,\quad\overline{zw}=\overline z\,\overline w,\quad
+z\overline z=|z|^2,\quad|zw|=|z||w|,\quad|z+w|\leq|z|+|w|,
+\]
+\[
+\max(|\operatorname{Re}z|,|\operatorname{Im}z|)\leq|z|\leq|\operatorname{Re}z|+|\operatorname{Im}z|.
+\]
+Every Cauchy sequence in $\mathbb C$ converges.
+\end{proposition}
+\Proof
+The first three identities are computed directly. They give $|zw|^2=z\overline z\,w\overline w=(|z||w|)^2$. The
+last line follows from $a^2,b^2\leq a^2+b^2\leq(|a|+|b|)^2$. Hence
+\[
+|z+w|^2=|z|^2+2\operatorname{Re}(z\overline w)+|w|^2\leq|z|^2+2|z||w|+|w|^2=(|z|+|w|)^2.
+\]
+By the last line, the real and the imaginary parts of a Cauchy sequence are Cauchy sequences in $\mathbb R$. They converge, and so does the
+sequence itself.
+\Done
+
+In the rest of the book $\mathbb K$ denotes $\mathbb R$ or $\mathbb C$ where both are possible, with
+$\overline a=a$ and $\operatorname{Re}a=a$ for $a\in\mathbb R$.
+\input{END.tex}

@@ -2,7 +2,7 @@
 \input{BEGIN.tex}
 \section{Topology}
 
-\paragraph{Foundations used.} This chapter uses only the core (the paragraph ``The core'' of the axioms chapter): a topological space is a set together with a set of subsets, and the neighbourhood, basis and open-set descriptions compared below are sets as well. The real and complex numbers are taken as given sets; this book does not construct them from $\omega$. Every choice principle used below (it is named where it is used) is a consequence of the global choice of the core. It demonstrates that the usual descriptions of a topology can be stated, and shown equivalent, with set-sized carriers. Nothing in this chapter is formalised in Obelisk.
+\paragraph{Foundations used.} This section uses only the core and the numbers of Section~\ref{sec:numbers}: a topological space is a set together with a set of subsets, and the neighbourhood, basis and open-set descriptions compared below are sets as well. It demonstrates that the usual descriptions of a topology can be stated, and shown equivalent, with set-sized carriers. Nothing in this section is formalised in Obelisk.
 
 %(\cite[p.450]{Simon1982})
 %(by \cite[p.469]{Treves1967})
@@ -438,200 +438,81 @@ A\in \sigma \middle)\land \middle(B\in \sigma\middle)\middle)
 %\middle(\middle(A\cap B\middle)\in \mathcal{T} \vphantom\union \right),
 % && \text{(T$_2$)}\\
 \end{definition}
-For all the intersection statements below, $Q$ is a \emph{nonempty}
-family of the indicated sets. This ensures that $\intersection Q$ is a
-set. When the structures are subspaces, closed sets, convex sets, or
-balanced sets, they lie in one fixed ambient vector space or topological
-space. Empty intersections can instead be treated relative to a stated
-ambient set; the unrestricted class convention
-$\intersection\emptyclass=\V$ is not used for these statements.
+Many notions are defined by conditions of one kind: if certain elements are present, then a certain
+further element is present as well. Each such notion is preserved by intersections, for the same reason.
+\begin{definition}[closure rules]
+\label{def:closure_rules}
+A \emph{closure rule} on a set $X$ is a pair $(H,c)$ with $H\subseteq X$ (the hypotheses) and $c\in X$ (the
+conclusion). For a set $K$ of closure rules on $X$, a subset $A\subseteq X$ is \emph{$K$-closed} if
+\[
+\forall(H,c)\in K,\ (H\subseteq A\implies c\in A).
+\]
+\end{definition}
 
-\begin{theorem}[intersection of topologies]
-\begin{align*}
-\left(
-Q \subseteq \cc{\mathcal{T}}{\mathcal{T}\mathrm{\ topology}}
-\middle)
-\implies
-\middle(
-\middle(
-\intersection Q
-\middle)
-\mathrm{\ topology}
-\vphantom\union
-\right)
-\end{align*}
-% && \text{(S$_2$)}\\
-\Proof
-Let $\mathcal{I}=\intersection Q$. If $S\subseteq\mathcal{I}$,
-then $S\subseteq\mathcal{T}$ for every $\mathcal{T}\in Q$, so
-$\union S\in\mathcal{T}$ for every such $\mathcal{T}$. Thus
-$\union S\in\mathcal{I}$. Binary intersections are inherited in the
-same way. Nonemptiness of $Q$ bounds $\mathcal{I}$ by a set topology,
-so $\mathcal{I}$ is a set and satisfies both defining axioms.
-\DoneNoPar
+\begin{theorem}[Intersections and generated closed sets]
+\label{thm:closure_rules}
+Let $K$ be a set of closure rules on $X$.
+\begin{enumerate}
+\item If $Q$ is a nonempty set of $K$-closed subsets of $X$, then $\intersection Q$ is $K$-closed.
+\item For every $S\subseteq X$ there is a least $K$-closed subset of $X$ that contains $S$:
+\[
+\langle S\rangle_K=\intersection\cc{A}{S\subseteq A\subseteq X\land A\ K\text{-closed}}.
+\]
+\end{enumerate}
 \end{theorem}
-
-
-\begin{theorem}[intersection of sigma--algebras]
-\begin{align*}
-\left(
-\middle(
-Q \subseteq \cc{\sigma}{\sigma\mathrm{\ sigma{\shortminus}algebra}}
-\middle)
-\land
-\middle(
-\middle(
-\union\intersection Q
-\middle)
-\in \intersection Q
-\middle)
-\middle)
-\implies
-\middle(
-\middle(
-\intersection Q
-\middle)
-\mathrm{\ sigma{\shortminus}algebra}
-\vphantom\union
-\right)
-\end{align*}
 \Proof
-Put $\mathcal{I}=\intersection Q$. Countable unions and relative
-differences of members of $\mathcal{I}$ belong to every sigma-algebra
-in $Q$, hence to $\mathcal{I}$. The additional displayed hypothesis
-is precisely the remaining carrier axiom
-$\union\mathcal{I}\in\mathcal{I}$.
-\DoneNoPar
-\end{theorem}
+(1) Let $(H,c)\in K$ and $H\subseteq\intersection Q$. Every $A\in Q$ satisfies $H\subseteq A$, hence $c\in A$.
+So $c\in\intersection Q$.
 
+(2) The set $X$ itself is $K$-closed and contains $S$, so the family is not empty. By (1) its
+intersection is $K$-closed. It contains $S$ and lies in each member of the family.
+\Done
 
-\begin{theorem}[intersection of linear subspaces]
-\begin{align*}
-\left(
-Q \subseteq \cc{L}{L\mathrm{\ linear\ subspace}}
-\middle)
-\implies
-\middle(
-\middle(
-\intersection Q
-\middle)
-\mathrm{\ linear\ subspace}
-\vphantom\union
-\right)
-\end{align*}
+We call $\langle S\rangle_K$ the $K$-closed set \emph{generated} by $S$. The axioms (T$_1$), (T$_2$), (S$_1$) and (S$_2$) above are sets
+of closure rules on a powerset. In the following table $V$ is a real or complex
+vector space, $E$ is a set, and each line lists the rules $(H,c)$ of one notion.
+\begin{center}
+\begin{tabular}{llp{0.58\linewidth}}
+notion & $X$ & rules $(H,c)$\\\hline
+topology & $\power E$ & $(S,\union S)$ for $S\subseteq\power E$; $(\{A,B\},A\cap B)$\\
+sigma-algebra on $E$ & $\power E$ & $(S,\union S)$ for countable $S$; $(\{A,B\},A\setminus B)$; $(\emptyclass,E)$\\
+Dynkin system on $E$ & $\power E$ & $(S,\union S)$ for countable disjoint $S$; $(\{A,B\},B\setminus A)$ for $A\subseteq B$; $(\emptyclass,E)$\\
+linear subspace & $V$ & $(\emptyclass,0)$; $(\{v,w\},\alpha v+\beta w)$ for scalars $\alpha,\beta$\\
+convex set & $V$ & $(\{v,w\},tv+(1-t)w)$ for $0\leqslant t\leqslant1$\\
+balanced set & $V$ & $(\{v\},av)$ for scalars $|a|\leqslant1$\\
+closed set of a topology on $E$ & $E$ & $(H,c)$ for $c\in\cl(H)$
+\end{tabular}
+\end{center}
+In the last line a set $C$ is closed if and only if $\cl(H)\subseteq C$ for all $H\subseteq C$.
+
+\begin{corollary}[Intersections of the usual structures]
+\label{cor:intersections_of_structures}
+Let $Q$ be a nonempty set.
+\begin{enumerate}
+\item If all members of $Q$ are topologies, or linear subspaces, convex subsets or balanced subsets of one vector space, or
+closed sets of one topological space, then $\intersection Q$ has the same property.
+\item If all members of $Q$ are sigma-algebras, or all are Dynkin systems, and
+$\union\intersection Q\in\intersection Q$, then $\intersection Q$ has the same property.
+The additional condition holds if all members have the same carrier.
+\end{enumerate}
+\end{corollary}
 \Proof
-Every member of $Q$ contains the zero vector, so their intersection
-does as well. If $v_1,v_2\in\intersection Q$ and
-$\alpha_1,\alpha_2$ lie in the scalar field, then
-$\alpha_1v_1+\alpha_2v_2$ lies in every member of $Q$, hence in their
-intersection. Thus the intersection is a linear subspace.
-\DoneNoPar
-\end{theorem}
+For topologies, sigma-algebras and Dynkin systems the carriers of the members may differ; let $E$ be the union of all
+these carriers, and use the rules on $\power E$ without the rule $(\emptyclass,E)$. Every member of $Q$ is closed under them:
+if the hypotheses $H$ lie in a member, then so does the conclusion, by the axioms of
+that member. By Theorem~\ref{thm:closure_rules} the intersection is closed under the same rules. In (2) the displayed condition is the remaining
+axiom on the carrier. If all members have the carrier $E$, then $E\in\intersection Q\subseteq\power E$, hence
+$\union\intersection Q=E\in\intersection Q$. For the other notions the table gives the claim directly.
+\Done
 
-\begin{theorem}[intersection of closed sets]
-\begin{align*}
-\left(
-Q \subseteq \cc{C}{C\mathrm{\ closed}}
-\middle)
-\implies
-\middle(
-\middle(
-\intersection Q
-\middle)
-\mathrm{\ closed}
-\vphantom\union
-\right)
-\end{align*}
-\Proof
-The complement of $\intersection Q$ in the fixed ambient space is
-the union of the complements of the members of $Q$. Each complement
-is open, so their union is open and the intersection is closed.
-\DoneNoPar
-\end{theorem}
-
-\begin{theorem}[intersection of convex sets]
-\begin{align*}
-\left(
-Q \subseteq \cc{C}{C\mathrm{\ convex}}
-\middle)
-\implies
-\middle(
-\middle(
-\intersection Q
-\middle)
-\mathrm{\ convex}
-\vphantom\union
-\right)
-\end{align*}
-\Proof
-If $u,v\in\intersection Q$ and $0\leqslant t\leqslant1$, then
-$tu+(1-t)v$ belongs to every convex member of $Q$. It therefore belongs
-to the intersection, which is convex.
-\DoneNoPar
-\end{theorem}
-
-\begin{theorem}[intersection of balanced sets]
-\begin{align*}
-\left(
-Q \subseteq \cc{B}{B\mathrm{\ balanced}}
-\middle)
-\implies
-\middle(
-\middle(
-\intersection Q
-\middle)
-\mathrm{\ balanced}
-\vphantom\union
-\right)
-\end{align*}
-\Proof
-If $v\in\intersection Q$ and a scalar $a$ satisfies $|a|\leqslant1$,
-then $av$ belongs to every balanced member of $Q$. It therefore belongs
-to the intersection, which is balanced.
-\DoneNoPar
-\end{theorem}
-
-\begin{theorem}[intersection of Dynkin systems/$\lambda$--systems]
-\begin{align*}
-\left(
-\middle(
-Q \subseteq \cc{\lambda}{\lambda\mathrm{\ Dynkin}}
-\middle)
-\land
-\middle(
-\middle(
-\union\intersection Q
-\middle)
-\in \intersection Q
-\middle)
-\middle)
-\implies
-\middle(
-\middle(
-\intersection Q
-\middle)
-\mathrm{\ Dynkin}
-\vphantom\union
-\right)
-\end{align*}
-\Proof
-Use the formulation of a Dynkin system by containment of its carrier,
-closure under differences of nested members, and closure under countable
-disjoint unions. The two closure properties pass to the intersection.
-The displayed additional hypothesis supplies its carrier, completing
-these three conditions.
-\DoneNoPar
-\end{theorem}
+The set $Q$ must not be empty, since $\intersection\emptyclass=\V$ by the
+convention for classes. Filters are a further example: (F$_2$) and, for a fixed carrier, (F$_3$) are closure
+rules. The condition $\emptyclass\notin F$ is not a closure rule, but it passes to subsets and hence to intersections.
 
 \begin{example}[Why a common measurable carrier matters]
-If every sigma-algebra in $Q$ has the same carrier $X$, then
-$X\in\sigma$ for every $\sigma\in Q$. Hence
-$X\in\mathcal I=\bigcap Q\subseteq\power X$, which gives
-$\bigcup\mathcal I=X\in\mathcal I$. Thus the additional hypothesis
-in the sigma-algebra intersection theorem is automatic on a common
-carrier. The same argument applies to Dynkin systems.
-
-It is not automatic for varying carriers. For this example use the
+The condition $\union\intersection Q\in\intersection Q$ of
+Corollary~\ref{cor:intersections_of_structures} is not automatic for
+varying carriers. For this example use the
 classical real line and countable choice, so a countable union of
 countable sets is countable. Let $Y=[0,\infty)$ and put
 \[
@@ -657,7 +538,7 @@ $Y$. But $Y$ is uncountable and is not a member. The intersection
 therefore fails the carrier axiom, although it is closed under
 countable unions and relative differences. Since sigma-algebras are
 Dynkin systems, the same pair also shows why the carrier hypothesis
-in that intersection theorem cannot be dropped. This is a difference
+for Dynkin systems cannot be dropped either. This is a difference
 between fixed-carrier and recovered-carrier settings, not a failure of
 the usual intersection theorem for sigma-algebras on one fixed space.
 \end{example}
@@ -666,8 +547,8 @@ the usual intersection theorem for sigma-algebras on one fixed space.
 This subsection proposes a local classification by ``hereditary'' and
 ``weakly hereditary'' properties. The intended inheritance relation is
 still to be defined: it must specify which objects are compared and which
-operation or passage between them preserves a property. The preceding
-intersection theorems provide one possible setting for that question.
+operation or passage between them preserves a property. Theorem~\ref{thm:closure_rules}
+provides one possible setting for that question.
 
 The proposed classification treats being a topology as hereditary, being
 a closed set as weakly hereditary, and being an open set as failing even
@@ -759,56 +640,6 @@ Interior of a set V in a topology $\topology$.
 \separation{W}{\topology}{W\subseteq V}
 \]
 \end{definition}
-\begin{theorem}[Converse point--set relations]
-Put $E=\union\topology$ and restrict the set arguments to $\power E$.
-Define the incidence relations
-\[
-\begin{aligned}
-R&=\{(x,V)\in E\times\power E:x\in\interior(V)\},\\
-N&=\{(V,x)\in\power E\times E:V\in\nghbset(x)\}.
-\end{aligned}
-\]
-Then $R=N^{-1}$ and $N=R^{-1}$. This is the precise relational
-meaning of the shorthand that interior and neighbourhood incidence
-are converse; it does not assert inverse functions.
-\end{theorem}
-\Proof
-For $x\in E$ and $V\subseteq E$, membership in the union defining
-$\interior(V)$ means that some open $U$ satisfies $x\in U\subseteq V$.
-This is exactly $V\in\nghbset(x)$. Thus $(x,V)\in R$ if and only if
-$(V,x)\in N$, proving both identities.
-The restriction is essential: for $E=\{0\}$ with topology
-$\{\emptyclass,E\}$, the set $V=\{0,1\}$ has $0\in\interior(V)$
-but is not an allowed neighbourhood, since $V\nsubseteq E$.
-\Done
-\begin{theorem}[Common neighbourhoods and interior]
-Here $A,V\subseteq E=\union\topology$, and
-$\nghbset_\topology\langle A\rangle$ means
-$\{S\subseteq E\mid\forall x\in A,\ S\in\nghbset_\topology(x)\}$.
-For $A=\emptyclass$ this is $\power E$, so the statement also covers
-that case without using an unrestricted empty intersection.
-\[
-V\in \nghbset_\topology\langle A\rangle \iff A \subseteq \interior(V)
-\]
-\end{theorem}
-\Proof
-The left side says that $V$ is a neighbourhood of every $x\in A$.
-By the preceding equivalence, this says precisely that every such $x$
-lies in $\interior(V)$. Both conditions are vacuous for $A=\emptyclass$.
-\Done
-\begin{note}[Order-theoretic interpretation]
-The shorthand $\cl\dashv\mbox{id}\dashv\interior$ records two
-adjunctions, with different inclusion maps understood. Closure is left
-adjoint to the inclusion of closed sets into all subsets; interior is
-right adjoint to the inclusion of open sets. Concretely, for
-$S\subseteq E=\union\topology$, with $\cl(S)$ the least closed superset of
-$S$, and for closed $C$ and open $U$,
-\[
-\cl(S)\subseteq C\iff S\subseteq C,\qquad
-U\subseteq S\iff U\subseteq\interior(S).
-\]
-\end{note}
-
 \newcommand*{\blipo}{\separation{W}{\topology}{W\subseteq V}}
 \renewcommand*{\blipo}{\ccc{W}{W\in\topology}{W\subseteq V}}
 \renewcommand*{\blipo}{\cc{W\in\topology}{W\subseteq V}}
@@ -867,6 +698,39 @@ V\in \nghbset_\topology(x)
 \]
 \DoneNoPar
 \end{theorem}
+
+\begin{corollary}[Converse relations and common neighbourhoods]
+Let $E=\union\topology$.
+\begin{enumerate}
+\item The relations $\{(x,V)\in E\times\power E:x\in\interior_\topology(V)\}$ and
+$\{(V,x)\in\power E\times E:V\in\nghbset_\topology(x)\}$ are converse to each other.
+\item For $A,V\subseteq E$ let
+$\nghbset_\topology\langle A\rangle=\{S\subseteq E\mid\forall x\in A,\ S\in\nghbset_\topology(x)\}$. Then
+\[
+V\in \nghbset_\topology\langle A\rangle \iff A \subseteq \interior_\topology(V).
+\]
+\end{enumerate}
+\end{corollary}
+\Proof
+(1) is the theorem. For (2), apply it to every $x\in A$; for $A=\emptyclass$ both sides are true.
+\Done
+The restriction to $V\subseteq E$ is essential. For $E=\{0\}$ with the topology
+$\{\emptyclass,E\}$, the set $V=\{0,1\}$ has $0\in\interior_\topology(V)$,
+but is not a neighbourhood, since $V\nsubseteq E$.
+
+\begin{note}[Order-theoretic interpretation]
+The shorthand $\cl\dashv\mbox{id}\dashv\interior$ records two
+adjunctions, with different inclusion maps understood. Closure is left
+adjoint to the inclusion of closed sets into all subsets; interior is
+right adjoint to the inclusion of open sets. Concretely, for
+$S\subseteq E=\union\topology$, with $\cl(S)$ the least closed superset of
+$S$, and for closed $C$ and open $U$,
+\[
+\cl(S)\subseteq C\iff S\subseteq C,\qquad
+U\subseteq S\iff U\subseteq\interior(S).
+\]
+\end{note}
+
 \pagebreak
 \subsection{Generating families and bases}
 The next two definitions retain the draft's weaker covering convention:
